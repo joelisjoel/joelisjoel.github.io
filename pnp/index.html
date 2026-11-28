@@ -105,10 +105,14 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   .board { gap: 6px; } .team { padding: 7px 8px; } .team .nm { font-size: 16px; } .team .pts { font-size: 32px; } .team .fd { font-size: 10px; }
   .mid { min-width: 70px; } .benches { gap: 8px; } .bench { padding: 9px 10px; } .face { width: 30px; height: 30px; font-size: 13px; } .team .faces { gap: 5px; }
 }
+.crumbs { margin: 0 0 10px; font: 12px/1.4 var(--f-mono); color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--fg); }
 </style>
 
 <div class="wrap">
   <header>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/#pequalsnp">PequalsNP Lemma Visualizer</a></nav>
     <p class="eyebrow" id="snap">pequalnp.com · public record</p>
     <h1><span class="eq">P = NP</span> vs <span class="neq">P ≠ NP</span></h1>
     <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker is the referee. Each side pulls the claim, the knot in the middle, toward its truth zone. Proved lemmas anchor the ropes from the back: the more lemmas rest on one, the farther back it stands and the harder it pulls. Open lemmas wait in the grey area, nearer their zone the likelier we guess they are true. Lasers are kills. Tap anything.</p>

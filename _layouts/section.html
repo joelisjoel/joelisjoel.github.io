@@ -7,7 +7,13 @@ layout: default
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", page.section | first -%}
 <div class="wrap page">
-  <p class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {{ s.title }}</p>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="{{ s.page }}" aria-current="page">{{ s.title }}</a></li>
+      <li class="crumb-item" hidden><span></span></li>
+    </ol>
+  </nav>
   <h1>{{ s.title }}</h1>
   {%- if s.blurb %}
   <p class="section-blurb">{{ s.blurb }}</p>

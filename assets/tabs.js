@@ -20,6 +20,15 @@
       else a.removeAttribute('aria-current');
     });
   };
+  // Jump to the section without putting #thoughts in the address bar (the
+  // href stays as the no-JavaScript fallback).
+  tabs.forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    target.scrollIntoView();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }));
   const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);

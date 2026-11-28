@@ -26,6 +26,20 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
   }
 
+  // Old links like /projects/#riemann go to the item's own page, /projects/riemann/.
+  // Each entry carries its page in data-page; replace() keeps Back working.
+  const toItemPage = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return false; }
+    const entry = id && document.getElementById(id);
+    const dest = entry && entry.classList.contains('entry') && entry.dataset.page;
+    if (!dest || dest === location.pathname) return false;
+    location.replace(dest);
+    return true;
+  };
+  if (toItemPage()) return;
+  window.addEventListener('hashchange', toItemPage);
+
   // Breadcrumb: on a section page, /projects/#riemann shows
   // Home / Projects / Riemann Proof Viz, and the menu marks that item.
   const crumbItem = document.querySelector('.crumb-item');
@@ -43,7 +57,7 @@
       menu.querySelectorAll('.sm-item').forEach((a) => {
         const here = title && a.pathname === location.pathname && a.hash === location.hash;
         if (here) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
+        else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');   // keep "page" (set in the HTML)
       });
     }
   };

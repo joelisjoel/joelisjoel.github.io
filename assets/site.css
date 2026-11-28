@@ -593,7 +593,12 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 .crumb li + li::before { content: "/"; margin: 0 8px; color: var(--muted); }
 .crumb li[hidden] { display: none; }
 .crumb a { color: var(--accent); text-decoration: none; }
-.crumb .crumb-item { color: var(--ink); }
+.crumb .crumb-item, .crumb [aria-current="page"]:not(a) { color: var(--ink); }
+.entry-title a { color: inherit; text-decoration: none; }
+.entry-title a:hover { color: var(--accent); }
+h1.entry-title { margin: 0; }
+.item-back { margin: 28px 0 0; }
+.item-back a { color: var(--accent); text-decoration: none; }
 
 .page h1 {
   margin: 0;

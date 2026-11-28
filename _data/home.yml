@@ -147,9 +147,9 @@ sections:
           time.
         image: /images/home/pequalsnp-visualizer.jpg
         url: /pnp/
-        cta: See the tug of war
+        cta: See the evidence so far
         # Newest first. The player shows the first; the rest list under the article (6 at most).
-        # Each is a square clip; the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
+        # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
           - file: /videos/pnp-2026-11-28.mp4
             date: Nov 28, 2026
@@ -172,21 +172,25 @@ sections:
           with a fleet of AI agents, and the Lean proof checker is the only
           judge of what counts.
 
-          The live view draws that record as a tug of war. Each side pulls
-          the claim, a knot in the middle, toward its truth zone. Proved
-          lemmas anchor the ropes from the back: the more lemmas rest on one,
-          the farther back it stands and the harder it pulls. Open lemmas wait
-          in the grey area, nearer their zone the likelier we guess they are
-          true; kills are lasers fired by each refuted lemma's exact opposite.
-          A timeline sets our toy odds that P = NP, the surprising answer,
-          beside the prediction markets. Mirza's [map of a 17-million-line Lean
-          proof](https://bosnadev.com/lab/riemann) of the Riemann Hypothesis
-          hangs every file below one finished theorem; this shows the other
-          kind of picture, a contest still in play with no theorem at the top.
+          The live view sorts that record by the answer each result supports.
+          Proved lemmas sit at each end, each in front of what it rests on;
+          open conjectures wait between, placed by our guess at how likely each
+          is true. Attempts toward P = NP, candidate algorithms and searches
+          for a way past a lower bound, start on the P = NP side; when one is
+          refuted it flips across to the result that refuted it, leaving a
+          faint ×. Meta-complexity's tens of thousands of small circuit facts
+          sit in a band of their own: they would count toward P ≠ NP only if a
+          bridge lemma's condition is met. A timeline sets our toy odds that
+          P = NP, the surprising answer, beside the prediction markets. Mirza's
+          [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
+          of the Riemann Hypothesis hangs every file below one finished
+          theorem; this shows the other kind of picture, a question still open
+          with no theorem at the top.
 
-          As of November 28, 26,810 lemmas were checked. None pulls toward
-          P = NP, and no lemma even states P ≠ NP. Each program's target is a
-          stepping stone rather than the claim, so the knot hasn't moved, and
+          As of November 28, 26,810 lemmas were checked. Nothing proved
+          supports P = NP, and no lemma even states P ≠ NP. Each program's
+          target is a stepping stone rather than the question itself, so the
+          question hasn't moved, and
           the picture shows effort and shape, not distance. The project calls
           its own tally "a count, not a probability."
 

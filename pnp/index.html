@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>P vs NP Tug of War · Joel is Joel</title>
-<meta name="description" content="An AI agent fleet is attacking P vs NP in public. Its record as a tug of war: proved lemmas anchor each side’s ropes, open lemmas wait in the grey area, kills are lasers, and the claim is the knot in the middle.">
+<title>P vs NP: the evidence so far · Joel is Joel</title>
+<meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle.">
 <meta name="theme-color" content="#090c0b">
 <style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <style>
-/* Layout: a tug of war, phone first. The claim is the knot in the middle; each side's ropes run back into its truth zone,
-   where proved lemmas anchor them; open lemmas wait in the grey area; neutral lemmas line the sidelines; the score sits under the field. */
+/* Layout: the evidence so far, phone first. The question sits in the middle; each side's proved lemmas stand in its Proved zone,
+   behind what rests on them; open conjectures wait in between; attempts toward P = NP build up on the = side and flip to ≠ when
+   refuted; meta-complexity, conditional on a bridge, sits in a faint band above the ≠ half; the unused library sits on a shelf
+   below; the score sits under the field. */
 :root {
   color-scheme: dark;
   --bg: #090c0b; --fg: #eef1ef; --muted: #98a59e; --rule: #25302b; --card: #111815;
-  --field: #141a17; --stands: #0c100e; --line: #26332c; --goal: #4a5d52;
+  --field: #141a17; --stands: #0c100e; --line: #26332c; --goal: #4a5d52; --cond: #1c1215; --shelf: #10150f;
   --zone-eq: #0f2036; --zone-neq: #301317; --zone-text: rgba(238, 241, 239, 0.12);
   --edge: rgba(238, 241, 239, 0.32); --rope: #3c4a42;
   --eq: #4da3ff; --neq: #ff5f64; --neutral-laser: #d6ddd9;
@@ -32,7 +34,7 @@ body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body); }
   display: grid; gap: 14px; }
 .eyebrow { font: 500 11.5px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0; }
 h1 { font: 800 clamp(34px, 8vw, 64px)/0.92 var(--f-display); margin: 4px 0 0; letter-spacing: 0.01em; text-wrap: balance; }
-h1 .eq { color: var(--eq); } h1 .neq { color: var(--neq); }
+h1 .eq, .dek .eq { color: var(--eq); } h1 .neq { color: var(--neq); }
 h2 { font: 700 21px/1.1 var(--f-display); letter-spacing: 0.03em; margin: 0; }
 .dek { margin: 6px 0 0; max-width: 62ch; color: var(--fg); font-size: 14.5px; }
 a { color: inherit; text-underline-offset: 2px; }
@@ -47,7 +49,7 @@ canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; bo
 .tip .f { margin-top: 5px; font: 400 11.5px/1.45 var(--f-mono); color: var(--muted); }
 .tip a { color: var(--hot); }
 
-/* the scoreboard: right under the field, like the score strip at the bottom of a broadcast; each team's coaches sit beside its score */
+/* the scoreboard: right under the field, like the score strip at the bottom of a broadcast; each side's experts sit beside its score */
 .score { margin-top: -6px; }
 .board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
 .team { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule); min-width: 0; }
@@ -96,6 +98,12 @@ canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; bo
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
 .legend .heat { width: 64px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--cold), var(--warm), var(--hot)); }
+.legend i.x { width: auto; height: auto; border-radius: 0; background: none; font: 700 14px/1 var(--f-mono); color: var(--dead-mark); }
+.legend i.band { width: 18px; height: 11px; border-radius: 2px; }
+.bridges { width: 100%; border-collapse: collapse; margin: 6px 0 0; font-size: 13px; }
+.bridges th { text-align: left; font: 500 10.5px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); }
+.bridges td { padding: 6px 8px 6px 0; vertical-align: top; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.bridges td:first-child { color: var(--fg); white-space: nowrap; } .bridges td:nth-child(2), .bridges td:nth-child(3) { white-space: nowrap; }
 .read { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; margin: 8px 0 0; }
 .read dt { font: 700 16px/1.2 var(--f-display); letter-spacing: 0.03em; }
 .read dd { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -110,47 +118,49 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
 <div class="wrap">
   <header>
     <p class="eyebrow" id="snap">pequalnp.com · public record</p>
-    <h1><span class="eq">P = NP</span> vs <span class="neq">P ≠ NP</span></h1>
-    <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker is the referee. Each side pulls the claim, the knot in the middle, toward its truth zone. Proved lemmas anchor the ropes from the back: the more lemmas rest on one, the farther back it stands and the harder it pulls. Open lemmas wait in the grey area, nearer their zone the likelier we guess they are true. Lasers are kills. Tap anything.</p>
+    <h1>P vs NP: the evidence so far</h1>
+    <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker decides what is proved. Each side's proved lemmas stand in its Proved zone, behind what rests on them: the more rests on a lemma, the farther back it stands. Open conjectures wait in between, nearer a side the likelier we guess they are true. Attempts toward P = NP build up on the <b class="eq">=</b> side; when one is refuted, it flips across the question to the lemma that refuted it. A faint × marks each refuted lemma. Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band of its own, conditional on a bridge, and the rest of the library on a shelf. Tap anything.</p>
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="field" role="img" aria-label="Tug of war of lemmas"></canvas>
+    <canvas id="field" role="img" aria-label="The evidence on P vs NP, lemma by lemma"></canvas>
     <div class="tip" id="tip" hidden></div>
   </div>
 
-  <section class="score" aria-label="Score: program targets proved, chain steps checked, and each side's coaches">
+  <section class="score" aria-label="Score: program targets proved, rungs checked, and each side's experts">
     <div class="board">
-      <div class="team eq"><span class="nm">P = NP</span><span class="pts" id="ptsEq">0</span><span class="fd">chain steps <b id="fdEq">0</b></span><div class="faces" id="coachesEq" aria-label="P = NP coaches"></div></div>
+      <div class="team eq"><span class="nm">P = NP</span><span class="pts" id="ptsEq">0</span><span class="fd">rungs checked <b id="fdEq">0</b></span><div class="faces" id="coachesEq" aria-label="P = NP experts"></div></div>
       <div class="mid"><span class="clk" id="clk">loading</span><span class="per" id="per"></span><button class="play" id="play" type="button">Play</button></div>
-      <div class="team neq"><span class="nm">P ≠ NP</span><span class="pts" id="ptsNeq">0</span><span class="fd">chain steps <b id="fdNeq">0</b></span><div class="faces" id="coachesNeq" aria-label="P ≠ NP coaches"></div></div>
+      <div class="team neq"><span class="nm">P ≠ NP</span><span class="pts" id="ptsNeq">0</span><span class="fd">rungs checked <b id="fdNeq">0</b></span><div class="faces" id="coachesNeq" aria-label="P ≠ NP experts"></div></div>
     </div>
   </section>
 
-  <section class="benches" aria-label="Players">
-    <div class="bench eq"><h3>P = NP</h3><p class="lab">Players · lemmas checked</p><ul class="players" id="playersEq"></ul></div>
-    <div class="bench neq"><h3>P ≠ NP</h3><p class="lab">Players · lemmas checked</p><ul class="players" id="playersNeq"></ul></div>
+  <section class="benches" aria-label="Contributors">
+    <div class="bench eq"><h3>P = NP</h3><p class="lab">Contributors · lemmas proved</p><ul class="players" id="playersEq"></ul></div>
+    <div class="bench neq"><h3>P ≠ NP</h3><p class="lab">Contributors · lemmas proved</p><ul class="players" id="playersNeq"></ul></div>
   </section>
 
   <section class="market" aria-label="Toy odds over time">
     <div class="mrow"><span>Odds that P = NP, over the record · drag to move in time</span><b id="odds">50%</b></div>
     <svg id="spark" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="mrow"><span id="sparkFrom">start</span><span>dashed: experts who said P = NP, 2019 poll · bars: lemmas checked per hour</span><span>snapshot</span></div>
+    <div class="mrow"><span id="sparkFrom">start</span><span>dashed: experts who said P = NP, 2019 poll · bars: lemmas proved per hour</span><span>snapshot</span></div>
     <ul class="mleg" id="mleg"></ul>
   </section>
 
   <div class="legend" id="legend"></div>
 
   <section>
-    <h2>How to read the game</h2>
+    <h2>How to read it</h2>
     <dl class="read">
-      <div><dt>Pulling</dt><dd>Each side pulls the claim toward its truth zone. A proved lemma pulls through everything that rests on it, so foundations, the lemmas the most others rest on, stand at the back as anchors and pull hardest. Size shows how much rests on a lemma.</dd></div>
-      <div><dt>Truth zones</dt><dd>Each end holds the lemmas the Lean checker has proved on that side. Inside, every lemma stands in front of what it rests on.</dd></div>
-      <div><dt>Grey area</dt><dd>Open lemmas, not yet pulling, placed by our guess at how likely each is true: nearer its zone means likelier. The guess uses the plan (a planned chain step leans true), citations, failed attempts and corrections. It will be wrong sometimes; a lemma that gets proved runs into its zone and takes hold of the rope.</dd></div>
-      <div><dt>The knot</dt><dd>The claim itself, in the middle. It moves into a truth zone only on a proof. Lines run from each program's target to the knot: solid when the target would settle the claim, dashed with what is missing when it would not.</dd></div>
-      <div><dt>Score</dt><dd>The big number is program targets proved: none yet. Chain steps are proved steps on a program's chain toward its target.</dd></div>
-      <div><dt>Sidelines</dt><dd>Meta-complexity and known results pull neither way, so they line the sides. So do the snipers: a kill is recorded by proving a lemma's exact opposite, and that twin fires the laser.</dd></div>
-      <div><dt>Coaches and players</dt><dd>Coaches sit with their team's score: well-known experts on record in each camp; tap a face for the quote and its source. Players are the most active on each side: the fleet's orchestrators and outside contributors, with the record's counts.</dd></div>
+      <div><dt>Proved (checked by Lean)</dt><dd>Each end holds the lemmas the Lean checker has proved for that side. Inside, every lemma stands in front of what it rests on, so foundations, the lemmas the most others rest on, stand at the back. Size shows how much rests on a lemma.</dd></div>
+      <div><dt>Supports</dt><dd>A proved lemma supports its side through everything that rests on it. Each side's lemmas run in a few dependency chains, one per program, from the question back into its Proved zone.</dd></div>
+      <div><dt>Open conjectures</dt><dd>Open lemmas, not yet proved, placed by our guess at how likely each is true: nearer its side's Proved zone means likelier. The guess uses the plan (a planned rung leans true), citations, failed attempts and corrections. It will be wrong sometimes; a lemma that gets proved runs into its zone.</dd></div>
+      <div><dt>Attempts toward P = NP</dt><dd>The P = NP search's candidate algorithms, and searches whose own title says they would beat a stated lower bound. While open they build up on the = side, their marker growing with time. When one is refuted, an arc flips it across the question to the lemma that refuted it, in Proved ≠: the bound holds. If one were proved, it would go to the library as a shortcut for one small case, not as evidence that P = NP.</dd></div>
+      <div><dt>Refuted</dt><dd>A lemma is refuted when its exact negation is proved, or a counterexample is found. A faint × marks where each refuted lemma last stood. A proved lemma drawn dim is unused: everything that rested on it was refuted or withdrawn.</dd></div>
+      <div><dt>The question: P vs NP</dt><dd>In the middle. It moves into a Proved zone only on a proof. Lines run from each program's target to the question: solid when the target would settle it, dashed with what is missing when it would not.</dd></div>
+      <div><dt>Score</dt><dd>The big number is program targets proved: none yet. Rungs checked are proved steps on a program's chain toward its target.</dd></div>
+      <div><dt>Library and meta-complexity</dt><dd>Library lemmas (known results) and meta-complexity lemmas that a side's lemmas rest on, directly or through a chain, join that side, behind what they support, and count as its support. The rest of the library sits on a shelf below the field: not yet used by either side. The rest of meta-complexity sits in a faint band above the P ≠ NP half: it would count for P ≠ NP only if its bridge lemma's condition holds.<table class="bridges"><thead><tr><th>Program</th><th>Side</th><th>Bridge lemma</th><th>Counts only if</th></tr></thead><tbody id="bridgeRows"></tbody></table></dd></div>
+      <div><dt>Experts and contributors</dt><dd>Experts sit with their side's score: well-known people on record in each camp; tap a face for the quote and its source. Contributors are the most active on each side: the fleet's orchestrators and outside contributors, with the record's counts.</dd></div>
     </dl>
   </section>
 
@@ -165,10 +175,15 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
 <script>
 (() => {
   const STATUS = ['checked', 'conjecture', 'in_work', 'refuted', 'blocked', 'retired'];
-  const WORD = { checked: 'Checked', conjecture: 'Open', in_work: 'In work', refuted: 'Killed', blocked: 'Ruled dead', retired: 'Retired' };
-  const TZ = 'America/Los_Angeles', PLAY_SECONDS = 45, LASER = 110, GREY_FLASH = 30, HEAT = 420, GAP = 0.04, Z = 0.34;
+  const WORD = { checked: 'Proved', conjecture: 'Open', in_work: 'In work', refuted: 'Refuted', blocked: 'Ruled dead', retired: 'Retired' };
+  const TZ = 'America/Los_Angeles', PLAY_SECONDS = 45, LASER = 110, GREY_FLASH = 30, HEAT = 420, GAP = 0.04, Z = 0.34, FLIP_GO = 90, FLIP_END = 300;
   const PULL = { target: 10, hard: 4, chain: 1, helper: 0.05, kill: 1, candidate: 0.5 };
-  // Coaches: well-known experts on record. Quotes are copied from the sources linked; attributions say who made them.
+  // Attempts toward P = NP: the P = NP search's candidate algorithms, and side-program lemmas whose title says they would beat a stated
+  // lower bound (not their negations). Open, they build up on the = side; refuted, they flip to what refuted them; proved, they go to the library.
+  const ATTEMPT = [/would refute the bound/i, /below the .* bound/i], NEGATION = /^\s*it is false that/i;
+  // Bridges: a program whose lemmas would count for a side only if one bridge lemma's condition holds
+  const BRIDGES = [{ program: 'meta_complexity', side: 1, lemma: 'L-meta-16079', cond: 'graphs with an NP edge language need more than 4·2^k + 2^k/d AND/OR gates of fan-in 2, for large k (then NP ⊄ P/poly, so P ≠ NP)' }];
+  // Experts: well-known people on record in each camp. Quotes are copied from the sources linked; attributions say who made them.
   const COACHES = {
     '-1': [
       { ini: 'DK', name: 'Donald Knuth', quote: 'I’ve come to believe that P = N P … such a proof will almost surely be nonconstructive.', src: '“Twenty Questions for Donald Knuth,” InformIT, 2014 (question 17)', url: 'https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17' },
@@ -191,12 +206,15 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
 
   let D, rows, P, N, t0, maxMin, idOf, byId, pk = {}, alg, algP;
   const side = [], sniper = [], attacker = [], attackChain = [], killedBy = [], snipes = [], appear = [], crit = [], col = [], lean = [];
+  const attempt = [], used = [], bridgeOf = [];   // attempts toward P = NP; neutral lemmas a side rests on; lemmas waiting on a bridge
   let deps = [], sups = [], order = [], planLinks = [], attacks = [], cols = { '-1': [], '1': [] }, chainSets = { '-1': new Set(), '1': new Set() };
   let X = [], Y = [], uShow = [], uGoal = [], W_ = [], visible = [], faded = [];
-  let T = 0, playing = false, lastTs = 0, hov = -1, sel = -1, geo, grid = null, colors, ballU = 0;
+  let T = 0, playing = false, lastTs = 0, hov = -1, sel = -1, geo, grid = null, colors, ballU = 0, eqProved = 0;
   const canvas = $('#field'), ctx = canvas.getContext('2d'), stage = $('#stage'), tip = $('#tip'), pop = $('#pop'), playBtn = $('#play');
   const statusAt = (i, t) => (t < appear[i] ? -1 : t < rows[i][3] ? 1 : rows[i][2]);
   const dead = (st) => st === 3 || st === 4 || st === 5;
+  const shelved = (i) => attempt[i] && statusAt(i, T) === 0;   // a proved attempt: a shortcut for one small case, on the library shelf
+  const negation = (a) => a >= 0 && NEGATION.test(D.titles[idOf(a)] || '');
 
   function init(data) {
     D = data; rows = data.rows; P = data.programs; N = rows.length;
@@ -207,14 +225,15 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     byId = new Map(rows.map((r, i) => [idOf(i), i]));
     const aim = P.map((p) => (p.aims_at === 'p_eq_np' ? -1 : p.aims_at === 'p_neq_np' ? 1 : 0)), algChain = new Set(algP.chain.filter(Boolean));
     for (let i = 0; i < N; i++) {
-      const r = rows[i], id = idOf(i);
+      const r = rows[i], id = idOf(i), title = D.titles[id] || '';
       appear[i] = r[15] >= 0 ? Math.min(r[15], r[3]) : r[3];
-      side[i] = aim[r[0]]; attackChain[i] = false; sniper[i] = false; attacker[i] = false; killedBy[i] = -2; snipes[i] = [];
-      if (r[0] === alg) { side[i] = id === algP.target || /^candidate/i.test(D.titles[id] || '') ? -1 : 1; attackChain[i] = side[i] === 1; }
+      side[i] = aim[r[0]]; attackChain[i] = false; sniper[i] = false; attacker[i] = false; killedBy[i] = -2; snipes[i] = []; attempt[i] = false; used[i] = false; bridgeOf[i] = null;
+      if (r[0] === alg) { attempt[i] = /^candidate/i.test(title); side[i] = id === algP.target || attempt[i] ? -1 : 1; attackChain[i] = side[i] === 1; }
       else if (algChain.has(id)) { side[i] = 1; attackChain[i] = true; }
+      else if (side[i] === 1 && !NEGATION.test(title) && ATTEMPT.some((rx) => rx.test(title))) { side[i] = -1; attempt[i] = true; }
     }
     for (const [v, a] of data.attacks) { killedBy[v] = a; attacks.push({ v, a, t: rows[v][3] }); if (a >= 0) { attacker[a] = true; snipes[a].push(v); if (side[v] !== 0 && side[a] === side[v]) sniper[a] = true; } }
-    // plan links, and the chain steps the score counts
+    // plan links, and the rungs the score counts
     const planList = (p) => [...p.chain.filter(Boolean), p.hard, p.target].filter((id, k, a) => id && a.indexOf(id) === k && byId.has(id)).map((id) => byId.get(id));
     for (const id of ['gct', 'proof_complexity', 'circuit_lower_bounds']) {
       const L = planList(P[pk[id]]).filter((i) => !dead(rows[i][2]) && !attackChain[i] && side[i] === 1);
@@ -233,13 +252,22 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     while (q.length) { const i = q.shift(); order.push(i); for (const s of sups[i]) { const k = left.get(s) - 1; left.set(s, k); if (k === 0) q.push(s); } }
     for (const i of inG) if (!order.includes(i)) order.push(i);
     for (let i = 0; i < N; i++) { const seen = new Set(), st = [...deps[i]]; while (st.length) { const j = st.pop(); if (seen.has(j)) continue; seen.add(j); st.push(...deps[j]); } crit[i] = [0, 1, 4, 6][rows[i][7]] + seen.size; }
-    // columns of the field, per side
-    const colDefs = { '1': [['Kill chain', (i) => attackChain[i]], ['GCT', (i) => rows[i][0] === pk.gct], ['Proofs', (i) => rows[i][0] === pk.proof_complexity], ['Circuits', (i) => rows[i][0] === pk.circuit_lower_bounds]], '-1': [['P = NP search', () => true]] };
+    // columns of the field, per side: one dependency chain each
+    const colDefs = { '1': [['Refuting candidates', (i) => attackChain[i]], ['GCT', (i) => rows[i][0] === pk.gct], ['Proofs', (i) => rows[i][0] === pk.proof_complexity], ['Circuits', (i) => rows[i][0] === pk.circuit_lower_bounds]],
+      '-1': [['P = NP search', (i) => rows[i][0] === alg], ['Bound attempts', () => true]] };
     for (const s of ['-1', '1']) {
-      const defs = colDefs[s].map(([name, f]) => ({ name, members: [] }));
+      const defs = colDefs[s].map(([name]) => ({ name, members: [] }));
       for (let i = 0; i < N; i++) { if (side[i] !== Number(s) || sniper[i]) continue; const k = colDefs[s].findIndex(([, f]) => f(i)); if (k >= 0) { defs[k].members.push(i); col[i] = defs[k]; } }
-      const wts = defs.map((c) => Math.max(0.16, Math.sqrt(c.members.length))), tot = wts.reduce((a, b) => a + b, 0); let w = 0.02;
-      defs.forEach((c, k) => { c.w0 = w; w += (wts[k] / tot) * 0.96; c.w1 = w; }); cols[s] = defs;
+      cols[s] = defs;
+    }
+    // library and meta-complexity lemmas that a side's lemmas rest on, directly or through a chain of edges, join that side in the column of
+    // what they support (attempts and refutations recruit none); the rest of a bridged program waits on its bridge; the rest sits on the library shelf
+    { const st = []; for (let i = 0; i < N; i++) if (col[i] && !attempt[i]) st.push(i);
+      while (st.length) { const i = st.pop(); for (const j of sups[i]) if (side[j] === 0 && !used[j]) { used[j] = true; side[j] = side[i]; col[j] = col[i]; col[i].members.push(j); st.push(j); } } }
+    for (let i = 0; i < N; i++) if (side[i] === 0) bridgeOf[i] = BRIDGES.find((b) => P[rows[i][0]].id === b.program) || null;
+    for (const s of ['-1', '1']) {
+      const defs = cols[s], wts = defs.map((c) => Math.max(0.16, Math.sqrt(c.members.length))), tot = wts.reduce((a, b) => a + b, 0); let w = 0.02;
+      defs.forEach((c, k) => { c.w0 = w; w += (wts[k] / tot) * 0.96; c.w1 = w; });
       for (const c of defs) for (const i of c.members) W_[i] = c.w0 + (c.w1 - c.w0) * (0.1 + 0.8 * hash(rows[i][0], rows[i][1], 2));
     }
     // our guess at how likely an open lemma is true (0..1): a toy, stated on the page
@@ -256,7 +284,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     T = maxMin;
     $('#snap').textContent = `pequalnp.com · public record · snapshot ${whenPT(Date.parse(data.source.generated_at))} PT`;
     $('#source').textContent = `Data: the public export at data.pequalnp.com (layout ${data.source.layout}, version ${data.source.version}), read ${whenPT(Date.parse(data.source.generated_at))} PT. ${n(N)} lemmas. Poll: ${data.poll?.source ?? ''}.`;
-    benches(); legend(); initMarket();
+    benches(); legend(); initMarket(); bridgeRows();
     new ResizeObserver(() => { layout(); update(true); draw(); }).observe(stage);
     layout(); update(true); draw(); scoreboard();
     if (document.fonts) document.fonts.ready.then(() => draw());
@@ -267,20 +295,17 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const W = stage.clientWidth, portrait = false, small = W < 600;
     const H = small ? Math.round(Math.max(380, Math.min(560, W * 1.2))) : Math.round(Math.max(480, Math.min(640, W * 0.56)));
     const dpr = window.devicePixelRatio || 1; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = `${H}px`; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const st = portrait ? Math.max(20, W * 0.075) : Math.max(26, H * 0.09);   // the stands' depth
-    geo = { W, H, portrait, small, st };
-    if (portrait) { geo.x0 = st + 3; geo.x1 = W - st - 3; geo.cy = H / 2; geo.half = (H / 2 - 4) / (1 + Z); }
-    else { geo.y0 = st + 3; geo.y1 = H - st - 3; geo.cx = W / 2; geo.half = (W / 2 - 4) / (1 + Z); }
-    // the stands: neutral lemmas along both sidelines, and the snipers among them
+    // the bands: meta-complexity, conditional on its bridge, above the P ≠ NP half; the library shelf below the whole field
+    const bt = Math.max(24, H * 0.1), bb = Math.max(16, H * 0.06);
+    geo = { W, H, portrait, small, bt, bb, y0: bt + 4, y1: H - bb - 4, cx: W / 2, half: (W / 2 - 4) / (1 + Z) };
     for (let i = 0; i < N; i++) {
-      if (side[i] !== 0 && !sniper[i]) continue;
-      const r = rows[i], a = hash(r[0], r[1], 1), b = hash(r[0], r[1], 2), top = b < 0.5;
-      const along = sniper[i] ? null : a;
-      if (portrait) { X[i] = top ? 2 + (b * 2) * (st - 4) : W - 2 - ((b - 0.5) * 2) * (st - 4); Y[i] = 4 + (along ?? 0.5) * (H - 8); }
-      else { Y[i] = top ? 2 + (b * 2) * (st - 4) : H - 2 - ((b - 0.5) * 2) * (st - 4); X[i] = 4 + (along ?? 0.5) * (W - 8); }
+      if (side[i] === 0 || attempt[i]) [X[i], Y[i]] = bandXY(i);   // an attempt shows on the shelf only once proved
+      if (sniper[i]) Y[i] = geo.y0 + 5;                            // refutations stand on the field's top edge, over what they refute
     }
     grid = null;
   }
+  const bandXY = (i) => { const r = rows[i], a = hash(r[0], r[1], 1), b = hash(r[0], r[1], 2);
+    return bridgeOf[i] ? [geo.cx + 3 + a * (geo.W - geo.cx - 6), 2 + b * (geo.bt - 4)] : [4 + a * (geo.W - 8), geo.H - 2 - b * (geo.bb - 4)]; };
   const toXY = (u, w) => (geo.portrait ? [geo.x0 + w * (geo.x1 - geo.x0), geo.cy + u * geo.half] : [geo.cx + u * geo.half, geo.y0 + w * (geo.y1 - geo.y0)]);
 
   // ---- the state at minute T: positions ease, so a lemma that gets checked runs into its zone ----
@@ -288,8 +313,10 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     for (let i = 0; i < N; i++) visible[i] = statusAt(i, T) >= 0;
     const liveDeps = (i) => { let c = 0; for (const j of deps[i]) if (visible[j] && !dead(statusAt(j, T))) c++; return c; };
     const zGoal = [];
+    eqProved = 0;
     for (let i = 0; i < N; i++) {
-      if (side[i] === 0 || sniper[i] || !visible[i]) continue;
+      if (side[i] === 0 || sniper[i] || !visible[i] || shelved(i)) continue;
+      if (statusAt(i, T) === 0 && side[i] < 0) eqProved++;
       if (statusAt(i, T) === 0) zGoal[i] = 0.3 + 0.12 * hash(rows[i][0], rows[i][1], 1) + 0.28 * Math.min(1, Math.log2(1 + liveDeps(i)) / 3);
     }
     for (const i of order) { if (zGoal[i] == null) continue; for (const j of deps[i]) if (zGoal[j] != null && side[j] === side[i]) zGoal[i] = Math.max(zGoal[i], Math.min(0.985, zGoal[j] + GAP)); }
@@ -298,6 +325,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const k = snap ? 1 : Math.min(1, dt * 4);
     for (let i = 0; i < N; i++) {
       if (side[i] === 0 || sniper[i] || !visible[i]) continue;
+      if (shelved(i)) { [X[i], Y[i]] = bandXY(i); continue; }
       const s = side[i], goal = zGoal[i] != null ? s * (1 + Z * (0.06 + 0.88 * (zGoal[i] - 0.28) / 0.705)) : s * (0.04 + 0.9 * lean[i]);
       uGoal[i] = goal; uShow[i] = uShow[i] == null || snap ? goal : uShow[i] + (goal - uShow[i]) * k;
       [X[i], Y[i]] = toXY(uShow[i], W_[i]);
@@ -309,20 +337,24 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   const lastTouch = (i) => (T >= rows[i][3] ? rows[i][3] : appear[i]);
   const heat = (i) => (statusAt(i, T) === 2 ? 1 : Math.exp(-(T - lastTouch(i)) / HEAT));
   function heatColor(h) { const L = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t)); const [c0, c1, c2] = colors.heat; const c = h < 0.5 ? L(c0, c1, h * 2) : L(c1, c2, (h - 0.5) * 2); return `rgb(${c[0]},${c[1]},${c[2]})`; }
-  const radius = (i) => Math.min(9, 2.3 + 1.05 * Math.sqrt(crit[i]));
+  // an attempt's marker grows with the hours it has stayed open (effort building up), capped
+  const effort = (i) => Math.max(0, ([1, 2].includes(statusAt(i, T)) ? T : rows[i][3]) - appear[i]) / 60;
+  const radius = (i) => (attempt[i] && !shelved(i) ? Math.min(10, 2.5 + 0.75 * Math.sqrt(effort(i))) : Math.min(9, 2.3 + 1.05 * Math.sqrt(crit[i])));
 
   // ---- drawing ----
   function tokens() { const cs = getComputedStyle(document.documentElement), g = (k) => cs.getPropertyValue(k).trim(), hex = (h) => [0, 2, 4].map((k) => parseInt(h.replace('#', '').slice(k, k + 2), 16));
-    return { field: g('--field'), stands: g('--stands'), line: g('--line'), goal: g('--goal'), zeq: g('--zone-eq'), zneq: g('--zone-neq'), zt: g('--zone-text'), edge: g('--edge'), rope: g('--rope'), eq: g('--eq'), neq: g('--neq'), nl: g('--neutral-laser'), fg: g('--fg'), muted: g('--muted'), card: g('--card'), deadC: g('--dead'), deadM: g('--dead-mark'), heat: [hex(g('--cold')), hex(g('--warm')), hex(g('--hot'))] }; }
+    return { field: g('--field'), stands: g('--stands'), cond: g('--cond'), shelf: g('--shelf'), line: g('--line'), goal: g('--goal'), zeq: g('--zone-eq'), zneq: g('--zone-neq'), zt: g('--zone-text'), edge: g('--edge'), rope: g('--rope'), eq: g('--eq'), neq: g('--neq'), nl: g('--neutral-laser'), fg: g('--fg'), muted: g('--muted'), card: g('--card'), deadC: g('--dead'), deadM: g('--dead-mark'), heat: [hex(g('--cold')), hex(g('--warm')), hex(g('--hot'))] }; }
   const label = (txt, x, y, font, color, align = 'center', base = 'middle') => { ctx.font = font; ctx.textAlign = align; ctx.textBaseline = base; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = colors.field; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y); };
   function rectUW(u0, u1, w0, w1, fill) { const [a, b] = toXY(u0, w0), [c, d] = toXY(u1, w1); ctx.fillStyle = fill; ctx.fillRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)); }
   function lineUW(u0, w0, u1, w1) { const [a, b] = toXY(u0, w0), [c, d] = toXY(u1, w1); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
   function node(i, x, y, r) {
     const st = statusAt(i, T); if (st < 0) return; const c = colors;
-    if (st === 3 || st === 4) { ctx.beginPath(); ctx.arc(x, y, Math.max(2, r - 0.5), 0, 7); ctx.fillStyle = c.deadC; ctx.fill(); ctx.strokeStyle = c.deadM; ctx.lineWidth = 1.3; const a = r * 0.75 + 1; ctx.beginPath(); ctx.moveTo(x - a, y - a); ctx.lineTo(x + a, y + a); ctx.moveTo(x + a, y - a); ctx.lineTo(x - a, y + a); ctx.stroke(); return; }
+    // refuted: a faint × where it last stood (a little stronger on the = side, where the failed attempts are the story)
+    if (st === 3 || st === 4) { ctx.globalAlpha = side[i] < 0 ? 0.7 : 0.38; ctx.strokeStyle = c.deadM; ctx.lineWidth = side[i] < 0 ? 1.6 : 1.2; const a = Math.max(2.5, r * 0.7); ctx.beginPath(); ctx.moveTo(x - a, y - a); ctx.lineTo(x + a, y + a); ctx.moveTo(x + a, y - a); ctx.lineTo(x - a, y + a); ctx.stroke(); ctx.globalAlpha = 1; return; }
     if (st === 5) { ctx.strokeStyle = c.deadM; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.stroke(); return; }
     const colr = faded[i] ? c.deadC : heatColor(heat(i));
     if (st === 0) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = colr; ctx.fill(); }
+    else if (attempt[i]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c.zeq; ctx.fill(); ctx.strokeStyle = c.eq; ctx.lineWidth = 1.8; ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, r * 0.3), 0, 7); ctx.fillStyle = colr; ctx.fill(); }
     else { ctx.beginPath(); ctx.arc(x, y, Math.max(1.8, r - 0.5), 0, 7); ctx.fillStyle = c.field; ctx.fill(); ctx.strokeStyle = colr; ctx.lineWidth = 1.6; ctx.stroke(); if (st === 2) { ctx.beginPath(); ctx.arc(x, y, r * 0.4, 0, 7); ctx.fillStyle = colr; ctx.fill(); } }
     if (rows[i][7] >= 2) { ctx.beginPath(); ctx.arc(x, y, r + 3.5, 0, 7); ctx.setLineDash([2, 2]); ctx.strokeStyle = colr; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
   }
@@ -333,41 +365,69 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     if (!thin) { ctx.fillStyle = colr; ctx.globalAlpha = 0.5 * k; ctx.beginPath(); ctx.arc(x2, y2, 3 + 6 * (1 - k), 0, 7); ctx.fill(); }
     ctx.restore();
   }
-  const src = (at) => (at.a >= 0 ? [X[at.a], Y[at.a]] : geo.portrait ? [side[at.v] < 0 ? geo.W - geo.st / 2 : geo.st / 2, Y[at.v]] : [X[at.v], side[at.v] < 0 ? geo.H - geo.st / 2 : geo.st / 2]);
+  // where a refutation comes from: the lemma that refuted it, or (a counterexample) the field's top edge over it
+  const src = (at) => (at.a >= 0 && X[at.a] != null ? [X[at.a], Y[at.a]] : [X[at.v], geo.y0 + 5]);
+  // a label on a dark backing, for text over the bands' dots
+  function plate(txt, x, y, size, color, align) {
+    ctx.font = `600 ${size}px "IBM Plex Mono", ui-monospace, monospace`; const w = ctx.measureText(txt).width, x0 = align === 'right' ? x - w : x;
+    ctx.globalAlpha = 0.86; ctx.fillStyle = colors.stands; ctx.fillRect(x0 - 4, y - size * 0.75, w + 8, size * 1.5); ctx.globalAlpha = 1;
+    ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y);
+  }
+  // the flip: a refuted attempt toward P = NP arcs from where it stood, over the question, to the lemma that refuted it in Proved ≠
+  function flip(at, later) {
+    const i = at.v, dt = T - at.t; if (dt < 0 || dt > FLIP_END || T >= maxMin || X[i] == null) return;
+    const c = colors, p = Math.min(1, dt / FLIP_GO), k = dt < FLIP_GO ? 1 : 1 - (dt - FLIP_GO) / (FLIP_END - FLIP_GO);
+    const x0 = X[i], y0 = Y[i], [x2, y2] = at.a >= 0 && X[at.a] != null ? [X[at.a], Y[at.a]] : toXY(1 + Z / 2, W_[i] ?? 0.5);
+    const [qx, qy] = toXY(ballU, 0.5), ay = Math.max(geo.y0 + 18, qy - (geo.y1 - geo.y0) * 0.34), x1 = 2 * qx - (x0 + x2) / 2, y1 = 2 * ay - (y0 + y2) / 2;
+    const pt = (t) => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2];
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.strokeStyle = c.neq;
+    for (const [w, a] of [[8, 0.2], [2.2, 0.95]]) { ctx.globalAlpha = a * k; ctx.lineWidth = w; ctx.beginPath(); for (let s = 0; s <= 48; s++) { const [x, y] = pt((s / 48) * p); if (s) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+    const [hx, hy] = pt(p); ctx.globalAlpha = k; ctx.fillStyle = c.neq; ctx.beginPath(); ctx.arc(hx, hy, 3.5 + 3 * (1 - p), 0, 7); ctx.fill(); ctx.restore();
+    const [lx, ly] = pt(0.5); later.push([rows[i][0] === pk.p_eq_np_search ? 'candidate refuted' : 'refuted: the bound holds', lx, ly - 10, c.neq, k]);
+  }
   function draw() {
-    if (!geo) return; colors = tokens(); const c = colors, { W, H, portrait } = geo;
+    if (!geo) return; colors = tokens(); const c = colors, { W, H, portrait, small } = geo;
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = c.stands; ctx.fillRect(0, 0, W, H);
-    // field, truth zones, lines
+    // the bands: meta-complexity (conditional on its bridge) above the P ≠ NP half, the library shelf below the field
+    ctx.fillStyle = c.cond; ctx.fillRect(geo.cx, 0, W - geo.cx, geo.bt); ctx.fillStyle = c.shelf; ctx.fillRect(0, H - geo.bb, W, geo.bb);
+    // field, proved zones, lines
     rectUW(-1, 1, 0, 1, c.field); rectUW(-(1 + Z), -1, 0, 1, c.zeq); rectUW(1, 1 + Z, 0, 1, c.zneq);
     ctx.strokeStyle = c.line; ctx.lineWidth = 1; for (const u of [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75]) lineUW(u, 0, u, 1);
     ctx.strokeStyle = c.goal; ctx.lineWidth = 2; lineUW(-1, 0, -1, 1); lineUW(1, 0, 1, 1); ctx.setLineDash([5, 5]); lineUW(0, 0, 0, 1); ctx.setLineDash([]);
     for (const s of [-1, 1]) for (const cl of cols[String(s)].slice(1)) { ctx.strokeStyle = c.line; ctx.setLineDash([2, 5]); lineUW(s * 0.02, cl.w0, s * (1 + Z), cl.w0); ctx.setLineDash([]); }
-    // truth-zone lettering
-    const zl = (s, txt) => { const [x, y] = toXY(s * (1 + Z / 2), 0.5); ctx.save(); ctx.translate(x, y); if (!portrait) ctx.rotate(s * Math.PI / 2); ctx.fillStyle = c.zt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(geo.half * Z * (portrait ? 0.42 : 0.4))}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ctx.fillText(txt, 0, 0); ctx.restore(); };
+    // zone lettering
+    const zl = (s, txt) => { const [x, y] = toXY(s * (1 + Z / 2), 0.5); ctx.save(); ctx.translate(x, y); ctx.rotate(s * Math.PI / 2); ctx.fillStyle = c.zt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(geo.half * Z * 0.4)}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ctx.fillText(txt, 0, 0); ctx.restore(); };
     zl(-1, 'P = NP'); zl(1, 'P ≠ NP');
-    const zlab = (s, txt, colr) => { const [x, y] = portrait ? toXY(s * (1 + Z) - s * 0.03, 0.5) : toXY(s * (1 + Z / 2), 0.975); label(txt, x, y, `600 ${geo.small ? 8.5 : 10}px "IBM Plex Mono", ui-monospace, monospace`, colr, 'center', portrait ? (s < 0 ? 'top' : 'bottom') : 'bottom'); };
-    const zt = geo.small ? 'TRUTH ZONE' : 'TRUTH ZONE · PROVED'; zlab(-1, zt, c.eq); zlab(1, zt, c.neq);
-    { const [x, y] = toXY(-0.55, 0.5), f = `700 ${geo.small ? 13 : 18}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
-      if (geo.small) { label('No checked', x, y - 8, f, c.muted); label('evidence for P = NP', x, y + 8, f, c.muted); } else label('No checked evidence for P = NP', x, y, f, c.muted); }
-    // field-of-play scale: farther from midfield = likelier true
-    for (const s of [-1, 1]) { const [x, y] = toXY(s * (portrait ? 0.9 : 0.6), portrait ? 0.02 : 0.975); label(s < 0 ? (portrait ? '↑ likelier true' : '← likelier true') : (portrait ? '↓ likelier true' : 'likelier true →'), x, y, '500 9.5px "IBM Plex Mono", ui-monospace, monospace', c.muted, portrait ? 'left' : 'center'); }
-    for (const s of [1]) for (const cl of cols[String(s)]) { const [x, y] = toXY(s * 0.975, portrait ? (cl.w0 + cl.w1) / 2 : cl.w0 + 0.012); label(cl.name, x, y, `600 ${geo.small ? 9.5 : 10.5}px "Inter", system-ui, sans-serif`, c.muted, portrait ? 'center' : 'right', portrait ? 'bottom' : 'top'); }
-    // the ropes: one per row on each side, from the knot back to the far end of its truth zone, where the anchors stand
-    { const [kx, ky] = toXY(ballU, 0.5); ctx.strokeStyle = c.rope; ctx.lineWidth = geo.small ? 2 : 2.6; ctx.setLineDash([8, 3]);
+    const zlab = (s, txt, colr) => { const [x, y] = toXY(s * (1 + Z / 2), 0.975); label(txt, x, y, `600 ${small ? 8.5 : 10}px "IBM Plex Mono", ui-monospace, monospace`, colr, 'center', 'bottom'); };
+    zlab(-1, small ? 'PROVED' : 'PROVED · P = NP', c.eq); zlab(1, small ? 'PROVED' : 'PROVED · P ≠ NP', c.neq);
+    if (!eqProved) { const [x, y] = toXY(-0.6, 0.4), f = `700 ${small ? 13 : 18}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
+      if (small) { label('Nothing proved', x, y - 8, f, c.muted); label('supports P = NP', x, y + 8, f, c.muted); } else label('Nothing proved supports P = NP', x, y, f, c.muted); }
+    // open conjectures: farther from the middle = likelier true
+    for (const s of [-1, 1]) { const [x, y] = toXY(s * 0.6, 0.975); label(s < 0 ? '← likelier true' : 'likelier true →', x, y, '500 9.5px "IBM Plex Mono", ui-monospace, monospace', c.muted, 'center'); }
+    for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const [x, y] = toXY(s * 0.975, cl.w0 + 0.012); label(cl.name, x, y, `600 ${small ? 9.5 : 10.5}px "Inter", system-ui, sans-serif`, c.muted, s > 0 ? 'right' : 'left', 'top'); }
+    // dependency chains: one per column, from the question back to the far end of its Proved zone, where the foundations stand
+    { const [kx, ky] = toXY(ballU, 0.5); ctx.strokeStyle = c.rope; ctx.lineWidth = small ? 2 : 2.6; ctx.setLineDash([8, 3]);
       for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const wm = (cl.w0 + cl.w1) / 2, [ax, ay] = toXY(s * 0.06, wm), [ex, ey] = toXY(s * (1 + Z * 0.97), wm); ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke(); }
       ctx.setLineDash([]); }
     // links
     ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); for (const [s, d] of planLinks) if (visible[s] && visible[d]) { ctx.moveTo(X[s], Y[s]); ctx.lineTo(X[d], Y[d]); } ctx.stroke(); ctx.setLineDash([]);
-    ctx.lineWidth = 1.1; ctx.beginPath(); for (const [a, b] of D.edges) if (visible[a] && visible[b] && side[a] !== 0 && side[b] !== 0 && statusAt(a, T) !== 5) { ctx.moveTo(X[a], Y[a]); ctx.lineTo(X[b], Y[b]); } ctx.stroke();
-    // the stands
+    ctx.lineWidth = 1.1; ctx.beginPath(); for (const [a, b] of D.edges) if (visible[a] && visible[b] && side[a] !== 0 && side[b] !== 0 && !shelved(a) && !shelved(b) && statusAt(a, T) !== 5) { ctx.moveTo(X[a], Y[a]); ctx.lineTo(X[b], Y[b]); } ctx.stroke();
+    // the bands' lemmas: faint dots, refuted ones dimmer still (no × there: over 12,000 of them in meta-complexity alone)
     for (let i = 0; i < N; i++) {
-      if (side[i] !== 0 || !visible[i] || sniper[i]) continue; const st = statusAt(i, T);
-      ctx.fillStyle = dead(st) ? c.deadC : heatColor(heat(i)); ctx.globalAlpha = st === 0 ? 0.85 : st === 1 || st === 2 ? 0.5 : 0.7; ctx.fillRect(X[i] - 0.9, Y[i] - 0.9, 1.8, 1.8);
+      if (!visible[i] || (side[i] !== 0 && !shelved(i))) continue; const st = statusAt(i, T), b = !!bridgeOf[i];
+      if (dead(st)) { ctx.fillStyle = c.deadC; ctx.globalAlpha = b ? 0.3 : 0.45; } else { ctx.fillStyle = heatColor(heat(i)); ctx.globalAlpha = (st === 0 ? 0.62 : 0.42) * (b ? 0.8 : 1); }
+      ctx.fillRect(X[i] - 0.9, Y[i] - 0.9, 1.8, 1.8);
     }
     ctx.globalAlpha = 1;
-    for (let i = 0; i < N; i++) if (sniper[i] && visible[i]) { const x = X[i], y = Y[i], r = 4; ctx.fillStyle = heatColor(heat(i)); ctx.beginPath(); if (portrait) { const d = x < W / 2 ? 1 : -1; ctx.moveTo(x - d * r, y - r); ctx.lineTo(x + d * r, y); ctx.lineTo(x - d * r, y + r); } else { const d = y < H / 2 ? 1 : -1; ctx.moveTo(x - r, y - d * r); ctx.lineTo(x, y + d * r); ctx.lineTo(x + r, y - d * r); } ctx.closePath(); ctx.fill(); }
-    // the knot, and the lines from each program's target
-    const [bx, by] = toXY(ballU, 0.5);
+    { const f = small ? 8.5 : 10, [zx] = toXY(1 + Z / 2, 0), b = BRIDGES[0];
+      plate(small ? 'CONDITIONAL · META' : 'CONDITIONAL · META-COMPLEXITY', geo.cx + 6, geo.bt * 0.3, f, c.neq, 'left');
+      plate(small ? `counts only if ${b.lemma} holds` : `counts only if ${b.lemma}’s condition holds`, zx - 6, geo.bt * 0.72, f, c.fg, 'right');
+      ctx.strokeStyle = c.neq; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(zx, geo.bt * 0.45); ctx.lineTo(zx, geo.y0 + 14); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      plate(small ? 'LIBRARY: NOT YET USED' : 'LIBRARY: NOT YET USED BY EITHER SIDE', 6, H - geo.bb / 2, f, c.muted, 'left'); }
+    // refutations standing over what they refuted
+    for (let i = 0; i < N; i++) if (sniper[i] && visible[i]) { const x = X[i], y = Y[i], r = 4; ctx.globalAlpha = 0.8; ctx.fillStyle = heatColor(heat(i)); ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x, y + r); ctx.lineTo(x + r, y - r); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+    // the question, and the lines from each program's target
+    const [bx, by] = toXY(ballU, 0.5), later = [];
     for (const id of ['p_eq_np_search', 'gct', 'proof_complexity', 'circuit_lower_bounds']) {
       const p = P[pk[id]], i = byId.get(p.target); if (i == null || !visible[i]) continue;
       const proves = id === 'p_eq_np_search', colr = side[i] < 0 ? c.eq : c.neq, chk = statusAt(i, T) === 0;
@@ -377,21 +437,33 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       label(proves ? '≡ P = NP' : (geo.small ? GAPSHORT : GAPTXT)[id], mx, my, `600 ${geo.small ? 9 : 10.5}px "Inter", system-ui, sans-serif`, colr, 'center');
     }
     // the sides: biggest first so small ones stay visible
-    const idx = []; for (let i = 0; i < N; i++) if (side[i] !== 0 && !sniper[i] && visible[i]) idx.push(i);
+    const idx = []; for (let i = 0; i < N; i++) if (side[i] !== 0 && !sniper[i] && visible[i] && !shelved(i)) idx.push(i);
     idx.sort((a, b) => radius(b) - radius(a)); for (const i of idx) node(i, X[i], Y[i], radius(i));
     for (const i of idx) if (rows[i][7] === 3) label('target', X[i] + radius(i) + 5, Y[i] - (portrait ? 9 : 0), '600 10px "Inter", system-ui, sans-serif', c.fg, 'left');
-    // lasers: kills in progress
+    // refutations in progress: a refuted attempt flips to P ≠ NP; any other refuted lemma on a side gets a brief line from what refuted it; in the bands, a ring
     if (T < maxMin) for (const at of attacks) {
+      if (attempt[at.v]) { flip(at, later); continue; }
       const dt = T - at.t, lim = side[at.v] === 0 ? GREY_FLASH : LASER; if (dt < 0 || dt > lim || X[at.v] == null) continue; const k = 1 - dt / lim;
-      if (side[at.v] === 0) { ctx.globalAlpha = 0.6 * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2 + 5 * (1 - k), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; continue; }
-      const [sx, sy] = src(at); laser(sx, sy, X[at.v], Y[at.v], side[at.v] > 0 ? c.eq : c.neq, k, false);
+      if (side[at.v] === 0) { ctx.globalAlpha = (bridgeOf[at.v] ? 0.45 : 0.6) * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2 + 5 * (1 - k), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; continue; }
+      const [sx, sy] = src(at); laser(sx, sy, X[at.v], Y[at.v], c.nl, k, false);
     }
-    // the knot: the claim, tied into every rope
+    for (const [txt, x, y, colr, k] of later) { ctx.globalAlpha = k; label(txt, x, y, `600 ${geo.small ? 9.5 : 11}px "Inter", system-ui, sans-serif`, colr, 'center'); ctx.globalAlpha = 1; }
+    // the question: P vs NP
     ctx.font = '800 15px "Big Shoulders Display", "Arial Narrow", sans-serif'; const kw = ctx.measureText('P ?= NP').width + 18;
     ctx.fillStyle = c.card; ctx.strokeStyle = c.fg; ctx.lineWidth = 1.6; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - kw / 2, by - 12, kw, 24, 12); else ctx.rect(bx - kw / 2, by - 12, kw, 24); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P ?= NP', bx, by + 1);
-    if (!geo.small) label('the claim', bx, by + 23, '600 11px "Inter", system-ui, sans-serif', c.muted, 'center');
+    if (!geo.small) label('the question', bx, by + 23, '600 11px "Inter", system-ui, sans-serif', c.muted, 'center');
     for (const [i, w] of [[sel, 2], [hov, 1.5]]) { if (i < 0 || !visible[i] || X[i] == null) continue; ctx.beginPath(); ctx.arc(X[i], Y[i], (side[i] === 0 && !sniper[i] ? 2 : radius(i)) + 5, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = c.fg; ctx.stroke(); }
+  }
+
+  // the tallies, as drawn: proved on each side, open conjectures on the field, proved lemmas on the library shelf and in the conditional band
+  function counts() {
+    const c = { eq: 0, open: 0, lib: 0, cond: 0, neq: 0 };
+    for (let i = 0; i < N; i++) { if (!visible[i] || sniper[i]) continue; const st = statusAt(i, T);
+      if (side[i] === 0 || shelved(i)) { if (st === 0) { if (bridgeOf[i]) c.cond++; else c.lib++; } }
+      else if (st === 0) { if (side[i] < 0) c.eq++; else c.neq++; }
+      else if (st === 1 || st === 2) c.open++; }
+    return c;
   }
 
   // ---- scoreboard, benches, market ----
@@ -403,15 +475,15 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     $('#clk').textContent = fmtPT(t0 + T * 60000, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
     $('#per').textContent = T >= maxMin ? `hour ${Math.round(maxMin / 60)} · now` : `hour ${Math.floor(T / 60)} of ${Math.round(maxMin / 60)}`;
     market();
-    canvas.setAttribute('aria-label', `Tug of war of lemmas at hour ${Math.floor(T / 60)}. Score: P = NP ${td['-1']}, P ≠ NP ${td['1']} (program targets proved). Chain steps checked ${fd['-1']} to ${fd['1']}.`);
+    canvas.setAttribute('aria-label', `The evidence on P vs NP at hour ${Math.floor(T / 60)}. Score: P = NP ${td['-1']}, P ≠ NP ${td['1']} (program targets proved). Rungs checked ${fd['-1']} to ${fd['1']}.`);
   }
   function benches() {
     for (const [s, fid, pid] of [['-1', '#coachesEq', '#playersEq'], ['1', '#coachesNeq', '#playersNeq']]) {
-      const box = $(fid); for (const co of COACHES[s]) { const b = el('button', { class: 'face', type: 'button', 'aria-label': `${co.name}: tap for quote` }, el('span', { text: co.ini })); b.addEventListener('click', (e) => showCoach(co, b)); b.addEventListener('mouseenter', () => showCoach(co, b)); b.addEventListener('mouseleave', () => { if (!pop.dataset.pinned) pop.hidden = true; }); box.append(b); }
+      const box = $(fid); for (const co of COACHES[s]) { const b = el('button', { class: 'face', type: 'button', 'aria-label': `${co.name}: tap for the quote` }, el('span', { text: co.ini })); b.addEventListener('click', (e) => showCoach(co, b)); b.addEventListener('mouseenter', () => showCoach(co, b)); b.addEventListener('mouseleave', () => { if (!pop.dataset.pinned) pop.hidden = true; }); box.append(b); }
       const ul = $(pid), list = D.players?.[s] || [];
-      if (!list.length) ul.append(el('li', { class: 'none', text: 'No players yet.' }));
+      if (!list.length) ul.append(el('li', { class: 'none', text: 'No contributors yet.' }));
       for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, p.name, el('small', { text: p.kind === 'fleet' ? 'fleet' : 'outside' })), el('span', { class: 'stat', text: n(p.checked) })));
-      if (s === '-1' && list.length) ul.append(el('li', { class: 'none', text: 'None of its checked lemmas pulls toward P = NP.' }));
+      if (s === '-1' && list.length) ul.append(el('li', { class: 'none', text: 'None of its proved lemmas supports P = NP.' }));
     }
   }
   function showCoach(co, b) {
@@ -422,13 +494,21 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   document.addEventListener('click', (e) => { if (!e.target.closest('.face') && !e.target.closest('.pop')) pop.hidden = true; if (!e.target.closest('canvas') && !e.target.closest('.tip')) { tip.hidden = true; } });
   function legend() {
     const box = $('#legend'); const item = (sw, t) => box.append(el('span', {}, sw, t));
-    item(el('i', { class: 'heat' }), 'activity: quiet to just touched'); item(el('i', { style: 'background:var(--warm)' }), 'checked (in a truth zone)'); item(el('i', { style: 'border:1.6px solid var(--warm);background:transparent' }), 'open (grey field)');
-    item(el('i', { style: 'background:var(--dead)' }), 'killed or faded'); item(el('i', { style: 'background:var(--eq);height:3px;border-radius:2px;width:16px' }), 'blue laser kills P ≠ NP evidence'); item(el('i', { style: 'background:var(--neq);height:3px;border-radius:2px;width:16px' }), 'red laser kills P = NP evidence');
+    item(el('i', { class: 'heat' }), 'activity: quiet to just touched'); item(el('i', { style: 'background:var(--warm)' }), 'proved (in a Proved zone)'); item(el('i', { style: 'border:1.6px solid var(--warm);background:transparent' }), 'open conjecture');
+    item(el('i', { style: 'border:1.8px solid var(--eq);background:var(--zone-eq)' }), 'attempt toward P = NP (grows while open)'); item(el('i', { class: 'x', text: '×' }), 'refuted'); item(el('i', { style: 'background:var(--dead)' }), 'unused: all that rested on it was refuted');
+    item(el('i', { style: 'background:var(--neq);height:3px;border-radius:2px;width:16px' }), 'refuted attempt flips to P ≠ NP'); item(el('i', { style: 'background:var(--neutral-laser);height:3px;border-radius:2px;width:16px' }), 'refutation of a lemma on a side');
+    item(el('i', { class: 'band', style: 'background:var(--cond);border:1px dashed var(--neq)' }), 'meta-complexity: conditional on its bridge'); item(el('i', { class: 'band', style: 'background:var(--shelf);border:1px solid var(--rule)' }), 'library: not yet used by either side');
+  }
+  function bridgeRows() {
+    const tb = $('#bridgeRows'); if (!tb) return;
+    for (const b of BRIDGES) { const p = P[pk[b.program]]; let k = 0; for (let i = 0; i < N; i++) if (bridgeOf[i] === b) k++;
+      tb.append(el('tr', {}, el('td', { text: p ? p.title : b.program }), el('td', { text: b.side < 0 ? 'P = NP' : 'P ≠ NP' }),
+        el('td', {}, el('a', { href: `https://pequalnp.com/lemma#${b.lemma}`, target: '_blank', rel: 'noopener noreferrer', text: b.lemma })), el('td', { text: `${b.cond} · ${n(k)} lemmas wait on it` }))); }
   }
   // toy odds: the same invented weights as the earlier pages, shown on the page footer; a line like a prediction market
   let ev = [], cum = [];
   function initMarket() {
-    for (let i = 0; i < N; i++) { const r = rows[i]; if (sniper[i]) continue; let w = 0; const byRole = r[7] === 3 ? PULL.target : r[7] === 2 ? PULL.hard : r[7] === 1 || deps[i].length ? PULL.chain : PULL.helper;
+    for (let i = 0; i < N; i++) { const r = rows[i]; if (sniper[i] || (attempt[i] && r[2] === 0)) continue; let w = 0; const byRole = r[7] === 3 ? PULL.target : r[7] === 2 ? PULL.hard : r[7] === 1 || deps[i].length ? PULL.chain : PULL.helper;
       if (r[2] === 0 && side[i] !== 0) w = attackChain[i] ? PULL.kill : side[i] * byRole; else if ((r[2] === 3 || r[2] === 4) && side[i] === -1 && /^candidate/i.test(D.titles[idOf(i)] || '')) w = PULL.candidate;
       if (w) ev.push([r[3], w]); }
     ev.sort((a, b) => a[0] - b[0]); let s = 0; cum = ev.map((e) => (s += e[1]));
@@ -482,12 +562,21 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   // ---- taps ----
   function buildGrid() { grid = new Map(); for (let i = 0; i < N; i++) { if (!visible[i] || X[i] == null) continue; const k = `${Math.floor(X[i] / 14)},${Math.floor(Y[i] / 14)}`; (grid.get(k) || grid.set(k, []).get(k)).push(i); } }
   function nearest(x, y, rad) { if (!grid) buildGrid(); let best = -1, bd = Infinity; const gx = Math.floor(x / 14), gy = Math.floor(y / 14);
-    for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i], d = Math.hypot(X[i] - x, Y[i] - y) - (big ? radius(i) * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
+    for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i] && !shelved(i), d = Math.hypot(X[i] - x, Y[i] - y) - (big ? radius(i) * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
     return bd <= rad ? best : -1; }
   function showTip(i, x, y) {
     if (i < 0) { tip.hidden = true; return; }
-    const r = rows[i], id = idOf(i), st = statusAt(i, T), where = sniper[i] ? 'sniper in the stands' : side[i] === 0 ? 'the stands (pulls neither way)' : st === 0 ? `${side[i] < 0 ? 'P = NP' : 'P ≠ NP'} truth zone` : `grey field · our guess ${Math.round(lean[i] * 100)}% likely true`;
-    const facts = [where]; if (killedBy[i] !== -2) facts.push(killedBy[i] >= 0 ? `killed by ${idOf(killedBy[i])}` : 'killed by a counterexample'); if (snipes[i].length) facts.push(`killed ${snipes[i].slice(0, 3).map(idOf).join(', ')}`); if (faded[i]) facts.push('faded: everything it supported is gone');
+    const r = rows[i], id = idOf(i), st = statusAt(i, T), sd = side[i] < 0 ? 'P = NP' : 'P ≠ NP';
+    const where = sniper[i] ? 'a refutation, standing over what it refutes'
+      : bridgeOf[i] ? `meta-complexity · would count for P ≠ NP only if ${bridgeOf[i].lemma}’s condition holds`
+      : side[i] === 0 ? 'Library: not yet used by either side'
+      : shelved(i) ? 'Library: a shortcut for one small case, not evidence that P = NP'
+      : attempt[i] ? (st === 1 || st === 2 ? `attempt toward P = NP · open for ${Math.round(effort(i))} hours` : 'attempt toward P = NP')
+      : st === 0 ? `Proved · ${sd}${used[i] ? ` · a ${P[r[0]].id === 'library' ? 'library' : 'meta-complexity'} lemma this side rests on` : ''}`
+      : st === 1 || st === 2 ? `open conjecture · our guess ${Math.round(lean[i] * 100)}% likely true` : `the ${sd} side`;
+    const kb = killedBy[i], facts = [where];
+    if (kb !== -2) facts.push(kb < 0 ? 'refuted by a counterexample' : negation(kb) ? `refuted by its negation, ${idOf(kb)}` : `refuted by ${idOf(kb)}`);
+    if (snipes[i].length) facts.push(`refutes ${snipes[i].slice(0, 3).map(idOf).join(', ')}`); if (faded[i]) facts.push('unused: everything that rested on it was refuted or withdrawn');
     tip.replaceChildren(el('div', { class: 'id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), el('div', { class: 't', text: D.titles[id] || `${P[r[0]].title} lemma` }), el('div', { class: 'f', text: facts.join(' · ') }), el('div', { class: 'f' }, el('a', { href: `https://pequalnp.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on pequalnp.com ↗' })));
     tip.hidden = false; const tw = tip.offsetWidth, th = tip.offsetHeight;
     tip.style.left = `${Math.max(4, Math.min(geo.W - tw - 4, x - tw / 2))}px`; tip.style.top = `${y + 14 + th > geo.H ? Math.max(4, y - th - 14) : y + 14}px`;

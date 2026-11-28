@@ -26,20 +26,6 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
   }
 
-  // Old links like /projects/#riemann go to the item's own page, /projects/riemann/.
-  // Each entry carries its page in data-page; replace() keeps Back working.
-  const toItemPage = () => {
-    let id = '';
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return false; }
-    const entry = id && document.getElementById(id);
-    const dest = entry && entry.classList.contains('entry') && entry.dataset.page;
-    if (!dest || dest === location.pathname) return false;
-    location.replace(dest);
-    return true;
-  };
-  if (toItemPage()) return;
-  window.addEventListener('hashchange', toItemPage);
-
   // Breadcrumb: on a section page, /projects/#riemann shows
   // Home / Projects / Riemann Proof Viz, and the menu marks that item.
   const crumbItem = document.querySelector('.crumb-item');

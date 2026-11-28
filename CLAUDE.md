@@ -31,8 +31,7 @@ Pushing to `main` publishes within about a minute.
   front matter (`layout: item`, `section:`, `item:`, `title:`; copy
   `thoughts/pascals-bunker/index.html`). Links everywhere (cards, menu,
   llms.txt) point to that page, /section/id/. Without it they fall back to the
-  old anchor, /section/#id, so nothing breaks, but the URL has a `#`. Old
-  `#id` links are forwarded to the item's page by `assets/nav.js`.
+  old anchor, /section/#id, so nothing breaks, but the URL has a `#`.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
 - **Add a section**: add a block under `sections:` and create
@@ -61,8 +60,7 @@ Pushing to `main` publishes within about a minute.
   the homepage doesn't advertise Data Arts before there's content.
 - Only the site's own files load on the main pages (scripts included): the
   layout's Content-Security-Policy blocks anything third-party. The scripts are
-  `assets/nav.js` (the site menu, breadcrumbs and forwarding of old `#id`
-  links, on every page) and
+  `assets/nav.js` (the site menu and breadcrumbs, on every page) and
   `assets/tabs.js` (highlights the current section tab, homepage only). The
   one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.

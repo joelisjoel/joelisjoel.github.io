@@ -53,7 +53,7 @@ a { color: var(--violet); text-underline-offset: 2px; }
 .tick.on { color: var(--amber); }
 .hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
 
-details.about { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); max-width: min(380px, calc(100vw - 28px));
+details.about-old { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); max-width: min(380px, calc(100vw - 28px));
   background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(6px); font-size: 13px; }
 details.about summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
 details.about p { margin: 8px 0; color: var(--fg); }
@@ -71,8 +71,34 @@ details.about p { margin: 8px 0; color: var(--fg); }
   .counts dd { font-size: 14px; } .counts .big dd { font-size: 16px; }
   .counts dt { font-size: 9.5px; }
   #ratio { margin-top: 6px; font-size: 12px; }
-  details.about { top: auto; bottom: calc(118px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); padding: 4px 10px; }
+
   .hint { display: none; }
+}
+
+.side { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: grid; gap: 8px; justify-items: end; max-width: min(380px, calc(100vw - 28px)); }
+details.menu { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(6px); font-size: 13px; }
+details.menu summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
+details.menu p { margin: 8px 0; }
+details.menu button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rule); background: rgba(185,168,255,0.08); color: var(--fg); font: 600 13px/1.3 var(--f-body); cursor: pointer; }
+details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); color: var(--muted); margin-top: 2px; }
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 52vh; overflow: auto;
+  background: rgba(6, 8, 20, 0.92); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+.pop .kind { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; color: var(--fg); }
+.pop .nm .dir { color: var(--muted); } .pop .nm b { color: #fff; font-weight: 700; }
+.pop .imp { margin: 4px 0 0; font: 600 12px var(--f-mono); color: var(--cyan); }
+.pop .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 14px; margin: 10px 0 0; }
+.pop .facts dt { font: 500 10px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); } .pop .facts dd { margin: 2px 0 0; font: 700 14px var(--f-mono); }
+.pop .note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; } .pop .fate { margin: 8px 0 0; color: var(--amber); }
+.pop .story { margin: 10px 0 0; } .pop .lem { margin: 8px 0 0; font-size: 12px; color: var(--muted); } .pop code { font: 11.5px var(--f-mono); color: #d9d0ff; }
+.pop .act, .popacts .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
+.popacts { display: flex; }
+@media (max-width: 760px), (orientation: portrait) {
+  .side { top: auto; bottom: calc(112px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); grid-auto-flow: column; align-items: end; max-width: none; left: auto; }
+  details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 55vh; overflow: auto; }
+  .pop { left: 10px; right: 10px; width: auto; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 46vh; }
+  .pop .facts { grid-template-columns: repeat(2, auto); }
 }
 </style>
 </head>
@@ -93,17 +119,31 @@ details.about p { margin: 8px 0; color: var(--fg); }
     <div><dt>Longest chain</dt><dd id="c-chain">–</dd></div>
   </dl>
   <p id="ratio"></p>
-  <p id="beadnote" hidden>Dot size = lines in the file</p>
+  <p id="beadnote">Bigger dots = files more others import</p>
   <p id="loadnote" class="eyebrow" style="color:var(--dim);text-transform:none;letter-spacing:0">Loading later stages…</p>
 </section>
 
-<details class="about">
-  <summary>About this map</summary>
-  <p>Each dot is a Lean file and each thread is an import. The white point at the top is the theorem. A file's height is the longest chain of imports from the theorem down to it. This is <a href="https://bosnadev.com/lab/riemann" rel="noopener">Mirza's map method</a>; sideways position is a layout choice.</p>
-  <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
-  <p>Every number is counted from the Lean source of each stage. Files are packaging: on Nov 23 small files were merged into others and lines rose as Mathlib imports were spelled out. Code lines (no comments, blanks or imports) are the like-for-like measure.</p>
-  <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/#riemann">Watch the video</a>.</p>
-</details>
+<div class="side">
+  <details class="menu" id="exmenu">
+    <summary id="exsum">Examples</summary>
+    <button type="button" data-ex="cut" id="exbtn" disabled>1 · 10,066 files nobody used <span>Nov 21</span></button>
+    <button type="button" data-ex="merge">2 · 53 files folded into one <span>Nov 23</span></button>
+    <button type="button" data-ex="chain">3 · The longest chain: 203 → 55 <span>Nov 20 vs compact</span></button>
+  </details>
+  <details class="menu about">
+    <summary>About this map</summary>
+    <p>Each dot is a Lean file and each thread is an import. The white point at the top is the theorem. A file's height is the longest chain of imports from the theorem down to it. This is <a href="https://bosnadev.com/lab/riemann" rel="noopener">Mirza's map method</a>; sideways position is a layout choice. Threads drawn are each file's link to the importer on its longest chain; a thread's width shows how many files hang below it.</p>
+    <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
+    <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
+    <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/#riemann">Watch the video</a>.</p>
+  </details>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <button type="button" class="x" id="popclose" aria-label="Close">×</button>
+  <div id="popbody"></div>
+  <div class="popacts"><button type="button" class="act" data-act="fly">Fly here</button></div>
+</div>
 
 <div class="controls">
   <div class="row">
@@ -114,9 +154,9 @@ details.about p { margin: 8px 0; color: var(--fg); }
     </div>
     <button id="reset" type="button">Reset view</button>
   </div>
-  <p class="hint">Drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-click to reset · space to play</p>
+  <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

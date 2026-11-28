@@ -53,9 +53,10 @@ Pushing to `main` publishes within about a minute.
   block is only shown once it links to an issue (`data_arts/issues/`), so
   the homepage doesn't advertise Data Arts before there's content.
 - Only the site's own files load on the main pages (scripts included): the
-  layout's Content-Security-Policy blocks anything third-party. The one script
-  is `assets/tabs.js` (highlights the current section tab). The one third-party
-  exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
+  layout's Content-Security-Policy blocks anything third-party. The scripts are
+  `assets/nav.js` (the site menu and breadcrumbs, on every page) and
+  `assets/tabs.js` (highlights the current section tab, homepage only). The
+  one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Don't publish Joel's last name, email, phone or address unless he asks.
 - `snake/spec.md`, `snake3/spec.md` and similar files are human-authored

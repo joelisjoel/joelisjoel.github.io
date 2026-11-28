@@ -4,7 +4,7 @@
   "N": 175187,
   "q": 158.41584158415841,
   "file": "submission.bin",
-  "bytes": 3353372,
+  "bytes": 4054124,
   "arrays": {
    "pos": [
     0,
@@ -26,13 +26,23 @@
     "uint16",
     175187
    ],
-   "next": [
+   "thms": [
     2452624,
+    "uint16",
+    175187
+   ],
+   "outdeg": [
+    2803000,
+    "uint16",
+    175187
+   ],
+   "next": [
+    3153376,
     "int32",
     175187
    ],
    "haze": [
-    3153372,
+    3854124,
     "int32",
     50000
    ]
@@ -43,14 +53,15 @@
   "imports": 753261,
   "chain": 203,
   "theorems": 818755,
-  "depthMax": 202
+  "depthMax": 202,
+  "shard": 4096
  },
  {
   "id": "prune1",
   "N": 164464,
   "q": 160.0,
   "file": "prune1.bin",
-  "bytes": 3160352,
+  "bytes": 3818208,
   "arrays": {
    "pos": [
     0,
@@ -72,13 +83,23 @@
     "uint16",
     164464
    ],
-   "next": [
+   "thms": [
     2302496,
+    "uint16",
+    164464
+   ],
+   "outdeg": [
+    2631424,
+    "uint16",
+    164464
+   ],
+   "next": [
+    2960352,
     "int32",
     164464
    ],
    "haze": [
-    2960352,
+    3618208,
     "int32",
     50000
    ]
@@ -89,14 +110,15 @@
   "imports": 701351,
   "chain": 201,
   "theorems": 785980,
-  "depthMax": 200
+  "depthMax": 200,
+  "shard": 4096
  },
  {
   "id": "port",
   "N": 149396,
   "q": 161.6161616161616,
   "file": "port.bin",
-  "bytes": 3486712,
+  "bytes": 4084296,
   "arrays": {
    "pos": [
     0,
@@ -118,18 +140,28 @@
     "uint16",
     149396
    ],
-   "next": [
+   "thms": [
     2091544,
-    "int32",
+    "uint16",
     149396
    ],
-   "absorb": [
+   "outdeg": [
+    2390336,
+    "uint16",
+    149396
+   ],
+   "next": [
     2689128,
     "int32",
     149396
    ],
-   "haze": [
+   "absorb": [
     3286712,
+    "int32",
+    149396
+   ],
+   "haze": [
+    3884296,
     "int32",
     50000
    ]
@@ -140,14 +172,15 @@
   "imports": 725379,
   "chain": 199,
   "theorems": 666744,
-  "depthMax": 198
+  "depthMax": 198,
+  "shard": 4096
  },
  {
   "id": "clump",
   "N": 62159,
   "q": 355.55555555555554,
   "file": "clump.bin",
-  "bytes": 1318868,
+  "bytes": 1567508,
   "arrays": {
    "pos": [
     0,
@@ -169,13 +202,23 @@
     "uint16",
     62159
    ],
-   "next": [
+   "thms": [
     870232,
+    "uint16",
+    62159
+   ],
+   "outdeg": [
+    994552,
+    "uint16",
+    62159
+   ],
+   "next": [
+    1118872,
     "int32",
     62159
    ],
    "haze": [
-    1118868,
+    1367508,
     "int32",
     50000
    ]
@@ -186,14 +229,15 @@
   "imports": 382893,
   "chain": 91,
   "theorems": 640765,
-  "depthMax": 90
+  "depthMax": 90,
+  "shard": 4096
  },
  {
   "id": "batches",
   "N": 58947,
   "q": 336.8421052631579,
   "file": "batches.bin",
-  "bytes": 1261052,
+  "bytes": 1496844,
   "arrays": {
    "pos": [
     0,
@@ -215,13 +259,23 @@
     "uint16",
     58947
    ],
-   "next": [
+   "thms": [
     825264,
+    "uint16",
+    58947
+   ],
+   "outdeg": [
+    943160,
+    "uint16",
+    58947
+   ],
+   "next": [
+    1061056,
     "int32",
     58947
    ],
    "haze": [
-    1061052,
+    1296844,
     "int32",
     50000
    ]
@@ -232,14 +286,15 @@
   "imports": 364830,
   "chain": 96,
   "theorems": 569551,
-  "depthMax": 95
+  "depthMax": 95,
+  "shard": 4096
  },
  {
   "id": "readable",
   "N": 803,
   "q": 603.7735849056604,
   "file": "readable.bin",
-  "bytes": 21908,
+  "bytes": 25124,
   "arrays": {
    "pos": [
     0,
@@ -261,13 +316,23 @@
     "uint16",
     803
    ],
-   "next": [
+   "thms": [
     11248,
+    "uint16",
+    803
+   ],
+   "outdeg": [
+    12856,
+    "uint16",
+    803
+   ],
+   "next": [
+    14464,
     "int32",
     803
    ],
    "haze": [
-    14460,
+    17676,
     "int32",
     1862
    ]
@@ -278,14 +343,15 @@
   "imports": 1733,
   "chain": 54,
   "theorems": 18234,
-  "depthMax": 53
+  "depthMax": 53,
+  "shard": 4096
  },
  {
   "id": "compact",
   "N": 794,
   "q": 592.5925925925926,
   "file": "compact.bin",
-  "bytes": 15956,
+  "bytes": 19132,
   "arrays": {
    "pos": [
     0,
@@ -307,8 +373,18 @@
     "uint16",
     794
    ],
-   "haze": [
+   "thms": [
     11116,
+    "uint16",
+    794
+   ],
+   "outdeg": [
+    12704,
+    "uint16",
+    794
+   ],
+   "haze": [
+    14292,
     "int32",
     1210
    ]
@@ -319,6 +395,7 @@
   "imports": 1398,
   "chain": 55,
   "theorems": 7093,
-  "depthMax": 54
+  "depthMax": 54,
+  "shard": 4096
  }
 ]

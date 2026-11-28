@@ -1,0 +1,37 @@
+{%- comment -%}
+  Left-hand site menu: Home, then every section with its items, then the
+  item's own page (e.g. Riemann Proof Viz → Fly through the map). Closed by
+  default; assets/nav.js opens and closes it. Built from _data/home.yml, so
+  new items show up here automatically. Placeholders (todo: true) are left out.
+{%- endcomment -%}
+<div class="sitemenu-backdrop" data-menu-close></div>
+<nav class="sitemenu" id="sitemenu" aria-label="Site menu">
+  <div class="sitemenu-head">
+    <a class="brand" href="/">joelisjoel</a>
+    <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <ul class="sm-tree">
+    <li><a class="sm-sec" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+    {%- for s in site.data.home.sections %}
+    <li>
+      <a class="sm-sec" href="{{ s.page }}"{% if page.url == s.page %} aria-current="page"{% endif %}>{{ s.title }}</a>
+      <ul>
+        {%- for it in s.items %}
+        {%- unless it.todo %}
+        <li>
+          <a class="sm-item" href="{{ s.page }}#{{ it.id }}">{{ it.title }}</a>
+          {%- assign first = it.url | slice: 0 %}
+          {%- if first == "/" %}
+          <a class="sm-sub" href="{{ it.url }}"{% if page.url == it.url %} aria-current="page"{% endif %}>{{ it.cta | default: "Open" }}</a>
+          {%- endif %}
+        </li>
+        {%- endunless %}
+        {%- endfor %}
+      </ul>
+    </li>
+    {%- endfor %}
+    <li><a class="sm-sec" href="/linkme/"{% if page.url == "/linkme/" %} aria-current="page"{% endif %}>Link me</a></li>
+  </ul>
+</nav>

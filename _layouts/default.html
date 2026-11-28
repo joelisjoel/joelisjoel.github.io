@@ -44,9 +44,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-in">
+      <button class="menu-btn" type="button" aria-label="Site menu" aria-expanded="false" aria-controls="sitemenu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
       <a class="brand" href="/">joelisjoel</a>
     </div>
   </header>
+  {% include sitemenu.html %}
 
   <!-- Section tabs + Link me: stay at the top of the screen while scrolling -->
   <nav class="tabs" aria-label="Sections">
@@ -76,6 +80,7 @@
       <p><a href="/linkme/">All my links</a> · <a href="/archive/">Archive</a> · © {{ site.time | date: "%Y" }} Joel</p>
     </div>
   </footer>
+  <script src="/assets/nav.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.url == "/" %}
   <script src="/assets/tabs.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}

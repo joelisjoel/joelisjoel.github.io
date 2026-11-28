@@ -28,7 +28,7 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {%- if ogimg %}
   <meta property="og:image" content="{{ ogimg | absolute_url }}">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="{% if psec.style == 'list' %}summary{% else %}summary_large_image{% endif %}">
   {%- else %}
   <meta name="twitter:card" content="summary">
   {%- endif %}
@@ -70,7 +70,7 @@
       {%- if page.url == "/" %}
       <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
       {%- else %}
-      <li><a href="{{ s.page }}"{% if page.url == s.page %} class="active" aria-current="page"{% elsif page.section == s.id %} class="active"{% endif %}>{{ s.title }}</a></li>
+      <li><a href="{{ s.page }}"{% if page.url == s.page %} class="active" aria-current="page"{% elsif page.section == s.id %} class="active" aria-current="true"{% endif %}>{{ s.title }}</a></li>
       {%- endif %}
       {%- endfor %}
       <li class="tab-end"><a class="linkme" href="/linkme/">Link me</a></li>

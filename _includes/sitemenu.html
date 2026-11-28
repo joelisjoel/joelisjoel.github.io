@@ -22,7 +22,7 @@
         {%- unless it.todo %}
         <li>
           {%- include item-href.html item=it section=s %}
-          <a class="sm-item" href="{{ ihref }}"{% if page.url == ihref %} aria-current="page"{% endif %}>{{ it.title }}</a>
+          <a class="sm-item" href="{{ ihref }}"{% if page.url == ihref and ihref != s.page %} aria-current="page"{% endif %}>{{ it.title }}</a>
           {%- assign first = it.url | slice: 0 %}
           {%- if first == "/" %}
           <a class="sm-sub" href="{{ it.url }}"{% if page.url == it.url %} aria-current="page"{% endif %}>{{ it.cta | default: "Open" }}</a>

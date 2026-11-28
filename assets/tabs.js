@@ -27,6 +27,8 @@
     if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     target.scrollIntoView();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });   // keyboard and screen-reader users continue from the section
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }));
   const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };

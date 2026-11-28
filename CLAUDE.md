@@ -30,8 +30,9 @@ Pushing to `main` publishes within about a minute.
   then give it its own page: create `<section>/<id>/index.html` holding only
   front matter (`layout: item`, `section:`, `item:`, `title:`; copy
   `thoughts/pascals-bunker/index.html`). Links everywhere (cards, menu,
-  llms.txt) point to that page, /section/id/. Without it they fall back to the
-  old anchor, /section/#id, so nothing breaks, but the URL has a `#`.
+  llms.txt) point to that page, /section/id/. Without it they link to the section
+  page. Items with no article and no `url` (the About roles) don't get a page:
+  the full section page says more than a page of their own would.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
 - **Add a section**: add a block under `sections:` and create

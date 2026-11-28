@@ -25,7 +25,7 @@
     {%- endif %}
     {%- if include.single %}
     <h1 class="entry-title">{{ it.title }}</h1>
-    {%- elsif ihref contains "#" %}
+    {%- elsif ihref == include.section.page %}
     <h2 class="entry-title">{{ it.title }}</h2>
     {%- else %}
     <h2 class="entry-title"><a href="{{ ihref }}">{{ it.title }}</a></h2>

@@ -598,6 +598,7 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 .entry-title a:hover { color: var(--accent); }
 h1.entry-title { margin: 0; }
 .item-back { margin: 28px 0 0; }
+section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a tab jump */
 .item-back a { color: var(--accent); text-decoration: none; }
 
 .page h1 {

@@ -1,12 +1,14 @@
 {%- comment -%}
   Sets `ihref` to an item's link: its own page (/section/id/) when that page
-  exists, otherwise the old anchor on the section page (/section/#id), so an
-  item added without its page still links somewhere. Params: item, section.
+  exists, otherwise the section page (/section/), never a #anchor. Items with
+  no article and no url (the About roles) have no page of their own: the full
+  section page says more about them than a page of their own would.
+  Params: item, section.
 {%- endcomment -%}
 {%- capture ipath -%}{{ include.section.page }}{{ include.item.id }}/{%- endcapture -%}
 {%- assign ipage = site.pages | where: "url", ipath | first -%}
 {%- if ipage -%}
 {%- assign ihref = ipath -%}
 {%- else -%}
-{%- capture ihref -%}{{ include.section.page }}#{{ include.item.id }}{%- endcapture -%}
+{%- assign ihref = include.section.page -%}
 {%- endif -%}

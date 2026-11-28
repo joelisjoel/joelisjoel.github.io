@@ -18,7 +18,7 @@ function size() {
   return [w, h];
 }
 const narrow = () => canvas.clientWidth < 760 || canvas.clientWidth < canvas.clientHeight;
-const shifts = () => narrow() ? { shiftX: 0, shiftY: $('pop').hidden ? -0.12 : 0.34 } : { shiftX: 0.18, shiftY: 0 };
+const shifts = () => narrow() ? { shiftX: 0, shiftY: $('pop').hidden ? -0.12 : 0.34 } : { shiftX: $('pop').hidden ? 0.18 : -0.12, shiftY: 0 };
 function camera(w, h) {
   const f = viz.framing(view.v, w, h, narrow());
   if (view.auto) return { ...f, yaw: view.yaw, pitch: view.pitch, ...shifts(), fit: f.dist };
@@ -133,7 +133,10 @@ const EX = {
   },
   merge: () => {
     const e = D.examples.merge; setV(2); viz.hls = [{ stage: 2, nodes: e.nodes.concat([e.file]), dim: 0.85 }, { stage: 3, nodes: [e.dest], dim: 0.85 }];
-    const f = fitNodes(2, e.nodes.concat([e.file])); view.pitch = 0.75; flyTo(f.c, Math.max(f.dist * 1.3, 30));
+    const S2 = D.st[2], fp = [S2.pos[e.file * 3], S2.pos[e.file * 3 + 1], S2.pos[e.file * 3 + 2]];
+    let md = 4; for (const n of e.nodes) md = Math.max(md, Math.hypot(S2.pos[n * 3] - fp[0], S2.pos[n * 3 + 1] - fp[1], S2.pos[n * 3 + 2] - fp[2]));
+    const f = fitNodes(2, e.nodes.concat([e.file])); view.pitch = 0.45; view.yaw = Math.atan2(f.c[0] - fp[0], f.c[2] - fp[2]) + Math.PI / 2;
+    flyTo(f.c, md * 1.6 / (2 * Math.tan(15 * Math.PI / 180)));
     showPop({ type: 'file', stage: 2, node: e.file }, `<p class="story">On ${STAGES[3].date} the <b>${e.files} files</b> below it (in gold) were folded into it. Lines: ${fmt(e.linesBefore)} + ${fmt(e.linesIn)} → ${fmt(e.linesAfter)}. Theorems: ${fmt(e.thmsBefore)} before, ${fmt(e.thmsAfter)} after; every one kept (matched by name).</p><button class="act" data-act="play23">Watch the merge ▶</button>`);
   },
   chain: () => {

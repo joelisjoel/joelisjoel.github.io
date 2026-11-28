@@ -30,7 +30,8 @@
   // Home / Projects / Riemann Proof Viz, and the menu marks that item.
   const crumbItem = document.querySelector('.crumb-item');
   const markItem = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }   // a garbled #hash shows no item
     const entry = id && document.getElementById(id);
     const title = entry && entry.classList.contains('entry')
       ? entry.querySelector('.entry-title') : null;

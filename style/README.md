@@ -9,20 +9,20 @@ folder, and each folder holds dated versions.
 | `web/` | Site pages: palette, type, layout, navigation | `20261128a` |
 | `viz/` | Interactive 2D/3D visualizations: controls, gestures, HUD, phone vs desktop | `20261128a` |
 | `video/` | Video formats, look, pacing, title and end cards, production method | `20261128a` |
-| `audio/` | Music and sound beds | `20261128a` |
+| `audio/` | Music and sound beds | `20261129a` (Lantern) |
 | `voice/` | Narrator voice and delivery | `20261128b` (Medi) |
 
 `index.json` holds the current version of each, for scripts.
 
-**Current style: `20261128a`** for web, viz, video and audio; **`20261128b`** for
-voice (the narrator Medi).
+**Current style: `20261128a`** for web, viz and video; **`20261128b`** for voice
+(the narrator Medi); **`20261129a`** for audio (the score Lantern).
 
 ## Versions
 
 - A version is a folder named `yyyymmdd` plus a letter: `20261128a`,
   `20261128b`, `20261205a`. The letter counts versions made the same day.
-  A kind can move ahead on its own: voice is on `20261128b` while the
-  other four are still on `20261128a`.
+  A kind can move ahead on its own: voice is on `20261128b` and audio on
+  `20261129a`, while web, viz and video are still on `20261128a`.
 - **Never edit a published version in place.** To change a style, copy the
   current folder to a new version, edit the copy, write what changed at the
   top of its `README.md`, then update the table above and `index.json`.
@@ -62,7 +62,7 @@ voice (the narrator Medi).
 | Data Arts (`data_arts/`) | own (`data_arts/style.css`) | Generated section; align with `web/` when its build is next changed |
 | Older toys (`cube/`, `metacube/`, `snake*/`, `worldview/`, `globe2/`) | none | Leave as is |
 | Videos (`videos/`) | as shipped | Not retrofitted; new videos use `video/`, `audio/`, `voice/` |
-| Riemann tour (repo `dendroslabs.github.io`, `video/riemann-tour`) | `voice/20261128b` | First piece narrated by Medi; its `tools/voice.mjs` is the worked example |
+| Riemann tour (repo `dendroslabs.github.io`, `video/riemann-tour`) | `voice/20261128b`, `audio/20261129a` | First piece narrated by Medi and scored with Lantern; its `tools/voice.mjs` is the worked example |
 | Skywyrm (repo `joelisjoel/skywyrm`) | own game look and voice | Game UI and the Mandarin announcer voice stay its own; promo videos and anything on joelisjoel.org use the current style |
 
 ## What goes in a version

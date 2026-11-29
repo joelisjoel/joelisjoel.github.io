@@ -18,6 +18,7 @@ Pushing to `main` publishes within about a minute.
 | `_includes/entry.html` | One item on a section page: thumbnail, tagline, full article (`more`, Markdown) and its link button (`cta`) |
 | `_includes/icons/*.svg` | Brand icons (Simple Icons, CC0) |
 | `assets/site.css` | All styles; dark by default (a light palette is kept for a future switch) |
+| `style/` | **House style, versioned** (`web/ viz/ video/ audio/ voice/`, each in dated folders like `20261128a`): conventions, prompts and shared code. Start new visualizations, videos and sound from the current version listed in `style/README.md` |
 | `images/home/` | Card thumbnails, 640x360 JPEG |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
@@ -65,6 +66,9 @@ Pushing to `main` publishes within about a minute.
   `assets/tabs.js` (highlights the current section tab, homepage only). The
   one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
+- Style versions under `style/` are never edited in place: copy the current
+  version to a new dated folder, change the copy, and update
+  `style/README.md` and `style/index.json`.
 - Don't publish Joel's last name, email, phone or address unless he asks.
 - `snake/spec.md`, `snake3/spec.md` and similar files are human-authored
   specs: don't edit them. The snake games aren't listed on the homepage;

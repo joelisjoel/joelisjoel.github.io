@@ -1,0 +1,63 @@
+/* Viz kit · 20261128a. Shared frame for full-screen visualizations:
+   HUD panel, breadcrumb, control bar, hint line, popover, loading box.
+   Pages set their own palette by overriding the custom properties. */
+
+:root {
+  color-scheme: dark;
+  --vz-bg: #000103;
+  --vz-fg: #eef0ff;
+  --vz-muted: #a3a9c6;
+  --vz-dim: rgba(238, 240, 255, 0.55);
+  --vz-main: #b9a8ff;
+  --vz-emph: #ffb547;
+  --vz-panel: rgba(4, 6, 16, 0.62);
+  --vz-rule: rgba(185, 168, 255, 0.22);
+  --vz-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vz-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html, body { margin: 0; height: 100%; background: var(--vz-bg); color: var(--vz-fg);
+  font: 15px/1.45 var(--vz-sans); overflow: hidden; }
+[hidden] { display: none !important; }
+a { color: var(--vz-main); text-underline-offset: 2px; }
+
+.vz-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: none; cursor: grab; }
+.vz-canvas:active { cursor: grabbing; }
+
+.vz-hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left));
+  width: min(360px, calc(100vw - 28px)); padding: 14px 16px 12px; background: var(--vz-panel);
+  border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.vz-crumbs { margin: 0 0 8px; font: 11px/1.4 var(--vz-mono); color: var(--vz-dim); }
+.vz-crumbs a { color: var(--vz-dim); text-decoration: none; }
+.vz-crumbs a:hover { color: var(--vz-fg); }
+.vz-eyebrow { margin: 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--vz-emph); }
+.vz-num { font: 700 24px/1.1 var(--vz-mono); font-variant-numeric: tabular-nums; }
+
+.vz-controls { position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(0, 1, 3, 0.92), rgba(0, 1, 3, 0.6) 70%, rgba(0, 1, 3, 0)); }
+.vz-row { display: flex; align-items: center; gap: 14px; max-width: 980px; margin: 0 auto; }
+.vz-btn { flex: none; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 22px;
+  border: 1px solid var(--vz-rule); background: rgba(185, 168, 255, 0.12); color: var(--vz-fg);
+  font: 600 13px/1 var(--vz-sans); cursor: pointer; }
+.vz-btn.round { width: 44px; padding: 0; border-radius: 50%; font-size: 15px; }
+.vz-btn:disabled { opacity: 0.45; cursor: default; }
+.vz-scrub { flex: 1; width: 100%; margin: 0; height: 28px; accent-color: var(--vz-main); cursor: pointer; }
+.vz-hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--vz-dim); text-align: center; }
+
+.vz-pop { position: fixed; max-width: min(340px, calc(100vw - 28px)); padding: 12px 14px;
+  background: var(--vz-panel); border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.vz-pop .vz-x { position: absolute; top: 6px; right: 8px; background: none; border: 0;
+  color: var(--vz-muted); font-size: 22px; cursor: pointer; }
+.vz-act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255, 200, 90, 0.5);
+  background: rgba(255, 181, 71, 0.12); color: var(--vz-fg); font: 600 12.5px var(--vz-sans); cursor: pointer; }
+
+.vz-loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--vz-muted); font-size: 13px; }
+.vz-bar { height: 3px; margin-top: 8px; background: var(--vz-rule); border-radius: 2px; overflow: hidden; }
+.vz-bar > div { height: 100%; width: 0; background: var(--vz-main); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

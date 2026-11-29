@@ -6,9 +6,16 @@
 > default for all projects). None of the V1–V5 candidates below was picked; they
 > stay here as history. The Riemann tour already has Medi narration on
 > dendroslabs.github.io branch `claude/riemann-style-experiments-bhj6bj`.
-> **Still open: music** (`music/20261128b`, split from `audio/20261128b`).
-> Joel didn't pick any of the round 2 scores either, so the next step is a
-> music round 3.
+> **Update, 29 Nov 2026: the music is decided too.** From round 3 Joel picked
+> **Lantern**: piano and strings played by openly licensed recordings of real
+> instruments (VSCO 2 CE and D. Smolken bass, both CC0; Salamander Grand Piano,
+> CC BY 3.0, credit required). It becomes house style `audio/20261129a`. The spec
+> is at `video/score-lab/style/audio-20261129a/README.md` in dendroslabs.github.io,
+> branch `claude/adoring-volta-8f6a7s`. That session is extending Lantern to the
+> full tour, with deeper ducking and a music credit on the end card, on the same
+> branch: **don't edit `video/riemann-tour` audio files elsewhere until it
+> lands.** Neither round-1/2 music candidate here was picked, so this folder is
+> now history; nothing in it is pending.
 
 Working folder for the next voice and music styles. Folders starting with `_`
 are never published by Jekyll, so nothing here is live. When the picks are

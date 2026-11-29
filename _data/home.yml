@@ -98,7 +98,7 @@ sections:
     items:
       - id: riemann
         title: Riemann Proof Viz
-        meta: Video · 1 min · 2026
+        meta: Video · 2½ min · 2026
         # Tagline and order from the deck's "Reimann Proof Viz" slide
         blurb: >-
           A quick video showing the slim down of the Riemann Lean proof. AI
@@ -106,8 +106,14 @@ sections:
           we'll need better visualization tools to keep up. Inspired by
           @b1rkh0ff's jellyfish viz.
         image: /images/home/riemann-proof-viz.jpg
-        video: /videos/riemann-proof-viz.mp4
-        poster: /videos/riemann-proof-viz-poster.jpg
+        videos:
+          - file: /videos/riemann-tour.mp4
+            date: Nov 29, 2026
+            note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
+          - file: /videos/riemann-proof-viz.mp4
+            date: Nov 27, 2026
+            note: the first cut, 1½ min
+        poster: /videos/riemann-tour-poster.jpg
         url: /riemann/
         cta: Fly through the map
         more: |
@@ -133,8 +139,18 @@ sections:
           edition is 196 times smaller. Computers have checked the proof, but
           no mathematician has read it through yet.
 
+          The video is a 2½-minute tour. It starts with what is inside a Lean
+          file, for anyone new to Lean: a theorem is a name, a statement and a
+          proof that Lean checks; an import lets one file use another's
+          results; a definition names an idea without claiming it. Then it
+          follows three of the cuts up close. The narration is a synthetic
+          voice. Music: "Lantern", written in code by Claude; piano: Salamander
+          Grand Piano by Alexander Holm (CC BY 3.0); strings and harp: VSCO 2
+          Community Edition by Versilian Studios (CC0).
+
           The interactive map below lets you fly through all seven stages and
-          scrub between them with a slider.
+          scrub between them with a slider. Tap any dot or thread to see what
+          it is, or start with "How to read this map".
 
           *By Claude.*
 

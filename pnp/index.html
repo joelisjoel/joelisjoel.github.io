@@ -109,6 +109,29 @@ canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; bo
 .read dd { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
 footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); padding: 12px 0 20px; display: grid; gap: 4px; }
 .err { color: var(--neq); font-weight: 600; }
+/* zoom: a bar above the field; the story card: a side panel on wide screens, a bottom sheet on phones */
+.viewbar { display: flex; align-items: center; gap: 10px; margin: 0 0 -8px; font: 500 11.5px/1.3 var(--f-mono); color: var(--muted); }
+.viewbar .vh-mouse { display: none; } @media (hover: hover) and (pointer: fine) { .viewbar .vh-mouse { display: inline; } .viewbar .vh-touch { display: none; } }
+.viewbar .ctl { display: flex; gap: 4px; flex: none; }
+.viewbar button { font: 600 12px/1 var(--f-mono); color: var(--fg); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+.viewbar button:disabled { opacity: 0.4; cursor: default; }
+.story { position: fixed; z-index: 30; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); overflow-y: auto; overscroll-behavior: contain; font-size: 13.5px; line-height: 1.45; }
+.story .st-close { float: right; margin: -4px -6px 4px 8px; font: 600 20px/1 var(--f-body); color: var(--muted); background: none; border: 0; padding: 4px 8px; cursor: pointer; }
+.story .st-reset { float: right; margin: -2px 2px 4px 0; font: 600 11px/1 var(--f-mono); color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 7px; cursor: pointer; }
+.story .st-id { font: 500 12px/1.3 var(--f-mono); color: var(--muted); letter-spacing: 0.03em; }
+.story .st-where { font: 700 18px/1.15 var(--f-display); letter-spacing: 0.03em; margin: 3px 0 8px; }
+.story .st-where.eq { color: var(--eq); } .story .st-where.neq { color: var(--neq); }
+.story .st-title { font-weight: 600; margin: 0 0 6px; } .story .st-plain { color: var(--muted); margin: 0 0 4px; }
+.story h4 { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+.story ul { margin: 0; padding: 0 0 0 16px; } .story li { margin: 3px 0; } .story li ul { margin-top: 2px; }
+.story .lks { list-style: none; padding: 0; } .story .lks .more { color: var(--muted); }
+.story .lk { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: none; border: 0; padding: 2px 0; cursor: pointer; }
+.story .lk b { font: 500 11.5px/1.3 var(--f-mono); color: var(--hot); margin-right: 4px; }
+.story q { display: block; color: var(--muted); font-style: italic; margin-top: 2px; }
+.story .st-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+.story .st-open { display: inline-block; margin-top: 10px; color: var(--hot); }
+@media (min-width: 900px) { .story { top: 12px; bottom: 12px; right: 12px; width: 360px; border-radius: 12px; padding: 14px 16px; } .story.left { right: auto; left: 12px; } }
+@media (max-width: 899px) { .story { left: 0; right: 0; bottom: 0; max-height: 56vh; border-radius: 14px 14px 0 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 520px) {
   .board { gap: 6px; } .team { padding: 7px 8px; } .team .nm { font-size: 16px; } .team .pts { font-size: 32px; } .team .fd { font-size: 10px; }
   .mid { min-width: 70px; } .benches { gap: 8px; } .bench { padding: 9px 10px; } .face { width: 30px; height: 30px; font-size: 13px; } .team .faces { gap: 5px; }
@@ -123,8 +146,11 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/#pequalsnp">PequalsNP Lemma Visualizer</a></nav>
     <p class="eyebrow" id="snap">pequalnp.com · public record</p>
     <h1>P vs NP: the evidence so far</h1>
-    <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker decides what is proved. Each side's proved lemmas stand in its Proved zone, behind what rests on them: the more rests on a lemma, the farther back it stands. Open conjectures wait in between, nearer a side the likelier we guess they are true. Attempts toward P = NP build up on the <b class="eq">=</b> side; when one is refuted, it flips across the question to the lemma that refuted it. A faint × marks each refuted lemma. Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band of its own, conditional on a bridge, and the rest of the library on a shelf. Tap anything.</p>
+    <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker decides what is proved. Each side's proved lemmas stand in its Proved zone, behind what rests on them: the more rests on a lemma, the farther back it stands. Open conjectures wait in between, nearer a side the likelier we guess they are true. Attempts toward P = NP build up on the <b class="eq">=</b> side; when one is refuted, it flips across the question to the lemma that refuted it. A faint × marks each refuted lemma. Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band of its own, conditional on a bridge, and the rest of the library on a shelf. Zoom in anywhere, and tap a lemma for its story.</p>
   </header>
+
+  <div class="viewbar" id="viewbar"><span class="ctl"><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zReset" disabled>Reset view</button></span>
+    <span class="vh"><span class="vh-touch">Pinch or double-tap to zoom · tap a lemma for its story</span><span class="vh-mouse">Double-click or ctrl + scroll to zoom · drag to pan · click a lemma for its story</span></span></div>
 
   <div class="stage" id="stage">
     <canvas id="field" role="img" aria-label="The evidence on P vs NP, lemma by lemma"></canvas>
@@ -174,6 +200,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   </footer>
 
   <div class="pop" id="pop" hidden></div>
+  <aside class="story" id="story" hidden aria-label="The story of a lemma"><button type="button" class="st-close" id="storyClose" aria-label="Close the story">×</button><button type="button" class="st-reset" id="storyReset">Reset view</button><div id="storyBody"></div></aside>
 </div>
 
 <script>
@@ -306,7 +333,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       if (side[i] === 0 || attempt[i]) [X[i], Y[i]] = bandXY(i);   // an attempt shows on the shelf only once proved
       if (sniper[i]) Y[i] = geo.y0 + 5;                            // refutations stand on the field's top edge, over what they refute
     }
-    grid = null;
+    grid = null; Object.assign(view, { k: 1, x: 0, y: 0 }); canvas.style.touchAction = 'pan-y'; const rb = $('#zReset'); if (rb) rb.disabled = true;
   }
   const bandXY = (i) => { const r = rows[i], a = hash(r[0], r[1], 1), b = hash(r[0], r[1], 2);
     return bridgeOf[i] ? [geo.cx + 3 + a * (geo.W - geo.cx - 6), 2 + b * (geo.bt - 4)] : [4 + a * (geo.W - 8), geo.H - 2 - b * (geo.bb - 4)]; };
@@ -345,12 +372,62 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   const effort = (i) => Math.max(0, ([1, 2].includes(statusAt(i, T)) ? T : rows[i][3]) - appear[i]) / 60;
   const radius = (i) => (attempt[i] && !shelved(i) ? Math.min(10, 2.5 + 0.75 * Math.sqrt(effort(i))) : Math.min(9, 2.3 + 1.05 * Math.sqrt(crit[i])));
 
+  // ---- zoom and pan: a camera over the field (k = scale, x/y = offset, canvas px). Positions scale; text, lines and the
+  // bands' dots keep their screen size, markers grow a little. pnpView (below) moves it from stories and from the clip. ----
+  const view = { k: 1, x: 0, y: 0 }, ZOOM_MAX = 12;
+  const toScreen = (x, y) => [x * view.k + view.x, y * view.k + view.y];
+  const toWorld = (x, y) => [(x - view.x) / view.k, (y - view.y) / view.k];
+  const sXY = (u, w) => { const [x, y] = toXY(u, w); return toScreen(x, y); };
+  function srect(x, y, w, h) { const [a, b] = toScreen(x, y); ctx.fillRect(a, b, w * view.k, h * view.k); }
+  function clampView(v) { const k = Math.min(ZOOM_MAX, Math.max(1, v.k)); return { k, x: Math.min(0, Math.max(geo.W - geo.W * k, v.x)), y: Math.min(0, Math.max(geo.H - geo.H * k, v.y)) }; }
+  function setView(v, redraw = true) {
+    Object.assign(view, clampView(v)); const z = view.k > 1.01;
+    canvas.style.touchAction = z ? 'none' : 'pan-y';   // unzoomed, a vertical swipe still scrolls the page
+    const rb = $('#zReset'); if (rb) rb.disabled = !z; if (redraw) draw();
+  }
+  const viewAt = (wx, wy, k, sx = geo.W / 2, sy = geo.H / 2) => clampView({ k, x: sx - wx * k, y: sy - wy * k });
+  const centreOf = (v) => [(geo.W / 2 - v.x) / v.k, (geo.H / 2 - v.y) / v.k];
+  function lerpView(a, b, e) { const k = Math.exp(Math.log(a.k) + (Math.log(b.k) - Math.log(a.k)) * e), [ax, ay] = centreOf(a), [bx, by] = centreOf(b);
+    return clampView({ k, x: geo.W / 2 - (ax + (bx - ax) * e) * k, y: geo.H / 2 - (ay + (by - ay) * e) * k }); }
+  let camAnim = 0;
+  function animateView(to, ms = 600) {
+    cancelAnimationFrame(camAnim); const from = { ...view }, start = performance.now(); to = clampView(to);
+    if (ms <= 0) { setView(to); return Promise.resolve(); }
+    return new Promise((done) => { const step = (now) => { const q = Math.min(1, (now - start) / ms), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+      setView(lerpView(from, to, e)); if (q < 1) camAnim = requestAnimationFrame(step); else done(); }; camAnim = requestAnimationFrame(step); });
+  }
+  const lemmaOf = (q) => (typeof q === 'number' ? q : byId ? byId.get(q) : undefined);
+  // the part of the canvas the story panel leaves free, so a lemma it zooms to isn't hidden under the panel
+  function freeRegion() {
+    const r = canvas.getBoundingClientRect(), sb = storyEl.hidden ? null : storyEl.getBoundingClientRect(); let x0 = 0, w = geo.W, h = geo.H;
+    if (sb && sb.top <= r.top + 40 && sb.left > r.left + 80 && sb.left < r.right) w = sb.left - r.left;
+    else if (sb && sb.top <= r.top + 40 && sb.right > r.left && sb.right < r.right - 80) { x0 = sb.right - r.left; w = geo.W - x0; }
+    else if (sb && sb.top > r.top + 80 && sb.top < r.bottom) h = sb.top - r.top;
+    return { x0, y0: 0, w, h };
+  }
+  window.pnpView = {
+    get: () => ({ ...view }), set: (v) => setView(v), lerp: lerpView, region: freeRegion,
+    // the view that puts a lemma (index or id) at the middle of a region (default: what the story panel leaves free)
+    at(q, k = 4, region) { const i = lemmaOf(q); if (i == null || X[i] == null) return null; const g = region || freeRegion(); return viewAt(X[i], Y[i], k, g.x0 + g.w / 2, g.y0 + g.h / 2); },
+    // the view that fits some lemmas (and world points) inside a region, with a margin
+    fit(qs, region, pad = 40, kMax = ZOOM_MAX) {
+      const ps = qs.map((q) => (Array.isArray(q) ? q : (lemmaOf(q) != null && X[lemmaOf(q)] != null ? [X[lemmaOf(q)], Y[lemmaOf(q)]] : null))).filter(Boolean); if (!ps.length) return { ...view };
+      const g = region || freeRegion(), xs = ps.map((p) => p[0]), ys = ps.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const k = Math.min(kMax, (g.w - 2 * pad) / Math.max(1, x1 - x0), (g.h - 2 * pad) / Math.max(1, y1 - y0));
+      return viewAt((x0 + x1) / 2, (y0 + y1) / 2, k, g.x0 + g.w / 2, g.y0 + g.h / 2);
+    },
+    focus(q, k = 4, ms = 700) { const v = this.at(q, k); return v ? animateView(v, ms) : Promise.resolve(); },
+    reset(ms = 500) { return animateView({ k: 1, x: 0, y: 0 }, ms); },
+    story(q) { const i = lemmaOf(q); if (i == null || i < 0) closeStory(); else openStory(i); },
+    screenOf(q) { const i = lemmaOf(q); return i == null || X[i] == null ? null : toScreen(X[i], Y[i]); },
+  };
+
   // ---- drawing ----
   function tokens() { const cs = getComputedStyle(document.documentElement), g = (k) => cs.getPropertyValue(k).trim(), hex = (h) => [0, 2, 4].map((k) => parseInt(h.replace('#', '').slice(k, k + 2), 16));
     return { field: g('--field'), stands: g('--stands'), cond: g('--cond'), shelf: g('--shelf'), line: g('--line'), goal: g('--goal'), zeq: g('--zone-eq'), zneq: g('--zone-neq'), zt: g('--zone-text'), edge: g('--edge'), rope: g('--rope'), eq: g('--eq'), neq: g('--neq'), nl: g('--neutral-laser'), fg: g('--fg'), muted: g('--muted'), card: g('--card'), deadC: g('--dead'), deadM: g('--dead-mark'), heat: [hex(g('--cold')), hex(g('--warm')), hex(g('--hot'))] }; }
   const label = (txt, x, y, font, color, align = 'center', base = 'middle') => { ctx.font = font; ctx.textAlign = align; ctx.textBaseline = base; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = colors.field; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y); };
-  function rectUW(u0, u1, w0, w1, fill) { const [a, b] = toXY(u0, w0), [c, d] = toXY(u1, w1); ctx.fillStyle = fill; ctx.fillRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)); }
-  function lineUW(u0, w0, u1, w1) { const [a, b] = toXY(u0, w0), [c, d] = toXY(u1, w1); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+  function rectUW(u0, u1, w0, w1, fill) { const [a, b] = sXY(u0, w0), [c, d] = sXY(u1, w1); ctx.fillStyle = fill; ctx.fillRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)); }
+  function lineUW(u0, w0, u1, w1) { const [a, b] = sXY(u0, w0), [c, d] = sXY(u1, w1); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
   function node(i, x, y, r) {
     const st = statusAt(i, T); if (st < 0) return; const c = colors;
     // refuted: a faint × where it last stood (a little stronger on the = side, where the failed attempts are the story)
@@ -383,7 +460,8 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const c = colors, p = Math.min(1, dt / FLIP_GO), k = dt < FLIP_GO ? 1 : 1 - (dt - FLIP_GO) / (FLIP_END - FLIP_GO);
     const x0 = X[i], y0 = Y[i], [x2, y2] = at.a >= 0 && X[at.a] != null ? [X[at.a], Y[at.a]] : toXY(1 + Z / 2, W_[i] ?? 0.5);
     const [qx, qy] = toXY(ballU, 0.5), ay = Math.max(geo.y0 + 18, qy - (geo.y1 - geo.y0) * 0.34), x1 = 2 * qx - (x0 + x2) / 2, y1 = 2 * ay - (y0 + y2) / 2;
-    const pt = (t) => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2];
+    const [s0, t0s] = toScreen(x0, y0), [s1, t1s] = toScreen(x1, y1), [s2, t2s] = toScreen(x2, y2);
+    const pt = (t) => [(1 - t) * (1 - t) * s0 + 2 * (1 - t) * t * s1 + t * t * s2, (1 - t) * (1 - t) * t0s + 2 * (1 - t) * t * t1s + t * t * t2s];
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.strokeStyle = c.neq;
     for (const [w, a] of [[8, 0.2], [2.2, 0.95]]) { ctx.globalAlpha = a * k; ctx.lineWidth = w; ctx.beginPath(); for (let s = 0; s <= 48; s++) { const [x, y] = pt((s / 48) * p); if (s) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
     const [hx, hy] = pt(p); ctx.globalAlpha = k; ctx.fillStyle = c.neq; ctx.beginPath(); ctx.arc(hx, hy, 3.5 + 3 * (1 - p), 0, 7); ctx.fill(); ctx.restore();
@@ -392,64 +470,68 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   function draw() {
     if (!geo) return; colors = tokens(); const c = colors, { W, H, portrait, small } = geo;
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = c.stands; ctx.fillRect(0, 0, W, H);
+    // the camera: screen positions of everything placed, markers a little larger as you zoom in
+    const SX = [], SY = [], vk = view.k, rz = Math.min(2, Math.pow(vk, 0.35)), dz = 1.8 * Math.min(2.5, Math.sqrt(vk));
+    for (let i = 0; i < N; i++) if (X[i] != null) { SX[i] = X[i] * vk + view.x; SY[i] = Y[i] * vk + view.y; }
     // the bands: meta-complexity (conditional on its bridge) above the P ≠ NP half, the library shelf below the field
-    ctx.fillStyle = c.cond; ctx.fillRect(geo.cx, 0, W - geo.cx, geo.bt); ctx.fillStyle = c.shelf; ctx.fillRect(0, H - geo.bb, W, geo.bb);
+    ctx.fillStyle = c.cond; srect(geo.cx, 0, W - geo.cx, geo.bt); ctx.fillStyle = c.shelf; srect(0, H - geo.bb, W, geo.bb);
     // field, proved zones, lines
     rectUW(-1, 1, 0, 1, c.field); rectUW(-(1 + Z), -1, 0, 1, c.zeq); rectUW(1, 1 + Z, 0, 1, c.zneq);
     ctx.strokeStyle = c.line; ctx.lineWidth = 1; for (const u of [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75]) lineUW(u, 0, u, 1);
     ctx.strokeStyle = c.goal; ctx.lineWidth = 2; lineUW(-1, 0, -1, 1); lineUW(1, 0, 1, 1); ctx.setLineDash([5, 5]); lineUW(0, 0, 0, 1); ctx.setLineDash([]);
     for (const s of [-1, 1]) for (const cl of cols[String(s)].slice(1)) { ctx.strokeStyle = c.line; ctx.setLineDash([2, 5]); lineUW(s * 0.02, cl.w0, s * (1 + Z), cl.w0); ctx.setLineDash([]); }
     // zone lettering
-    const zl = (s, txt) => { const [x, y] = toXY(s * (1 + Z / 2), 0.5); ctx.save(); ctx.translate(x, y); ctx.rotate(s * Math.PI / 2); ctx.fillStyle = c.zt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(geo.half * Z * 0.4)}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ctx.fillText(txt, 0, 0); ctx.restore(); };
+    const zl = (s, txt) => { const [x, y] = sXY(s * (1 + Z / 2), 0.5); ctx.save(); ctx.translate(x, y); ctx.rotate(s * Math.PI / 2); ctx.fillStyle = c.zt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(geo.half * Z * 0.4)}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ctx.fillText(txt, 0, 0); ctx.restore(); };
     zl(-1, 'P = NP'); zl(1, 'P ≠ NP');
-    const zlab = (s, txt, colr) => { const [x, y] = toXY(s * (1 + Z / 2), 0.975); label(txt, x, y, `600 ${small ? 8.5 : 10}px "IBM Plex Mono", ui-monospace, monospace`, colr, 'center', 'bottom'); };
+    const zlab = (s, txt, colr) => { const [x, y] = sXY(s * (1 + Z / 2), 0.975); label(txt, x, y, `600 ${small ? 8.5 : 10}px "IBM Plex Mono", ui-monospace, monospace`, colr, 'center', 'bottom'); };
     zlab(-1, small ? 'PROVED' : 'PROVED · P = NP', c.eq); zlab(1, small ? 'PROVED' : 'PROVED · P ≠ NP', c.neq);
-    if (!eqProved) { const [x, y] = toXY(-0.6, 0.4), f = `700 ${small ? 13 : 18}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
+    if (!eqProved) { const [x, y] = sXY(-0.6, 0.4), f = `700 ${small ? 13 : 18}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
       if (small) { label('Nothing proved', x, y - 8, f, c.muted); label('supports P = NP', x, y + 8, f, c.muted); } else label('Nothing proved supports P = NP', x, y, f, c.muted); }
     // open conjectures: farther from the middle = likelier true
-    for (const s of [-1, 1]) { const [x, y] = toXY(s * 0.6, 0.975); label(s < 0 ? '← likelier true' : 'likelier true →', x, y, '500 9.5px "IBM Plex Mono", ui-monospace, monospace', c.muted, 'center'); }
-    for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const [x, y] = toXY(s * 0.975, cl.w0 + 0.012); label(cl.name, x, y, `600 ${small ? 9.5 : 10.5}px "Inter", system-ui, sans-serif`, c.muted, s > 0 ? 'right' : 'left', 'top'); }
+    for (const s of [-1, 1]) { const [x, y] = sXY(s * 0.6, 0.975); label(s < 0 ? '← likelier true' : 'likelier true →', x, y, '500 9.5px "IBM Plex Mono", ui-monospace, monospace', c.muted, 'center'); }
+    for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const [x, y] = sXY(s * 0.975, cl.w0 + 0.012); label(cl.name, x, y, `600 ${small ? 9.5 : 10.5}px "Inter", system-ui, sans-serif`, c.muted, s > 0 ? 'right' : 'left', 'top'); }
     // dependency chains: one per column, from the question back to the far end of its Proved zone, where the foundations stand
-    { const [kx, ky] = toXY(ballU, 0.5); ctx.strokeStyle = c.rope; ctx.lineWidth = small ? 2 : 2.6; ctx.setLineDash([8, 3]);
-      for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const wm = (cl.w0 + cl.w1) / 2, [ax, ay] = toXY(s * 0.06, wm), [ex, ey] = toXY(s * (1 + Z * 0.97), wm); ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke(); }
+    { const [kx, ky] = sXY(ballU, 0.5); ctx.strokeStyle = c.rope; ctx.lineWidth = small ? 2 : 2.6; ctx.setLineDash([8, 3]);
+      for (const s of [-1, 1]) for (const cl of cols[String(s)]) { const wm = (cl.w0 + cl.w1) / 2, [ax, ay] = sXY(s * 0.06, wm), [ex, ey] = sXY(s * (1 + Z * 0.97), wm); ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke(); }
       ctx.setLineDash([]); }
     // links
-    ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); for (const [s, d] of planLinks) if (visible[s] && visible[d]) { ctx.moveTo(X[s], Y[s]); ctx.lineTo(X[d], Y[d]); } ctx.stroke(); ctx.setLineDash([]);
-    ctx.lineWidth = 1.1; ctx.beginPath(); for (const [a, b] of D.edges) if (visible[a] && visible[b] && side[a] !== 0 && side[b] !== 0 && !shelved(a) && !shelved(b) && statusAt(a, T) !== 5) { ctx.moveTo(X[a], Y[a]); ctx.lineTo(X[b], Y[b]); } ctx.stroke();
+    ctx.strokeStyle = c.edge; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); for (const [s, d] of planLinks) if (visible[s] && visible[d]) { ctx.moveTo(SX[s], SY[s]); ctx.lineTo(SX[d], SY[d]); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth = 1.1; ctx.beginPath(); for (const [a, b] of D.edges) if (visible[a] && visible[b] && side[a] !== 0 && side[b] !== 0 && !shelved(a) && !shelved(b) && statusAt(a, T) !== 5) { ctx.moveTo(SX[a], SY[a]); ctx.lineTo(SX[b], SY[b]); } ctx.stroke();
     // the bands' lemmas: faint dots, refuted ones dimmer still (no × there: over 12,000 of them in meta-complexity alone)
     for (let i = 0; i < N; i++) {
       if (!visible[i] || (side[i] !== 0 && !shelved(i))) continue; const st = statusAt(i, T), b = !!bridgeOf[i];
       if (dead(st)) { ctx.fillStyle = c.deadC; ctx.globalAlpha = b ? 0.3 : 0.45; } else { ctx.fillStyle = heatColor(heat(i)); ctx.globalAlpha = (st === 0 ? 0.62 : 0.42) * (b ? 0.8 : 1); }
-      ctx.fillRect(X[i] - 0.9, Y[i] - 0.9, 1.8, 1.8);
+      ctx.fillRect(SX[i] - dz / 2, SY[i] - dz / 2, dz, dz);
     }
     ctx.globalAlpha = 1;
-    { const f = small ? 8.5 : 10, [zx] = toXY(1 + Z / 2, 0), b = BRIDGES[0];
-      plate(small ? 'CONDITIONAL · META' : 'CONDITIONAL · META-COMPLEXITY', geo.cx + 6, geo.bt * 0.3, f, c.neq, 'left');
-      plate(small ? `counts only if ${b.lemma} holds` : `counts only if ${b.lemma}’s condition holds`, zx - 6, geo.bt * 0.72, f, c.fg, 'right');
-      ctx.strokeStyle = c.neq; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(zx, geo.bt * 0.45); ctx.lineTo(zx, geo.y0 + 14); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      plate(small ? 'LIBRARY: NOT YET USED' : 'LIBRARY: NOT YET USED BY EITHER SIDE', 6, H - geo.bb / 2, f, c.muted, 'left'); }
+    { const f = small ? 8.5 : 10, zw = toXY(1 + Z / 2, 0)[0], b = BRIDGES[0], S = (x, y) => toScreen(x, y);
+      plate(small ? 'CONDITIONAL · META' : 'CONDITIONAL · META-COMPLEXITY', ...S(geo.cx + 6 / vk, geo.bt * 0.3), f, c.neq, 'left');
+      plate(small ? `counts only if ${b.lemma} holds` : `counts only if ${b.lemma}’s condition holds`, ...S(zw - 6 / vk, geo.bt * 0.72), f, c.fg, 'right');
+      const [lx, ly0] = S(zw, geo.bt * 0.45), [, ly1] = S(zw, geo.y0 + 14);
+      ctx.strokeStyle = c.neq; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(lx, ly0); ctx.lineTo(lx, ly1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      plate(small ? 'LIBRARY: NOT YET USED' : 'LIBRARY: NOT YET USED BY EITHER SIDE', ...S(6 / vk, H - geo.bb / 2), f, c.muted, 'left'); }
     // refutations standing over what they refuted
-    for (let i = 0; i < N; i++) if (sniper[i] && visible[i]) { const x = X[i], y = Y[i], r = 4; ctx.globalAlpha = 0.8; ctx.fillStyle = heatColor(heat(i)); ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x, y + r); ctx.lineTo(x + r, y - r); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+    for (let i = 0; i < N; i++) if (sniper[i] && visible[i]) { const x = SX[i], y = SY[i], r = 4; ctx.globalAlpha = 0.8; ctx.fillStyle = heatColor(heat(i)); ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x, y + r); ctx.lineTo(x + r, y - r); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
     // the question, and the lines from each program's target
-    const [bx, by] = toXY(ballU, 0.5), later = [];
+    const [bx, by] = sXY(ballU, 0.5), later = [];
     for (const id of ['p_eq_np_search', 'gct', 'proof_complexity', 'circuit_lower_bounds']) {
       const p = P[pk[id]], i = byId.get(p.target); if (i == null || !visible[i]) continue;
       const proves = id === 'p_eq_np_search', colr = side[i] < 0 ? c.eq : c.neq, chk = statusAt(i, T) === 0;
       ctx.strokeStyle = colr; ctx.globalAlpha = proves || chk ? 0.9 : 0.6; ctx.lineWidth = proves ? 1.8 : 1.2; ctx.setLineDash(proves ? [] : [5, 4]);
-      ctx.beginPath(); ctx.moveTo(X[i], Y[i]); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      const mx = proves ? X[i] : bx + (X[i] - bx) * 0.68, my = proves ? Y[i] + 13 : by + (Y[i] - by) * 0.68;
+      ctx.beginPath(); ctx.moveTo(SX[i], SY[i]); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      const mx = proves ? SX[i] : bx + (SX[i] - bx) * 0.68, my = proves ? SY[i] + 13 : by + (SY[i] - by) * 0.68;
       label(proves ? '≡ P = NP' : (geo.small ? GAPSHORT : GAPTXT)[id], mx, my, `600 ${geo.small ? 9 : 10.5}px "Inter", system-ui, sans-serif`, colr, 'center');
     }
     // the sides: biggest first so small ones stay visible
     const idx = []; for (let i = 0; i < N; i++) if (side[i] !== 0 && !sniper[i] && visible[i] && !shelved(i)) idx.push(i);
-    idx.sort((a, b) => radius(b) - radius(a)); for (const i of idx) node(i, X[i], Y[i], radius(i));
-    for (const i of idx) if (rows[i][7] === 3) label('target', X[i] + radius(i) + 5, Y[i] - (portrait ? 9 : 0), '600 10px "Inter", system-ui, sans-serif', c.fg, 'left');
+    idx.sort((a, b) => radius(b) - radius(a)); for (const i of idx) node(i, SX[i], SY[i], radius(i) * rz);
+    for (const i of idx) if (rows[i][7] === 3) label('target', SX[i] + radius(i) * rz + 5, SY[i] - (portrait ? 9 : 0), '600 10px "Inter", system-ui, sans-serif', c.fg, 'left');
     // refutations in progress: a refuted attempt flips to P ≠ NP; any other refuted lemma on a side gets a brief line from what refuted it; in the bands, a ring
     if (T < maxMin) for (const at of attacks) {
       if (attempt[at.v]) { flip(at, later); continue; }
-      const dt = T - at.t, lim = side[at.v] === 0 ? GREY_FLASH : LASER; if (dt < 0 || dt > lim || X[at.v] == null) continue; const k = 1 - dt / lim;
-      if (side[at.v] === 0) { ctx.globalAlpha = (bridgeOf[at.v] ? 0.45 : 0.6) * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2 + 5 * (1 - k), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; continue; }
-      const [sx, sy] = src(at); laser(sx, sy, X[at.v], Y[at.v], c.nl, k, false);
+      const dt = T - at.t, lim = side[at.v] === 0 ? GREY_FLASH : LASER; if (dt < 0 || dt > lim || SX[at.v] == null) continue; const k = 1 - dt / lim;
+      if (side[at.v] === 0) { ctx.globalAlpha = (bridgeOf[at.v] ? 0.45 : 0.6) * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(SX[at.v], SY[at.v], 2 + 5 * (1 - k), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; continue; }
+      const [sx, sy] = toScreen(...src(at)); laser(sx, sy, SX[at.v], SY[at.v], c.nl, k, false);
     }
     for (const [txt, x, y, colr, k] of later) { ctx.globalAlpha = k; label(txt, x, y, `600 ${geo.small ? 9.5 : 11}px "Inter", system-ui, sans-serif`, colr, 'center'); ctx.globalAlpha = 1; }
     // the question: P vs NP
@@ -457,7 +539,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     ctx.fillStyle = c.card; ctx.strokeStyle = c.fg; ctx.lineWidth = 1.6; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - kw / 2, by - 12, kw, 24, 12); else ctx.rect(bx - kw / 2, by - 12, kw, 24); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P ?= NP', bx, by + 1);
     if (!geo.small) label('the question', bx, by + 23, '600 11px "Inter", system-ui, sans-serif', c.muted, 'center');
-    for (const [i, w] of [[sel, 2], [hov, 1.5]]) { if (i < 0 || !visible[i] || X[i] == null) continue; ctx.beginPath(); ctx.arc(X[i], Y[i], (side[i] === 0 && !sniper[i] ? 2 : radius(i)) + 5, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = c.fg; ctx.stroke(); }
+    for (const [i, w] of [[sel, 2], [hov, 1.5]]) { if (i < 0 || !visible[i] || SX[i] == null) continue; ctx.beginPath(); ctx.arc(SX[i], SY[i], (side[i] === 0 && !sniper[i] ? 2 : radius(i) * rz) + 5, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = c.fg; ctx.stroke(); }
   }
 
   // the tallies, as drawn: proved on each side, open conjectures on the field, proved lemmas on the library shelf and in the conditional band
@@ -565,8 +647,9 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
 
   // ---- taps ----
   function buildGrid() { grid = new Map(); for (let i = 0; i < N; i++) { if (!visible[i] || X[i] == null) continue; const k = `${Math.floor(X[i] / 14)},${Math.floor(Y[i] / 14)}`; (grid.get(k) || grid.set(k, []).get(k)).push(i); } }
-  function nearest(x, y, rad) { if (!grid) buildGrid(); let best = -1, bd = Infinity; const gx = Math.floor(x / 14), gy = Math.floor(y / 14);
-    for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i] && !shelved(i), d = Math.hypot(X[i] - x, Y[i] - y) - (big ? radius(i) * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
+  // the lemma nearest a screen point (canvas px), within rad screen px of its marker
+  function nearest(sx, sy, rad) { if (!grid) buildGrid(); let best = -1, bd = Infinity; const [x, y] = toWorld(sx, sy), vk = view.k, rz = Math.min(2, Math.pow(vk, 0.35)), gx = Math.floor(x / 14), gy = Math.floor(y / 14);
+    for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i] && !shelved(i), d = Math.hypot(X[i] - x, Y[i] - y) * vk - (big ? radius(i) * rz * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
     return bd <= rad ? best : -1; }
   function showTip(i, x, y) {
     if (i < 0) { tip.hidden = true; return; }
@@ -586,9 +669,115 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     tip.style.left = `${Math.max(4, Math.min(geo.W - tw - 4, x - tw / 2))}px`; tip.style.top = `${y + 14 + th > geo.H ? Math.max(4, y - th - 14) : y + 14}px`;
   }
   const pt = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  canvas.addEventListener('pointermove', (e) => { if (playing || e.pointerType !== 'mouse' || !geo) return; const [x, y] = pt(e), i = nearest(x, y, 10); if (i !== hov) { hov = i; draw(); } if (sel < 0) showTip(i, x, y); });
-  canvas.addEventListener('pointerleave', () => { if (hov !== -1) { hov = -1; draw(); } if (sel < 0) tip.hidden = true; });
-  canvas.addEventListener('click', (e) => { const [x, y] = pt(e), i = nearest(x, y, 16); sel = i; draw(); showTip(i, x, y); });
+  // gestures: one finger (or the mouse) taps and, zoomed in, pans; two fingers pinch; a double tap zooms in; ctrl + wheel
+  // (or a trackpad pinch) zooms, and once zoomed in so does a plain wheel. Unzoomed, the page scrolls as usual.
+  const ptrs = new Map(); let gest = null, lastTap = null, tapTimer = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!geo) return; const p = pt(e); ptrs.set(e.pointerId, p); cancelAnimationFrame(camAnim);
+    if (ptrs.size === 1) gest = { kind: 'one', p0: p, v0: { ...view }, moved: false };
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { kind: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v0: { ...view } }; }
+    if (e.pointerType !== 'mouse' || view.k > 1.01) try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!geo) return; const p = pt(e);
+    if (!ptrs.has(e.pointerId)) { if (e.pointerType === 'mouse' && !playing) { const i = nearest(p[0], p[1], 10); if (i !== hov) { hov = i; draw(); } showTip(i, p[0], p[1]); } return; }
+    ptrs.set(e.pointerId, p);
+    if (gest && gest.kind === 'pinch' && ptrs.size >= 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const k = gest.v0.k * d / gest.d0, wx = (gest.m0[0] - gest.v0.x) / gest.v0.k, wy = (gest.m0[1] - gest.v0.y) / gest.v0.k; setView({ k, x: m[0] - wx * k, y: m[1] - wy * k }); return; }
+    if (gest && gest.kind === 'one') { const dx = p[0] - gest.p0[0], dy = p[1] - gest.p0[1];
+      if (!gest.moved && Math.hypot(dx, dy) > 6) { gest.moved = true; tip.hidden = true; }
+      if (gest.moved && view.k > 1.01) setView({ k: view.k, x: gest.v0.x + dx, y: gest.v0.y + dy }); }
+  });
+  function endPointer(e, cancel) {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+    if (gest && gest.kind === 'pinch') { if (ptrs.size === 1) gest = { kind: 'one', p0: [...ptrs.values()][0], v0: { ...view }, moved: true }; else if (!ptrs.size) gest = null; return; }
+    if (gest && gest.kind === 'one' && !ptrs.size) { const g = gest; gest = null; if (!cancel && !g.moved) tap(pt(e), e.pointerType); }
+  }
+  canvas.addEventListener('pointerup', (e) => endPointer(e, false));
+  canvas.addEventListener('pointercancel', (e) => endPointer(e, true));
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !ptrs.size) { if (hov !== -1) { hov = -1; draw(); } tip.hidden = true; } });
+  function tap(p, type) {
+    const now = performance.now();
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(p[0] - lastTap.p[0], p[1] - lastTap.p[1]) < 30) {   // double tap: zoom in there
+      clearTimeout(tapTimer); lastTap = null; const [wx, wy] = toWorld(p[0], p[1]); animateView(viewAt(wx, wy, Math.min(ZOOM_MAX, view.k * 2.5), p[0], p[1]), 350); return; }
+    lastTap = { t: now, p }; clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { lastTap = null; const i = nearest(p[0], p[1], type === 'mouse' ? 12 : 18); tip.hidden = true; if (i >= 0) openStory(i); else { closeStory(); } }, 280);
+  }
+  canvas.addEventListener('wheel', (e) => {
+    if (!geo || !(e.ctrlKey || e.metaKey || view.k > 1.01)) return;
+    e.preventDefault(); const [x, y] = pt(e), wx = (x - view.x) / view.k, wy = (y - view.y) / view.k;
+    const step = Math.max(-0.5, Math.min(0.5, e.deltaY * (e.deltaMode ? 0.05 : Math.abs(e.deltaY) < 40 ? 0.012 : 0.002))), k = view.k * Math.exp(-step);
+    setView({ k, x: x - wx * k, y: y - wy * k });
+  }, { passive: false });
+  const zoomBy = (f) => { const v = viewAt(...centreOf(view), view.k * f); animateView(v, 300); };
+  $('#zIn').addEventListener('click', () => zoomBy(2)); $('#zOut').addEventListener('click', () => zoomBy(0.5)); $('#zReset').addEventListener('click', () => pnpView.reset(400));
+
+  // ---- the story of a lemma: every line from a field of the record ----
+  const storyEl = $('#story'), storyBody = $('#storyBody');
+  const OUTCOME = { checked: 'proved', refuted: 'refuted', died: 'ended without a result' };
+  const hr = (m) => `hour ${m / 60 < 10 ? (m / 60).toFixed(1) : Math.round(m / 60)}`;
+  const at = (m) => `${whenPT(t0 + m * 60000)} PT (${hr(m)})`;
+  const dur = (m) => (m < 1 ? 'under a minute' : m < 90 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} hours`);
+  const restsOn = (i) => D.edges.filter(([a]) => a === i).map(([, b]) => b), restedOnBy = (i) => D.edges.filter(([, b]) => b === i).map(([a]) => a);
+  function lemmaLink(j) {
+    const b = el('button', { type: 'button', class: 'lk' }, el('b', { text: idOf(j) }), ` ${(D.titles[idOf(j)] || `${P[rows[j][0]].title} lemma`).slice(0, 90)}`);
+    b.addEventListener('click', () => { openStory(j); pnpView.focus(j, Math.max(view.k, 4), 700); }); return b;
+  }
+  function linkList(js, cap = 8) { const ul = el('ul', { class: 'lks' }); for (const j of js.slice(0, cap)) ul.append(el('li', {}, lemmaLink(j))); if (js.length > cap) ul.append(el('li', { class: 'more', text: `and ${n(js.length - cap)} more` })); return ul; }
+  function whereOf(i) {
+    const st = rows[i][2], sd = side[i] < 0 ? 'P = NP' : 'P ≠ NP', c = col[i] ? ` · ${col[i].name}` : '';
+    if (sniper[i]) return `A refutation · the ${sd} side`;
+    if (bridgeOf[i]) return `Meta-complexity band · conditional on ${bridgeOf[i].lemma}`;
+    if (side[i] === 0) return 'Library shelf · not yet used by either side';
+    if (attempt[i]) return st === 0 ? 'Library shelf · a proved attempt' : `Attempt toward P = NP · the = side${c}`;
+    return `${st === 0 ? `Proved · ${sd}` : st === 1 || st === 2 ? `Open conjecture · the ${sd} side` : `The ${sd} side`}${c}`;
+  }
+  function closeStory() { storyEl.hidden = true; sel = -1; draw(); }
+  function openStory(i) {
+    const r = rows[i], id = idOf(i), s = D.story?.[id], st = r[2], prog = P[r[0]], li = (...k) => el('li', {}, ...k);
+    sel = i; storyBody.replaceChildren();
+    const where = el('div', { class: `st-where ${side[i] < 0 && !bridgeOf[i] ? 'eq' : side[i] > 0 || bridgeOf[i] ? 'neq' : ''}`, text: whereOf(i) });
+    storyBody.append(el('div', { class: 'st-id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), where, el('p', { class: 'st-title', text: D.titles[id] || `${prog.title} lemma` }));
+    if (D.plain?.[id]) storyBody.append(el('p', { class: 'st-plain', text: D.plain[id].length >= 399 ? `${D.plain[id].trimEnd()}…` : D.plain[id] }));
+    // timeline
+    const tl = el('ul', {}), born = s?.p ?? appear[i];
+    const who = s ? (s.o ? `, by an outside contributor, ${s.o}` : s.by ? `, by the fleet's ${s.by}` : '') : r[9] ? ', by an outside contributor' : ', by the fleet';
+    tl.append(li(`Proposed ${at(born)}${who}.`));
+    if (s?.a?.length) tl.append(li(`${s.a.length === 1 ? 'One attempt' : `${s.a.length} attempts`}:`,
+      el('ul', {}, ...s.a.map(([a, b, by, oc]) => li(`${a != null ? at(a) : 'at an unrecorded time'}${by ? `, ${by}` : ''}: ${OUTCOME[oc] || oc || 'no outcome recorded'}${a != null && b != null ? (b - a < 1 ? ', in under a minute' : `, after ${dur(b - a)}`) : ''}.`)))));
+    const kb = killedBy[i];
+    if (st === 0) tl.append(li(`Proved ${at(r[3])}${s?.r ? `, by ${s.r[0]}${s.r[1] ? ` (${s.r[1]})` : ''}` : ''}.`));
+    if (st === 3 || st === 4) tl.append(li(`${st === 3 ? 'Refuted' : 'Ruled dead'} ${at(r[3])}${kb >= 0 ? (negation(kb) ? ', by its negation:' : ', by:') : kb === -1 ? ', by a counterexample' : ''}${kb === -1 && !s?.x ? '.' : ''}`,
+      kb >= 0 ? lemmaLink(kb) : null, kb === -1 && s?.x ? el('q', { text: s.x }) : null));
+    if (st === 5) tl.append(li(`Retired ${at(r[3])}.`));
+    if (st === 1 || st === 2) tl.append(li(`Still open at the snapshot, ${whenPT(Date.parse(D.source.generated_at))} PT.`));
+    if (attempt[i] && (st === 3 || st === 4)) tl.append(li(`The flip: it crossed the question to P ≠ NP (${r[0] === alg ? 'candidate refuted' : 'refuted: the bound holds'}).`));
+    if (attempt[i] && st === 0) tl.append(li('Proved, it moved to the library shelf: a shortcut for one small case, not evidence that P = NP.'));
+    if (snipes[i].length) tl.append(li(`It refutes ${snipes[i].length === 1 ? 'this lemma' : `these ${snipes[i].length} lemmas`}:`, linkList(snipes[i])));
+    storyBody.append(el('h4', { text: 'Timeline' }), tl);
+    // context
+    const cx = el('ul', {});
+    cx.append(li(`Program: ${prog.title}.`));
+    for (const q of P) { if (q.target === id) cx.append(li(`The target of ${q.title}.`)); if (q.hard === id && q.target !== id) cx.append(li(`The hard link of ${q.title}.`)); if ((q.chain || []).includes(id) && q.target !== id && q.hard !== id) cx.append(li(`A rung of ${q.title}'s plan.`)); }
+    for (const b of BRIDGES) if (b.lemma === id) cx.append(li(`The bridge lemma for ${P[pk[b.program]]?.title ?? b.program}: its lemmas would count for ${b.side < 0 ? 'P = NP' : 'P ≠ NP'} only if ${b.cond}.`));
+    if (bridgeOf[i] && bridgeOf[i].lemma !== id) { const bl = byId.get(bridgeOf[i].lemma); cx.append(li(`Would count for P ≠ NP only if ${bridgeOf[i].lemma}’s condition holds: ${bridgeOf[i].cond}.`, bl != null ? lemmaLink(bl) : null)); }
+    else if (side[i] === 0 && !bridgeOf[i]) cx.append(li('On the library shelf: not yet used by either side.'));
+    if (used[i]) cx.append(li(`A ${prog.id === 'library' ? 'library' : 'meta-complexity'} lemma the ${side[i] < 0 ? 'P = NP' : 'P ≠ NP'} side rests on; it counts as that side's support.`));
+    if (faded[i]) cx.append(li('Unused: everything that rested on it was refuted or withdrawn.'));
+    if (s?.c) cx.append(li(`Citation: ${s.c}`));
+    const ro = restsOn(i), rb = restedOnBy(i);
+    if (ro.length) cx.append(li(`Rests on ${ro.length === 1 ? 'one lemma' : `${n(ro.length)} lemmas`}:`, linkList(ro)));
+    if (rb.length) cx.append(li(`${rb.length === 1 ? 'One lemma rests' : `${n(rb.length)} lemmas rest`} on it:`, linkList(rb)));
+    storyBody.append(el('h4', { text: 'Context' }), cx);
+    if (!s) storyBody.append(el('p', { class: 'st-note', text: 'The full record, with who proposed it and each attempt, is on pequalnp.com.' }));
+    storyBody.append(el('a', { class: 'st-open', href: `https://pequalnp.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on pequalnp.com ↗' }));
+    // a side panel goes to the side away from the lemma, so it doesn't cover it
+    storyEl.hidden = false; storyEl.scrollTop = 0;
+    if (window.innerWidth >= 900 && X[i] != null) { const cr = canvas.getBoundingClientRect(), [px] = toScreen(X[i], Y[i]); storyEl.classList.toggle('left', cr.left + px > window.innerWidth - 400); }
+    draw();
+  }
+  $('#storyClose').addEventListener('click', () => closeStory()); $('#storyReset').addEventListener('click', () => pnpView.reset(400));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !storyEl.hidden) closeStory(); });
 
   fetch('data.json').then((r) => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); }).then(init).catch((e) => { $('#stage').replaceChildren(el('p', { class: 'err', text: `The data did not load (${e.message}). Reload to try again.` })); console.error(e); });
 })();

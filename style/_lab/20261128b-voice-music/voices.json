@@ -1,0 +1,63 @@
+[
+ {
+  "id": "ref",
+  "name": "Current (20261128a)",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.0,
+  "semitones": 0,
+  "pitch_hz": 201,
+  "seconds": 14.7
+ },
+ {
+  "id": "v1",
+  "name": "Alloy, British vowels",
+  "voice": {
+   "af_alloy": 0.75,
+   "bf_emma": 0.25
+  },
+  "lang": "en-gb",
+  "speed": 0.85,
+  "semitones": -1.0,
+  "pitch_hz": 145,
+  "seconds": 18.4
+ },
+ {
+  "id": "v2",
+  "name": "Kore, smoky",
+  "voice": {
+   "af_kore": 0.8,
+   "bf_lily": 0.2
+  },
+  "lang": "en-gb",
+  "speed": 0.88,
+  "semitones": -1.0,
+  "pitch_hz": 151,
+  "seconds": 17.1
+ },
+ {
+  "id": "v3",
+  "name": "Emma, low",
+  "voice": {
+   "bf_emma": 1.0
+  },
+  "lang": "en-gb",
+  "speed": 0.86,
+  "semitones": -2.0,
+  "pitch_hz": 162,
+  "seconds": 15.7
+ },
+ {
+  "id": "v4",
+  "name": "Nicole, husky",
+  "voice": {
+   "af_nicole": 0.7,
+   "bf_isabella": 0.3
+  },
+  "lang": "en-gb",
+  "speed": 0.92,
+  "semitones": -1.5,
+  "pitch_hz": 155,
+  "seconds": 20.1
+ }
+]

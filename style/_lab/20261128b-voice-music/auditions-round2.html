@@ -1,0 +1,171 @@
+<title>Riemann Tour Auditions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: one column of audition cards (voices, a measurement table, then music) and a fixed pick bar. Single dark look. */
+:root {
+  color-scheme: dark;
+  --ground: #05060c; --panel: #0d0f1c; --line: #232744; --fg: #eceaff; --muted: #9aa0c2;
+  --violet: #b9a8ff; --amber: #ffb547; --cyan: #27f2ff; --good: #7fe0a8; --warn: #ffb547;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+body { background: var(--ground); color: var(--fg); font: 15px/1.55 var(--f-body); }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 130px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.eyebrow { margin: 0; font: 600 12px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+h1 { margin: 6px 0 0; font: 700 clamp(28px, 6vw, 44px)/1.05 var(--f-display); text-wrap: balance; }
+h2 { margin: 0; font: 700 22px/1.2 var(--f-display); text-wrap: balance; }
+h3 { margin: 0; font: 700 16px/1.3 var(--f-display); }
+.lede { margin: 10px 0 0; color: var(--muted); max-width: 64ch; }
+.section { display: grid; gap: 12px; }
+.section > p { margin: 0; color: var(--muted); max-width: 66ch; }
+.changes { margin: 0; padding-left: 1.2em; color: var(--fg); max-width: 66ch; }
+.changes li { margin: 2px 0; }
+.cards { display: grid; gap: 12px; }
+.card { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: start; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.card.ref { border-style: dashed; }
+.card input[type=radio] { margin: 4px 0 0; width: 20px; height: 20px; accent-color: var(--amber); }
+.card label { display: grid; gap: 4px; min-width: 0; cursor: pointer; }
+.card .name { font: 700 17px/1.25 var(--f-display); }
+.card .name .tag { font: 600 12px var(--f-mono); color: var(--violet); margin-right: 8px; }
+.card .specs { font: 12.5px/1.5 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.card audio { grid-column: 2; width: 100%; height: 40px; margin-top: 4px; }
+.card:has(input:checked) { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+.script { font: 13px/1.6 var(--f-mono); color: var(--muted); padding: 10px 14px; border-left: 2px solid var(--line); margin: 0; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font: 13px/1.4 var(--f-mono); font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+tr.base td { color: var(--amber); }
+tr:last-child td { border-bottom: 0; }
+.ok { color: var(--good); } .hi { color: var(--warn); }
+.note { font-size: 13px; color: var(--muted); max-width: 66ch; margin: 0; }
+.pick { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(5, 6, 12, 0.94); border-top: 1px solid var(--line); }
+.pick .row { max-width: 880px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.pick output { font: 600 14px var(--f-mono); color: var(--fg); min-width: 0; }
+.pick button { font: 600 14px var(--f-body); padding: 10px 16px; border-radius: 22px; border: 1px solid var(--amber); background: rgba(255, 181, 71, 0.14); color: var(--fg); cursor: pointer; }
+.pick button:focus-visible, .card input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Riemann proof tour · round 2 · voice 20261128b · music 20261128b</p>
+    <h1>Pick a narrator and a score</h1>
+    <p class="lede">Round two, made from your notes. Choose one of each, tap “Copy my picks” and paste the line back to me. I'll write the style versions from your picks and rebuild the tour's audio.</p>
+  </header>
+
+  <section class="section" aria-labelledby="v-h">
+    <h2 id="v-h">Narrator</h2>
+    <ul class="changes">
+      <li>Back to the original pace (engine speed 1.0), so every read is as quick as the current one.</li>
+      <li>The breathy ASMR option (Nicole) is gone. A new dark voice, Aoede, takes its place.</li>
+      <li>More vocal fry at the ends of phrases and a subtle gravel: about 30% more than my base setting. Fry is now 7–9% of voiced sound, against 0.4–3% in round 1, and pitch is essentially unchanged.</li>
+      <li>No added edge: the 2–4 kHz band (the one that sounds tense) is cut, not boosted.</li>
+    </ul>
+    <p class="script">Start with this file. / Its main theorem says the Riemann Hypothesis follows from a statement called Every Character. / It had two hundred and nine imports. Two hundred and seven were never used. / Cut the imports, and they all fall away.</p>
+    <div class="cards">
+      <div class="card ref">
+        <input type="radio" name="voice" id="v-ref" value="current voice (20261128a)">
+        <label for="v-ref"><span class="name"><span class="tag">NOW</span>Current narrator (20261128a)</span>
+          <span class="specs">af_heart · US English · speed 1.0 · bright, strong digital effect</span></label>
+        <audio controls preload="none" src="samples/voice-ref.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="voice" id="v-1" value="V1 Alloy, British vowels">
+        <label for="v-1"><span class="name"><span class="tag">V1</span>Alloy, British vowels</span>
+          <span class="specs">75% af_alloy + 25% bf_emma · British English · speed 1.0 · −1 semitone · fry + gravel</span></label>
+        <audio controls preload="none" src="samples/voice2-v1.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="voice" id="v-2" value="V2 Kore, smoky">
+        <label for="v-2"><span class="name"><span class="tag">V2</span>Kore, smoky</span>
+          <span class="specs">80% af_kore + 20% bf_lily · British English · speed 1.0 · −1 semitone · fry + gravel</span></label>
+        <audio controls preload="none" src="samples/voice2-v2.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="voice" id="v-3" value="V3 Emma, low">
+        <label for="v-3"><span class="name"><span class="tag">V3</span>Emma, low</span>
+          <span class="specs">100% bf_emma · British English · speed 1.0 · −2 semitones · fry + gravel</span></label>
+        <audio controls preload="none" src="samples/voice2-v3.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="voice" id="v-5" value="V5 Aoede, dark">
+        <label for="v-5"><span class="name"><span class="tag">V5</span>Aoede, dark</span>
+          <span class="specs">70% af_aoede + 30% bf_emma · British English · speed 1.0 · −1.5 semitones · fry + gravel</span></label>
+        <audio controls preload="none" src="samples/voice2-v5.mp3"></audio>
+      </div>
+    </div>
+
+    <h3>Measured against a low, husky baseline</h3>
+    <p class="note">I couldn't find a published acoustic analysis of Demi Moore's voice, and I won't model a real person's voice from recordings. So the baseline below is a target for a low, husky female speaking voice, built from voice-science norms. Studies put typical adult female speaking pitch at about 202–267 Hz. A low, husky voice sits well below that, with creaky phrase endings and little 2–4 kHz edge.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Narrator</th><th>Median pitch</th><th>Pitch range</th><th>Fry share</th><th>Roughness</th><th>Tension band</th><th>Length</th></tr></thead>
+        <tbody>
+          <tr class="base"><td>Baseline target</td><td>150–175 Hz</td><td>6–9 st</td><td>5–15%</td><td>above current</td><td>≤ −14.6 dB</td><td>≈ 14.7 s</td></tr>
+          <tr><td>Current</td><td class="hi">203 Hz</td><td>8.0 st</td><td class="hi">2.9%</td><td>0.278</td><td>−14.6 dB</td><td>14.7 s</td></tr>
+          <tr><td>V1 Alloy</td><td class="ok">147 Hz</td><td class="ok">6.7 st</td><td class="ok">8.6%</td><td class="ok">0.318</td><td class="ok">−19.1 dB</td><td>15.8 s</td></tr>
+          <tr><td>V2 Kore</td><td class="ok">157 Hz</td><td class="hi">10.4 st</td><td class="ok">9.0%</td><td class="ok">0.297</td><td class="ok">−22.6 dB</td><td>15.2 s</td></tr>
+          <tr><td>V3 Emma</td><td class="ok">164 Hz</td><td class="ok">6.0 st</td><td class="ok">7.3%</td><td class="ok">0.329</td><td class="hi">−12.5 dB</td><td>13.9 s</td></tr>
+          <tr><td>V5 Aoede</td><td class="ok">170 Hz</td><td class="ok">7.8 st</td><td class="ok">8.1%</td><td>0.279</td><td class="ok">−22.2 dB</td><td>13.7 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Pitch is the median and 10th–90th percentile range of voiced frames, in semitones (st). Fry share is the percentage of voiced frames below 95 Hz. Roughness is the mean aperiodicity of voiced frames. Tension band is the energy at 2–4 kHz relative to 0.2–1 kHz; lower means less edge. V1 is closest to the baseline on every measure. V3 has the most edge of the four.</p>
+  </section>
+
+  <section class="section" aria-labelledby="m-h">
+    <h2 id="m-h">Score</h2>
+    <ul class="changes">
+      <li>About 10% less intense: slower tempos, softer drums, and loud sections about 3 dB lower.</li>
+      <li>No rave hi-hats. A quiet shaker, tambourine and brushes keep time instead; energy above 6 kHz is down about 6 dB.</li>
+      <li>More organic: modeled acoustic instruments (plucked strings, Rhodes, marimba, bowed strings with vibrato and bow noise, hand percussion), with human timing and dynamics, in a real-sounding room.</li>
+    </ul>
+    <div class="cards">
+      <div class="card">
+        <input type="radio" name="music" id="m-1" value="M1 Refined pulse, organic">
+        <label for="m-1"><span class="name"><span class="tag">M1</span>Refined pulse, organic</span>
+          <span class="specs">116 BPM · A minor · muted guitar arpeggios (rhythm and notes change every bar) · upright bass · Rhodes comping · soft kick, rim then brushes, shaker, conga · marimba counter-melody · strings in the lift · 53 s</span></label>
+        <audio controls preload="none" src="samples/music2-m1.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="music" id="m-2" value="M2 Piano and strings">
+        <label for="m-2"><span class="name"><span class="tag">M2</span>Piano and strings</span>
+          <span class="specs">76 BPM · B minor · warmer piano · cello pizzicato for gentle motion · cello line, then violins with vibrato and bow noise · no drums · 46 s</span></label>
+        <audio controls preload="none" src="samples/music2-m2.mp3"></audio>
+      </div>
+      <div class="card">
+        <input type="radio" name="music" id="m-3" value="M3 Uplifting, organic">
+        <label for="m-3"><span class="name"><span class="tag">M3</span>Uplifting, organic</span>
+          <span class="specs">116 BPM · D major (D–A–Bm–G) · strummed acoustic guitar · marimba ostinato · piano · light kick, brushed backbeat, tambourine · conga fills · the hook on a flute (an octave up at the end) · strings · 53 s</span></label>
+        <audio controls preload="none" src="samples/music2-m3.mp3"></audio>
+      </div>
+    </div>
+    <p class="note">All of this is synthesized in code: no samples, loops or other people's recordings. Previews are normalized to −16 LUFS so they compare fairly. The final mix will be −14 LUFS, with the music 18–20 dB under the voice.</p>
+  </section>
+</main>
+
+<div class="pick" role="region" aria-label="Your picks">
+  <div class="row">
+    <output id="choice">Pick a narrator and a score</output>
+    <button type="button" id="copy">Copy my picks</button>
+  </div>
+</div>
+
+<script>
+const out = document.getElementById('choice');
+function line() {
+  const v = document.querySelector('input[name=voice]:checked'), m = document.querySelector('input[name=music]:checked');
+  return `Round 2 · Voice: ${v ? v.value : '?'} · Music: ${m ? m.value : '?'}`;
+}
+document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => { out.textContent = line(); }));
+document.querySelectorAll('audio').forEach(a => a.addEventListener('play', () => document.querySelectorAll('audio').forEach(b => { if (b !== a) b.pause(); })));
+document.getElementById('copy').addEventListener('click', async () => {
+  const t = line();
+  try { await navigator.clipboard.writeText(t); out.textContent = 'Copied: ' + t; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(out); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>

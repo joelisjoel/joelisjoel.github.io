@@ -97,6 +97,15 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
 .pop .story { margin: 10px 0 0; } .pop .lem { margin: 8px 0 0; font-size: 12px; color: var(--muted); } .pop code { font: 11.5px var(--f-mono); color: #d9d0ff; }
 .pop .act, .popacts .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
 .popacts { display: flex; }
+.pop .inside { margin: 8px 0 0; font-size: 13px; } .pop .lk { color: var(--dim); font: 600 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.pop .ttl { margin: 4px 0 0; font: 700 17px/1.25 var(--f-body); color: var(--cyan); }
+.pop pre { margin: 8px 0 0; padding: 8px 10px; background: rgba(185,168,255,0.08); border-radius: 8px; overflow-x: auto; font: 12px/1.45 var(--f-mono); color: #d9d0ff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pop code.line { display: block; margin: 4px 0; padding: 3px 8px; background: rgba(185,168,255,0.08); border-radius: 6px; width: fit-content; max-width: 100%; word-break: break-all; }
+.pop .steps { margin: 4px 0 0; } .pop .more { color: var(--dim); }
+.pop .gloss { margin: 10px 0 0; border-top: 1px solid var(--rule); padding-top: 6px; }
+.pop .gloss summary { cursor: pointer; font: 600 11.5px/1.8 var(--f-mono); color: var(--violet); }
+.pop .gloss p { margin: 6px 0 0; font-size: 12.5px; color: var(--fg); } .pop .gloss .note { color: var(--muted); }
+.newto { margin: 8px 0 0; padding: 0; border: 0; background: none; color: var(--violet); font: 600 12.5px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px), (orientation: portrait) {
   .side { top: auto; bottom: calc(112px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); grid-auto-flow: column; align-items: end; max-width: none; left: auto; }
   details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 55vh; overflow: auto; }
@@ -108,7 +117,7 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
 <body>
 <canvas id="map" aria-label="3D map of the Lean proof's files and imports"></canvas>
 
-<div id="loading"><div class="loadbox">Loading the import maps (12.6 MB)…<div class="bar"><div id="bar"></div></div></div></div>
+<div id="loading"><div class="loadbox">Loading the import maps (17 MB)…<div class="bar"><div id="bar"></div></div></div></div>
 
 <section class="hud" aria-live="polite">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/riemann/">Riemann Proof Viz</a></nav>
@@ -124,19 +133,22 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
   </dl>
   <p id="ratio"></p>
   <p id="beadnote">Bigger dots = files more others import</p>
+  <button type="button" class="newto" data-ex="read">New to Lean? How to read this map ›</button>
   <p id="loadnote" class="eyebrow" style="color:var(--dim);text-transform:none;letter-spacing:0">Loading later stages…</p>
 </section>
 
 <div class="side">
   <details class="menu" id="exmenu">
     <summary id="exsum">Examples</summary>
-    <button type="button" data-ex="cut" id="exbtn" disabled>1 · 10,066 files nobody used <span>Nov 21</span></button>
+    <button type="button" data-ex="read" id="exbtn" disabled>0 · How to read this map <span>New to Lean? Start here</span></button>
+    <button type="button" data-ex="cut">1 · 10,066 files nobody used <span>Nov 21</span></button>
     <button type="button" data-ex="merge">2 · 53 files folded into one <span>Nov 23</span></button>
     <button type="button" data-ex="chain">3 · The longest chain: 203 → 55 <span>Nov 20 vs compact</span></button>
   </details>
   <details class="menu about">
     <summary>About this map</summary>
     <p>Each dot is a Lean file and each thread is an import. The white point at the top is the theorem. A file's height is the longest chain of imports from the theorem down to it. This is <a href="https://bosnadev.com/lab/riemann" rel="noopener">Mirza's map method</a>; sideways position is a layout choice. Threads drawn are each file's link to the importer on its longest chain; a thread's width shows how many files hang below it.</p>
+    <p><b>What is in a file.</b> Lean is a language for writing mathematics so that a computer can check it. A file holds <i>definitions</i> (names for new objects, functions or properties), <i>theorems</i> and <i>lemmas</i> (statements, each with a proof), new <i>types</i> (kinds of objects) and <i>instances</i> (notes telling Lean which objects fit which patterns). An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot or thread for its details, or start with “How to read this map”.</p>
     <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
     <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>.</p>

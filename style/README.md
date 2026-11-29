@@ -7,15 +7,15 @@ folder, and each folder holds dated versions.
 | Folder | Covers | Current |
 |---|---|---|
 | `web/` | Site pages: palette, type, layout, navigation | `20261128a` |
-| `viz/` | Interactive 2D/3D visualizations: controls, gestures, HUD, phone vs desktop | `20261128a` |
+| `viz/` | Interactive 2D/3D visualizations: controls, gestures, HUD, phone vs desktop | `20261129a` (explains itself to newcomers) |
 | `video/` | Video formats, look, pacing, title and end cards, production method | `20261128a` |
 | `audio/` | Music and sound beds | `20261128a` |
 | `voice/` | Narrator voice and delivery | `20261128b` (Medi) |
 
 `index.json` holds the current version of each, for scripts.
 
-**Current style: `20261128a`** for web, viz, video and audio; **`20261128b`** for
-voice (the narrator Medi).
+**Current style: `20261128a`** for web, video and audio; **`20261128b`** for
+voice (the narrator Medi); **`20261129a`** for viz.
 
 ## Versions
 
@@ -57,7 +57,7 @@ voice (the narrator Medi).
 | Project | Style | Notes |
 |---|---|---|
 | Site pages (`_layouts/`, `assets/`) | `web/20261128a` | Is the source of `web/20261128a` |
-| Riemann Proof Viz (`riemann/`) | `viz/20261128a` | Is the source of `viz/20261128a`; keeps its own copy of the controls for now |
+| Riemann Proof Viz (`riemann/`) | `viz/20261129a` | Is the source of `viz/20261128a` and `20261129a` (newcomer popovers, glossary, guided walk); keeps its own copy of the controls for now |
 | P vs NP (`pnp/`) | `viz/20261128a`; clips `video/`, `audio/` `20261128a`, `voice/20261128b` (Medi) | Moved Nov 29 with zoom and lemma stories; daily clips narrated by Medi from Nov 29; known differences in `pnp/CLAUDE.md` |
 | Data Arts (`data_arts/`) | own (`data_arts/style.css`) | Generated section; align with `web/` when its build is next changed |
 | Older toys (`cube/`, `metacube/`, `snake*/`, `worldview/`, `globe2/`) | none | Leave as is |

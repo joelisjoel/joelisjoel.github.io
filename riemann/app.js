@@ -1,7 +1,8 @@
 // Riemann Proof Viz: page UI around viz.js. Slider + play over seven stages,
-// orbit / zoom / pan, tap a dot (file) or thread (import) to identify it,
-// fly to it, and three verified examples.
-import { Viz, loadData, nameOf, lemmasOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js';
+// orbit / zoom / pan, tap a dot (file) or thread (import) to identify it and
+// say in plain words what it is, fly to it, a guided walk for readers new to
+// Lean, and three verified examples.
+import { Viz, loadData, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -76,7 +77,24 @@ function hud() {
 // -------------------------------------------------------------- popup ----
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function nameHTML(n) { const k = n.lastIndexOf('.'); return k < 0 ? `<b>${esc(n)}</b>` : `<span class="dir">${esc(n.slice(0, k + 1))}</span><b>${esc(n.slice(k + 1))}</b>`; }
+const short = n => n.slice(n.lastIndexOf('.') + 1);
 function chainOf(stage, node) { const S = D.st[stage], out = []; let v = node; while (v >= 0) { out.push(v); v = S.par[v]; } return out; }
+// What each kind of thing is, in plain words, for readers who have never seen Lean.
+const KINDS = [ // key, array in the stage data, singular, plural, explanation
+  ['thm', 'thms', 'theorem', 'theorems', 'a statement together with its proof. Lean accepts it only if every step of the proof checks. A <i>lemma</i> is the same thing, used as a stepping stone.'],
+  ['def', 'defs', 'definition', 'definitions', 'gives a name to a new object, function or property, so that statements can use it. A definition claims nothing, so it needs no proof.'],
+  ['typ', 'typs', 'type', 'types', '(a <code>structure</code>, <code>class</code> or <code>inductive</code>) a new kind of object, listing the parts every object of that kind has.'],
+  ['inst', 'insts', 'instance', 'instances', 'tells Lean that an object fits a general pattern (a class), so Lean can use that pattern’s theorems for it without being told.'],
+];
+const GLOSS = {
+  file: '<b>File</b> (a Lean module): mathematics written as code. It holds definitions and theorems, each theorem with its proof, and Lean checks every proof.',
+  import: '<b>Import</b>: a line at the top of a file, such as <code>import Mathlib</code>. The file can then use every definition and theorem of the file it imports, which Lean checks first.',
+};
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+function glossHTML(keys) {
+  const items = keys.map(k => GLOSS[k] || (K => `<b>${K[2][0].toUpperCase() + K[2].slice(1)}</b>: ${K[4]}`)(KINDS.find(K => K[0] === k)));
+  return `<details class="gloss"><summary>What do these words mean?</summary>${items.map(t => `<p>${t}</p>`).join('')}<p class="note">Lean checks a file only after every file it imports, so when the file at the top checks, everything below it has checked.</p></details>`;
+}
 let popToken = 0;
 async function showPop(hit, extra = '') {
   const tok = ++popToken, S = D.st[hit.stage], i = hit.node, pop = $('pop');
@@ -95,37 +113,86 @@ async function showPop(hit, extra = '') {
     else if (f.kind === 'notcompact') fateTxt = 'Not in the compact edition under this name.';
     else fateTxt = hit.stage === 6 ? 'In the compact edition.' : '';
     const depth = S.depth[i];
+    const kinds = KINDS.filter(K => S[K[1]] && S[K[1]][i] > 0);
+    const inside = kinds.length ? kinds.map(K => plural(S[K[1]][i], K[2], K[3])).join(' · ') : 'no theorems or definitions';
     html = `<p class="kind">File · ${esc(STAGES[hit.stage].date)}</p>
       <p class="nm">${nameHTML(name)}</p>
+      <p class="inside"><span class="lk">Inside:</span> ${inside}</p>
       <dl class="facts">
         <div><dt>Lines</dt><dd>${fmt(S.flines[i])}</dd></div>
-        <div><dt>Theorems</dt><dd>${fmt(S.thms[i])}</dd></div>
-        <div><dt>Imports</dt><dd>${fmt(S.outdeg[i])} files</dd></div>
-        <div><dt>Imported by</dt><dd>${fmt(S.indeg[i])} files</dd></div>
+        <div><dt>Imports</dt><dd>${plural(S.outdeg[i], 'file', 'files')}</dd></div>
+        <div><dt>Imported by</dt><dd>${plural(S.indeg[i], 'file', 'files')}</dd></div>
       </dl>
-      <p class="note">${i === S.root ? 'The theorem: the top of the map.' : `${fmt(depth)} import${depth === 1 ? '' : 's'} below the theorem on its longest chain (shown in gold).`}</p>
+      <div id="decls"></div>
+      <p class="note">${i === S.root ? 'The top of the map: this file states the final theorem.' : `${fmt(depth)} import${depth === 1 ? '' : 's'} below the theorem on its longest chain (shown in gold).`}</p>
       ${fateTxt ? `<p class="fate">${fateTxt}</p>` : ''}${extra}
-      <p class="lem" id="lem"></p>`;
+      ${glossHTML(['file', 'import', ...kinds.map(K => K[0])])}`;
   } else {
+    // A thread joins a file (node) to the file above it on its longest chain (parent), which imports it.
     const pname = await nameOf(D, S.gid[hit.parent]);
     if (tok !== popToken) return;
+    const [a, b] = short(pname) === short(name) ? [pname, name] : [short(pname), short(name)];
     html = `<p class="kind">Import · ${esc(STAGES[hit.stage].date)}</p>
-      <p class="nm">${nameHTML(name)}</p><p class="imp">imports</p><p class="nm">${nameHTML(pname)}</p>
-      <p class="note">This thread is on the first file's longest chain to the theorem. Its width shows how many files hang below it (${fmt(S.size[i])}).</p>${extra}`;
+      <p class="nm">${nameHTML(pname)}</p><p class="imp">imports</p><p class="nm">${nameHTML(name)}</p>
+      <p class="story">At the top of <b>${esc(a)}</b> is the line <code class="line">import ${esc(name)}</code> so it can use every definition and theorem in <b>${esc(b)}</b>, which Lean checks first.</p>
+      <p class="note">This thread is on ${esc(b)}’s longest chain to the theorem. Its width shows how many files hang below it (${fmt(S.size[i])}).</p>${extra}
+      ${glossHTML(['import', 'file'])}`;
   }
   $('popbody').innerHTML = html;
-  pop.hidden = false; pop.dataset.stage = hit.stage; pop.dataset.node = i;
+  pop.hidden = false; pop.dataset.stage = hit.stage; pop.dataset.node = i; pop.querySelector('.popacts').hidden = false;
   for (const el of pop.querySelectorAll('[data-g]')) nameOf(D, +el.dataset.g).then(n => { el.innerHTML = nameHTML(n); });
-  if (hit.type === 'file') lemmasOf(D, hit.stage, i).then(L => {
-    if (!L || tok !== popToken || !$('lem')) return;
-    $('lem').innerHTML = L.length ? `<span class="lk">Theorems and lemmas:</span> ${L.slice(0, 8).map(x => `<code>${esc(x)}</code>`).join(' ')}${L.length > 8 ? ` <span class="more">and ${L.length - 8} more</span>` : ''}` : '';
+  if (hit.type === 'file') declsOf(D, hit.stage, i).then(L => {
+    if (!L || tok !== popToken || !$('decls')) return;
+    $('decls').innerHTML = KINDS.map(K => {
+      const xs = L.filter(x => x[0] === K[0]).map(x => x[1]), n = S[K[1]][i];
+      if (!xs.length) return '';
+      return `<p class="lem"><span class="lk">${K[3][0].toUpperCase() + K[3].slice(1)}:</span> ${xs.slice(0, 6).map(x => `<code>${esc(x)}</code>`).join(' ')}${n > Math.min(6, xs.length) ? ` <span class="more">and ${fmt(n - Math.min(6, xs.length))} more</span>` : ''}</p>`;
+    }).join('');
   });
 }
 function hidePop() { popToken++; $('pop').hidden = true; viz.sel = null; viz.chain = null; view.dirty = true; }
 
+// ----------------------------------------------------- how to read it ----
+// A guided walk for readers new to Lean, through five real files of the compact edition.
+const READ = [
+  { at: 'main', title: 'The theorem', html: () => `<p class="story">At the top of the map is <b>Main.lean</b>, 13 lines. It holds the five headline theorems. The first one reads</p>
+      <pre>theorem riemannHypothesis : RiemannHypothesis :=
+  New.zeta_zeros_on_line New.grh</pre>
+      <p class="story">Read it as <i>name : statement := proof</i>. The statement, <code>RiemannHypothesis</code>, comes from Mathlib, the shared library of Lean mathematics. The proof applies two theorems proved in other files. To use them, Main.lean starts with one import: <code>import New.Main</code>, the thread just below it.</p>` },
+  { at: 'statements', title: 'The statements', html: () => `<p class="story"><b>Statements.lean</b>, two imports down, holds four definitions, such as</p>
+      <pre>def RiemannZetaZerosOnLine : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 → … → s.re = 1 / 2</pre>
+      <p class="story">A definition names an idea. This one is a statement (a <code>Prop</code>): every zero of ζ, except the trivial ones, has real part 1/2. Defining it claims nothing; Main.lean claims it, as <code>riemannZeta_eq_zero_re</code>. To trust the result, a reader checks just these two short files, whose statements use only Mathlib and these definitions. Lean checks the proofs in the other 792.</p>` },
+  { at: 'constFns', title: 'A typical file', html: () => `<p class="story">Most of the map is files like <b>ConstantFunctions</b>, 28 imports below the theorem. In 69 lines it defines one property of maps between geometric spaces,</p>
+      <pre>def HasConstFunctions {X S : Scheme} (s : X ⟶ S) := …</pre>
+      <p class="story">and proves four lemmas; the last shows that the property holds in one important case. It imports two files, and two files import it. Each dot on the map is a file like this.</p>` },
+  { at: 'kernelRing', title: 'Types and instances', html: () => `<p class="story">Some files add new kinds of objects. One of ConstantFunctions’ imports, <b>KernelRing</b> (160 lines), declares six types, such as</p>
+      <pre>class IsAbelianScheme extends AddObj A, Smooth A.hom, IsProper A.hom</pre>
+      <p class="story">a geometric space whose points can be added like numbers, with two technical conditions (smooth, proper). Its eight instances tell Lean which objects fit such patterns, for example <code>pullbackAddObj</code>: a group stays a group after a change of base. It also has seven definitions and nine theorems.</p>` },
+  { at: null, title: 'How it fits together', html: () => { const k = D.meta[6].kinds; return `<p class="story">Lean checks a file only after every file it imports. So checking starts with the files that use only Mathlib and ends at Main.lean: when the top checks, everything below it has checked.</p>
+      <p class="story">The compact edition has <b>${fmt(D.meta[6].files)} files</b> holding ${fmt(k.thm)} theorems, ${fmt(k.def)} definitions, ${fmt(k.typ)} types and ${fmt(k.inst)} instances. It adds no axioms: nothing is assumed beyond Lean’s three standard ones.</p>
+      <p class="story">The submission on Nov 20 had the same kinds of pieces, just far more of them: ${fmt(D.meta[0].kinds.thm)} theorems in ${fmt(D.meta[0].files)} files.</p>`; } },
+];
+function readStep(k) {
+  const e = D.examples.read, st = e.stage, R = READ[k];
+  setV(st); viz.hls = []; popToken++;
+  const node = R.at ? e[R.at] : null;
+  if (node != null) {
+    const chain = chainOf(st, node);
+    viz.sel = { stage: st, node }; viz.chain = { stage: st, nodes: chain, width: 2.6, alpha: 1 };
+    const S = D.st[st], p = [S.pos[node * 3], S.pos[node * 3 + 1], S.pos[node * 3 + 2]], f = fitNodes(st, chain.slice(0, 4));
+    view.pitch = 0.2; flyTo(p, Math.max(9, Math.min(40, f.dist)));
+    $('pop').dataset.stage = st; $('pop').dataset.node = node;
+  } else { viz.sel = null; viz.chain = null; view.fly = null; view.auto = true; view.pitch = 0.14; }
+  const nav = `<p class="steps">${k > 0 ? `<button class="act" data-act="read" data-k="${k - 1}">◀ Back</button>` : ''}${k < READ.length - 1 ? `<button class="act" data-act="read" data-k="${k + 1}">Next: ${READ[k + 1].title} ▶</button>` : `<button class="act" data-act="play06">Watch it shrink from Nov 20 ▶</button>`}</p>`;
+  $('popbody').innerHTML = `<p class="kind">How to read this map · ${k + 1} of ${READ.length}</p><p class="ttl">${R.title}</p>${R.html()}${nav}`;
+  $('pop').hidden = false; $('pop').scrollTop = 0; $('pop').querySelector('.popacts').hidden = node == null; view.dirty = true;
+}
+
 // ----------------------------------------------------------- examples ----
 function animateV(to, dur) { view.play = { from: view.v, to, t: 0, dur }; view.playing = false; setPlayBtn(); }
 const EX = {
+  read: () => readStep(0),
   cut: () => {
     const e = D.examples.cut; setV(0); viz.hls = [{ stage: 0, nodes: e.nodes, dim: 0.8 }];
     const f = fitNodes(0, e.nodes.concat([e.file])); flyTo(f.c, f.dist);
@@ -152,7 +219,7 @@ async function showChainNote(stage, nodes) {
   $('popbody').innerHTML = `<p class="kind">Longest chain · ${STAGES[stage].date}</p>
     <p class="story">The longest chain of imports runs <b>${nodes.length} files</b> from the theorem down to</p><p class="nm">${nameHTML(deep)}</p>
     <p class="note">${stage === 0 ? 'Every file on it is needed for the one above it, so this chain sets the height of the map.' : 'The same theorem, 55 files deep instead of 203.'}</p>${other}`;
-  $('pop').hidden = false; viz.sel = null;
+  $('pop').hidden = false; $('pop').querySelector('.popacts').hidden = true; viz.sel = null;
 }
 function setV(v) { view.v = clamp(v, 0, D.loaded - 1); view.play = null; view.dirty = true; }
 
@@ -197,6 +264,8 @@ function bind() {
     const a = e.target.closest('[data-act]'); if (!a) return;
     const act = a.dataset.act;
     if (act === 'fly') { const st = +$('pop').dataset.stage, n = +$('pop').dataset.node, p = viz.posOf(st, n); if (p) flyTo(p, 12); }
+    if (act === 'read') readStep(+a.dataset.k);
+    if (act === 'play06') { hidePop(); setV(0); view.auto = true; view.fly = null; view.playing = true; view.playT = 0; setPlayBtn(); }
     if (act === 'play01') animateV(1, 4.5);
     if (act === 'play23') animateV(3, 5);
     if (act === 'chainC') { const e2 = D.examples.chain.compact; setV(6); viz.hls = [{ stage: 6, nodes: e2.nodes, dim: 0.7 }]; viz.chain = { stage: 6, nodes: e2.nodes, width: 2.6, alpha: 1 }; view.auto = true; showChainNote(6, e2.nodes); }

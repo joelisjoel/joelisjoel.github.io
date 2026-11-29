@@ -72,6 +72,7 @@ function decode(m, buf, index) {
   }
   const S = { ...m, index, info: STAGES[index], pos, par, depth, depthMax: dmax, size, col, rmax,
     flines: A('lines', Uint16Array), indeg: A('indeg', Uint16Array), thms: A('thms', Uint16Array), outdeg: A('outdeg', Uint16Array),
+    defs: A('defs', Uint8Array), typs: A('typs', Uint8Array), insts: A('insts', Uint8Array),
     next: A('next', Int32Array), absorb: A('absorb', Int32Array), haze: A('haze', Int32Array) };
   S.hazeN = S.haze.length / 2;
   S.root = par.indexOf(-1);
@@ -107,6 +108,15 @@ export async function lemmasOf(D, stageIndex, node) {
   if (id !== 'readable' && id !== 'compact') return null;
   if (!D.lemmas.has(id)) D.lemmas.set(id, fetch(`${D.base}lemmas-${id}.json`).then(r => r.json()));
   return (await D.lemmas.get(id))[node];
+}
+
+// Every declaration in a file of the two editions, as [kind, name] (kind: thm, def, typ, inst), at most 60.
+export async function declsOf(D, stageIndex, node) {
+  const id = STAGES[stageIndex].id;
+  if (id !== 'readable' && id !== 'compact') return null;
+  const key = 'decls-' + id;
+  if (!D.lemmas.has(key)) D.lemmas.set(key, fetch(`${D.base}${key}.json`).then(r => r.json()));
+  return (await D.lemmas.get(key))[node];
 }
 
 // What happens to a file after this stage.

@@ -195,7 +195,8 @@ sections:
           its own tally "a count, not a probability."
 
           The clip above is a daily update with voiceover: what changed since
-          the last snapshot.
+          the last snapshot. The narration is a synthetic voice; the numbers
+          come from the public record at data.pequalnp.com.
 
       - id: dendros
         title: Dendros

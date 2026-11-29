@@ -65,14 +65,15 @@ Joel names a service for a piece.
 | Stage | violins left, violas center, cellos and basses right, harp right |
 | Master | high-pass 28 Hz; −2 dB dip at 2.6 kHz (Q 0.8) to leave room for the narrator; +1 dB shelf at 9.5 kHz; glue compressor −24 dB, 1.7:1, 30/250 ms; lookahead limiter at −1 dBFS |
 | Music stem | −16 LUFS on its own |
-| Into the video mix | music at about −27 LUFS before the ×0.7 in `encode.sh`; voice at −26.8 LUFS |
-| Ducking | `sidechaincompress=threshold=0.012:ratio=6:attack=25:release=700:knee=4`, keyed by the voice |
+| Into the video mix | music at −24 LUFS before the ×0.7 in `encode.sh`; voice at −26.8 LUFS (ffmpeg `ebur128` on the whole voice track) |
+| Ducking | `sidechaincompress=threshold=0.017:ratio=6:attack=25:release=700:knee=4`, keyed by the voice |
 | Final | loudnorm −15 LUFS, true peak −1.5 dB (as the Riemann tour does) |
 
-Measured on the Riemann tour excerpt: the voice sits 8.8 LU above the ducked
-music while speaking; the music rises 6.5 LU between lines; the 2–5 kHz band is
-11.6 dB under the 250 Hz–1 kHz band (round 2's synth score: 4.7 dB); stereo
-width (side over mid) 0.66 (round 2: 0.12).
+Measured on the whole Riemann tour: the voice sits 8.7 LU above the ducked
+music while speaking, and the music rises about 8 LU between lines (6.5 LU on the
+first minute, which Joel approved). On the music alone, the 2–5 kHz band is
+11.3 dB under the 250 Hz–1 kHz band (round 2's synth score: 4.7 dB), and stereo
+width (side over mid) is 0.66 (round 2: 0.12).
 
 ## Credit
 
@@ -94,7 +95,9 @@ Add other libraries if a piece uses them (D. Smolken double bass, CC0).
 3. Render with `tools/render.py`, then check with `tools/check.py`: loudness,
    harsh band, stereo width, clicks, largest pitch shift. Claude can't listen,
    so Joel does one listening pass before anything is shared.
-4. Mix with the ducking above and put the credit on the end card.
+4. Mix with the ducking above and put the credit on the end card. The Riemann
+   tour is the worked example: `video/riemann-tour/tools/score.py`,
+   `tools/encode.sh`, and the `MUSIC` rows in `scenes/ch4.js`.
 5. Record `Audio: style/audio/20261129a (Lantern)` in the project notes.
 
 ## Kept from 20261128a

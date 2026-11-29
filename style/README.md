@@ -14,18 +14,54 @@ folder, and each folder holds dated versions.
 
 `index.json` holds the current version of each, for scripts.
 
+**Current style: `20261128a`** (all five kinds).
+
 ## Versions
 
 - A version is a folder named `yyyymmdd` plus a letter: `20261128a`,
   `20261128b`, `20261205a`. The letter counts versions made the same day.
+  All five kinds share one current version number for now; a kind can move
+  ahead on its own later.
 - **Never edit a published version in place.** To change a style, copy the
-  current folder to a new version, edit the copy, then update the table above
-  and `index.json`. Pages and videos that pinned an older version keep
-  working and keep looking the way they did.
-- New work uses the current version. Pin it by path, e.g.
-  `/style/viz/20261128a/viz-kit.css`, so a later style change never restyles
-  a finished piece by surprise.
-- Each version's `README.md` starts with what changed from the one before.
+  current folder to a new version, edit the copy, write what changed at the
+  top of its `README.md`, then update the table above and `index.json`.
+- **Pin by path.** Code and prompts reference a version explicitly, e.g.
+  `/style/viz/20261128a/viz-kit.css`, never "latest", so a later style never
+  restyles finished work by surprise.
+- A version stays published as long as anything pins it. Old versions are
+  history, not clutter.
+
+## Consistency: eventually, not all at once
+
+- **New work starts on the current version** and records it in its project
+  notes (`CLAUDE.md` or README): `Style: 20261128a`.
+- **Existing work is eventually consistent.** A project moves to the current
+  version when it is next changed substantially, not as a cleanup sweep.
+- **If something works, keep it.** A project's own working pattern (its
+  palette, its controls, its voice chain) stays until there is a reason to
+  change it. Record it as a known difference in the project's notes, so it
+  reads as a choice, not drift.
+- **Better ideas flow upstream.** When a project invents something worth
+  reusing, put it in a new style version rather than letting projects copy
+  each other. Riemann Proof Viz is where `viz/20261128a` came from.
+- **Finished pieces aren't retrofitted.** Published videos and clips keep the
+  style they shipped with; a re-cut is a new piece.
+- **A few rules apply everywhere now**, whatever version a project is on:
+  nothing loads from third parties without a reason written down, no
+  personal details (last name, email, phone, address), every on-screen fact
+  has a source, and synthetic voices are disclosed.
+
+## Where each project stands
+
+| Project | Style | Notes |
+|---|---|---|
+| Site pages (`_layouts/`, `assets/`) | `web/20261128a` | Is the source of `web/20261128a` |
+| Riemann Proof Viz (`riemann/`) | `viz/20261128a` | Is the source of `viz/20261128a`; keeps its own copy of the controls for now |
+| P vs NP (`pnp/`) | own, toward `viz/20261128a` | 2D tug of war with its own palette and controls; works, so it stays until its next big change |
+| Data Arts (`data_arts/`) | own (`data_arts/style.css`) | Generated section; align with `web/` when its build is next changed |
+| Older toys (`cube/`, `metacube/`, `snake*/`, `worldview/`, `globe2/`) | none | Leave as is |
+| Videos (`videos/`) | as shipped | Not retrofitted; new videos use `video/`, `audio/`, `voice/` |
+| Skywyrm (repo `joelisjoel/skywyrm`) | own game look and voice | Game UI and the Mandarin announcer voice stay its own; promo videos and anything on joelisjoel.org use the current style |
 
 ## What goes in a version
 

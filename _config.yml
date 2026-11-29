@@ -10,3 +10,5 @@ markdown: kramdown
 exclude:
   - README.md
   - CLAUDE.md
+  - riemann/CLAUDE.md
+  - pnp/CLAUDE.md

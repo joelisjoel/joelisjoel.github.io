@@ -58,7 +58,7 @@ voice (the narrator Medi).
 |---|---|---|
 | Site pages (`_layouts/`, `assets/`) | `web/20261128a` | Is the source of `web/20261128a` |
 | Riemann Proof Viz (`riemann/`) | `viz/20261128a` | Is the source of `viz/20261128a`; keeps its own copy of the controls for now |
-| P vs NP (`pnp/`) | own, toward `viz/20261128a` | 2D tug of war with its own palette and controls; works, so it stays until its next big change |
+| P vs NP (`pnp/`) | `viz/20261128a`; clips `video/`, `audio/` `20261128a`, `voice/20261128b` (Medi) | Moved Nov 29 with zoom and lemma stories; daily clips narrated by Medi from Nov 29; known differences in `pnp/CLAUDE.md` |
 | Data Arts (`data_arts/`) | own (`data_arts/style.css`) | Generated section; align with `web/` when its build is next changed |
 | Older toys (`cube/`, `metacube/`, `snake*/`, `worldview/`, `globe2/`) | none | Leave as is |
 | Videos (`videos/`) | as shipped | Not retrofitted; new videos use `video/`, `audio/`, `voice/` |

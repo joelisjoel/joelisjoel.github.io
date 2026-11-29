@@ -1,12 +1,26 @@
-# P vs NP tug of war
+# P vs NP: the evidence so far
 
-Style: own, moving toward `viz/20261128a` (see `/style/README.md`).
+Style: viz/20261128a for the page (from Nov 29); video, voice and audio
+20261128a for the daily clips (from the Nov 28e cut). See `/style/README.md`.
 
-- Known differences, kept on purpose because they work: a 2D field instead of
-  a 3D map, its own scoreboard and play/scrub control, its own palette (blue
-  P = NP vs red P ≠ NP, which the viz style now names as the convention for
-  two sides). Font stacks name Big Shoulders Display and IBM Plex Mono but
-  nothing loads them, so system fonts show.
-- Adopt `/style/viz/20261128a/` (HUD panel, control bar, gesture hint,
-  popover) at the next substantial change, not as a cleanup pass.
-- New conventions invented here belong upstream in a new style version.
+The page here is generated: `pipeline/site_game.py` in `joelisjoel/joelisjoel`
+(folder `pnp/`) writes `index.html` and `data.json` from `pages/game.html`
+each day, so edit the source there, not these files. The full list of known
+differences is in that folder's README, under "Style".
+
+Known differences, kept on purpose:
+- Its own near-black green ground and grey-green structure; blue P = NP vs red
+  P ≠ NP for the two sides (the viz style's convention), amber for "look here".
+- 2D: no orbit or auto-rotate; a one-finger drag pans; zoom 1x to 12x.
+- The popover is a lemma's whole story: a side panel on wide screens, a sheet
+  on phones.
+- Four menus (Examples, Odds, People, About) rather than one examples menu.
+- Scrubber stops are days; it is 44px tall for the tap target.
+- No web fonts load; system fonts show.
+- The question's lean (a reach gauge and "walls" on each plan) is the page's
+  own idea; with the day stops and the peeking popover it is a candidate for
+  the next viz version.
+- Clips: 1920x1080 for X (the site copy is the style's 1280x720); no silent
+  cold open, because the first frame is X's thumbnail; one continuous render
+  of the live page, with camera shots for the 2–5 s scenes; the end card adds
+  where the question stands.

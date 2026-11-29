@@ -3,204 +3,354 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>P vs NP: the evidence so far · Joel is Joel</title>
-<meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle.">
+<meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle, leaning toward the side whose plans have climbed further.">
 <meta name="theme-color" content="#090c0b">
-<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<meta name="pnp:data-bytes" content="3495475">
+<style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <style>
-/* Layout: the evidence so far, phone first. The question sits in the middle; each side's proved lemmas stand in its Proved zone,
-   behind what rests on them; open conjectures wait in between; attempts toward P = NP build up on the = side and flip to ≠ when
-   refuted; meta-complexity, conditional on a bridge, sits in a faint band above the ≠ half; the unused library sits on a shelf
-   below; the score sits under the field. */
+/* ===== Viz kit · 20261128a: a copy of /style/viz/20261128a/viz-kit.css, pinned to that version. This page also runs as a
+   private Claude artifact, which can't load site paths, so the kit is copied in rather than linked. Unchanged; the page's
+   own palette and parts follow it. ===== */
 :root {
   color-scheme: dark;
+  --vz-bg: #000103;
+  --vz-fg: #eef0ff;
+  --vz-muted: #a3a9c6;
+  --vz-dim: rgba(238, 240, 255, 0.55);
+  --vz-main: #b9a8ff;
+  --vz-emph: #ffb547;
+  --vz-panel: rgba(4, 6, 16, 0.62);
+  --vz-rule: rgba(185, 168, 255, 0.22);
+  --vz-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vz-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html, body { margin: 0; height: 100%; background: var(--vz-bg); color: var(--vz-fg);
+  font: 15px/1.45 var(--vz-sans); overflow: hidden; }
+[hidden] { display: none !important; }
+a { color: var(--vz-main); text-underline-offset: 2px; }
+
+.vz-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: none; cursor: grab; }
+.vz-canvas:active { cursor: grabbing; }
+
+.vz-hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left));
+  width: min(360px, calc(100vw - 28px)); padding: 14px 16px 12px; background: var(--vz-panel);
+  border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.vz-crumbs { margin: 0 0 8px; font: 11px/1.4 var(--vz-mono); color: var(--vz-dim); }
+.vz-crumbs a { color: var(--vz-dim); text-decoration: none; }
+.vz-crumbs a:hover { color: var(--vz-fg); }
+.vz-eyebrow { margin: 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--vz-emph); }
+.vz-num { font: 700 24px/1.1 var(--vz-mono); font-variant-numeric: tabular-nums; }
+
+.vz-controls { position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(0, 1, 3, 0.92), rgba(0, 1, 3, 0.6) 70%, rgba(0, 1, 3, 0)); }
+.vz-row { display: flex; align-items: center; gap: 14px; max-width: 980px; margin: 0 auto; }
+.vz-btn { flex: none; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 22px;
+  border: 1px solid var(--vz-rule); background: rgba(185, 168, 255, 0.12); color: var(--vz-fg);
+  font: 600 13px/1 var(--vz-sans); cursor: pointer; }
+.vz-btn.round { width: 44px; padding: 0; border-radius: 50%; font-size: 15px; }
+.vz-btn:disabled { opacity: 0.45; cursor: default; }
+.vz-scrub { flex: 1; width: 100%; margin: 0; height: 28px; accent-color: var(--vz-main); cursor: pointer; }
+.vz-hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--vz-dim); text-align: center; }
+
+.vz-pop { position: fixed; max-width: min(340px, calc(100vw - 28px)); padding: 12px 14px;
+  background: var(--vz-panel); border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.vz-pop .vz-x { position: absolute; top: 6px; right: 8px; background: none; border: 0;
+  color: var(--vz-muted); font-size: 22px; cursor: pointer; }
+.vz-act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255, 200, 90, 0.5);
+  background: rgba(255, 181, 71, 0.12); color: var(--vz-fg); font: 600 12.5px var(--vz-sans); cursor: pointer; }
+
+.vz-loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--vz-muted); font-size: 13px; }
+.vz-bar { height: 3px; margin-top: 8px; background: var(--vz-rule); border-radius: 2px; overflow: hidden; }
+.vz-bar > div { height: 100%; width: 0; background: var(--vz-main); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ===== P vs NP: the page's own palette and parts, over the kit. The question sits in the middle; each side's proved lemmas
+   stand in its Proved zone, behind what rests on them; open conjectures wait in between; attempts toward P = NP build up on
+   the = side and flip to ≠ when refuted; meta-complexity, conditional on a bridge, sits in a faint band above the ≠ half;
+   the unused library sits on a shelf below. ===== */
+:root {
   --bg: #090c0b; --fg: #eef1ef; --muted: #98a59e; --rule: #25302b; --card: #111815;
   --field: #141a17; --stands: #0c100e; --line: #26332c; --goal: #4a5d52; --cond: #1c1215; --shelf: #10150f;
   --zone-eq: #0f2036; --zone-neq: #301317; --zone-text: rgba(238, 241, 239, 0.12);
   --edge: rgba(238, 241, 239, 0.32); --rope: #3c4a42;
-  --eq: #4da3ff; --neq: #ff5f64; --neutral-laser: #d6ddd9;
+  --eq: #4da3ff; --neq: #ff5f64; --neutral-laser: #d6ddd9; --amber: #ffb547;
   --mk-manifold: #e8ece9; --mk-polymarket: #2dd4bf; --mk-kalshi: #a594f9;
   --cold: #6d6650; --warm: #b8963f; --hot: #ffd46e; --dead: #3a3e43; --dead-mark: #737880;
-  --f-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --f-body: var(--vz-sans); --f-mono: var(--vz-mono);
+  /* the kit's tokens in this palette: grey-green structure (blue and red already mean the two sides), amber for "look here" */
+  --vz-bg: var(--bg); --vz-fg: var(--fg); --vz-muted: var(--muted); --vz-dim: rgba(238, 241, 239, 0.58);
+  --vz-main: #c3cfc8; --vz-emph: var(--amber); --vz-panel: rgba(9, 12, 11, 0.78); --vz-rule: rgba(195, 207, 200, 0.2);
+  --ctl-h: 112px;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body); }
-.wrap { position: relative; max-width: 1100px; margin: 0 auto; padding-block: 18px 0;
-  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 14px; }
-.eyebrow { font: 500 11.5px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0; }
-h1 { font: 800 clamp(34px, 8vw, 64px)/0.92 var(--f-display); margin: 4px 0 0; letter-spacing: 0.01em; text-wrap: balance; }
-h1 .eq, .dek .eq { color: var(--eq); } h1 .neq { color: var(--neq); }
-h2 { font: 700 21px/1.1 var(--f-display); letter-spacing: 0.03em; margin: 0; }
-.dek { margin: 6px 0 0; max-width: 62ch; color: var(--fg); font-size: 14.5px; }
-a { color: inherit; text-underline-offset: 2px; }
 button { font: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.vz-canvas { z-index: 0; }
+.vz-btn { background: rgba(195, 207, 200, 0.1); }
+.vz-btn.round { font-size: 16px; }
+.vz-scrub { height: 44px; }   /* the kit's 28px, raised to a 44px tap target */
+.eq-c { color: var(--eq); } .neq-c { color: var(--neq); }
 
-.stage { position: relative; width: 100%; }
-canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; border-radius: 10px 10px 0 0; }
-.tip { position: absolute; z-index: 5; max-width: min(320px, 86%); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); }
-.tip .id { font: 500 11.5px/1.3 var(--f-mono); color: var(--muted); }
-.tip .t { margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.tip .f { margin-top: 5px; font: 400 11.5px/1.45 var(--f-mono); color: var(--muted); }
-.tip a { color: var(--hot); }
+/* HUD: where the record stands */
+.vz-hud { z-index: 2; }
+.vz-hud h1 { margin: 0; }
+#clk { display: block; margin: 6px 0 0; font: 700 18px/1.2 var(--vz-sans); font-variant-numeric: tabular-nums; }
+#per { display: block; margin: 2px 0 0; font: 11.5px/1.35 var(--vz-mono); color: var(--vz-muted); }
+.nums { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 12px; margin: 10px 0 0; }
+.nums > div, .score2 > div { min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.nums dt, .score2 dt { font: 500 10px/1.2 var(--vz-mono); letter-spacing: 0.02em; text-transform: uppercase; color: var(--vz-dim); }
+.nums dd { margin: 3px 0 0; font: 700 21px/1.1 var(--vz-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nums .sm dd { font-size: 16px; }
+.nums .eq dt, .nums .eq dd { color: var(--eq); } .nums .neq dt, .nums .neq dd { color: var(--neq); }
+.score2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--vz-rule); }
+.score2 dd { margin: 3px 0 0; font: 700 16px/1.1 var(--vz-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score2 dd span + span { margin-left: 10px; }
 
-/* the scoreboard: right under the field, like the score strip at the bottom of a broadcast; each side's experts sit beside its score */
-.score { margin-top: -6px; }
-.board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+/* control bar: play, the record clock with a stop for each day, reset */
+.vz-controls { z-index: 2; }
+.track { position: relative; flex: 1; min-width: 0; padding-bottom: 22px; }
+#ticks { position: absolute; left: 9px; right: 9px; bottom: 0; height: 20px; }
+.tick { position: absolute; transform: translateX(-50%); background: none; border: 0; padding: 0 3px; color: var(--vz-dim); font: 600 12px/20px var(--vz-mono); cursor: pointer; white-space: nowrap; }
+.tick::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.tick.on { color: var(--amber); }
+.tick:disabled { cursor: default; }
+.vz-hint .h-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .vz-hint .h-mouse { display: inline; } .vz-hint .h-touch { display: none; } }
+
+/* menus: guided examples, odds, people, about */
+.side { position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+.menu > summary { list-style: none; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--vz-rule);
+  background: var(--vz-panel); backdrop-filter: blur(6px); color: var(--fg); font: 600 13px/1 var(--vz-sans); cursor: pointer; user-select: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary { border-color: var(--amber); color: var(--amber); }
+.mbody { position: absolute; top: calc(100% + 8px); right: 0; width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 80px - var(--ctl-h)); overflow: auto; overscroll-behavior: contain;
+  padding: 12px 16px 14px; background: rgba(9, 12, 11, 0.95); border: 1px solid var(--vz-rule); border-radius: 12px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+.mbody h3 { margin: 14px 0 6px; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.mbody h3:first-child { margin-top: 2px; }
+.mbody p { margin: 6px 0; }
+.lab { font: 500 10.5px/1.2 var(--vz-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.ex { display: block; width: 100%; min-height: 44px; text-align: left; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--vz-rule); background: rgba(195, 207, 200, 0.06);
+  color: var(--fg); font: 600 13.5px/1.3 var(--vz-sans); cursor: pointer; }
+.ex b { color: var(--amber); margin-right: 6px; font-family: var(--vz-mono); }
+.ex span { display: block; margin-top: 2px; font: 500 11px/1.3 var(--vz-mono); color: var(--muted); }
+.ex:disabled { opacity: 0.45; cursor: default; }
+
+/* people: the score with each side's experts, their quotes, and the contributors */
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
 .team { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule); min-width: 0; }
 .team .nm { font: 800 20px/1 var(--f-display); letter-spacing: 0.03em; white-space: nowrap; }
-.team .pts { grid-row: span 2; font: 800 40px/0.9 var(--f-display); font-variant-numeric: tabular-nums; }
-.team .fd { font: 500 11px/1.2 var(--f-mono); color: var(--muted); white-space: nowrap; }
-.team .faces { grid-column: 1 / -1; gap: 6px; }
+.team .pts { grid-row: span 2; font: 800 36px/0.9 var(--f-display); font-variant-numeric: tabular-nums; }
+.team .fd { font: 500 11px/1.2 var(--vz-mono); color: var(--muted); white-space: nowrap; }
+.team .faces { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .team.eq .nm, .team.eq .pts { color: var(--eq); } .team.neq .nm, .team.neq .pts { color: var(--neq); }
-.team.neq { grid-template-columns: auto 1fr; text-align: right; } .team.neq .pts { grid-column: 1; grid-row: 1 / span 2; } .team.neq .faces { justify-content: flex-end; }
-.mid { display: grid; place-items: center; text-align: center; padding: 2px 4px; min-width: 92px; }
-.mid .clk { font: 600 13px/1.15 var(--f-mono); font-variant-numeric: tabular-nums; }
-.mid .per { font: 500 10.5px/1.2 var(--f-mono); color: var(--muted); }
-.mid .play { margin-top: 3px; font: 700 13px/1 var(--f-display); letter-spacing: 0.05em; text-transform: uppercase; background: var(--hot); color: #17130a; border: 0; border-radius: 999px; padding: 6px 12px 5px; cursor: pointer; }
-
-.benches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.bench { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 10px 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.bench h3 { margin: 0; font: 800 17px/1 var(--f-display); letter-spacing: 0.03em; }
-.bench.eq h3 { color: var(--eq); } .bench.neq h3 { color: var(--neq); }
-.lab { font: 500 10.5px/1.2 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.faces { display: flex; flex-wrap: wrap; gap: 8px; }
-.face { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 var(--f-display); letter-spacing: 0.04em; color: var(--fg); background: var(--bg); border: 2px solid currentColor; cursor: pointer; padding: 0; }
-.team.eq .face { color: var(--eq); } .team.neq .face { color: var(--neq); }
+.board .mid { display: none; }
+.face { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--f-display); letter-spacing: 0.04em; color: var(--fg); background: var(--bg); border: 2px solid currentColor; padding: 0; }
+.team.eq .face, .experts .eq .face { color: var(--eq); } .team.neq .face, .experts .neq .face { color: var(--neq); }
 .face span { color: var(--fg); }
+.experts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.experts li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; }
+.experts .face { grid-row: span 3; }
+.experts b { font-weight: 600; } .experts b small { font: 500 10.5px/1 var(--vz-mono); color: var(--muted); margin-left: 6px; }
+.experts q { display: block; font-style: italic; } .experts .note { color: var(--fg); }
+.experts .src { font: 400 11px/1.4 var(--vz-mono); color: var(--muted); } .experts .src a { color: var(--muted); }
+.benches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bench { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 9px 10px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.bench h4 { margin: 0; font: 800 16px/1 var(--f-display); letter-spacing: 0.03em; }
+.bench.eq h4 { color: var(--eq); } .bench.neq h4 { color: var(--neq); }
 .players { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
-.players li { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; min-width: 0; }
+.players li { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 12.5px; min-width: 0; }
 .players .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.players .who small { color: var(--muted); font: 400 11px/1 var(--f-mono); margin-left: 4px; }
-.players .stat { font: 500 12px/1.3 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
-.players .none { color: var(--muted); font-size: 12.5px; }
-.pop { position: absolute; z-index: 7; max-width: min(340px, 92vw); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 11px 13px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6); font-size: 13.5px; line-height: 1.45; }
-.pop .who { font: 800 17px/1.1 var(--f-display); letter-spacing: 0.03em; }
-.pop q { display: block; margin-top: 6px; font-style: italic; }
-.pop .src { margin-top: 6px; font: 400 11.5px/1.4 var(--f-mono); color: var(--muted); }
+.players .who small { color: var(--muted); font: 400 10.5px/1 var(--vz-mono); margin-left: 4px; }
+.players .stat { font: 500 12px/1.3 var(--vz-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.players .none { color: var(--muted); font-size: 12px; }
 
-.market { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 10px 12px; display: grid; gap: 6px; }
+/* odds: our toy odds over the record, beside the markets */
 .mrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.mrow b { font: 800 26px/1 var(--f-display); color: var(--eq); font-variant-numeric: tabular-nums; }
-.mrow span { font: 500 11.5px/1.3 var(--f-mono); color: var(--muted); }
-#spark { width: 100%; height: 120px; display: block; touch-action: none; cursor: ew-resize; }
-.mleg { display: grid; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
+.mrow b { font: 700 24px/1 var(--vz-mono); color: var(--eq); font-variant-numeric: tabular-nums; }
+.mrow span { font: 500 11px/1.3 var(--vz-mono); color: var(--muted); }
+#spark { width: 100%; height: 120px; display: block; touch-action: none; cursor: ew-resize; margin: 6px 0; }
+.mleg { display: grid; gap: 5px; margin: 6px 0 0; padding: 0; list-style: none; }
 .mleg li { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: baseline; font-size: 12.5px; min-width: 0; }
 .mleg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; transform: translateY(-3px); }
-.mleg .q { overflow-wrap: anywhere; } .mleg .q small { color: var(--muted); font: 400 11px/1.3 var(--f-mono); margin-left: 4px; }
-.mleg b { font: 700 15px/1 var(--f-display); font-variant-numeric: tabular-nums; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
-.legend .heat { width: 64px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--cold), var(--warm), var(--hot)); }
-.legend i.x { width: auto; height: auto; border-radius: 0; background: none; font: 700 14px/1 var(--f-mono); color: var(--dead-mark); }
+.mleg .q { overflow-wrap: anywhere; } .mleg .q small { color: var(--muted); font: 400 10.5px/1.3 var(--vz-mono); margin-left: 4px; } .mleg a { color: var(--fg); }
+.mleg b { font: 700 14px/1 var(--vz-mono); font-variant-numeric: tabular-nums; }
+
+/* about */
+.legend { display: grid; gap: 6px; font-size: 12.5px; color: var(--fg); }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.legend .heat { width: 40px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--cold), var(--warm), var(--hot)); }
+.legend i.x { width: auto; height: auto; border-radius: 0; background: none; font: 700 14px/1 var(--vz-mono); color: var(--dead-mark); }
 .legend i.band { width: 18px; height: 11px; border-radius: 2px; }
-.bridges { width: 100%; border-collapse: collapse; margin: 6px 0 0; font-size: 13px; }
-.bridges th { text-align: left; font: 500 10.5px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); }
-.bridges td { padding: 6px 8px 6px 0; vertical-align: top; color: var(--muted); border-bottom: 1px solid var(--rule); }
-.bridges td:first-child { color: var(--fg); white-space: nowrap; } .bridges td:nth-child(2), .bridges td:nth-child(3) { white-space: nowrap; }
-.read { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; margin: 8px 0 0; }
-.read dt { font: 700 16px/1.2 var(--f-display); letter-spacing: 0.03em; }
-.read dd { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
-footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); padding: 12px 0 20px; display: grid; gap: 4px; }
+.legend i.wall { width: 4px; height: 14px; border-radius: 1px; background: var(--neq); }
+.legend i.ring { background: none; border: 2px solid var(--amber); }
+.read { margin: 0; display: grid; gap: 8px; }
+.read dt { font-weight: 600; }
+.read dd { margin: 2px 0 0; color: var(--muted); }
+.tbl { width: 100%; border-collapse: collapse; margin: 6px 0 0; font-size: 12px; }
+.tbl th { text-align: left; font: 500 10px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--rule); }
+.tbl td { padding: 5px 6px 5px 0; vertical-align: top; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.tbl td:first-child { color: var(--fg); } .tbl .num { font-family: var(--vz-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl a { color: var(--fg); }
+.mbody .fine { font-size: 12px; color: var(--muted); }
 .err { color: var(--neq); font-weight: 600; }
-/* zoom: a bar above the field; the story card: a side panel on wide screens, a bottom sheet on phones */
-.viewbar { display: flex; align-items: center; gap: 10px; margin: 0 0 -8px; font: 500 11.5px/1.3 var(--f-mono); color: var(--muted); }
-.viewbar .vh-mouse { display: none; } @media (hover: hover) and (pointer: fine) { .viewbar .vh-mouse { display: inline; } .viewbar .vh-touch { display: none; } }
-.viewbar .ctl { display: flex; gap: 4px; flex: none; }
-.viewbar button { font: 600 12px/1 var(--f-mono); color: var(--fg); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
-.viewbar button:disabled { opacity: 0.4; cursor: default; }
-.story { position: fixed; z-index: 30; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); overflow-y: auto; overscroll-behavior: contain; font-size: 13.5px; line-height: 1.45; }
-.story .st-close { float: right; margin: -4px -6px 4px 8px; font: 600 20px/1 var(--f-body); color: var(--muted); background: none; border: 0; padding: 4px 8px; cursor: pointer; }
-.story .st-reset { float: right; margin: -2px 2px 4px 0; font: 600 11px/1 var(--f-mono); color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 7px; cursor: pointer; }
-.story .st-id { font: 500 12px/1.3 var(--f-mono); color: var(--muted); letter-spacing: 0.03em; }
-.story .st-where { font: 700 18px/1.15 var(--f-display); letter-spacing: 0.03em; margin: 3px 0 8px; }
+
+/* the popover: a lemma's story (a side panel on wide screens, a sheet above the menus on phones) */
+.story { z-index: 3; overflow-y: auto; overscroll-behavior: contain; font-size: 13.5px; line-height: 1.45; background: rgba(9, 12, 11, 0.95); border-color: rgba(255, 181, 71, 0.45); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+.story.vz-pop { max-width: none; }
+.story .vz-x { width: 44px; height: 44px; top: 0; right: 0; line-height: 1; }
+.story .st-ex { margin: 0 34px 2px 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--amber); }
+.story .st-ext { margin: 0 34px 8px 0; font-weight: 700; font-size: 15px; }
+.story .st-id { font: 500 12px/1.3 var(--vz-mono); color: var(--muted); letter-spacing: 0.03em; margin-right: 34px; }
+.story .st-where { font: 700 18px/1.15 var(--f-display); letter-spacing: 0.03em; margin: 3px 34px 8px 0; }
 .story .st-where.eq { color: var(--eq); } .story .st-where.neq { color: var(--neq); }
-.story .st-title { font-weight: 600; margin: 0 0 6px; } .story .st-plain { color: var(--muted); margin: 0 0 4px; }
-.story h4 { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+.story .st-title { font-weight: 600; margin: 0 0 6px; } .story .st-plain { color: var(--muted); margin: 6px 0 4px; }
+.story .st-acts { display: flex; flex-wrap: wrap; margin: -4px 0 6px; }
+.story .vz-act { min-height: 44px; }
+.story h4 { font: 500 10.5px/1.3 var(--vz-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
 .story ul { margin: 0; padding: 0 0 0 16px; } .story li { margin: 3px 0; } .story li ul { margin-top: 2px; }
 .story .lks { list-style: none; padding: 0; } .story .lks .more { color: var(--muted); }
-.story .lk { display: block; width: 100%; text-align: left; font: inherit; color: var(--fg); background: none; border: 0; padding: 2px 0; cursor: pointer; }
-.story .lk b { font: 500 11.5px/1.3 var(--f-mono); color: var(--hot); margin-right: 4px; }
+.story .lk { display: block; width: 100%; min-height: 32px; text-align: left; font: inherit; color: var(--fg); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.story .lk b { font: 600 11.5px/1.3 var(--vz-mono); color: var(--amber); margin-right: 4px; }
+@media (pointer: coarse) { .story .lk { min-height: 44px; } }
 .story q { display: block; color: var(--muted); font-style: italic; margin-top: 2px; }
 .story .st-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
-.story .st-open { display: inline-block; margin-top: 10px; color: var(--hot); }
-@media (min-width: 900px) { .story { top: 12px; bottom: 12px; right: 12px; width: 360px; border-radius: 12px; padding: 14px 16px; } .story.left { right: auto; left: 12px; } }
-@media (max-width: 899px) { .story { left: 0; right: 0; bottom: 0; max-height: 56vh; border-radius: 14px 14px 0 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); } }
-@media (max-width: 520px) {
-  .board { gap: 6px; } .team { padding: 7px 8px; } .team .nm { font-size: 16px; } .team .pts { font-size: 32px; } .team .fd { font-size: 10px; }
-  .mid { min-width: 70px; } .benches { gap: 8px; } .bench { padding: 9px 10px; } .face { width: 30px; height: 30px; font-size: 13px; } .team .faces { gap: 5px; }
+.story .st-open { display: inline-block; margin-top: 10px; color: var(--amber); }
+.story .peekbar { display: none; }
+.story.peek { overflow: hidden; }
+.story.peek .peekbar { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; border: 0; border-radius: 0 0 12px 12px; cursor: pointer;
+  background: linear-gradient(to bottom, rgba(9, 12, 11, 0), rgba(9, 12, 11, 0.97) 45%); color: var(--amber); font: 600 12px/44px var(--vz-sans); text-align: center; }
+.tip { position: fixed; z-index: 4; pointer-events: none; max-width: min(320px, 86vw); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); }
+.tip .id { font: 500 11.5px/1.3 var(--vz-mono); color: var(--muted); }
+.tip .t { margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tip .f { margin-top: 5px; font: 400 11.5px/1.45 var(--vz-mono); color: var(--muted); }
+.vz-loading { z-index: 1; pointer-events: none; text-align: center; padding: 24px; }
+.loadbox { width: min(360px, 80vw); }
+#loadNote { margin: 6px 0 0; font-size: 11.5px; color: var(--vz-dim); }
+
+@media (min-width: 760px) and (orientation: landscape), (min-width: 1025px) {
+  .story { top: calc(max(14px, env(safe-area-inset-top)) + 52px); right: max(14px, env(safe-area-inset-right)); width: 370px; max-height: calc(100vh - 66px - var(--ctl-h)); }
+  .story.peek { max-height: calc(100vh - 66px - var(--ctl-h)); overflow-y: auto; } .story.peek .peekbar { display: none; }
 }
-.crumbs { margin: 0 0 10px; font: 12px/1.4 var(--f-mono); color: var(--muted); }
-.crumbs a { color: var(--muted); text-decoration: none; }
-.crumbs a:hover { color: var(--fg); }
+@media (max-width: 759px), (orientation: portrait) and (max-width: 1024px) {
+  .vz-hud { padding: 9px 12px 8px; }
+  .vz-crumbs { margin-bottom: 4px; }
+  #clk { font-size: 15px; margin-top: 4px; } #per { font-size: 11px; }
+  .nums { gap: 5px 10px; margin-top: 6px; }
+  .nums dt, .score2 dt { font-size: 9px; letter-spacing: 0; } .nums dd { font-size: 15px; } .nums .sm dd { font-size: 13px; }
+  .score2 { margin-top: 6px; padding-top: 5px; } .score2 dd { font-size: 13px; }
+  .vz-row { gap: 10px; }
+  .vz-hint { font-size: 11px; }
+  .side { top: auto; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: calc(var(--ctl-h) + 2px); gap: 6px; }
+  .menu { flex: 1; } .menu > summary { padding: 0 6px; font-size: 12.5px; }
+  .mbody { position: fixed; left: 10px; right: 10px; width: auto; top: auto; bottom: calc(var(--ctl-h) + 54px); max-height: 52vh; }
+  .story { left: 10px; right: 10px; bottom: calc(var(--ctl-h) + 54px); max-height: 42vh; }
+  .story.peek { max-height: 150px; }
+}
 </style>
 
-<div class="wrap">
-  <header>
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/pequalsnp/">PequalsNP Lemma Visualizer</a></nav>
-    <p class="eyebrow" id="snap">pequalnp.com · public record</p>
-    <h1>P vs NP: the evidence so far</h1>
-    <p class="dek">An AI agent fleet is attacking P vs NP in public, and the Lean checker decides what is proved. Each side's proved lemmas stand in its Proved zone, behind what rests on them: the more rests on a lemma, the farther back it stands. Open conjectures wait in between, nearer a side the likelier we guess they are true. Attempts toward P = NP build up on the <b class="eq">=</b> side; when one is refuted, it flips across the question to the lemma that refuted it. A faint × marks each refuted lemma. Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band of its own, conditional on a bridge, and the rest of the library on a shelf. Zoom in anywhere, and tap a lemma for its story.</p>
-  </header>
+<canvas id="field" class="vz-canvas" role="img" aria-label="The evidence on P vs NP, lemma by lemma: loading"></canvas>
 
-  <div class="viewbar" id="viewbar"><span class="ctl"><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zReset" disabled>Reset view</button></span>
-    <span class="vh"><span class="vh-touch">Pinch or double-tap to zoom · tap a lemma for its story</span><span class="vh-mouse">Double-click or ctrl + scroll to zoom · drag to pan · click a lemma for its story</span></span></div>
+<div class="vz-loading" id="loading" role="status"><div class="loadbox"><span id="loadText">Loading the record (<span id="loadSize">a few MB</span>)…</span><div class="vz-bar"><div id="bar"></div></div><p id="loadNote"></p></div></div>
 
-  <div class="stage" id="stage">
-    <canvas id="field" role="img" aria-label="The evidence on P vs NP, lemma by lemma"></canvas>
-    <div class="tip" id="tip" hidden></div>
-  </div>
+<section class="vz-hud" id="hud" aria-label="Where the record stands">
+  <nav class="crumbs vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/pequalsnp/">PequalsNP Lemma Visualizer</a></nav>
+  <h1 class="vz-eyebrow">P vs NP · the evidence so far</h1>
+  <span id="clk">Loading the record</span><span id="per">pequalnp.com public record</span>
+  <dl class="nums">
+    <div class="eq"><dt>Proved P = NP</dt><dd id="nEq">–</dd></div>
+    <div><dt>Open conjectures</dt><dd id="nOpen">–</dd></div>
+    <div class="neq"><dt>Proved P ≠ NP</dt><dd id="nNeq">–</dd></div>
+    <div class="sm"><dt>Refuted</dt><dd id="nRef">–</dd></div>
+    <div class="sm"><dt>Library</dt><dd id="nLib">–</dd></div>
+    <div class="sm"><dt>Conditional (meta)</dt><dd id="nCond">–</dd></div>
+  </dl>
+  <dl class="score2" aria-label="Score">
+    <div><dt>Targets proved</dt><dd><span class="eq-c">= <b id="hTdEq">0</b></span><span class="neq-c">≠ <b id="hTdNeq">0</b></span></dd></div>
+    <div><dt>Rungs checked</dt><dd><span class="eq-c">= <b id="hFdEq">0</b></span><span class="neq-c">≠ <b id="hFdNeq">0</b></span></dd></div>
+  </dl>
+</section>
 
-  <section class="score" aria-label="Score: program targets proved, rungs checked, and each side's experts">
-    <div class="board">
-      <div class="team eq"><span class="nm">P = NP</span><span class="pts" id="ptsEq">0</span><span class="fd">rungs checked <b id="fdEq">0</b></span><div class="faces" id="coachesEq" aria-label="P = NP experts"></div></div>
-      <div class="mid"><span class="clk" id="clk">loading</span><span class="per" id="per"></span><button class="play" id="play" type="button">Play</button></div>
-      <div class="team neq"><span class="nm">P ≠ NP</span><span class="pts" id="ptsNeq">0</span><span class="fd">rungs checked <b id="fdNeq">0</b></span><div class="faces" id="coachesNeq" aria-label="P ≠ NP experts"></div></div>
-    </div>
-  </section>
-
-  <section class="benches" aria-label="Contributors">
-    <div class="bench eq"><h3>P = NP</h3><p class="lab">Contributors · lemmas proved</p><ul class="players" id="playersEq"></ul></div>
-    <div class="bench neq"><h3>P ≠ NP</h3><p class="lab">Contributors · lemmas proved</p><ul class="players" id="playersNeq"></ul></div>
-  </section>
-
-  <section class="market" aria-label="Toy odds over time">
-    <div class="mrow"><span>Odds that P = NP, over the record · drag to move in time</span><b id="odds">50%</b></div>
-    <svg id="spark" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="mrow"><span id="sparkFrom">start</span><span>dashed: experts who said P = NP, 2019 poll · bars: lemmas proved per hour</span><span>snapshot</span></div>
-    <ul class="mleg" id="mleg"></ul>
-  </section>
-
-  <div class="legend" id="legend"></div>
-
-  <section>
-    <h2>How to read it</h2>
+<nav class="side" id="side" aria-label="Panels">
+  <details class="menu" id="exMenu"><summary>Examples</summary><div class="mbody">
+    <h3>Guided examples</h3><p class="fine">Each one flies to a moment in the record, opens its story and replays the change.</p>
+    <div id="exList"></div></div></details>
+  <details class="menu" id="oddsMenu"><summary>Odds</summary><div class="mbody">
+    <section class="market" aria-label="Toy odds over time">
+      <div class="mrow"><span>Odds that P = NP, over the record · drag to move in time</span><b id="odds">50%</b></div>
+      <svg id="spark" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="mrow"><span id="sparkFrom">start</span><span>dashed: experts who said P = NP, 2019 poll · bars: lemmas proved per hour</span><span>snapshot</span></div>
+      <ul class="mleg" id="mleg"></ul>
+    </section></div></details>
+  <details class="menu" id="peopleMenu"><summary>People</summary><div class="mbody">
+    <h3>Score and experts</h3>
+    <section class="score" aria-label="Score: program targets proved, rungs checked, and each side's experts">
+      <div class="board">
+        <div class="team eq"><span class="nm">P = NP</span><span class="pts" id="ptsEq">0</span><span class="fd">rungs checked <b id="fdEq">0</b></span><div class="faces" id="coachesEq" aria-hidden="true"></div></div>
+        <div class="mid"><span>Score</span></div>
+        <div class="team neq"><span class="nm">P ≠ NP</span><span class="pts" id="ptsNeq">0</span><span class="fd">rungs checked <b id="fdNeq">0</b></span><div class="faces" id="coachesNeq" aria-hidden="true"></div></div>
+      </div>
+    </section>
+    <p class="fine">The big number is program targets proved; rungs checked are proved steps on a program's chain toward its target.</p>
+    <h3>Experts on record</h3><ul class="experts" id="experts"></ul>
+    <h3>Contributors · lemmas proved</h3>
+    <section class="benches" aria-label="Contributors">
+      <div class="bench eq"><h4>P = NP</h4><ul class="players" id="playersEq"></ul></div>
+      <div class="bench neq"><h4>P ≠ NP</h4><ul class="players" id="playersNeq"></ul></div>
+    </section></div></details>
+  <details class="menu" id="aboutMenu"><summary>About</summary><div class="mbody">
+    <p>An AI agent fleet is attacking P vs NP in public, and the Lean checker decides what is proved. Each side's proved lemmas stand in its Proved zone, behind what rests on them: the more rests on a lemma, the farther back it stands. Open conjectures wait in between, nearer a side the likelier we guess they are true. Attempts toward P = NP build up on the <b class="eq-c">=</b> side; when one is refuted, it flips across the question to the lemma that refuted it. A faint × marks each refuted lemma. Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band of its own, conditional on a bridge, and the rest of the library on a shelf.</p>
+    <h3>Marks and lines</h3><div class="legend" id="legend"></div>
+    <h3>How to read it</h3>
     <dl class="read">
       <div><dt>Proved (checked by Lean)</dt><dd>Each end holds the lemmas the Lean checker has proved for that side. Inside, every lemma stands in front of what it rests on, so foundations, the lemmas the most others rest on, stand at the back. Size shows how much rests on a lemma.</dd></div>
       <div><dt>Supports</dt><dd>A proved lemma supports its side through everything that rests on it. Each side's lemmas run in a few dependency chains, one per program, from the question back into its Proved zone.</dd></div>
-      <div><dt>Open conjectures</dt><dd>Open lemmas, not yet proved, placed by our guess at how likely each is true: nearer its side's Proved zone means likelier. The guess uses the plan (a planned rung leans true), citations, failed attempts and corrections. It will be wrong sometimes; a lemma that gets proved runs into its zone.</dd></div>
+      <div><dt>Open conjectures</dt><dd>Open lemmas, not yet proved, placed by our guess at how likely each is true: nearer its side's Proved zone means likelier. It will be wrong sometimes; a lemma that gets proved runs into its zone.</dd></div>
       <div><dt>Attempts toward P = NP</dt><dd>The P = NP search's candidate algorithms, and searches whose own title says they would beat a stated lower bound. While open they build up on the = side, their marker growing with time. When one is refuted, an arc flips it across the question to the lemma that refuted it, in Proved ≠: the bound holds. If one were proved, it would go to the library as a shortcut for one small case, not as evidence that P = NP.</dd></div>
       <div><dt>Refuted</dt><dd>A lemma is refuted when its exact negation is proved, or a counterexample is found. A faint × marks where each refuted lemma last stood. A proved lemma drawn dim is unused: everything that rested on it was refuted or withdrawn.</dd></div>
-      <div><dt>The question: P vs NP</dt><dd>In the middle. It moves into a Proved zone only on a proof. Lines run from each program's target to the question: solid when the target would settle it, dashed with what is missing when it would not.</dd></div>
-      <div><dt>Score</dt><dd>The big number is program targets proved: none yet. Rungs checked are proved steps on a program's chain toward its target.</dd></div>
-      <div><dt>Library and meta-complexity</dt><dd>Library lemmas (known results) and meta-complexity lemmas that a side's lemmas rest on, directly or through a chain, join that side, behind what they support, and count as its support. The rest of the library sits on a shelf below the field: not yet used by either side. The rest of meta-complexity sits in a faint band above the P ≠ NP half: it would count for P ≠ NP only if its bridge lemma's condition holds.<table class="bridges"><thead><tr><th>Program</th><th>Side</th><th>Bridge lemma</th><th>Counts only if</th></tr></thead><tbody id="bridgeRows"></tbody></table></dd></div>
-      <div><dt>Experts and contributors</dt><dd>Experts sit with their side's score: well-known people on record in each camp; tap a face for the quote and its source. Contributors are the most active on each side: the fleet's orchestrators and outside contributors, with the record's counts.</dd></div>
+      <div><dt>The question: P vs NP</dt><dd>In the middle, leaning toward the side whose plans have climbed further (below). Lines run from each program's target to the question: solid when the target would settle it, dashed with what is missing when it would not. A red bar across a program's way marks its wall: its hard link, where it has stalled.</dd></div>
+      <div><dt>Score</dt><dd>Program targets proved, none yet, and rungs checked: proved steps on a program's chain toward its target (People).</dd></div>
+      <div><dt>Library and meta-complexity</dt><dd>Library lemmas (known results) and meta-complexity lemmas that a side's lemmas rest on, directly or through a chain, join that side, behind what they support, and count as its support. The rest of the library sits on a shelf below the field: not yet used by either side. The rest of meta-complexity sits in a faint band above the P ≠ NP half: it would count for P ≠ NP only if its bridge lemma's condition holds.<table class="tbl"><thead><tr><th>Program</th><th>Side</th><th>Bridge lemma</th><th>Counts only if</th></tr></thead><tbody id="bridgeRows"></tbody></table></dd></div>
+      <div><dt>Experts and contributors</dt><dd>Experts are well-known people on record in each camp, with their quotes and sources; contributors are the most active on each side: the fleet's orchestrators and outside contributors, with the record's counts (People).</dd></div>
     </dl>
-  </section>
+    <h3>How the question leans</h3>
+    <p><b>The question leans by how far each side's plans have climbed, not by odds. It reaches a side only with a proof.</b></p>
+    <p id="reachHow" class="fine"></p>
+    <table class="tbl"><thead><tr><th>Program</th><th>Rungs</th><th>Wall</th><th>Target</th><th>Reach</th></tr></thead><tbody id="reachRows"></tbody></table>
+    <p id="reachEq" class="fine"></p>
+    <h3>Our toy odds and guesses</h3>
+    <p id="oddsHow" class="fine"></p>
+    <h3>Sources</h3>
+    <p class="fine"><span id="source">Data: the public export at data.pequalnp.com.</span> Market prices from Manifold, Polymarket and Kalshi (Odds); expert quotes from the sources linked under People.</p>
+    <h3>What isn't verified</h3>
+    <p class="fine">An independent view of public data, not made by or affiliated with pequalnp.com. Lean checked every proof in the record; this page doesn't re-check them, and no mathematician has read them through for this view. Program sides come from each program's own aims; themes, which lemmas count as attempts toward P = NP (by their titles), and the lemma that refuted a library or meta-complexity lemma (the adjacent lemma checked in the same minute) are our readings of the record. Our odds, our guesses at how likely open conjectures are true, and the question's lean are toys with stated, invented weights; counts are not probabilities.</p>
+    <h3>Keys</h3>
+    <p class="fine">Space plays and pauses · ← → step a day · + and − zoom · 0 resets the view · Esc closes the story or a menu.</p>
+  </div></details>
+</nav>
 
-  <footer>
-    <span id="source">Data: the public export at data.pequalnp.com.</span>
-    <span>An independent view of public data. Not made by or affiliated with pequalnp.com. Our odds and truth guesses are toys with invented weights; counts are not probabilities.</span>
-  </footer>
+<aside class="story vz-pop" id="story" hidden aria-label="The story of a lemma"><button type="button" class="vz-x st-close" id="storyClose" aria-label="Close the story">×</button><div id="storyBody"></div><button type="button" class="peekbar" id="peekbar">Show the whole story ▴</button></aside>
+<div class="tip" id="tip" hidden></div>
 
-  <div class="pop" id="pop" hidden></div>
-  <aside class="story" id="story" hidden aria-label="The story of a lemma"><button type="button" class="st-close" id="storyClose" aria-label="Close the story">×</button><button type="button" class="st-reset" id="storyReset">Reset view</button><div id="storyBody"></div></aside>
+<div class="vz-controls" id="controls">
+  <div class="vz-row">
+    <button class="vz-btn round" id="play" type="button" aria-label="Play the record" disabled>▶</button>
+    <div class="track"><input class="vz-scrub" id="scrub" type="range" min="0" max="1" step="1" value="1" aria-label="Record time, a stop for each day" disabled><div id="ticks"></div></div>
+    <button class="vz-btn" id="reset" type="button" disabled>Reset view</button>
+  </div>
+  <p class="vz-hint"><span class="h-touch">Tap a lemma for its story · drag to pan · pinch to zoom · double-tap a lemma to fly to it, empty space to reset</span><span class="h-mouse">Click a lemma for its story · drag to pan · scroll to zoom · double-click a lemma to fly to it, empty space to reset · Space plays · ← → step a day · Esc closes</span></p>
 </div>
 
 <script>
@@ -214,6 +364,23 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   const ATTEMPT = [/would refute the bound/i, /below the .* bound/i], NEGATION = /^\s*it is false that/i;
   // Bridges: a program whose lemmas would count for a side only if one bridge lemma's condition holds
   const BRIDGES = [{ program: 'meta_complexity', side: 1, lemma: 'L-meta-16079', cond: 'graphs with an NP edge language need more than 4·2^k + 2^k/d AND/OR gates of fan-in 2, for large k (then NP ⊄ P/poly, so P ≠ NP)' }];
+  // The question's lean: how far each side's plans have climbed, not odds. Each program's reach runs from 0 to 1 (from its plan:
+  // chain, hard link, target); a side's reach is its best program's. Tune the weights here; About shows them.
+  const REACH = {
+    rungs: 0.5,        // climbing the plan: this × checked rungs / rungs in its chain
+    wall: 0.2,         // its hard link proved: "the wall", the lemma each program has stalled at
+    target: 0.2,       // its target proved
+    gap: 0.1,          // a checked lemma that turns its target into the answer to the question (GAP_LEMMA below)
+    conditional: 0.5,  // weight of a program that counts only if a bridge holds (BRIDGES: meta-complexity)
+    lean: 0.7,         // how far the question may lean toward a Proved zone before a proof, as a share of the way there
+    tug: 0.15,         // an open attempt toward P = NP tugs the question back toward = by up to this,
+    tugHours: 24,      //   as 1 − e^(−hours open / tugHours); a refuted one lets go over the flip
+    tugCap: 0.3,       // all open attempts together
+    slip: 0.05,        // a refuted ≠ rung or wall: the lean slips back this much,
+    slipHours: 24,     //   and recovers over this many hours
+  };
+  // the lemma that would close each ≠ program's gap (turn its target into the answer); none is in the record yet
+  const GAP_LEMMA = { gct: null, proof_complexity: null, circuit_lower_bounds: null, meta_complexity: null };
   // Experts: well-known people on record in each camp. Quotes are copied from the sources linked; attributions say who made them.
   const COACHES = {
     '-1': [
@@ -226,22 +393,111 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       { ini: 'AW', name: 'Avi Wigderson', note: 'One of the “three wise sages” (with Sasha Razborov and Andy Yao) who, Bill Gasarch’s 2019 poll says, “all think P ≠ NP.”', src: 'W. Gasarch, “The Third P =? NP Poll,” SIGACT News, 2019', url: 'https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf' },
     ],
   };
+  // Guided examples (the Examples menu): each flies to a lemma, opens its story and replays its key event, or frames where the
+  // record grew in a window and replays it. Titles and dates are written from the record when it loads; an example whose lemma
+  // isn't in the record is left out. f: openH = hours from proposal to the key event; tryDays = its longest attempt, in days.
+  const EXAMPLES = [
+    { focus: 'L-alg-002', title: () => 'Candidate 1 refuted' },
+    { focus: 'L-gct-181', title: (f) => `A bound search open ${f.openH} hours flips` },
+    { focus: 'L-clb-036', span: 'attempt', title: (f) => `The circuits target's ${f.tryDays}-day attempt` },
+    { window: ['2026-11-27T12:41:01Z', '2026-11-28T12:41:01Z'], title: (f) => (f.ratio >= 2.05 ? 'The record more than doubles in a day' : f.ratio >= 1.95 ? 'The record doubles in a day' : `The record grows ${f.pct}% in a day`) },
+  ];
   const GAPTXT = { gct: 'gap: algebraic, no direct path', proof_complexity: 'gap: needs every proof system', circuit_lower_bounds: 'gap: needs superpolynomial size' };
   const GAPSHORT = { gct: 'gap: algebraic only', proof_complexity: 'gap: all proof systems', circuit_lower_bounds: 'gap: superpolynomial' };
+
+  // ===== Viz controls · 20261128a: /style/viz/20261128a/controls.ts ported to plain JS, pinned to that version (this page also
+  // runs as a private artifact, which can't load site paths). Same thresholds and wiring; in 2D there is no orbit, so a one-finger
+  // drag pans, and the pick radius is the README's 16px for 2D. =====
+  const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_RADIUS_PX = 16;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function attachControls(canvas, cb) {
+    const pts = new Map();
+    let moved = 0, t0 = 0, lastTap = 0, button = 0, shift = false;
+    let lastDist = 0, lastMid = null;
+    const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const down = (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, at(e));
+      moved = 0; t0 = performance.now(); button = e.button; shift = e.shiftKey;
+      lastDist = 0; lastMid = null;
+      cb.touched?.();
+    };
+    const move = (e) => {
+      const prev = pts.get(e.pointerId);
+      if (!prev) return;
+      const cur = at(e), dx = cur[0] - prev[0], dy = cur[1] - prev[1];
+      pts.set(e.pointerId, cur);
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (pts.size === 1) {
+        if (button === 2 || shift || !cb.orbit) cb.pan(dx, dy);
+        else cb.orbit(dx, dy);
+      } else if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        if (lastDist) cb.zoomAt(d / lastDist, mid[0], mid[1]);
+        if (lastMid) cb.pan(mid[0] - lastMid[0], mid[1] - lastMid[1]);
+        lastDist = d; lastMid = mid;
+      }
+      cb.touched?.();
+    };
+    const up = (e) => {
+      const pt = pts.get(e.pointerId);
+      pts.delete(e.pointerId);
+      lastDist = 0; lastMid = null;
+      if (!pt || pts.size || moved >= TAP_MOVE_PX || performance.now() - t0 >= TAP_MS) return;
+      const now = performance.now(), dbl = now - lastTap < DOUBLE_TAP_MS;
+      lastTap = now;
+      const hit = cb.tap(pt[0], pt[1], PICK_RADIUS_PX);
+      if (dbl) {
+        if (!(hit && cb.flyTo?.(pt[0], pt[1]))) { if (!hit) cb.reset(); }
+      } else if (!hit) cb.closePopover?.();
+    };
+    const wheel = (e) => {
+      e.preventDefault();
+      const [x, y] = at(e);
+      cb.zoomAt(Math.exp(-e.deltaY * 0.0015), x, y);
+      cb.touched?.();
+    };
+    const key = (e) => {
+      const t = e.target;
+      if (t && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName)) return;
+      if (e.key === ' ' && cb.playPause) { e.preventDefault(); cb.playPause(); }
+      else if (e.key === 'Escape') cb.closePopover?.();
+      else if (e.key === 'ArrowRight') cb.step?.(1);
+      else if (e.key === 'ArrowLeft') cb.step?.(-1);
+    };
+    const noMenu = (e) => e.preventDefault();
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    canvas.addEventListener('contextmenu', noMenu);
+    window.addEventListener('keydown', key);
+  }
+  /** Device pixel ratio, capped at 2 so big phones don't draw 9x the pixels. */
+  const cappedDpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  // ===== end of the kit port =====
+
   const $ = (s) => document.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else n.setAttribute(k, v); } n.append(...kids.filter((k) => k != null)); return n; };
   const fmtPT = (ms, o) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, ...o }).format(new Date(ms));
   const whenPT = (ms) => `${fmtPT(ms, { weekday: 'short', month: 'short', day: 'numeric' })}, ${fmtPT(ms, { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase()}`;
   const n = (x) => x.toLocaleString('en-US');
+  const ease = (q) => (q <= 0 ? 0 : q >= 1 ? 1 : q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
   function hash(a, b, salt) { let x = Math.imul(a + 1, 73856093) ^ Math.imul(b + 7, 19349663) ^ Math.imul(salt + 3, 83492791); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+  const NARROW = '(max-width: 759px), (orientation: portrait) and (max-width: 1024px)';
+  const narrowUI = () => matchMedia(NARROW).matches;
 
-  let D, rows, P, N, t0, maxMin, idOf, byId, pk = {}, alg, algP;
+  let D, rows, P, N, t0, maxMin, idOf, byId, pk = {}, alg, algP, ready = false, autoCam = true;
   const side = [], sniper = [], attacker = [], attackChain = [], killedBy = [], snipes = [], appear = [], crit = [], col = [], lean = [];
-  const attempt = [], used = [], bridgeOf = [];   // attempts toward P = NP; neutral lemmas a side rests on; lemmas waiting on a bridge
+  const attempt = [], used = [], bridgeOf = [], tries = [];   // attempts toward P = NP; neutral lemmas a side rests on; lemmas waiting on a bridge; each lemma's attempts
   let deps = [], sups = [], order = [], planLinks = [], attacks = [], cols = { '-1': [], '1': [] }, chainSets = { '-1': new Set(), '1': new Set() };
-  let X = [], Y = [], uShow = [], uGoal = [], W_ = [], visible = [], faded = [];
-  let T = 0, playing = false, lastTs = 0, hov = -1, sel = -1, geo, grid = null, colors, ballU = 0, eqProved = 0;
-  const canvas = $('#field'), ctx = canvas.getContext('2d'), stage = $('#stage'), tip = $('#tip'), pop = $('#pop'), playBtn = $('#play');
+  let X = [], Y = [], uShow = [], uGoal = [], W_ = [], visible = [], faded = [], appearSorted = [];
+  let T = 0, playing = false, lastTs = 0, hov = -1, sel = -1, geo, grid = null, colors, ballU = null, eqProved = 0, stops = [], exList = [];
+  let reachPlan = [], attemptIdx = [], slipSet = [], walls = [], R = null;   // the question's lean: ≠ plans, attempts toward =, ≠ rungs and walls that could slip
+  const canvas = $('#field'), ctx = canvas.getContext('2d'), tip = $('#tip'), playBtn = $('#play'), scrub = $('#scrub');
   const statusAt = (i, t) => (t < appear[i] ? -1 : t < rows[i][3] ? 1 : rows[i][2]);
   const dead = (st) => st === 3 || st === 4 || st === 5;
   const shelved = (i) => attempt[i] && statusAt(i, T) === 0;   // a proved attempt: a shortcut for one small case, on the library shelf
@@ -263,6 +519,8 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       else if (algChain.has(id)) { side[i] = 1; attackChain[i] = true; }
       else if (side[i] === 1 && !NEGATION.test(title) && ATTEMPT.some((rx) => rx.test(title))) { side[i] = -1; attempt[i] = true; }
     }
+    appearSorted = appear.slice().sort((a, b) => a - b);
+    for (const [id, s] of Object.entries(D.story || {})) { const i = byId.get(id); if (i != null && s.a?.length) tries[i] = s.a.filter((a) => a[0] != null).map((a) => [a[0], a[1]]); }
     for (const [v, a] of data.attacks) { killedBy[v] = a; attacks.push({ v, a, t: rows[v][3] }); if (a >= 0) { attacker[a] = true; snipes[a].push(v); if (side[v] !== 0 && side[a] === side[v]) sniper[a] = true; } }
     // plan links, and the rungs the score counts
     const planList = (p) => [...p.chain.filter(Boolean), p.hard, p.target].filter((id, k, a) => id && a.indexOf(id) === k && byId.has(id)).map((id) => byId.get(id));
@@ -301,7 +559,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       defs.forEach((c, k) => { c.w0 = w; w += (wts[k] / tot) * 0.96; c.w1 = w; });
       for (const c of defs) for (const i of c.members) W_[i] = c.w0 + (c.w1 - c.w0) * (0.1 + 0.8 * hash(rows[i][0], rows[i][1], 2));
     }
-    // our guess at how likely an open lemma is true (0..1): a toy, stated on the page
+    // our guess at how likely an open lemma is true (0..1): a toy, stated in About
     const pollEq = data.poll ? data.poll.eq / data.poll.respondents : 0.12;
     for (let i = 0; i < N; i++) {
       if (side[i] === 0) continue; const r = rows[i], id = idOf(i);
@@ -312,34 +570,85 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       if (/^candidate/i.test(D.titles[id] || '')) p = 0.3;
       lean[i] = Math.min(0.94, Math.max(0.06, p + (hash(r[0], r[1], 7) - 0.5) * 0.1));
     }
+    // the question's lean: the ≠ plans (aiming at P ≠ NP, or bridged to it), the attempts toward P = NP, and what could slip
+    reachPlan = P.filter((p) => p.aims_at === 'p_neq_np' || BRIDGES.some((b) => b.program === p.id && b.side === 1)).map((p) => ({
+      p, chain: (p.chain || []).map((id) => (id && byId.has(id) ? byId.get(id) : -1)), hard: p.hard && byId.has(p.hard) ? byId.get(p.hard) : -1,
+      target: p.target && byId.has(p.target) ? byId.get(p.target) : -1, gap: GAP_LEMMA[p.id] && byId.has(GAP_LEMMA[p.id]) ? byId.get(GAP_LEMMA[p.id]) : -1,
+      weight: BRIDGES.some((b) => b.program === p.id) ? REACH.conditional : 1 }));
+    for (let i = 0; i < N; i++) if (attempt[i]) attemptIdx.push(i);
+    { const s = new Set(); for (const q of reachPlan) { for (const i of q.chain) if (i >= 0) s.add(i); if (q.hard >= 0) s.add(q.hard); }
+      for (let i = 0; i < N; i++) if ((rows[i][7] === 1 || rows[i][7] === 2) && reachPlan.some((q) => q.p === P[rows[i][0]])) s.add(i);
+      slipSet = [...s]; walls = reachPlan.filter((q) => q.hard >= 0).map((q) => q.hard).filter((i, k, a) => a.indexOf(i) === k); }
     T = maxMin;
-    $('#snap').textContent = `pequalnp.com · public record · snapshot ${whenPT(Date.parse(data.source.generated_at))} PT`;
-    $('#source').textContent = `Data: the public export at data.pequalnp.com (layout ${data.source.layout}, version ${data.source.version}), read ${whenPT(Date.parse(data.source.generated_at))} PT. ${n(N)} lemmas. Poll: ${data.poll?.source ?? ''}.`;
-    benches(); legend(); initMarket(); bridgeRows();
-    new ResizeObserver(() => { layout(); update(true); draw(); }).observe(stage);
-    layout(); update(true); draw(); scoreboard();
+    const snap = whenPT(Date.parse(data.source.generated_at));
+    $('#source').textContent = `Data: the public export at data.pequalnp.com (layout ${data.source.layout}, version ${data.source.version}), read ${snap} PT; ${n(N)} lemmas. Poll: ${data.poll?.source ?? ''}.`;
+    benches(); experts(); legend(); initMarket(); bridgeRows(); aboutText(); buildStops(); buildExamples();
+    sizeChrome(); layout(); update(true); draw(); scoreboard(); ticks();
     if (document.fonts) document.fonts.ready.then(() => draw());
+    ready = true;
+    for (const b of [playBtn, scrub, $('#reset'), ...document.querySelectorAll('.ex, .tick')]) b.disabled = false;
+    $('#loading').hidden = true;
+    let pending = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(pending); pending = requestAnimationFrame(() => { sizeChrome(); layout(); update(true); draw(); ticks(); }); });
+    ro.observe(canvas); ro.observe($('#hud')); ro.observe($('#controls'));
   }
+  // the control bar's height, for the menus and the story sheet above it
+  function sizeChrome() { document.documentElement.style.setProperty('--ctl-h', `${Math.ceil($('#controls').getBoundingClientRect().height)}px`); }
 
-  // ---- geometry: field coordinates u (along: -1 = P = NP goal line, +1 = P ≠ NP) and w (across, 0..1) ----
+  // ---- geometry: field coordinates u (along: -1 = P = NP goal line, +1 = P ≠ NP) and w (across, 0..1). The field is laid out in
+  // the frame (the part of the screen the panels leave free); zoomed in, it fills the whole screen behind them. ----
+  function frameRect(CW, CH) {
+    const cr = canvas.getBoundingClientRect(), hud = $('#hud').getBoundingClientRect(), side = $('#side').getBoundingClientRect(), ctl = $('#controls').getBoundingClientRect();
+    if (narrowUI()) { const top = hud.bottom + 6 - cr.top, bottom = side.top - 6 - cr.top; return { x: 4, y: top, w: CW - 8, h: Math.max(160, bottom - top) }; }
+    const x = hud.right + 14 - cr.left, top = side.bottom + 8 - cr.top, bottom = ctl.top + 4 - cr.top;
+    return { x, y: top, w: Math.max(240, CW - x - 14), h: Math.max(200, bottom - top) };
+  }
   function layout() {
-    const W = stage.clientWidth, portrait = false, small = W < 600;
-    const H = small ? Math.round(Math.max(380, Math.min(560, W * 1.2))) : Math.round(Math.max(480, Math.min(640, W * 0.56)));
-    const dpr = window.devicePixelRatio || 1; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = `${H}px`; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const CW = canvas.clientWidth, CH = canvas.clientHeight, dpr = cappedDpr();
+    canvas.width = Math.round(CW * dpr); canvas.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // keep the camera's zoom and centre (as a share of the field) across a resize
+    const keep = geo && view.k > 1.01 ? (() => { const [wx, wy] = centreOf(view); return { k: view.k, u: wx / geo.W, v: wy / geo.H }; })() : null;
+    const fr = frameRect(CW, CH), W = fr.w, H = fr.h, portrait = false, small = W < 600;
     // the bands: meta-complexity, conditional on its bridge, above the P ≠ NP half; the library shelf below the whole field
     const bt = Math.max(24, H * 0.1), bb = Math.max(16, H * 0.06);
-    geo = { W, H, portrait, small, bt, bb, y0: bt + 4, y1: H - bb - 4, cx: W / 2, half: (W / 2 - 4) / (1 + Z) };
+    geo = { CW, CH, fx: fr.x, fy: fr.y, W, H, portrait, small, bt, bb, y0: bt + 4, y1: H - bb - 4, cx: W / 2, half: (W / 2 - 4) / (1 + Z) };
     for (let i = 0; i < N; i++) {
       if (side[i] === 0 || attempt[i]) [X[i], Y[i]] = bandXY(i);   // an attempt shows on the shelf only once proved
       if (sniper[i]) Y[i] = geo.y0 + 5;                            // refutations stand on the field's top edge, over what they refute
     }
-    grid = null; Object.assign(view, { k: 1, x: 0, y: 0 }); canvas.style.touchAction = 'pan-y'; const rb = $('#zReset'); if (rb) rb.disabled = true;
+    grid = null;
+    setView(keep ? viewAt(keep.u * W, keep.v * H, keep.k) : base(), false);
   }
   const bandXY = (i) => { const r = rows[i], a = hash(r[0], r[1], 1), b = hash(r[0], r[1], 2);
     return bridgeOf[i] ? [geo.cx + 3 + a * (geo.W - geo.cx - 6), 2 + b * (geo.bt - 4)] : [4 + a * (geo.W - 8), geo.H - 2 - b * (geo.bb - 4)]; };
   const toXY = (u, w) => (geo.portrait ? [geo.x0 + w * (geo.x1 - geo.x0), geo.cy + u * geo.half] : [geo.cx + u * geo.half, geo.y0 + w * (geo.y1 - geo.y0)]);
 
-  // ---- the state at minute T: positions ease, so a lemma that gets checked runs into its zone ----
+  // ---- the question's lean: each ≠ plan's reach (rungs, wall, target, gap), the best of them; the = side's reach from its open
+  // attempts, which tug while open and let go over the flip; a refuted ≠ rung or wall slips back for a while. Not odds. ----
+  function reachAt(t) {
+    const ok = (i) => i >= 0 && statusAt(i, t) === 0, out = { plans: [], rungs: 0, rungsAll: 0, walls: 0, wallsAll: 0, targets: 0, targetsAll: 0, open: 0, longest: 0, tug: 0, slip: 0 };
+    let best = 0, settled = 0;
+    for (const q of reachPlan) {
+      const done = q.chain.filter(ok).length, wall = ok(q.hard), target = ok(q.target), gap = ok(q.gap);
+      const reach = Math.min(1, (q.chain.length ? REACH.rungs * done / q.chain.length : 0) + (wall ? REACH.wall : 0) + (target ? REACH.target : 0) + (gap ? REACH.gap : 0));
+      out.plans.push({ title: q.p.title, id: q.p.id, done, all: q.chain.length, wall, hasWall: q.hard >= 0, target, hasTarget: q.target >= 0, reach, weight: q.weight });
+      out.rungs += done; out.rungsAll += q.chain.length; if (q.hard >= 0) { out.wallsAll++; if (wall) out.walls++; } if (q.target >= 0) { out.targetsAll++; if (target) out.targets++; }
+      best = Math.max(best, reach * q.weight); if (reach >= 1 && q.weight >= 1) settled = 1;
+    }
+    for (const i of attemptIdx) {
+      const a = appear[i], tr = rows[i][3], st = rows[i][2]; if (t < a) continue;
+      const pull = (h) => REACH.tug * (1 - Math.exp(-h / REACH.tugHours));
+      if (t < tr || st === 1 || st === 2) { const h = (t - a) / 60; out.tug += pull(h); out.open++; out.longest = Math.max(out.longest, h); }
+      else if ((st === 3 || st === 4) && t - tr < FLIP_GO) out.tug += pull((tr - a) / 60) * (1 - (t - tr) / FLIP_GO);   // lets go in time with the flip
+    }
+    out.tug = Math.min(REACH.tugCap, out.tug);
+    for (const i of slipSet) { const st = rows[i][2]; if ((st === 3 || st === 4) && t >= rows[i][3]) out.slip += REACH.slip * Math.exp(-(t - rows[i][3]) / (REACH.slipHours * 60)); }
+    const ag = byId.get(algP.target), eqDone = ag != null && statusAt(ag, t) === 0;
+    out.neq = Math.max(0, best - out.slip); out.eq = eqDone ? 1 : out.tug;
+    out.goal = eqDone ? -(1 + Z / 2) : settled ? 1 + Z / 2 : REACH.lean * Math.max(-1, Math.min(1, out.neq - out.eq));
+    return out;
+  }
+
+  // ---- the state at minute T: positions ease, so a lemma that gets checked runs into its zone, and the question leans ----
   function update(snap, dt = 0) {
     for (let i = 0; i < N; i++) visible[i] = statusAt(i, T) >= 0;
     const liveDeps = (i) => { let c = 0; for (const j of deps[i]) if (visible[j] && !dead(statusAt(j, T))) c++; return c; };
@@ -362,52 +671,68 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       [X[i], Y[i]] = toXY(uShow[i], W_[i]);
     }
     for (let i = 0; i < N; i++) if (sniper[i]) { const v = snipes[i].find((x) => side[x] !== 0); if (v != null && X[v] != null) { if (geo.portrait) Y[i] = Y[v]; else X[i] = X[v]; } }
-    const ag = byId.get(algP.target); ballU = ag != null && statusAt(ag, T) === 0 ? -(1 + Z / 2) : 0;
+    R = reachAt(T); ballU = ballU == null || snap ? R.goal : ballU + (R.goal - ballU) * Math.min(1, dt * 3);
     grid = null;
   }
-  const lastTouch = (i) => (T >= rows[i][3] ? rows[i][3] : appear[i]);
-  const heat = (i) => (statusAt(i, T) === 2 ? 1 : Math.exp(-(T - lastTouch(i)) / HEAT));
+  const lastTouch = (i) => { let t = T >= rows[i][3] ? rows[i][3] : appear[i]; const tr = tries[i]; if (tr) for (const [a, b] of tr) { if (a <= T && a > t) t = a; if (b != null && b <= T && b > t) t = b; } return t; };
+  const trying = (i) => { const tr = tries[i]; if (tr) for (const [a, b] of tr) if (a <= T && (b == null || T < b)) return true; return false; };
+  const heat = (i) => (statusAt(i, T) === 2 || trying(i) ? 1 : Math.exp(-(T - lastTouch(i)) / HEAT));
   function heatColor(h) { const L = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t)); const [c0, c1, c2] = colors.heat; const c = h < 0.5 ? L(c0, c1, h * 2) : L(c1, c2, (h - 0.5) * 2); return `rgb(${c[0]},${c[1]},${c[2]})`; }
   // an attempt's marker grows with the hours it has stayed open (effort building up), capped
   const effort = (i) => Math.max(0, ([1, 2].includes(statusAt(i, T)) ? T : rows[i][3]) - appear[i]) / 60;
   const radius = (i) => (attempt[i] && !shelved(i) ? Math.min(10, 2.5 + 0.75 * Math.sqrt(effort(i))) : Math.min(9, 2.3 + 1.05 * Math.sqrt(crit[i])));
 
-  // ---- zoom and pan: a camera over the field (k = scale, x/y = offset, canvas px). Positions scale; text, lines and the
-  // bands' dots keep their screen size, markers grow a little. pnpView (below) moves it from stories and from the clip. ----
+  // ---- the camera: k = scale, x/y = offset in canvas px. Positions scale; text, lines and the bands' dots keep their screen size,
+  // markers grow a little. At k = 1 the field fills its frame; zoomed in, it may fill the screen but always covers the frame. ----
   const view = { k: 1, x: 0, y: 0 }, ZOOM_MAX = 12;
+  const base = () => ({ k: 1, x: geo.fx, y: geo.fy });
   const toScreen = (x, y) => [x * view.k + view.x, y * view.k + view.y];
   const toWorld = (x, y) => [(x - view.x) / view.k, (y - view.y) / view.k];
   const sXY = (u, w) => { const [x, y] = toXY(u, w); return toScreen(x, y); };
   function srect(x, y, w, h) { const [a, b] = toScreen(x, y); ctx.fillRect(a, b, w * view.k, h * view.k); }
-  function clampView(v) { const k = Math.min(ZOOM_MAX, Math.max(1, v.k)); return { k, x: Math.min(0, Math.max(geo.W - geo.W * k, v.x)), y: Math.min(0, Math.max(geo.H - geo.H * k, v.y)) }; }
-  function setView(v, redraw = true) {
-    Object.assign(view, clampView(v)); const z = view.k > 1.01;
-    canvas.style.touchAction = z ? 'none' : 'pan-y';   // unzoomed, a vertical swipe still scrolls the page
-    const rb = $('#zReset'); if (rb) rb.disabled = !z; if (redraw) draw();
-  }
-  const viewAt = (wx, wy, k, sx = geo.W / 2, sy = geo.H / 2) => clampView({ k, x: sx - wx * k, y: sy - wy * k });
-  const centreOf = (v) => [(geo.W / 2 - v.x) / v.k, (geo.H / 2 - v.y) / v.k];
+  function clampView(v) { const k = Math.min(ZOOM_MAX, Math.max(1, v.k)), { fx, fy, W, H } = geo; return { k, x: Math.min(fx, Math.max(fx + W - W * k, v.x)), y: Math.min(fy, Math.max(fy + H - H * k, v.y)) }; }
+  function setView(v, redraw = true) { Object.assign(view, clampView(v)); if (redraw) draw(); }
+  const viewAt = (wx, wy, k, sx = geo.fx + geo.W / 2, sy = geo.fy + geo.H / 2) => clampView({ k, x: sx - wx * k, y: sy - wy * k });
+  const centreOf = (v) => [(geo.fx + geo.W / 2 - v.x) / v.k, (geo.fy + geo.H / 2 - v.y) / v.k];
   function lerpView(a, b, e) { const k = Math.exp(Math.log(a.k) + (Math.log(b.k) - Math.log(a.k)) * e), [ax, ay] = centreOf(a), [bx, by] = centreOf(b);
-    return clampView({ k, x: geo.W / 2 - (ax + (bx - ax) * e) * k, y: geo.H / 2 - (ay + (by - ay) * e) * k }); }
-  let camAnim = 0;
+    return clampView({ k, x: geo.fx + geo.W / 2 - (ax + (bx - ax) * e) * k, y: geo.fy + geo.H / 2 - (ay + (by - ay) * e) * k }); }
+  let camAnim = 0, camSeq = 0;
+  // camera moves ease; under prefers-reduced-motion they jump
   function animateView(to, ms = 600) {
-    cancelAnimationFrame(camAnim); const from = { ...view }, start = performance.now(); to = clampView(to);
-    if (ms <= 0) { setView(to); return Promise.resolve(); }
-    return new Promise((done) => { const step = (now) => { const q = Math.min(1, (now - start) / ms), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
-      setView(lerpView(from, to, e)); if (q < 1) camAnim = requestAnimationFrame(step); else done(); }; camAnim = requestAnimationFrame(step); });
+    cancelAnimationFrame(camAnim); camSeq++; const from = { ...view }, start = performance.now(); to = clampView(to);
+    if (ms <= 0 || reducedMotion()) { setView(to); return Promise.resolve(); }
+    return new Promise((done) => { const step = (now) => { const q = Math.min(1, (now - start) / ms);
+      setView(lerpView(from, to, ease(q))); if (q < 1) camAnim = requestAnimationFrame(step); else done(); }; camAnim = requestAnimationFrame(step); });
   }
   const lemmaOf = (q) => (typeof q === 'number' ? q : byId ? byId.get(q) : undefined);
-  // the part of the canvas the story panel leaves free, so a lemma it zooms to isn't hidden under the panel
+  // the part of the frame the story popover leaves free, so a lemma it flies to isn't hidden under it
   function freeRegion() {
-    const r = canvas.getBoundingClientRect(), sb = storyEl.hidden ? null : storyEl.getBoundingClientRect(); let x0 = 0, w = geo.W, h = geo.H;
-    if (sb && sb.top <= r.top + 40 && sb.left > r.left + 80 && sb.left < r.right) w = sb.left - r.left;
-    else if (sb && sb.top <= r.top + 40 && sb.right > r.left && sb.right < r.right - 80) { x0 = sb.right - r.left; w = geo.W - x0; }
-    else if (sb && sb.top > r.top + 80 && sb.top < r.bottom) h = sb.top - r.top;
-    return { x0, y0: 0, w, h };
+    let x0 = geo.fx, y0 = geo.fy, x1 = geo.fx + geo.W, y1 = geo.fy + geo.H;
+    if (!storyEl.hidden) { const cr = canvas.getBoundingClientRect(), sb = storyEl.getBoundingClientRect();
+      if (narrowUI()) y1 = Math.min(y1, sb.top - cr.top - 6); else if (sb.left - cr.left > x0 + 120) x1 = Math.min(x1, sb.left - cr.left - 10); }
+    return { x0, y0, w: Math.max(80, x1 - x0), h: Math.max(80, y1 - y0) };
+  }
+  // named views of the field, for the clip's shots and the guided examples
+  function regionView(name, g = freeRegion()) {
+    const c = { eq: [toXY(-0.72, 0.45), 2], eqzone: [toXY(-(1 + Z / 2), 0.5), 2.2], neq: [toXY(0.72, 0.5), 2], neqzone: [toXY(1 + Z / 2, 0.5), 2.2], open: [toXY(0, 0.5), 1.6],
+      question: [toXY(ballU, 0.5), 2.6], meta: [[geo.cx + (geo.W - geo.cx) / 2, geo.bt * 0.9], 2.4], shelf: [[geo.W / 2, geo.H - geo.bb], 2.2] }[name];
+    return c ? viewAt(c[0][0], c[0][1], c[1], g.x0 + g.w / 2, g.y0 + g.h / 2) : base();
+  }
+  // where most happened between two record minutes (lemmas appearing or settled), weighted toward the sides: band dots count little
+  function busy(m0, m1) {
+    const w = { eq: 0, neq: 0, meta: 0, shelf: 0 };
+    for (let i = 0; i < N; i++) { const a = appear[i], s = rows[i][3], k = (a >= m0 && a < m1 ? 1 : 0) + (s !== a && s >= m0 && s < m1 ? 1 : 0); if (!k) continue;
+      if (bridgeOf[i]) w.meta += 0.03 * k; else if (side[i] === 0 || shelved(i)) w.shelf += 0.03 * k; else if (side[i] < 0) w.eq += (attempt[i] ? 5 : 1) * k; else w.neq += k; }
+    return Object.keys(w).filter((k) => w[k] > 0).sort((a, b) => w[b] - w[a]);
+  }
+  // where a lemma's key event plays out: a refuted attempt's flip (from it, over the question, to what refuted it); otherwise around it
+  function eventView(i, region = freeRegion(), pad = 60) {
+    const a = killedBy[i], land = a >= 0 && X[a] != null ? [X[a], Y[a]] : toXY(1 + Z / 2, W_[i] ?? 0.5);
+    return attempt[i] && rows[i][2] === 3 ? pnpView.fit([i, land, toXY(ballU, 0.5)], region, pad, 2.5) : pnpView.at(i, 2, region);
   }
   window.pnpView = {
-    get: () => ({ ...view }), set: (v) => setView(v), lerp: lerpView, region: freeRegion,
-    // the view that puts a lemma (index or id) at the middle of a region (default: what the story panel leaves free)
+    get: () => ({ ...view }), set: (v) => setView(v), lerp: lerpView, region: freeRegion, area: regionView, busy, eventView,
+    // the view that puts a lemma (index or id) at the middle of a region (default: what the story popover leaves free)
     at(q, k = 4, region) { const i = lemmaOf(q); if (i == null || X[i] == null) return null; const g = region || freeRegion(); return viewAt(X[i], Y[i], k, g.x0 + g.w / 2, g.y0 + g.h / 2); },
     // the view that fits some lemmas (and world points) inside a region, with a margin
     fit(qs, region, pad = 40, kMax = ZOOM_MAX) {
@@ -417,14 +742,17 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       return viewAt((x0 + x1) / 2, (y0 + y1) / 2, k, g.x0 + g.w / 2, g.y0 + g.h / 2);
     },
     focus(q, k = 4, ms = 700) { const v = this.at(q, k); return v ? animateView(v, ms) : Promise.resolve(); },
-    reset(ms = 500) { return animateView({ k: 1, x: 0, y: 0 }, ms); },
+    reset(ms = 500) { return animateView(base(), ms); },
     story(q) { const i = lemmaOf(q); if (i == null || i < 0) closeStory(); else openStory(i); },
     screenOf(q) { const i = lemmaOf(q); return i == null || X[i] == null ? null : toScreen(X[i], Y[i]); },
+    reach: () => R,
+    state: () => ({ T, maxMin, playing, run: !!run, sel }),
+    pick: (x, y, r = PICK_RADIUS_PX) => (grid || geo ? nearest(x, y, r) : -1),   // the lemma under a screen point, or -1
   };
 
   // ---- drawing ----
   function tokens() { const cs = getComputedStyle(document.documentElement), g = (k) => cs.getPropertyValue(k).trim(), hex = (h) => [0, 2, 4].map((k) => parseInt(h.replace('#', '').slice(k, k + 2), 16));
-    return { field: g('--field'), stands: g('--stands'), cond: g('--cond'), shelf: g('--shelf'), line: g('--line'), goal: g('--goal'), zeq: g('--zone-eq'), zneq: g('--zone-neq'), zt: g('--zone-text'), edge: g('--edge'), rope: g('--rope'), eq: g('--eq'), neq: g('--neq'), nl: g('--neutral-laser'), fg: g('--fg'), muted: g('--muted'), card: g('--card'), deadC: g('--dead'), deadM: g('--dead-mark'), heat: [hex(g('--cold')), hex(g('--warm')), hex(g('--hot'))] }; }
+    return { field: g('--field'), stands: g('--stands'), cond: g('--cond'), shelf: g('--shelf'), line: g('--line'), goal: g('--goal'), zeq: g('--zone-eq'), zneq: g('--zone-neq'), zt: g('--zone-text'), edge: g('--edge'), rope: g('--rope'), eq: g('--eq'), neq: g('--neq'), nl: g('--neutral-laser'), fg: g('--fg'), muted: g('--muted'), card: g('--card'), deadC: g('--dead'), deadM: g('--dead-mark'), amber: g('--amber'), heat: [hex(g('--cold')), hex(g('--warm')), hex(g('--hot'))] }; }
   const label = (txt, x, y, font, color, align = 'center', base = 'middle') => { ctx.font = font; ctx.textAlign = align; ctx.textBaseline = base; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = colors.field; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y); };
   function rectUW(u0, u1, w0, w1, fill) { const [a, b] = sXY(u0, w0), [c, d] = sXY(u1, w1); ctx.fillStyle = fill; ctx.fillRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)); }
   function lineUW(u0, w0, u1, w1) { const [a, b] = sXY(u0, w0), [c, d] = sXY(u1, w1); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
@@ -450,7 +778,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   const src = (at) => (at.a >= 0 && X[at.a] != null ? [X[at.a], Y[at.a]] : [X[at.v], geo.y0 + 5]);
   // a label on a dark backing, for text over the bands' dots
   function plate(txt, x, y, size, color, align) {
-    ctx.font = `600 ${size}px "IBM Plex Mono", ui-monospace, monospace`; const w = ctx.measureText(txt).width, x0 = align === 'right' ? x - w : x;
+    ctx.font = `600 ${size}px "IBM Plex Mono", ui-monospace, monospace`; const w = ctx.measureText(txt).width, x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
     ctx.globalAlpha = 0.86; ctx.fillStyle = colors.stands; ctx.fillRect(x0 - 4, y - size * 0.75, w + 8, size * 1.5); ctx.globalAlpha = 1;
     ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y);
   }
@@ -468,8 +796,8 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const [lx, ly] = pt(0.5); later.push([rows[i][0] === pk.p_eq_np_search ? 'candidate refuted' : 'refuted: the bound holds', lx, ly - 10, c.neq, k]);
   }
   function draw() {
-    if (!geo) return; colors = tokens(); const c = colors, { W, H, portrait, small } = geo;
-    ctx.clearRect(0, 0, W, H); ctx.fillStyle = c.stands; ctx.fillRect(0, 0, W, H);
+    if (!geo) return; colors = tokens(); const c = colors, { W, H, CW, CH, portrait, small } = geo;
+    ctx.clearRect(0, 0, CW, CH); ctx.fillStyle = c.stands; ctx.fillRect(0, 0, CW, CH);
     // the camera: screen positions of everything placed, markers a little larger as you zoom in
     const SX = [], SY = [], vk = view.k, rz = Math.min(2, Math.pow(vk, 0.35)), dz = 1.8 * Math.min(2.5, Math.sqrt(vk));
     for (let i = 0; i < N; i++) if (X[i] != null) { SX[i] = X[i] * vk + view.x; SY[i] = Y[i] * vk + view.y; }
@@ -519,13 +847,23 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       const proves = id === 'p_eq_np_search', colr = side[i] < 0 ? c.eq : c.neq, chk = statusAt(i, T) === 0;
       ctx.strokeStyle = colr; ctx.globalAlpha = proves || chk ? 0.9 : 0.6; ctx.lineWidth = proves ? 1.8 : 1.2; ctx.setLineDash(proves ? [] : [5, 4]);
       ctx.beginPath(); ctx.moveTo(SX[i], SY[i]); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      const mx = proves ? SX[i] : bx + (SX[i] - bx) * 0.68, my = proves ? SY[i] + 13 : by + (SY[i] - by) * 0.68;
+      // what the line is missing, two-thirds of the way out; beyond the target when the target sits close to the question
+      const dq = Math.hypot(SX[i] - bx, SY[i] - by) || 1, near = !proves && dq < 110;
+      const mx = proves ? SX[i] : near ? SX[i] + ((SX[i] - bx) / dq) * 40 : bx + (SX[i] - bx) * 0.68, my = proves ? SY[i] + 13 : near ? SY[i] + ((SY[i] - by) / dq) * 40 : by + (SY[i] - by) * 0.68;
       label(proves ? '≡ P = NP' : (geo.small ? GAPSHORT : GAPTXT)[id], mx, my, `600 ${geo.small ? 9 : 10.5}px "Inter", system-ui, sans-serif`, colr, 'center');
     }
     // the sides: biggest first so small ones stay visible
     const idx = []; for (let i = 0; i < N; i++) if (side[i] !== 0 && !sniper[i] && visible[i] && !shelved(i)) idx.push(i);
     idx.sort((a, b) => radius(b) - radius(a)); for (const i of idx) node(i, SX[i], SY[i], radius(i) * rz);
     for (const i of idx) if (rows[i][7] === 3) label('target', SX[i] + radius(i) * rz + 5, SY[i] - (portrait ? 9 : 0), '600 10px "Inter", system-ui, sans-serif', c.fg, 'left');
+    // walls: each ≠ plan's hard link, where it has stalled: a bar across its way to the question (dashed once proved)
+    for (const i of walls) {
+      if (!visible[i] || SX[i] == null) continue; const proved = statusAt(i, T) === 0, dx = bx - SX[i], dy = by - SY[i], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      const r0 = (side[i] === 0 || shelved(i) ? 2 : radius(i) * rz) + 6, wx = SX[i] + ux * r0, wy = SY[i] + uy * r0, h = 8;
+      ctx.strokeStyle = c.neq; ctx.globalAlpha = proved ? 0.45 : 0.95; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.setLineDash(proved ? [2, 3] : []);
+      ctx.beginPath(); ctx.moveTo(wx - uy * h, wy + ux * h); ctx.lineTo(wx + uy * h, wy - ux * h); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      later.push([proved ? 'wall passed' : 'wall', wx + ux * 16, wy + uy * 16, c.neq, 1]);
+    }
     // refutations in progress: a refuted attempt flips to P ≠ NP; any other refuted lemma on a side gets a brief line from what refuted it; in the bands, a ring
     if (T < maxMin) for (const at of attacks) {
       if (attempt[at.v]) { flip(at, later); continue; }
@@ -534,55 +872,76 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       const [sx, sy] = toScreen(...src(at)); laser(sx, sy, SX[at.v], SY[at.v], c.nl, k, false);
     }
     for (const [txt, x, y, colr, k] of later) { ctx.globalAlpha = k; label(txt, x, y, `600 ${geo.small ? 9.5 : 11}px "Inter", system-ui, sans-serif`, colr, 'center'); ctx.globalAlpha = 1; }
-    // the question: P vs NP
+    // the question: P vs NP, leaning toward the side whose plans have climbed further
     ctx.font = '800 15px "Big Shoulders Display", "Arial Narrow", sans-serif'; const kw = ctx.measureText('P ?= NP').width + 18;
     ctx.fillStyle = c.card; ctx.strokeStyle = c.fg; ctx.lineWidth = 1.6; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - kw / 2, by - 12, kw, 24, 12); else ctx.rect(bx - kw / 2, by - 12, kw, 24); ctx.fill(); ctx.stroke();
     ctx.fillStyle = c.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P ?= NP', bx, by + 1);
     if (!geo.small) label('the question', bx, by + 23, '600 11px "Inter", system-ui, sans-serif', c.muted, 'center');
-    for (const [i, w] of [[sel, 2], [hov, 1.5]]) { if (i < 0 || !visible[i] || SX[i] == null) continue; ctx.beginPath(); ctx.arc(SX[i], SY[i], (side[i] === 0 && !sniper[i] ? 2 : radius(i) * rz) + 5, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = c.fg; ctx.stroke(); }
+    // why it leans: the reach of the ≠ plans, the = side's open attempts (not odds)
+    if (R) { const f = small ? 8.5 : 10, y = by + (small ? 22 : 40);
+      plate(small ? `≠ ${R.rungs}/${R.rungsAll} rungs · ${R.walls}/${R.wallsAll} walls · ${R.targets}/${R.targetsAll} targets` : `≠ plans: ${R.rungs} of ${R.rungsAll} rungs · ${R.walls} of ${R.wallsAll} walls · ${R.targets} of ${R.targetsAll} targets`, bx, y, f, c.neq, 'center');
+      plate(R.open ? `= ${R.open === 1 ? 'one attempt' : `${R.open} attempts`} open${R.longest >= 1 ? ` · ${Math.round(R.longest)} h` : ''}` : '= no attempt open', bx, y + f * 1.6, f, c.eq, 'center');
+      if (!small) plate('leans by plans climbed, not odds', bx, y + f * 3.2, f, c.muted, 'center'); }
+    // look here: the lemma whose story is open (amber), and the one under the mouse
+    for (const [i, w, colr] of [[sel, 2.4, c.amber], [hov, 1.5, c.fg]]) { if (i < 0 || !visible[i] || SX[i] == null) continue; const r = (side[i] === 0 && !sniper[i] ? 2 : radius(i) * rz) + 5;
+      ctx.beginPath(); ctx.arc(SX[i], SY[i], r + 1.5, 0, 7); ctx.lineWidth = w + 2.5; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke(); ctx.beginPath(); ctx.arc(SX[i], SY[i], r, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = colr; ctx.stroke(); }
   }
 
-  // the tallies, as drawn: proved on each side, open conjectures on the field, proved lemmas on the library shelf and in the conditional band
+  // the tallies, as drawn: proved on each side, open conjectures on the field, proved lemmas on the library shelf and in the conditional band; refuted, all
   function counts() {
-    const c = { eq: 0, open: 0, lib: 0, cond: 0, neq: 0 };
-    for (let i = 0; i < N; i++) { if (!visible[i] || sniper[i]) continue; const st = statusAt(i, T);
+    const c = { eq: 0, open: 0, lib: 0, cond: 0, neq: 0, ref: 0 };
+    for (let i = 0; i < N; i++) { if (!visible[i]) continue; const st = statusAt(i, T);
+      if (st === 3 || st === 4) c.ref++;
+      if (sniper[i]) continue;
       if (side[i] === 0 || shelved(i)) { if (st === 0) { if (bridgeOf[i]) c.cond++; else c.lib++; } }
       else if (st === 0) { if (side[i] < 0) c.eq++; else c.neq++; }
       else if (st === 1 || st === 2) c.open++; }
     return c;
   }
 
-  // ---- scoreboard, benches, market ----
+  // ---- the HUD, the score, people, odds, about ----
+  const dayOf = (m) => fmtPT(t0 + m * 60000, { month: 'short', day: 'numeric' });
+  function dayRange(a, b) { const A = dayOf(a), B = dayOf(b); if (A === B) return A; const [ma, da] = A.split(' '), [mb, db] = B.split(' '); return ma === mb ? `${ma} ${da}–${db}` : `${A} – ${B}`; }
   function scoreboard() {
     const td = { '-1': 0, '1': 0 }, fd = { '-1': 0, '1': 0 };
     for (const id of ['p_eq_np_search', 'gct', 'proof_complexity', 'circuit_lower_bounds']) { const i = byId.get(P[pk[id]].target); if (i != null && statusAt(i, T) === 0) td[side[i]]++; }
     for (const s of ['-1', '1']) for (const i of chainSets[s]) if (statusAt(i, T) === 0 && side[i] === Number(s)) fd[s]++;
-    $('#ptsEq').textContent = td['-1']; $('#ptsNeq').textContent = td['1']; $('#fdEq').textContent = fd['-1']; $('#fdNeq').textContent = fd['1'];
-    $('#clk').textContent = fmtPT(t0 + T * 60000, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-    $('#per').textContent = T >= maxMin ? `hour ${Math.round(maxMin / 60)} · now` : `hour ${Math.floor(T / 60)} of ${Math.round(maxMin / 60)}`;
-    market();
-    canvas.setAttribute('aria-label', `The evidence on P vs NP at hour ${Math.floor(T / 60)}. Score: P = NP ${td['-1']}, P ≠ NP ${td['1']} (program targets proved). Rungs checked ${fd['-1']} to ${fd['1']}.`);
+    const set = (sel, v) => { const e = $(sel); if (e) e.textContent = v; };
+    set('#ptsEq', td['-1']); set('#ptsNeq', td['1']); set('#fdEq', fd['-1']); set('#fdNeq', fd['1']);
+    set('#hTdEq', td['-1']); set('#hTdNeq', td['1']); set('#hFdEq', fd['-1']); set('#hFdNeq', fd['1']);
+    const c = counts(), clock = `${whenPT(t0 + T * 60000)} PT`;
+    set('#nEq', n(c.eq)); set('#nOpen', n(c.open)); set('#nNeq', n(c.neq)); set('#nRef', n(c.ref)); set('#nLib', n(c.lib)); set('#nCond', n(c.cond));
+    set('#clk', clock);
+    set('#per', T >= maxMin ? `hour ${Math.round(maxMin / 60)} · the snapshot · pequalnp.com record` : `hour ${Math.floor(T / 60)} of ${Math.round(maxMin / 60)} · snapshot ${dayOf(maxMin)}`);
+    scrub.value = String(Math.round(T)); scrub.setAttribute('aria-valuetext', clock);
+    const on = stops.reduce((b, s, k) => (Math.abs(s - T) < Math.abs(stops[b] - T) ? k : b), 0);
+    document.querySelectorAll('.tick').forEach((t) => t.classList.toggle('on', +t.dataset.k === on && Math.abs(stops[on] - T) < 720));
+    if ($('#oddsMenu')?.open) market();
+    if ($('#aboutMenu')?.open) reachRows();
+    canvas.setAttribute('aria-label', `The evidence on P vs NP at ${clock}, hour ${Math.floor(T / 60)}: proved P = NP ${n(c.eq)}, proved P ≠ NP ${n(c.neq)}, ${n(c.open)} open conjectures, ${n(c.ref)} refuted. Program targets proved: P = NP ${td['-1']}, P ≠ NP ${td['1']}; rungs checked ${fd['-1']} and ${fd['1']}. The question leans ${R && ballU > 0.02 ? 'toward P ≠ NP' : R && ballU < -0.02 ? 'toward P = NP' : 'toward neither side'}.${sel >= 0 ? ` Open story: ${idOf(sel)}.` : ''}`);
   }
   function benches() {
     for (const [s, fid, pid] of [['-1', '#coachesEq', '#playersEq'], ['1', '#coachesNeq', '#playersNeq']]) {
-      const box = $(fid); for (const co of COACHES[s]) { const b = el('button', { class: 'face', type: 'button', 'aria-label': `${co.name}: tap for the quote` }, el('span', { text: co.ini })); b.addEventListener('click', (e) => showCoach(co, b)); b.addEventListener('mouseenter', () => showCoach(co, b)); b.addEventListener('mouseleave', () => { if (!pop.dataset.pinned) pop.hidden = true; }); box.append(b); }
+      const box = $(fid); for (const co of COACHES[s]) box.append(el('span', { class: 'face', title: co.name }, el('span', { text: co.ini })));
       const ul = $(pid), list = D.players?.[s] || [];
       if (!list.length) ul.append(el('li', { class: 'none', text: 'No contributors yet.' }));
       for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, p.name, el('small', { text: p.kind === 'fleet' ? 'fleet' : 'outside' })), el('span', { class: 'stat', text: n(p.checked) })));
       if (s === '-1' && list.length) ul.append(el('li', { class: 'none', text: 'None of its proved lemmas supports P = NP.' }));
     }
   }
-  function showCoach(co, b) {
-    pop.replaceChildren(el('div', { class: 'who', text: co.name }), co.quote ? el('q', { text: `${co.lead ? co.lead + ' ' : ''}${co.quote}` }) : el('p', { style: 'margin:6px 0 0', text: co.note }), el('div', { class: 'src' }, el('a', { href: co.url, target: '_blank', rel: 'noopener noreferrer', text: co.src })));
-    pop.hidden = false; const r = b.getBoundingClientRect(), wr = $('.wrap').getBoundingClientRect(), pw = pop.offsetWidth;
-    pop.style.left = `${Math.max(4, Math.min(wr.width - pw - 4, r.left - wr.left - pw / 2 + r.width / 2))}px`; pop.style.top = `${r.bottom - wr.top + 8}px`;
+  function experts() {
+    const ul = $('#experts');
+    for (const s of ['-1', '1']) for (const co of COACHES[s]) ul.append(el('li', { class: s === '-1' ? 'eq' : 'neq' },
+      el('span', { class: 'face', 'aria-hidden': 'true' }, el('span', { text: co.ini })), el('b', {}, co.name, el('small', { text: s === '-1' ? 'P = NP' : 'P ≠ NP' })),
+      co.quote ? el('q', { text: `${co.lead ? co.lead + ' ' : ''}${co.quote}` }) : el('span', { class: 'note', text: co.note }),
+      el('span', { class: 'src' }, el('a', { href: co.url, target: '_blank', rel: 'noopener noreferrer', text: co.src }))));
   }
-  document.addEventListener('click', (e) => { if (!e.target.closest('.face') && !e.target.closest('.pop')) pop.hidden = true; if (!e.target.closest('canvas') && !e.target.closest('.tip')) { tip.hidden = true; } });
   function legend() {
     const box = $('#legend'); const item = (sw, t) => box.append(el('span', {}, sw, t));
-    item(el('i', { class: 'heat' }), 'activity: quiet to just touched'); item(el('i', { style: 'background:var(--warm)' }), 'proved (in a Proved zone)'); item(el('i', { style: 'border:1.6px solid var(--warm);background:transparent' }), 'open conjecture');
+    item(el('i', { class: 'heat' }), 'activity: quiet to just touched (an attempt running counts)'); item(el('i', { style: 'background:var(--warm)' }), 'proved (in a Proved zone)'); item(el('i', { style: 'border:1.6px solid var(--warm);background:transparent' }), 'open conjecture');
     item(el('i', { style: 'border:1.8px solid var(--eq);background:var(--zone-eq)' }), 'attempt toward P = NP (grows while open)'); item(el('i', { class: 'x', text: '×' }), 'refuted'); item(el('i', { style: 'background:var(--dead)' }), 'unused: all that rested on it was refuted');
     item(el('i', { style: 'background:var(--neq);height:3px;border-radius:2px;width:16px' }), 'refuted attempt flips to P ≠ NP'); item(el('i', { style: 'background:var(--neutral-laser);height:3px;border-radius:2px;width:16px' }), 'refutation of a lemma on a side');
+    item(el('i', { class: 'wall' }), "wall: a ≠ plan's hard link, where it has stalled"); item(el('i', { class: 'ring' }), 'look here: the lemma whose story is open');
     item(el('i', { class: 'band', style: 'background:var(--cond);border:1px dashed var(--neq)' }), 'meta-complexity: conditional on its bridge'); item(el('i', { class: 'band', style: 'background:var(--shelf);border:1px solid var(--rule)' }), 'library: not yet used by either side');
   }
   function bridgeRows() {
@@ -591,7 +950,19 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
       tb.append(el('tr', {}, el('td', { text: p ? p.title : b.program }), el('td', { text: b.side < 0 ? 'P = NP' : 'P ≠ NP' }),
         el('td', {}, el('a', { href: `https://pequalnp.com/lemma#${b.lemma}`, target: '_blank', rel: 'noopener noreferrer', text: b.lemma })), el('td', { text: `${b.cond} · ${n(k)} lemmas wait on it` }))); }
   }
-  // toy odds: the same invented weights as the earlier pages, shown on the page footer; a line like a prediction market
+  function aboutText() {
+    const pct = (x) => `${Math.round(x * 100)}%`;
+    $('#reachHow').textContent = `Each plan's reach runs from 0 to 1: ${REACH.rungs} × the share of its chain's rungs checked, +${REACH.wall} when its hard link (the wall) is proved, +${REACH.target} for its target, and +${REACH.gap} for a checked lemma that turns its target into the answer (none in the record yet). A side's reach is its best plan's; meta-complexity counts at ${REACH.conditional} weight, since it counts only if ${BRIDGES[0].lemma}'s condition holds. The P = NP side's reach comes only from open attempts toward P = NP: each tugs up to ${REACH.tug} as it stays open (1 − e^(−hours/${REACH.tugHours})), ${REACH.tugCap} at most together, and lets go when refuted, in time with the flip; the P = NP search's own chain rungs are lower bounds that refuted its candidates, so they count for neither. A refuted ≠ rung or wall slips the lean back ${REACH.slip}, recovering over ${REACH.slipHours} hours. The question sits ${REACH.lean} × (reach ≠ − reach =) of the way to a Proved zone, and enters one only at reach 1: a proof that settles P vs NP.`;
+    $('#oddsHow').textContent = `Our odds that P = NP (Odds) are a toy with invented weights: each proved lemma pulls toward its side by its plan role (target ${PULL.target}, hard link ${PULL.hard}, rung ${PULL.chain}, helper ${PULL.helper}), each proved step refuting a candidate and each refuted candidate pulls toward P ≠ NP (${PULL.kill} and ${PULL.candidate}), and the odds are 1 / (1 + e^(0.01 × pull)). Our guess at how likely an open conjecture is true, which places it on the field, starts at 50%: +20 points for a planned rung, −10 for a hard link, +15 if cited, −8 for each failed attempt (up to four), −10 with corrections, ±5 of jitter, kept between 6% and 94%; candidate algorithms start at 30%, and the P = NP search's target sits at the 2019 poll's ${pct(D.poll ? D.poll.eq / D.poll.respondents : 0.12)}.`;
+    reachRows();
+  }
+  function reachRows() {
+    const tb = $('#reachRows'); if (!tb || !R) return; tb.replaceChildren();
+    for (const q of R.plans) tb.append(el('tr', {}, el('td', { text: `${q.title}${q.weight < 1 ? ` (×${q.weight})` : ''}` }), el('td', { class: 'num', text: `${q.done}/${q.all}` }),
+      el('td', { text: q.hasWall ? (q.wall ? 'proved' : 'open') : '–' }), el('td', { text: q.hasTarget ? (q.target ? 'proved' : 'open') : '–' }), el('td', { class: 'num', text: (q.reach * q.weight).toFixed(2) })));
+    $('#reachEq').textContent = `At ${whenPT(t0 + T * 60000)} PT: reach ≠ ${R.neq.toFixed(2)}, reach = ${R.eq.toFixed(2)} (${R.open ? `${R.open === 1 ? 'one attempt' : `${R.open} attempts`} toward P = NP open, the longest ${Math.round(R.longest)} hours` : 'no attempt toward P = NP open'}${R.slip > 0.005 ? `; slipped back ${R.slip.toFixed(2)}` : ''}).`;
+  }
+  // toy odds: the same invented weights as the earlier pages, stated in About; a line like a prediction market
   let ev = [], cum = [];
   function initMarket() {
     for (let i = 0; i < N; i++) { const r = rows[i]; if (sniper[i] || (attempt[i] && r[2] === 0)) continue; let w = 0; const byRole = r[7] === 3 ? PULL.target : r[7] === 2 ? PULL.hard : r[7] === 1 || deps[i].length ? PULL.chain : PULL.helper;
@@ -600,7 +971,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     ev.sort((a, b) => a[0] - b[0]); let s = 0; cum = ev.map((e) => (s += e[1]));
     $('#sparkFrom').textContent = fmtPT(t0, { month: 'short', day: 'numeric' });
     const ml = $('#mleg');
-    ml.append(el('li', {}, el('i', { style: 'background:var(--eq)' }), el('span', { class: 'q' }, 'Ours: toy odds that P = NP', el('small', { text: 'invented weights' })), el('b', { id: 'oddsLeg', text: '' })));
+    ml.append(el('li', {}, el('i', { style: 'background:var(--eq)' }), el('span', { class: 'q' }, 'Ours: toy odds that P = NP', el('small', { text: 'invented weights (About)' })), el('b', { id: 'oddsLeg', text: '' })));
     const series = [...(D.markets?.series || [])].sort((a, b) => (a.kind === 'truth' ? 0 : 1) - (b.kind === 'truth' ? 0 : 1));
     series.forEach((m, k) => {
       if (m.kind !== 'truth' && (k === 0 || series[k - 1].kind === 'truth')) ml.append(el('li', { class: 'sub' }, el('span', {}), el('span', { class: 'q' }, el('small', { text: 'Not odds on the answer: whether it gets settled, either way' })), el('span', {})));
@@ -608,8 +979,8 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
         el('span', { class: 'q' }, el('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer', text: `${m.source}: “${m.question}”` }), el('small', { text: `${m.kind === 'truth' ? 'chance that P = NP' : 'chance it gets settled'} · ${m.money}` })), el('b', { text: '' })));
     });
     if (D.markets) ml.append(el('li', {}, el('span', {}), el('span', { class: 'q' }, el('small', { text: `Market prices as of ${whenPT(Date.parse(D.markets.asof))} PT; they move, and are not forecasts we vouch for.` })), el('span', {})));
-    const sp = $('#spark'), seek = (e) => { const r = sp.getBoundingClientRect(); T = Math.max(0, Math.min(maxMin, ((e.clientX - r.left) / r.width) * maxMin)); if (playing) pause(); update(true); draw(); scoreboard(); };
-    sp.addEventListener('pointerdown', (e) => { sp.setPointerCapture(e.pointerId); seek(e); }); sp.addEventListener('pointermove', (e) => { if (e.buttons) seek(e); });
+    const sp = $('#spark'), seek = (e) => { const r = sp.getBoundingClientRect(); stopAll(); T = Math.max(0, Math.min(maxMin, ((e.clientX - r.left) / r.width) * maxMin)); update(true); draw(); scoreboard(); };
+    sp.addEventListener('pointerdown', (e) => { if (!ready) return; sp.setPointerCapture(e.pointerId); seek(e); }); sp.addEventListener('pointermove', (e) => { if (e.buttons && ready) seek(e); });
   }
   const pullAt = (t) => { let lo = 0, hi = ev.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ev[m][0] <= t) lo = m + 1; else hi = m; } return lo ? cum[lo - 1] : 0; };
   const odds = (t) => 1 / (1 + Math.exp(-0.01 * pullAt(t)));
@@ -639,17 +1010,115 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     }
   }
 
-  // ---- playback ----
-  function frame(ts) { if (!playing) return; const dt = lastTs ? (ts - lastTs) / 1000 : 0; lastTs = ts; T = Math.min(maxMin, T + (dt * maxMin) / PLAY_SECONDS); update(false, dt); draw(); scoreboard(); if (T >= maxMin) { pause(); return; } requestAnimationFrame(frame); }
-  function play() { if (T >= maxMin) { T = 0; update(true); } playing = true; lastTs = 0; tip.hidden = true; playBtn.textContent = 'Pause'; requestAnimationFrame(frame); }
-  function pause() { playing = false; playBtn.textContent = T >= maxMin ? 'Replay' : 'Play'; update(true); draw(); scoreboard(); }
-  playBtn.addEventListener('click', () => (playing ? pause() : play()));
+  // ---- playback: play the record, a stop for each day (every 24 hours back from the snapshot), step with ← → ----
+  function buildStops() {
+    stops = []; for (let k = Math.floor(maxMin / 1440); k >= 0; k--) { const m = maxMin - k * 1440; if (m < 360) { if (!stops.length) stops.push(0); } else stops.push(m); }
+    if (stops[0] !== 0) stops.unshift(0);
+    scrub.max = String(maxMin); const box = $('#ticks'); box.replaceChildren();
+    let lastMonth = '';
+    stops.forEach((m, k) => { const [mo, d] = dayOf(m).split(' '), txt = mo !== lastMonth ? `${mo} ${d}` : d; lastMonth = mo;
+      const b = el('button', { class: 'tick', type: 'button', 'data-k': String(k), title: `${whenPT(t0 + m * 60000)} PT`, 'aria-label': `Go to ${whenPT(t0 + m * 60000)} PT` }, txt);
+      b.disabled = true; b.style.left = `${(m / maxMin) * 100}%`; b.addEventListener('click', () => { stopAll(); T = m; update(true); draw(); scoreboard(); }); box.append(b); });
+  }
+  // label as many stops as fit (each label's tap target is 44px), always the last
+  function ticks() {
+    const w = $('#ticks').getBoundingClientRect().width, all = [...document.querySelectorAll('.tick')]; if (!all.length || !w) return;
+    let lastX = Infinity; for (let k = all.length - 1; k >= 0; k--) { const x = (stops[k] / maxMin) * w, show = lastX - x >= 46 || k === all.length - 1; all[k].hidden = !show; if (show) lastX = x; }
+  }
+  function frame(ts) { if (!playing) return; const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0; lastTs = ts; T = Math.min(maxMin, T + (dt * maxMin) / PLAY_SECONDS); update(false, dt); draw(); scoreboard(); if (T >= maxMin) { pause(); return; } requestAnimationFrame(frame); }
+  function play() { stopRun(); if (T >= maxMin - 5) { T = 0; update(true); } playing = true; lastTs = 0; tip.hidden = true; setPlayBtn(); requestAnimationFrame(frame); }
+  function pause() { playing = false; setPlayBtn(); update(true); draw(); scoreboard(); }
+  function setPlayBtn() { const on = playing || !!run; playBtn.textContent = on ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', on ? 'Pause' : T >= maxMin - 5 ? 'Replay the record from the start' : 'Play the record'); }
+  function togglePlay() { if (!ready) return; if (run) { stopRun(); pause(); } else if (playing) pause(); else play(); }
+  function stopAll() { stopRun(); playing = false; setPlayBtn(); }
+  function stepDay(d) {
+    if (!ready) return; stopAll();
+    const next = d > 0 ? stops.find((s) => s > T + 1) : [...stops].reverse().find((s) => s < T - 1);
+    if (next == null) return; T = next; update(true); draw(); scoreboard();
+  }
+  playBtn.addEventListener('click', togglePlay);
+  scrub.addEventListener('input', () => { if (!ready) return; stopAll(); T = +scrub.value; update(true); draw(); scoreboard(); });
 
-  // ---- taps ----
+  // ---- spotlights: fly to a lemma (or a part of the field), replay the record over its key event, and frame the event. The daily
+  // clip uses the same pieces (eventView, openStory) from its own timeline: tools/build_clip_v3.py. ----
+  let run = null;
+  // a lemma's key event: proved, refuted or retired (its record minute), or for an open lemma the end of its last attempt
+  function keyEvent(i) {
+    const r = rows[i], st = r[2];
+    if ([0, 3, 4, 5].includes(st) && r[3] > appear[i] - 1 && r[3] <= maxMin) return { t: r[3], label: st === 0 ? 'Watch the proof' : st === 5 ? 'Watch it retire' : attempt[i] ? 'Watch the flip' : 'Watch the refutation' };
+    const tr = (tries[i] || []).filter((a) => a[1] != null && a[1] <= maxMin).at(-1); return tr ? { t: tr[1], label: 'Watch the attempt' } : null;
+  }
+  // the record to replay: from just after its birth to a little after its key event
+  function spotWindow(i, win) {
+    const ev = keyEvent(i)?.t ?? null, born = appear[i];
+    const w0 = win ? win[0] : Math.max(0, ev != null && ev - born < 2 ? ev - 30 : born + 1), w1 = win ? win[1] : Math.min(maxMin, (ev ?? maxMin) + 156);
+    return { w0, w1, ev: ev != null && ev > w0 && ev < w1 ? ev : null };
+  }
+  // a replay: fly in (0.8 s), fast-forward to just before the event (3.2 s), then slower over it (3.6 s) while the camera frames it
+  function startRun(o) {
+    stopAll(); cancelAnimationFrame(camAnim); tip.hidden = true;
+    if (narrowUI() && !storyEl.hidden) storyEl.classList.add('peek');
+    T = o.w0; update(true);
+    run = { ...o, hA: o.ev != null ? o.ev - 9 : o.w0 + (o.w1 - o.w0) * 0.6, start: null, last: null, from: { ...view }, inV: o.inV(), actV: null, cam: true };
+    setPlayBtn(); requestAnimationFrame(runFrame);
+  }
+  function stopRun() { if (!run) return; run = null; setPlayBtn(); }
+  function runFrame(now) {
+    const Rn = run; if (!Rn) return;
+    if (Rn.start == null) Rn.start = now; const s = (now - Rn.start) / 1000, dt = Rn.last == null ? 0 : Math.min(0.1, (now - Rn.last) / 1000); Rn.last = now;
+    const rm = reducedMotion(), F = rm ? 0 : 0.8, A = F + 3.2, B = A + 3.6;
+    T = s < F ? Rn.w0 : s < A ? Rn.w0 + (Rn.hA - Rn.w0) * ((s - F) / (A - F)) : Math.min(Rn.w1, Rn.hA + (Rn.w1 - Rn.hA) * ((s - A) / (B - A)));
+    update(false, dt);
+    if (Rn.cam) {
+      if (s < F) setView(lerpView(Rn.from, Rn.inV, ease(s / F)), false);
+      else if (s < A) setView(Rn.inV, false);
+      else { if (!Rn.actV) Rn.actV = Rn.actVf(); setView(rm ? Rn.actV : lerpView(Rn.inV, Rn.actV, ease((s - A) / 0.7)), false); }
+    }
+    draw(); scoreboard();
+    if (s >= B) { run = null; setPlayBtn(); return; }
+    requestAnimationFrame(runFrame);
+  }
+  function watch(i, win) { const w = spotWindow(i, win); startRun({ ...w, inV: () => pnpView.at(i, Math.min(ZOOM_MAX, Math.max(4, view.k))) || { ...view }, actVf: () => eventView(i) }); }
+  function flyToLemma(i, k) { if (run) run.cam = false; const v = pnpView.at(i, k ?? Math.min(ZOOM_MAX, Math.max(4, view.k))); if (v) animateView(v, 700); }
+  function resetView() { stopRun(); closeStory(); closeMenus(); animateView(base(), 500); }
+
+  // ---- guided examples ----
+  function buildExamples() {
+    const box = $('#exList'); box.replaceChildren(); exList = [];
+    for (const E of EXAMPLES) {
+      let f;
+      if (E.focus) {
+        const i = byId.get(E.focus); if (i == null) continue; const ke = keyEvent(i); if (!ke) continue; const born = D.story?.[E.focus]?.p ?? appear[i];
+        const tr = (tries[i] || []).filter((a) => a[1] != null).reduce((m, a) => (!m || a[1] - a[0] > m[1] - m[0] ? a : m), null);
+        f = { i, openH: Math.round((ke.t - born) / 60), tryDays: tr ? Math.round((tr[1] - tr[0]) / 1440) : 0, date: E.span === 'attempt' && tr ? dayRange(tr[0], tr[1]) : dayOf(ke.t) };
+      } else {
+        const m0 = (Date.parse(E.window[0]) - t0) / 60000, m1 = Math.min(maxMin, (Date.parse(E.window[1]) - t0) / 60000); if (!(m0 >= 0 && m1 > m0)) continue;
+        const c0 = countAt(m0), c1 = countAt(m1); f = { w0: m0, w1: m1, c0, c1, ratio: c1 / c0, pct: Math.round((c1 / c0 - 1) * 100), date: dayRange(m0, m1), region: busy(m0, m1)[0] || 'meta' };
+      }
+      const ex = { ...E, ...f, n: exList.length + 1 }; ex.title = E.title(f); exList.push(ex);
+      const b = el('button', { class: 'ex', type: 'button' }, el('b', { text: String(ex.n) }), ex.title, el('span', { text: ex.date })); b.disabled = !ready;
+      b.addEventListener('click', () => runExample(ex)); box.append(b);
+    }
+  }
+  const countAt = (m) => { let lo = 0, hi = appearSorted.length; while (lo < hi) { const k = (lo + hi) >> 1; if (appearSorted[k] <= m) lo = k + 1; else hi = k; } return lo; };
+  function runExample(ex) {
+    closeMenus();
+    if (ex.i != null) { openStory(ex.i, ex, true); watch(ex.i); return; }
+    // a window of the record: where it grew, and by how much (all from the record)
+    let meta = 0, band = 0, neq = 0; for (let i = 0; i < N; i++) if (appear[i] > ex.w0 && appear[i] <= ex.w1) { if (P[rows[i][0]].id === 'meta_complexity') meta++; if (bridgeOf[i]) band++; if (side[i] > 0) neq++; }
+    const grew = ex.c1 - ex.c0;
+    sel = -1; storyBody.replaceChildren(el('p', { class: 'st-ex', text: `Example ${ex.n} · ${ex.date}` }), el('p', { class: 'st-ext', text: ex.title }),
+      el('p', {}, `From ${whenPT(t0 + ex.w0 * 60000)} PT to ${whenPT(t0 + ex.w1 * 60000)} PT the record grew from ${n(ex.c0)} to ${n(ex.c1)} lemmas. Of the ${n(grew)} new ones, ${n(meta)} are meta-complexity lemmas: ${n(band)} landed in the band conditional on ${BRIDGES[0].lemma} (top right), and ${n(neq)} new lemmas joined the P ≠ NP side.`),
+      acts([['Watch again ▶', () => runExample(ex)]]));
+    showStoryEl();
+    startRun({ w0: ex.w0, w1: ex.w1, ev: null, inV: () => regionView(ex.region), actVf: () => regionView(ex.region) });
+  }
+
+  // ---- picking and the hover tip ----
   function buildGrid() { grid = new Map(); for (let i = 0; i < N; i++) { if (!visible[i] || X[i] == null) continue; const k = `${Math.floor(X[i] / 14)},${Math.floor(Y[i] / 14)}`; (grid.get(k) || grid.set(k, []).get(k)).push(i); } }
   // the lemma nearest a screen point (canvas px), within rad screen px of its marker
-  function nearest(sx, sy, rad) { if (!grid) buildGrid(); let best = -1, bd = Infinity; const [x, y] = toWorld(sx, sy), vk = view.k, rz = Math.min(2, Math.pow(vk, 0.35)), gx = Math.floor(x / 14), gy = Math.floor(y / 14);
-    for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i] && !shelved(i), d = Math.hypot(X[i] - x, Y[i] - y) * vk - (big ? radius(i) * rz * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
+  function nearest(sx, sy, rad) { if (!grid) buildGrid(); let best = -1, bd = Infinity; const [x, y] = toWorld(sx, sy), vk = view.k, rz = Math.min(2, Math.pow(vk, 0.35)), gr = Math.ceil(rad / vk / 14) + 1, gx = Math.floor(x / 14), gy = Math.floor(y / 14);
+    for (let a = gx - gr; a <= gx + gr; a++) for (let b = gy - gr; b <= gy + gr; b++) for (const i of grid.get(`${a},${b}`) || []) { const big = side[i] !== 0 && !sniper[i] && !shelved(i), d = Math.hypot(X[i] - x, Y[i] - y) * vk - (big ? radius(i) * rz * 0.8 + 3 : 0); if (d < bd) { bd = d; best = i; } }
     return bd <= rad ? best : -1; }
   function showTip(i, x, y) {
     if (i < 0) { tip.hidden = true; return; }
@@ -664,64 +1133,54 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const kb = killedBy[i], facts = [where];
     if (kb !== -2) facts.push(kb < 0 ? 'refuted by a counterexample' : negation(kb) ? `refuted by its negation, ${idOf(kb)}` : `refuted by ${idOf(kb)}`);
     if (snipes[i].length) facts.push(`refutes ${snipes[i].slice(0, 3).map(idOf).join(', ')}`); if (faded[i]) facts.push('unused: everything that rested on it was refuted or withdrawn');
-    tip.replaceChildren(el('div', { class: 'id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), el('div', { class: 't', text: D.titles[id] || `${P[r[0]].title} lemma` }), el('div', { class: 'f', text: facts.join(' · ') }), el('div', { class: 'f' }, el('a', { href: `https://pequalnp.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on pequalnp.com ↗' })));
+    if (walls.includes(i)) facts.push(statusAt(i, T) === 0 ? 'a wall, passed' : "a wall: its plan's hard link");
+    tip.replaceChildren(el('div', { class: 'id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), el('div', { class: 't', text: D.titles[id] || `${P[r[0]].title} lemma` }), el('div', { class: 'f', text: `${facts.join(' · ')} · click for its story` }));
     tip.hidden = false; const tw = tip.offsetWidth, th = tip.offsetHeight;
-    tip.style.left = `${Math.max(4, Math.min(geo.W - tw - 4, x - tw / 2))}px`; tip.style.top = `${y + 14 + th > geo.H ? Math.max(4, y - th - 14) : y + 14}px`;
+    tip.style.left = `${Math.max(4, Math.min(geo.CW - tw - 4, x - tw / 2))}px`; tip.style.top = `${y + 16 + th > geo.CH ? Math.max(4, y - th - 16) : y + 16}px`;
   }
-  const pt = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  // gestures: one finger (or the mouse) taps and, zoomed in, pans; two fingers pinch; a double tap zooms in; ctrl + wheel
-  // (or a trackpad pinch) zooms, and once zoomed in so does a plain wheel. Unzoomed, the page scrolls as usual.
-  const ptrs = new Map(); let gest = null, lastTap = null, tapTimer = 0;
-  canvas.addEventListener('pointerdown', (e) => {
-    if (!geo) return; const p = pt(e); ptrs.set(e.pointerId, p); cancelAnimationFrame(camAnim);
-    if (ptrs.size === 1) gest = { kind: 'one', p0: p, v0: { ...view }, moved: false };
-    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { kind: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v0: { ...view } }; }
-    if (e.pointerType !== 'mouse' || view.k > 1.01) try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!geo) return; const p = pt(e);
-    if (!ptrs.has(e.pointerId)) { if (e.pointerType === 'mouse' && !playing) { const i = nearest(p[0], p[1], 10); if (i !== hov) { hov = i; draw(); } showTip(i, p[0], p[1]); } return; }
-    ptrs.set(e.pointerId, p);
-    if (gest && gest.kind === 'pinch' && ptrs.size >= 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const k = gest.v0.k * d / gest.d0, wx = (gest.m0[0] - gest.v0.x) / gest.v0.k, wy = (gest.m0[1] - gest.v0.y) / gest.v0.k; setView({ k, x: m[0] - wx * k, y: m[1] - wy * k }); return; }
-    if (gest && gest.kind === 'one') { const dx = p[0] - gest.p0[0], dy = p[1] - gest.p0[1];
-      if (!gest.moved && Math.hypot(dx, dy) > 6) { gest.moved = true; tip.hidden = true; }
-      if (gest.moved && view.k > 1.01) setView({ k: view.k, x: gest.v0.x + dx, y: gest.v0.y + dy }); }
-  });
-  function endPointer(e, cancel) {
-    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
-    if (gest && gest.kind === 'pinch') { if (ptrs.size === 1) gest = { kind: 'one', p0: [...ptrs.values()][0], v0: { ...view }, moved: true }; else if (!ptrs.size) gest = null; return; }
-    if (gest && gest.kind === 'one' && !ptrs.size) { const g = gest; gest = null; if (!cancel && !g.moved) tap(pt(e), e.pointerType); }
-  }
-  canvas.addEventListener('pointerup', (e) => endPointer(e, false));
-  canvas.addEventListener('pointercancel', (e) => endPointer(e, true));
-  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !ptrs.size) { if (hov !== -1) { hov = -1; draw(); } tip.hidden = true; } });
-  function tap(p, type) {
-    const now = performance.now();
-    if (lastTap && now - lastTap.t < 320 && Math.hypot(p[0] - lastTap.p[0], p[1] - lastTap.p[1]) < 30) {   // double tap: zoom in there
-      clearTimeout(tapTimer); lastTap = null; const [wx, wy] = toWorld(p[0], p[1]); animateView(viewAt(wx, wy, Math.min(ZOOM_MAX, view.k * 2.5), p[0], p[1]), 350); return; }
-    lastTap = { t: now, p }; clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { lastTap = null; const i = nearest(p[0], p[1], type === 'mouse' ? 12 : 18); tip.hidden = true; if (i >= 0) openStory(i); else { closeStory(); } }, 280);
-  }
-  canvas.addEventListener('wheel', (e) => {
-    if (!geo || !(e.ctrlKey || e.metaKey || view.k > 1.01)) return;
-    e.preventDefault(); const [x, y] = pt(e), wx = (x - view.x) / view.k, wy = (y - view.y) / view.k;
-    const step = Math.max(-0.5, Math.min(0.5, e.deltaY * (e.deltaMode ? 0.05 : Math.abs(e.deltaY) < 40 ? 0.012 : 0.002))), k = view.k * Math.exp(-step);
-    setView({ k, x: x - wx * k, y: y - wy * k });
-  }, { passive: false });
-  const zoomBy = (f) => { const v = viewAt(...centreOf(view), view.k * f); animateView(v, 300); };
-  $('#zIn').addEventListener('click', () => zoomBy(2)); $('#zOut').addEventListener('click', () => zoomBy(0.5)); $('#zReset').addEventListener('click', () => pnpView.reset(400));
+  canvas.addEventListener('pointermove', (e) => { if (!ready || e.pointerType !== 'mouse' || e.buttons || playing || run) return; const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, i = nearest(x, y, 12); if (i !== hov) { hov = i; draw(); } showTip(i, x, y); });
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { if (hov !== -1) { hov = -1; draw(); } tip.hidden = true; } });
 
-  // ---- the story of a lemma: every line from a field of the record ----
+  // ---- gestures and keys (the kit's controls) ----
+  let tapTimer = 0;
+  const userCam = () => { cancelAnimationFrame(camAnim); camSeq++; if (run) run.cam = false; };
+  attachControls(canvas, {
+    pan: (dx, dy) => { if (!ready) return; userCam(); setView({ k: view.k, x: view.x + dx, y: view.y + dy }); },
+    zoomAt: (f, x, y) => { if (!ready) return; userCam(); const k = view.k * f, wx = (x - view.x) / view.k, wy = (y - view.y) / view.k; setView({ k, x: x - wx * k, y: y - wy * k }); },
+    // a tap rings the lemma at once and opens its story once the double-tap window has passed (so the popover can't land
+    // under a second tap); a double-tap opens it and flies there
+    tap: (x, y, r) => { if (!ready) return false; closeMenus(); clearTimeout(tapTimer); const i = nearest(x, y, r); if (i < 0) return false;
+      sel = i; draw(); tapTimer = setTimeout(() => openStory(i), DOUBLE_TAP_MS); return true; },
+    flyTo: (x, y) => { const i = nearest(x, y, PICK_RADIUS_PX); if (i < 0) return false; clearTimeout(tapTimer); openStory(i, null, true); flyToLemma(i, Math.min(ZOOM_MAX, Math.max(4, view.k * 2))); return true; },
+    reset: () => { if (ready) resetView(); },
+    playPause: () => togglePlay(),
+    step: (d) => stepDay(d),
+    closePopover: () => { clearTimeout(tapTimer); closeStory(); closeMenus(); },
+    touched: () => { tip.hidden = true; },
+  });
+  window.addEventListener('keydown', (e) => {   // beyond the kit: Esc also closes from a focused button; + − zoom, 0 resets
+    if (e.key === 'Escape') { closeStory(); closeMenus(); return; }
+    if (!ready || (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '+' || e.key === '=') { userCam(); animateView(viewAt(...centreOf(view), view.k * 2), 300); }
+    else if (e.key === '-' || e.key === '_') { userCam(); animateView(viewAt(...centreOf(view), view.k / 2), 300); }
+    else if (e.key === '0') resetView();
+  });
+  $('#reset').addEventListener('click', resetView);
+  const menus = [...document.querySelectorAll('details.menu')];
+  const closeMenus = () => { for (const d of menus) if (d.open) d.open = false; };
+  for (const d of menus) d.addEventListener('toggle', () => { if (!d.open) return; for (const o of menus) if (o !== d) o.open = false; closeStory(); if (d.id === 'oddsMenu' && ready) market(); if (d.id === 'aboutMenu') reachRows(); });
+
+  // ---- the popover: a lemma's story, every line from a field of the record ----
   const storyEl = $('#story'), storyBody = $('#storyBody');
   const OUTCOME = { checked: 'proved', refuted: 'refuted', died: 'ended without a result' };
   const hr = (m) => `hour ${m / 60 < 10 ? (m / 60).toFixed(1) : Math.round(m / 60)}`;
   const at = (m) => `${whenPT(t0 + m * 60000)} PT (${hr(m)})`;
   const dur = (m) => (m < 1 ? 'under a minute' : m < 90 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} hours`);
   const restsOn = (i) => D.edges.filter(([a]) => a === i).map(([, b]) => b), restedOnBy = (i) => D.edges.filter(([, b]) => b === i).map(([a]) => a);
+  const acts = (list) => el('div', { class: 'st-acts' }, ...list.map(([txt, f, lab]) => { const b = el('button', { type: 'button', class: 'vz-act', ...(lab ? { 'aria-label': lab } : {}) }, txt); b.addEventListener('click', f); return b; }));
   function lemmaLink(j) {
-    const b = el('button', { type: 'button', class: 'lk' }, el('b', { text: idOf(j) }), ` ${(D.titles[idOf(j)] || `${P[rows[j][0]].title} lemma`).slice(0, 90)}`);
-    b.addEventListener('click', () => { openStory(j); pnpView.focus(j, Math.max(view.k, 4), 700); }); return b;
+    const b = el('button', { type: 'button', class: 'lk', 'aria-label': `Fly to ${idOf(j)}` }, el('b', { text: `Fly to ${idOf(j)}` }), ` ${(D.titles[idOf(j)] || `${P[rows[j][0]].title} lemma`).slice(0, 90)}`);
+    b.addEventListener('click', () => { openStory(j, null, true); flyToLemma(j); }); return b;
   }
   function linkList(js, cap = 8) { const ul = el('ul', { class: 'lks' }); for (const j of js.slice(0, cap)) ul.append(el('li', {}, lemmaLink(j))); if (js.length > cap) ul.append(el('li', { class: 'more', text: `and ${n(js.length - cap)} more` })); return ul; }
   function whereOf(i) {
@@ -732,12 +1191,16 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     if (attempt[i]) return st === 0 ? 'Library shelf · a proved attempt' : `Attempt toward P = NP · the = side${c}`;
     return `${st === 0 ? `Proved · ${sd}` : st === 1 || st === 2 ? `Open conjecture · the ${sd} side` : `The ${sd} side`}${c}`;
   }
-  function closeStory() { storyEl.hidden = true; sel = -1; draw(); }
-  function openStory(i) {
+  function showStoryEl() { storyEl.classList.remove('peek'); storyEl.hidden = false; storyEl.scrollTop = 0; }
+  function closeStory() { if (storyEl.hidden && sel < 0) return; storyEl.hidden = true; storyEl.classList.remove('peek'); sel = -1; draw(); if (ready) scoreboard(); }
+  function openStory(i, ex, keepCam) {
     const r = rows[i], id = idOf(i), s = D.story?.[id], st = r[2], prog = P[r[0]], li = (...k) => el('li', {}, ...k);
-    sel = i; storyBody.replaceChildren();
+    sel = i; storyBody.replaceChildren(); closeMenus();
+    if (ex) storyBody.append(el('p', { class: 'st-ex', text: `Example ${ex.n} · ${ex.date}` }), el('p', { class: 'st-ext', text: ex.title }));
     const where = el('div', { class: `st-where ${side[i] < 0 && !bridgeOf[i] ? 'eq' : side[i] > 0 || bridgeOf[i] ? 'neq' : ''}`, text: whereOf(i) });
     storyBody.append(el('div', { class: 'st-id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), where, el('p', { class: 'st-title', text: D.titles[id] || `${prog.title} lemma` }));
+    const ke = keyEvent(i);
+    storyBody.append(acts([['Fly here', () => flyToLemma(i), `Fly to ${id}`], ...(ke ? [[`${ke.label} ▶`, () => { openStory(i, ex, true); watch(i); }, `${ke.label}: replay ${id}'s key event`]] : [])]));
     if (D.plain?.[id]) storyBody.append(el('p', { class: 'st-plain', text: D.plain[id].length >= 399 ? `${D.plain[id].trimEnd()}…` : D.plain[id] }));
     // timeline
     const tl = el('ul', {}), born = s?.p ?? appear[i];
@@ -759,6 +1222,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     const cx = el('ul', {});
     cx.append(li(`Program: ${prog.title}.`));
     for (const q of P) { if (q.target === id) cx.append(li(`The target of ${q.title}.`)); if (q.hard === id && q.target !== id) cx.append(li(`The hard link of ${q.title}.`)); if ((q.chain || []).includes(id) && q.target !== id && q.hard !== id) cx.append(li(`A rung of ${q.title}'s plan.`)); }
+    if (walls.includes(i)) cx.append(li(statusAt(i, T) === 0 ? 'A wall, passed: its plan’s hard link, proved.' : 'A wall: its plan’s hard link, where the plan has stalled. Proving it moves the question further toward P ≠ NP.'));
     for (const b of BRIDGES) if (b.lemma === id) cx.append(li(`The bridge lemma for ${P[pk[b.program]]?.title ?? b.program}: its lemmas would count for ${b.side < 0 ? 'P = NP' : 'P ≠ NP'} only if ${b.cond}.`));
     if (bridgeOf[i] && bridgeOf[i].lemma !== id) { const bl = byId.get(bridgeOf[i].lemma); cx.append(li(`Would count for P ≠ NP only if ${bridgeOf[i].lemma}’s condition holds: ${bridgeOf[i].cond}.`, bl != null ? lemmaLink(bl) : null)); }
     else if (side[i] === 0 && !bridgeOf[i]) cx.append(li('On the library shelf: not yet used by either side.'));
@@ -771,15 +1235,34 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
     storyBody.append(el('h4', { text: 'Context' }), cx);
     if (!s) storyBody.append(el('p', { class: 'st-note', text: 'The full record, with who proposed it and each attempt, is on pequalnp.com.' }));
     storyBody.append(el('a', { class: 'st-open', href: `https://pequalnp.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on pequalnp.com ↗' }));
-    // a side panel goes to the side away from the lemma, so it doesn't cover it
-    storyEl.hidden = false; storyEl.scrollTop = 0;
-    if (window.innerWidth >= 900 && X[i] != null) { const cr = canvas.getBoundingClientRect(), [px] = toScreen(X[i], Y[i]); storyEl.classList.toggle('left', cr.left + px > window.innerWidth - 400); }
-    draw();
+    showStoryEl(); draw(); if (ready) scoreboard();
+    // keep the lemma in sight: if the popover now covers it, move the camera so it sits in the free part of the frame (after the
+    // double-tap window, and not if anything else has moved the camera since)
+    if (!keepCam && autoCam && !run && X[i] != null) { const seq = camSeq; setTimeout(() => { if (seq !== camSeq || sel !== i || run || storyEl.hidden) return;
+      const [sx, sy] = toScreen(X[i], Y[i]), g = freeRegion();
+      if (sx < g.x0 + 10 || sx > g.x0 + g.w - 10 || sy < g.y0 + 10 || sy > g.y0 + g.h - 10) animateView(viewAt(X[i], Y[i], Math.max(view.k, 1.6), g.x0 + g.w / 2, g.y0 + g.h / 2), 450); }, DOUBLE_TAP_MS + 30); }
   }
-  $('#storyClose').addEventListener('click', () => closeStory()); $('#storyReset').addEventListener('click', () => pnpView.reset(400));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !storyEl.hidden) closeStory(); });
+  $('#storyClose').addEventListener('click', () => closeStory());
+  $('#peekbar').addEventListener('click', () => storyEl.classList.remove('peek'));
 
-  fetch('data.json').then((r) => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); }).then(init).catch((e) => { $('#stage').replaceChildren(el('p', { class: 'err', text: `The data did not load (${e.message}). Reload to try again.` })); console.error(e); });
+  // ---- loading: the record with a progress bar and its size; nothing works until it's in ----
+  const mb = (b) => `${(b / 1048576).toFixed(1)} MB`;
+  async function load() {
+    const hint = Number(document.querySelector('meta[name="pnp:data-bytes"]')?.content) || 0;
+    if (hint) $('#loadSize').textContent = mb(hint);
+    const res = await fetch('data.json'); if (!res.ok) throw new Error(`data.json: HTTP ${res.status}`);
+    const len = hint || (!res.headers.get('content-encoding') && Number(res.headers.get('content-length'))) || 0;
+    if (len) $('#loadSize').textContent = mb(len);
+    if (!res.body?.getReader) return res.json();
+    const rd = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
+      $('#bar').style.width = `${len ? Math.min(100, (got / len) * 100) : Math.min(95, 100 * (1 - Math.exp(-got / 4e6)))}%`; if (!len) $('#loadSize').textContent = `${mb(got)} so far`; }
+    const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+    $('#bar').style.width = '100%'; $('#loadText').textContent = 'Laying out the record…';
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+    return JSON.parse(new TextDecoder().decode(all));
+  }
+  load().then(init).catch((e) => { $('#loadText').textContent = 'The record did not load.'; const ln = $('#loadNote'); ln.className = 'err'; ln.textContent = `${e.message}. Reload to try again.`; console.error(e); });
 })();
 </script>
 

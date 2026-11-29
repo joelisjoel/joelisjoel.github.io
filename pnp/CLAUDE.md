@@ -1,7 +1,8 @@
 # P vs NP: the evidence so far
 
-Style: viz/20261128a for the page (from Nov 29); video, voice and audio
-20261128a for the daily clips (from the Nov 28e cut). See `/style/README.md`.
+Style: viz/20261128a for the page (from Nov 29); video and audio 20261128a
+for the daily clips (from the Nov 28e cut); voice 20261128b, the narrator
+Medi, for clips from Nov 29. See `/style/README.md`.
 
 The page here is generated: `pipeline/site_game.py` in `joelisjoel/joelisjoel`
 (folder `pnp/`) writes `index.html` and `data.json` from `pages/game.html`

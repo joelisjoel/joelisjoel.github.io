@@ -7,7 +7,7 @@
 # and folds the rest under "Show N more". Section pages show everything.
 #
 # Item fields
-#   id       short unique name, used for links like /projects/#skywyrm
+#   id       short unique name, used for links like /projects/skywyrm/ (each item has a page there: <section>/<id>/index.html)
 #   title    required
 #   meta     small line above the title (dates, type)
 #   blurb    the tagline on the homepage card (one or two sentences)
@@ -26,7 +26,7 @@
 
 hero:
   status: "Now building a P vs NP visualizer"
-  status_url: /projects/#pequalsnp
+  status_url: /projects/pequalsnp/
   headline_start: "Learning to surf the wave of"
   headline_em: "superintelligence"
   # One line per line on the page
@@ -101,7 +101,7 @@ sections:
         meta: Video · 1 min · 2026
         # Tagline and order from the deck's "Reimann Proof Viz" slide
         blurb: >-
-          A quick video showing the slim down of the #Riemann Lean proof. AI
+          A quick video showing the slim down of the Riemann Lean proof. AI
           is going to 100x the complexity of systems we are working with, and
           we'll need better visualization tools to keep up. Inspired by
           @b1rkh0ff's jellyfish viz.

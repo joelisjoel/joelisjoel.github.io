@@ -1,0 +1,30 @@
+/* Web tokens · 20261128a. Copied from assets/site.css; keep in step when a
+   new version changes them. Dark is the default; light is kept for later. */
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0C0C0D;
+  --ink: #EDEDED;
+  --muted: #9B9B9B;          /* 7.6:1 on black */
+  --line: #232326;
+  --accent: #5FD3D6;        /* teal, used sparingly: links, kickers, hovers */
+  --accent-soft: #29C2C7;   /* brand teal, decorative */
+  --glow: rgba(41, 194, 199, 0.11);
+  --shadow: none;
+  --radius: 14px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F9F9;
+  --surface: #FFFFFF;
+  --ink: #0B2426;
+  --muted: #4A6366;
+  --line: #D7E6E6;
+  --accent: #0B7E83;        /* 4.9:1 on white */
+  --glow: rgba(41, 194, 199, 0.22);
+  --shadow: 0 1px 2px rgba(11, 36, 38, 0.06), 0 6px 20px rgba(11, 36, 38, 0.06);
+}

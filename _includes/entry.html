@@ -1,8 +1,10 @@
 {%- comment -%}
-  One item on a section page: thumbnail, tagline and the full article.
-  Params: item, section.
+  One item: thumbnail, tagline and the full article. Used on section pages
+  (the title links to the item's own page) and on that page (single=true:
+  the title is the page's h1). Params: item, section, single.
 {%- endcomment -%}
 {%- assign it = include.item -%}
+{%- include item-href.html item=it section=include.section -%}
 {%- comment -%} A video file on this site: video: <file>, or videos: a newest-first list of {file, date, note} {%- endcomment -%}
 {%- assign vfile = it.video -%}
 {%- if it.videos %}{% assign vfile = it.videos.first.file %}{% endif -%}
@@ -21,7 +23,13 @@
     {%- if it.meta or it.soon %}
     <p class="meta">{{ it.meta }}{% if it.soon %} <span class="badge">Coming soon</span>{% endif %}</p>
     {%- endif %}
+    {%- if include.single %}
+    <h1 class="entry-title">{{ it.title }}</h1>
+    {%- elsif ihref == include.section.page %}
     <h2 class="entry-title">{{ it.title }}</h2>
+    {%- else %}
+    <h2 class="entry-title"><a href="{{ ihref }}">{{ it.title }}</a></h2>
+    {%- endif %}
     <p class="entry-tagline">{{ it.blurb }}</p>
     {%- if it.more %}
     <div class="article">{{ it.more | markdownify }}</div>

@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- comment -%}
+  One item on its own page (/section/id/): the same entry as on the section
+  page, under its own clean URL. The page's front matter sets `section:` and
+  `item:` (ids from _data/home.yml) and `title:`.
+{%- endcomment -%}
+{%- assign s = site.data.home.sections | where: "id", page.section | first -%}
+{%- assign it = s.items | where: "id", page.item | first -%}
+<div class="wrap page item-page">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="{{ s.page }}">{{ s.title }}</a></li>
+      <li><span aria-current="page">{{ it.title }}</span></li>
+    </ol>
+  </nav>
+  <ul class="entries">
+    {% include entry.html item=it section=s single=true %}
+  </ul>
+  <p class="item-back"><a href="{{ s.page }}">{{ s.see_all | default: s.title }} <span aria-hidden="true">→</span></a></p>
+  {{ content }}
+</div>

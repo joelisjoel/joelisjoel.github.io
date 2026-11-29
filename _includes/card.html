@@ -1,11 +1,12 @@
 {%- comment -%}
   One item as a homepage card. Params: item, section.
-  An item with an article (`more`) opens it on the section page; otherwise
+  An item with an article (`more`) opens its own page (/section/id/); otherwise
   the card goes to the item's url, or to the section page.
 {%- endcomment -%}
 {%- assign it = include.item -%}
 {%- if it.more or it.url == nil -%}
-{%- capture href -%}{{ include.section.page }}#{{ it.id }}{%- endcapture -%}
+{%- include item-href.html item=it section=include.section -%}
+{%- assign href = ihref -%}
 {%- else -%}
 {%- assign href = it.url -%}
 {%- endif -%}

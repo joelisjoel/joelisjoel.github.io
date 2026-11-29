@@ -43,7 +43,7 @@
       menu.querySelectorAll('.sm-item').forEach((a) => {
         const here = title && a.pathname === location.pathname && a.hash === location.hash;
         if (here) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
+        else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');   // keep "page" (set in the HTML)
       });
     }
   };

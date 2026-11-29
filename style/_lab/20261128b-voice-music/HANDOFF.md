@@ -1,5 +1,15 @@
 # Handoff: voice 20261128b and music 20261128b (in progress)
 
+> **Update, 29 Nov 2026: the voice is decided.** Joel tuned his own narrator,
+> **Medi**, in the Voice Lab: Kokoro `af_heart`, darkened mostly by formant
+> depth. It is published as `style/voice/20261128b` (commit `ad1ca99`, now the
+> default for all projects). None of the V1–V5 candidates below was picked; they
+> stay here as history. The Riemann tour already has Medi narration on
+> dendroslabs.github.io branch `claude/riemann-style-experiments-bhj6bj`.
+> **Still open: music** (`music/20261128b`, split from `audio/20261128b`).
+> Joel didn't pick any of the round 2 scores either, so the next step is a
+> music round 3.
+
 Working folder for the next voice and music styles. Folders starting with `_`
 are never published by Jekyll, so nothing here is live. When the picks are
 made, write the real versions under `style/` and leave this folder as history.

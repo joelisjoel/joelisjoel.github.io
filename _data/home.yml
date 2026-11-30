@@ -167,6 +167,9 @@ sections:
         # Newest first. The player shows the first; the rest list under the article (6 at most).
         # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
+          - file: /videos/pnp-2026-11-30.mp4
+            date: Nov 30, 2026
+            note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
           - file: /videos/pnp-2026-11-29.mp4
             date: Nov 29, 2026
             note: forty-one small-circuit guesses refuted; first clip narrated by Medi
@@ -206,7 +209,7 @@ sections:
           theorem; this shows the other kind of picture, a question still open
           with no theorem at the top.
 
-          As of November 29, 35,479 lemmas were checked. Nothing proved
+          As of November 30, 51,185 lemmas were checked. Nothing proved
           supports P = NP, and no lemma even states P ≠ NP. Each program's
           target is a stepping stone rather than the question itself, so the
           question hasn't moved, and

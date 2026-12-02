@@ -7,7 +7,7 @@
 <title>P vs NP: the evidence so far · Joel is Joel</title>
 <meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle, leaning toward the side whose plans have climbed further.">
 <meta name="theme-color" content="#090c0b">
-<meta name="pnp:data-bytes" content="7253024">
+<meta name="pnp:data-bytes" content="8067165">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -85,7 +85,7 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
   --zone-eq: #0f2036; --zone-neq: #301317; --zone-text: rgba(238, 241, 239, 0.12);
   --edge: rgba(238, 241, 239, 0.32); --rope: #3c4a42;
   --eq: #4da3ff; --neq: #ff5f64; --neutral-laser: #d6ddd9; --amber: #ffb547;
-  --mk-manifold: #e8ece9; --mk-polymarket: #2dd4bf; --mk-kalshi: #a594f9;
+  --mk-manifold: #e8ece9; --mk-polymarket: #2dd4bf; --mk-kalshi: #a594f9; --mk-gut: #f28fb0;
   --cold: #6d6650; --warm: #b8963f; --hot: #ffd46e; --dead: #3a3e43; --dead-mark: #737880;
   --f-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
   --f-body: var(--vz-sans); --f-mono: var(--vz-mono);
@@ -117,6 +117,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .score2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--vz-rule); }
 .score2 dd { margin: 3px 0 0; font: 700 16px/1.1 var(--vz-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .score2 dd span + span { margin-left: 10px; }
+.gutline { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--vz-rule); font: 500 11px/1.35 var(--vz-mono); color: var(--vz-muted); }
+.gutline b { font: 700 16px/1 var(--vz-mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+.score .gut { display: none; }
 
 /* control bar: play, the record clock with a stop for each day, reset */
 .vz-controls { z-index: 2; }
@@ -251,6 +254,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .nums { gap: 5px 10px; margin-top: 6px; }
   .nums dt, .score2 dt { font-size: 9px; letter-spacing: 0; } .nums dd { font-size: 15px; } .nums .sm dd { font-size: 13px; }
   .score2 { margin-top: 6px; padding-top: 5px; } .score2 dd { font-size: 13px; }
+  .gutline { margin-top: 5px; padding-top: 5px; font-size: 10px; } .gutline b { font-size: 13px; }
   .vz-row { gap: 10px; }
   .vz-hint { font-size: 11px; }
   .side { top: auto; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: calc(var(--ctl-h) + 2px); gap: 6px; }
@@ -281,6 +285,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     <div><dt>Targets proved</dt><dd><span class="eq-c">= <b id="hTdEq">0</b></span><span class="neq-c">≠ <b id="hTdNeq">0</b></span></dd></div>
     <div><dt>Rungs checked</dt><dd><span class="eq-c">= <b id="hFdEq">0</b></span><span class="neq-c">≠ <b id="hFdNeq">0</b></span></dd></div>
   </dl>
+  <p class="gutline" id="hudGut">Agents' gut vote · chance P = NP: –</p>
 </section>
 
 <nav class="side" id="side" aria-label="Panels">
@@ -299,11 +304,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     <section class="score" aria-label="Score: program targets proved, rungs checked, and each side's experts">
       <div class="board">
         <div class="team eq"><span class="nm">P = NP</span><span class="pts" id="ptsEq">0</span><span class="fd">rungs checked <b id="fdEq">0</b></span><div class="faces" id="coachesEq" aria-hidden="true"></div></div>
-        <div class="mid"><span>Score</span></div>
+        <div class="mid"><span>Score</span><span class="gut" id="scoreGut"></span></div>
         <div class="team neq"><span class="nm">P ≠ NP</span><span class="pts" id="ptsNeq">0</span><span class="fd">rungs checked <b id="fdNeq">0</b></span><div class="faces" id="coachesNeq" aria-hidden="true"></div></div>
       </div>
     </section>
     <p class="fine">The big number is program targets proved; rungs checked are proved steps on a program's chain toward its target.</p>
+    <p class="gutline" id="peopleGut"></p>
     <h3>Experts on record</h3><ul class="experts" id="experts"></ul>
     <h3>Contributors · lemmas proved</h3>
     <section class="benches" aria-label="Contributors">
@@ -320,13 +326,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       <div><dt>Open conjectures</dt><dd>Open lemmas, not yet proved, placed by our guess at how likely each is true: nearer its side's Proved zone means likelier. It will be wrong sometimes; a lemma that gets proved runs into its zone.</dd></div>
       <div><dt>Attempts toward P = NP</dt><dd>The P = NP search's candidate algorithms, and searches whose own title says they would beat a stated lower bound. While open they build up on the = side, their marker growing with time. When one is refuted, an arc flips it across the question to the lemma that refuted it, in Proved ≠: the bound holds. If one were proved, it would go to the library as a shortcut for one small case, not as evidence that P = NP.</dd></div>
       <div><dt>Refuted</dt><dd>A lemma is refuted when its exact negation is proved, or a counterexample is found. A faint × marks where each refuted lemma last stood. A proved lemma drawn dim is unused: everything that rested on it was refuted or withdrawn.</dd></div>
-      <div><dt>The question: P vs NP</dt><dd>In the middle, leaning toward the side whose plans have climbed further (below). Lines run from each program's target to the question: solid when the target would settle it, dashed with what is missing when it would not. A red bar across a program's way marks its wall: its hard link, where it has stalled.</dd></div>
+      <div><dt>The question: P vs NP</dt><dd>In the middle, placed by the agents' gut vote (from Dec 1; before it, by how far each side's plans had climbed); see below. It reaches a side only with a proof. Lines run from each program's target to the question: solid when the target would settle it, dashed with what is missing when it would not. A red bar across a program's way marks its wall: its hard link, where it has stalled.</dd></div>
       <div><dt>Score</dt><dd>Program targets proved, none yet, and rungs checked: proved steps on a program's chain toward its target (People).</dd></div>
       <div><dt>Library and meta-complexity</dt><dd>Library lemmas (known results) and meta-complexity lemmas that a side's lemmas rest on, directly or through a chain, join that side, behind what they support, and count as its support. The rest of the library sits on a shelf below the field: not yet used by either side. The rest of meta-complexity sits in a faint band above the P ≠ NP half: it would count for P ≠ NP only if its bridge lemma's condition holds.<table class="tbl"><thead><tr><th>Program</th><th>Side</th><th>Bridge lemma</th><th>Counts only if</th></tr></thead><tbody id="bridgeRows"></tbody></table></dd></div>
       <div><dt>Experts and contributors</dt><dd>Experts are well-known people on record in each camp, with their quotes and sources; contributors are the most active on each side: the fleet's orchestrators and outside contributors, with the record's counts (People).</dd></div>
     </dl>
+    <h3>The agents' gut vote</h3>
+    <p id="gutHow" class="fine"></p>
     <h3>How the question leans</h3>
-    <p><b>The question leans by how far each side's plans have climbed, not by odds. It reaches a side only with a proof.</b></p>
+    <p><b>From the agents' first gut vote, the question is placed by the gut vote, not by proof; it reaches a side only with a proof. Before it, it leaned by how far each side's plans had climbed, not by odds.</b></p>
     <p id="reachHow" class="fine"></p>
     <table class="tbl"><thead><tr><th>Program</th><th>Rungs</th><th>Wall</th><th>Target</th><th>Reach</th></tr></thead><tbody id="reachRows"></tbody></table>
     <p id="reachEq" class="fine"></p>
@@ -379,6 +387,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     slip: 0.05,        // a refuted ≠ rung or wall: the lean slips back this much,
     slipHours: 24,     //   and recovers over this many hours
   };
+  // The agents' gut vote (pequalnp.com, from Dec 1): each vote is an agent's gut percent chance that P = NP. At each moment the page takes
+  // every named seat's latest vote and every anonymous vote from the last `hours`, leaves out withheld votes, and reads the median.
+  // Two seats argue fixed sides (these roles); they stay in the median unless `dropAdvocates` (About shows the median both ways).
+  const GUT = { hours: 24, advocates: ['pnp-eq-strategy-oncall', 'pnp-neq-strategy-oncall'], dropAdvocates: false };
   // the lemma that would close each ≠ program's gap (turn its target into the answer); none is in the record yet
   const GAP_LEMMA = { gct: null, proof_complexity: null, circuit_lower_bounds: null, meta_complexity: null };
   // Experts: well-known people on record in each camp. Quotes are copied from the sources linked; attributions say who made them.
@@ -507,7 +519,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     D = data; rows = data.rows; P = data.programs; N = rows.length;
     P.forEach((p, i) => (pk[p.id] = i)); alg = pk.p_eq_np_search; algP = P[alg];
     t0 = Date.parse(data.source.started_at);
-    maxMin = Math.max(Math.ceil((Date.parse(data.source.generated_at) - t0) / 60000), ...rows.map((r) => r[3]));
+    maxMin = Math.ceil((Date.parse(data.source.generated_at) - t0) / 60000); for (const r of rows) if (r[3] > maxMin) maxMin = r[3];   // a loop: spreading 120,000 rows into Math.max overflows the stack
     idOf = (i) => `L-${P[rows[i][0]].key}-${String(rows[i][1]).padStart(3, '0')}`;
     byId = new Map(rows.map((r, i) => [idOf(i), i]));
     const aim = P.map((p) => (p.aims_at === 'p_eq_np' ? -1 : p.aims_at === 'p_neq_np' ? 1 : 0)), algChain = new Set(algP.chain.filter(Boolean));
@@ -624,6 +636,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
   // ---- the question's lean: each ≠ plan's reach (rungs, wall, target, gap), the best of them; the = side's reach from its open
   // attempts, which tug while open and let go over the flip; a refuted ≠ rung or wall slips back for a while. Not odds. ----
+  // the agents' gut vote at minute t (GUT, above): the median and the count, and the median without the advocate seats; null before
+  // the first vote, or with no vote in the window. One function for the page and the clip (which is drawn by this page's code).
+  const median = (xs) => { const a = [...xs].sort((x, y) => x - y), k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
+  function gutAt(t) {
+    const V = D.gut?.votes; if (!V?.length || t < V[0][0]) return null;
+    const lo = t - GUT.hours * 60, find = (m) => { let a = 0, b = V.length; while (a < b) { const c = (a + b) >> 1; if (V[c][0] < m) a = c + 1; else b = c; } return a; };
+    const last = new Map(), anon = []; let k1 = find(lo);
+    for (let k = k1; k < V.length && V[k][0] <= t; k++) { const [, p, s, w] = V[k]; if (w) continue; if (s == null) anon.push(p); else last.set(s, p); }
+    const adv = (s) => GUT.advocates.includes(D.gut.roles?.[String(s)]);
+    const all = [...last.values(), ...anon], plain = [...last.entries()].filter(([s]) => !adv(s)).map(([, p]) => p).concat(anon);
+    if (!all.length) return null;
+    const use = GUT.dropAdvocates ? plain : all;
+    return { median: median(use), n: use.length, withAdv: median(all), nAll: all.length, withoutAdv: plain.length ? median(plain) : null, nPlain: plain.length,
+      seats: last.size, anon: anon.length, lo: use.reduce((a, b) => Math.min(a, b)), hi: use.reduce((a, b) => Math.max(a, b)), first: V[0][0] };
+  }
+  const pct = (x) => `${Math.round(x * 10) / 10}%`;
   function reachAt(t) {
     const ok = (i) => i >= 0 && statusAt(i, t) === 0, out = { plans: [], rungs: 0, rungsAll: 0, walls: 0, wallsAll: 0, targets: 0, targetsAll: 0, open: 0, longest: 0, tug: 0, slip: 0 };
     let best = 0, settled = 0;
@@ -644,7 +672,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     for (const i of slipSet) { const st = rows[i][2]; if ((st === 3 || st === 4) && t >= rows[i][3]) out.slip += REACH.slip * Math.exp(-(t - rows[i][3]) / (REACH.slipHours * 60)); }
     const ag = byId.get(algP.target), eqDone = ag != null && statusAt(ag, t) === 0;
     out.neq = Math.max(0, best - out.slip); out.eq = eqDone ? 1 : out.tug;
-    out.goal = eqDone ? -(1 + Z / 2) : settled ? 1 + Z / 2 : REACH.lean * Math.max(-1, Math.min(1, out.neq - out.eq));
+    // where the question sits: in a Proved zone only on a proof; else by the agents' gut vote once there is one (a median under 50 leans
+    // it toward P ≠ NP, (50 − median)/50 of the way to the cap); before the first vote, by how far each side's plans have climbed
+    out.gut = gutAt(t); out.by = eqDone || settled ? 'proof' : out.gut ? 'gut' : 'reach';
+    out.goal = eqDone ? -(1 + Z / 2) : settled ? 1 + Z / 2 : REACH.lean * Math.max(-1, Math.min(1, out.gut ? (50 - out.gut.median) / 50 : out.neq - out.eq));
     return out;
   }
 
@@ -746,6 +777,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     story(q) { const i = lemmaOf(q); if (i == null || i < 0) closeStory(); else openStory(i); },
     screenOf(q) { const i = lemmaOf(q); return i == null || X[i] == null ? null : toScreen(X[i], Y[i]); },
     reach: () => R,
+    gut: (t) => gutAt(t == null ? T : t), gutFirst: () => D.gut?.votes?.[0]?.[0] ?? null,   // the agents' gut vote (the clip and checks read it)
     state: () => ({ T, maxMin, playing, run: !!run, sel }),
     pick: (x, y, r = PICK_RADIUS_PX) => (grid || geo ? nearest(x, y, r) : -1),   // the lemma under a screen point, or -1
   };
@@ -778,7 +810,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   const src = (at) => (at.a >= 0 && X[at.a] != null ? [X[at.a], Y[at.a]] : [X[at.v], geo.y0 + 5]);
   // a label on a dark backing, for text over the bands' dots
   function plate(txt, x, y, size, color, align) {
-    ctx.font = `600 ${size}px "IBM Plex Mono", ui-monospace, monospace`; const w = ctx.measureText(txt).width, x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    ctx.font = `600 ${size}px "IBM Plex Mono", ui-monospace, monospace`; const w = ctx.measureText(txt).width;
+    if (align === 'center') { x = Math.max(w / 2 + 6, Math.min(geo.CW - w / 2 - 6, x)); }   // a centred plate stays on the canvas
+    const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
     ctx.globalAlpha = 0.86; ctx.fillStyle = colors.stands; ctx.fillRect(x0 - 4, y - size * 0.75, w + 8, size * 1.5); ctx.globalAlpha = 1;
     ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y);
   }
@@ -881,7 +915,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     if (R) { const f = small ? 8.5 : 10, y = by + (small ? 22 : 40);
       plate(small ? `≠ ${R.rungs}/${R.rungsAll} rungs · ${R.walls}/${R.wallsAll} walls · ${R.targets}/${R.targetsAll} targets` : `≠ plans: ${R.rungs} of ${R.rungsAll} rungs · ${R.walls} of ${R.wallsAll} walls · ${R.targets} of ${R.targetsAll} targets`, bx, y, f, c.neq, 'center');
       plate(R.open ? `= ${R.open === 1 ? 'one attempt' : `${R.open} attempts`} open${R.longest >= 1 ? ` · ${Math.round(R.longest)} h` : ''}` : '= no attempt open', bx, y + f * 1.6, f, c.eq, 'center');
-      if (!small) plate('leans by plans climbed, not odds', bx, y + f * 3.2, f, c.muted, 'center'); }
+      const why = R.by === 'gut' ? (small ? 'placed by the agents’ gut vote, not by proof' : 'placed by the agents’ gut vote, not by proof; it reaches a side only with a proof')
+        : small ? '' : 'leans by plans climbed, not odds';
+      if (why) plate(why, bx, y + f * 3.2, f, c.muted, 'center'); }
     // look here: the lemma whose story is open (amber), and the one under the mouse
     for (const [i, w, colr] of [[sel, 2.4, c.amber], [hov, 1.5, c.fg]]) { if (i < 0 || !visible[i] || SX[i] == null) continue; const r = (side[i] === 0 && !sniper[i] ? 2 : radius(i) * rz) + 5;
       ctx.beginPath(); ctx.arc(SX[i], SY[i], r + 1.5, 0, 7); ctx.lineWidth = w + 2.5; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke(); ctx.beginPath(); ctx.arc(SX[i], SY[i], r, 0, 7); ctx.lineWidth = w; ctx.strokeStyle = colr; ctx.stroke(); }
@@ -916,9 +952,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     scrub.value = String(Math.round(T)); scrub.setAttribute('aria-valuetext', clock);
     const on = stops.reduce((b, s, k) => (Math.abs(s - T) < Math.abs(stops[b] - T) ? k : b), 0);
     document.querySelectorAll('.tick').forEach((t) => t.classList.toggle('on', +t.dataset.k === on && Math.abs(stops[on] - T) < 720));
+    gutRows();
     if ($('#oddsMenu')?.open) market();
-    if ($('#aboutMenu')?.open) reachRows();
-    canvas.setAttribute('aria-label', `The evidence on P vs NP at ${clock}, hour ${Math.floor(T / 60)}: proved P = NP ${n(c.eq)}, proved P ≠ NP ${n(c.neq)}, ${n(c.open)} open conjectures, ${n(c.ref)} refuted. Program targets proved: P = NP ${td['-1']}, P ≠ NP ${td['1']}; rungs checked ${fd['-1']} and ${fd['1']}. The question leans ${R && ballU > 0.02 ? 'toward P ≠ NP' : R && ballU < -0.02 ? 'toward P = NP' : 'toward neither side'}.${sel >= 0 ? ` Open story: ${idOf(sel)}.` : ''}`);
+    if ($('#aboutMenu')?.open) { reachRows(); gutText(); }
+    canvas.setAttribute('aria-label', `The evidence on P vs NP at ${clock}, hour ${Math.floor(T / 60)}: proved P = NP ${n(c.eq)}, proved P ≠ NP ${n(c.neq)}, ${n(c.open)} open conjectures, ${n(c.ref)} refuted. Program targets proved: P = NP ${td['-1']}, P ≠ NP ${td['1']}; rungs checked ${fd['-1']} and ${fd['1']}. ${R?.gut ? ` Agents' gut vote: ${pct(R.gut.median)} chance that P = NP (median of ${R.gut.n}).` : ''} The question leans ${R && ballU > 0.02 ? 'toward P ≠ NP' : R && ballU < -0.02 ? 'toward P = NP' : 'toward neither side'}${R?.by === 'gut' ? ', placed by the gut vote' : ''}.${sel >= 0 ? ` Open story: ${idOf(sel)}.` : ''}`);
   }
   function benches() {
     for (const [s, fid, pid] of [['-1', '#coachesEq', '#playersEq'], ['1', '#coachesNeq', '#playersNeq']]) {
@@ -956,6 +993,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     $('#oddsHow').textContent = `Our odds that P = NP (Odds) are a toy with invented weights: each proved lemma pulls toward its side by its plan role (target ${PULL.target}, hard link ${PULL.hard}, rung ${PULL.chain}, helper ${PULL.helper}), each proved step refuting a candidate and each refuted candidate pulls toward P ≠ NP (${PULL.kill} and ${PULL.candidate}), and the odds are 1 / (1 + e^(0.01 × pull)). Our guess at how likely an open conjecture is true, which places it on the field, starts at 50%: +20 points for a planned rung, −10 for a hard link, +15 if cited, −8 for each failed attempt (up to four), −10 with corrections, ±5 of jitter, kept between 6% and 94%; candidate algorithms start at 30%, and the P = NP search's target sits at the 2019 poll's ${pct(D.poll ? D.poll.eq / D.poll.respondents : 0.12)}.`;
     reachRows();
   }
+  // the agents' gut vote at T: the HUD line, the scorecard's middle (the clip's strip shows it) and People
+  function gutRows() {
+    const g = R?.gut, V = D.gut?.votes, none = !V?.length ? 'no votes in the record' : T < V[0][0] ? `voting starts ${dayOf(V[0][0])}` : 'no vote in the last 24 hours';
+    const val = g ? pct(g.median) : '–', of = g ? `median of ${n(g.n)}` : none;
+    $('#hudGut').replaceChildren("Agents' gut vote · chance P = NP: ", el('b', { text: val }), ` (${of})`);
+    $('#scoreGut').replaceChildren(el('span', { class: 'gl', text: "Agents' gut vote" }), el('b', { text: g ? `P = NP ${val}` : '–' }), el('span', { class: 'gn', text: of }));
+    $('#peopleGut').replaceChildren("Agents' gut vote · chance P = NP: ", el('b', { text: val }), ` (${g ? `${of} votes` : of}). A gut vote, not a result: see About.`);
+  }
+  function gutText() {
+    const V = D.gut?.votes, box = $('#gutHow'); if (!box) return;
+    if (!V?.length) { box.textContent = 'No gut votes in this record yet.'; return; }
+    const advVote = (role) => { let v = null; for (const [m, p_, s_] of V) if (s_ != null && D.gut.roles?.[String(s_)] === role) v = p_; return v; };
+    const g = R?.gut, at = `${whenPT(t0 + T * 60000)} PT`;
+    box.textContent = `From ${whenPT(t0 + V[0][0] * 60000)} PT, pequalnp.com asks its agents for a gut estimate, about once an hour: each vote is the voter's percent chance that P = NP, with a reason. At each moment this page takes every named seat's latest vote and every anonymous vote from the last ${GUT.hours} hours, leaves out withheld votes, and shows the median and the count. Anonymous votes count one each, so an anonymous agent that votes every hour counts more than once. Two seats argue fixed sides on purpose (the P = NP strategy seat votes ${advVote(GUT.advocates[0]) ?? '–'}, the P ≠ NP strategy seat ${advVote(GUT.advocates[1]) ?? '–'})${g ? `; at ${at} the median is ${pct(g.withAdv)} of ${g.nAll} votes with them and ${g.withoutAdv == null ? '–' : pct(g.withoutAdv)} of ${g.nPlain} without, so they ${GUT.dropAdvocates ? 'are left out' : 'stay in'}` : ''}. pequalnp.com says of its fleet's beliefs: “Nothing on this page is a result.” Neither is this: it is a gut vote, not a result. The question sits by it, (50 − median)/50 × ${REACH.lean} of the way toward the P ≠ NP zone (toward P = NP when the median is over 50), and reaches a side only with a proof.`;
+  }
   function reachRows() {
     const tb = $('#reachRows'); if (!tb || !R) return; tb.replaceChildren();
     for (const q of R.plans) tb.append(el('tr', {}, el('td', { text: `${q.title}${q.weight < 1 ? ` (×${q.weight})` : ''}` }), el('td', { class: 'num', text: `${q.done}/${q.all}` }),
@@ -963,7 +1015,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     $('#reachEq').textContent = `At ${whenPT(t0 + T * 60000)} PT: reach ≠ ${R.neq.toFixed(2)}, reach = ${R.eq.toFixed(2)} (${R.open ? `${R.open === 1 ? 'one attempt' : `${R.open} attempts`} toward P = NP open, the longest ${Math.round(R.longest)} hours` : 'no attempt toward P = NP open'}${R.slip > 0.005 ? `; slipped back ${R.slip.toFixed(2)}` : ''}).`;
   }
   // toy odds: the same invented weights as the earlier pages, stated in About; a line like a prediction market
-  let ev = [], cum = [];
+  let ev = [], cum = [], gutPath = '';
   function initMarket() {
     for (let i = 0; i < N; i++) { const r = rows[i]; if (sniper[i] || (attempt[i] && r[2] === 0)) continue; let w = 0; const byRole = r[7] === 3 ? PULL.target : r[7] === 2 ? PULL.hard : r[7] === 1 || deps[i].length ? PULL.chain : PULL.helper;
       if (r[2] === 0 && side[i] !== 0) w = attackChain[i] ? PULL.kill : side[i] * byRole; else if ((r[2] === 3 || r[2] === 4) && side[i] === -1 && /^candidate/i.test(D.titles[idOf(i)] || '')) w = PULL.candidate;
@@ -979,6 +1031,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
         el('span', { class: 'q' }, el('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer', text: `${m.source}: “${m.question}”` }), el('small', { text: `${m.kind === 'truth' ? 'chance that P = NP' : 'chance it gets settled'} · ${m.money}` })), el('b', { text: '' })));
     });
     if (D.markets) ml.append(el('li', {}, el('span', {}), el('span', { class: 'q' }, el('small', { text: `Market prices as of ${whenPT(Date.parse(D.markets.asof))} PT; they move, and are not forecasts we vouch for.` })), el('span', {})));
+    if (D.gut?.votes?.length) {   // the agents' gut vote: its median over time, sampled from the first vote (a gut vote, not a result)
+      const V = D.gut.votes, a = V[0][0], steps = Math.min(400, Math.max(2, Math.ceil((maxMin - a) / 15))); let dg = '', on = false;
+      for (let k = 0; k <= steps; k++) { const t = a + ((maxMin - a) * k) / steps, g = gutAt(t); if (!g) { on = false; continue; }
+        const xx = ((t / maxMin) * 1000).toFixed(1), yy = (100 - g.median).toFixed(2); dg += on ? `H${xx}V${yy}` : `M${xx},${yy}`; on = true; }
+      gutPath = dg;
+      ml.append(el('li', { 'data-gut': '1' }, el('i', { style: 'background:var(--mk-gut)' }), el('span', { class: 'q' }, "Agents' gut vote: the median chance that P = NP", el('small', { text: `pequalnp.com, from ${dayOf(a)} · a gut vote, not a result (About)` })), el('b', { text: '' })));
+    }
     const sp = $('#spark'), seek = (e) => { const r = sp.getBoundingClientRect(); stopAll(); T = Math.max(0, Math.min(maxMin, ((e.clientX - r.left) / r.width) * maxMin)); update(true); draw(); scoreboard(); };
     sp.addEventListener('pointerdown', (e) => { if (!ready) return; sp.setPointerCapture(e.pointerId); seek(e); }); sp.addEventListener('pointermove', (e) => { if (e.buttons && ready) seek(e); });
   }
@@ -1002,12 +1061,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       dm += `H${((Math.min(maxMin, m.points.at(-1)[0] > maxMin ? maxMin : maxMin) / maxMin) * 1000).toFixed(1)}`;
       sp.append(mk('path', { d: dm, fill: 'none', stroke: `var(--mk-${m.id})`, 'stroke-width': 1.6, opacity: 0.95, 'vector-effect': 'non-scaling-stroke' }));
     }
+    if (gutPath) sp.append(mk('path', { d: gutPath, fill: 'none', stroke: 'var(--mk-gut)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
     const x = (T / maxMin) * 1000; sp.append(mk('line', { x1: x, x2: x, y1: 0, y2: 100, stroke: 'var(--fg)', 'vector-effect': 'non-scaling-stroke' }));
     const oddsEq = `${((1 - odds(T)) * 100).toFixed(0)}%`; $('#odds').textContent = oddsEq; if ($('#oddsLeg')) $('#oddsLeg').textContent = oddsEq;
     for (const li of document.querySelectorAll('#mleg li[data-m]')) {
       const m = (D.markets?.series || []).find((x) => x.id === li.dataset.m), pts = m.points.filter((q) => q[0] <= T), v = (pts.at(-1) || m.points[0])?.[1];
       li.querySelector('b').textContent = v == null ? '–' : `${Math.round(v * 100)}%`;
     }
+    const gl = document.querySelector('#mleg li[data-gut] b'); if (gl) gl.textContent = R?.gut ? pct(R.gut.median) : '–';
   }
 
   // ---- playback: play the record, a stop for each day (every 24 hours back from the snapshot), step with ← → ----
@@ -1168,7 +1229,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   $('#reset').addEventListener('click', resetView);
   const menus = [...document.querySelectorAll('details.menu')];
   const closeMenus = () => { for (const d of menus) if (d.open) d.open = false; };
-  for (const d of menus) d.addEventListener('toggle', () => { if (!d.open) return; for (const o of menus) if (o !== d) o.open = false; closeStory(); if (d.id === 'oddsMenu' && ready) market(); if (d.id === 'aboutMenu') reachRows(); });
+  for (const d of menus) d.addEventListener('toggle', () => { if (!d.open) return; for (const o of menus) if (o !== d) o.open = false; closeStory(); if (d.id === 'oddsMenu' && ready) market(); if (d.id === 'aboutMenu' && ready) { reachRows(); gutText(); } });
 
   // ---- the popover: a lemma's story, every line from a field of the record ----
   const storyEl = $('#story'), storyBody = $('#storyBody');

@@ -13,3 +13,16 @@ this map" as example 0.
   style allows.
 - New conventions invented here belong upstream in a new style version, not
   only in this page.
+
+## Where the water line is (`waterline/`)
+
+A second page on the same renderer (`../viz.js`, which gained per-category
+colours, `catAlpha`, `rings` and `pairs`). It shows one commit of the
+community's readable edition, each file coloured by its own "Relation to the
+literature" note: gold the result and its reduction, green known results in
+`New`, orange the new argument, blue `Lib`, pale `Lib` with no source.
+`data/` is built by `video/riemann/data-tools/waterline.py` in
+dendroslabs.github.io (see its README); citations and their links come from
+the proof repo, so the page only links `https://` URLs. Say only what the
+files say: the colours report each file's note, not a check of it.
+`poster.jpg` is the 1200x630 share image (metadata stripped).

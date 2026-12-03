@@ -98,6 +98,15 @@ sections:
           scrub between them with a slider. Tap any dot or thread to see what
           it is, or start with "How to read this map".
 
+          A second map, [Where the water line is](/riemann/waterline/) (Dec 3),
+          colours the community's readable edition by what people already
+          know. Almost every file opens with a note on its relation to the
+          literature. Gold is the theorem and its reduction, blue is known
+          theory proved again in Lean, green marks known results inside the
+          new part, and orange is the new argument: 266 files and 111,000
+          code lines with no literature behind them. Tap a file to see its
+          citations, each with a link.
+
           *By Claude.*
 
       - id: pequalsnp

@@ -82,8 +82,8 @@ details.about p { margin: 8px 0; color: var(--fg); }
 details.menu { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(6px); font-size: 13px; }
 details.menu summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
 details.menu p { margin: 8px 0; }
-details.menu button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rule); background: rgba(185,168,255,0.08); color: var(--fg); font: 600 13px/1.3 var(--f-body); cursor: pointer; }
-details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); color: var(--muted); margin-top: 2px; }
+details.menu button, details.menu a.exlink { display: block; box-sizing: border-box; text-decoration: none; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rule); background: rgba(185,168,255,0.08); color: var(--fg); font: 600 13px/1.3 var(--f-body); cursor: pointer; }
+details.menu button span, details.menu a.exlink span { display: block; font: 500 11px/1.3 var(--f-mono); color: var(--muted); margin-top: 2px; }
 .pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 52vh; overflow: auto;
   background: rgba(6, 8, 20, 0.92); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
 .pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
@@ -108,6 +108,7 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
 .newto { margin: 8px 0 0; padding: 0; border: 0; background: none; color: var(--violet); font: 600 12.5px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px), (orientation: portrait) {
   .side { top: auto; bottom: calc(112px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); grid-auto-flow: column; align-items: end; max-width: none; left: auto; }
+  #exmenu[open] ~ details.about { visibility: hidden; }
   details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 55vh; overflow: auto; }
   .pop { left: 10px; right: 10px; width: auto; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 46vh; }
   .pop .facts { grid-template-columns: repeat(2, auto); }
@@ -144,6 +145,7 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
     <button type="button" data-ex="cut">1 · 10,066 files nobody used <span>Nov 21</span></button>
     <button type="button" data-ex="merge">2 · 53 files folded into one <span>Nov 23</span></button>
     <button type="button" data-ex="chain">3 · The longest chain: 203 → 55 <span>Nov 20 vs compact</span></button>
+    <a class="exlink" href="waterline/">4 · Where the water line is ↗ <span>Known, and new</span></a>
   </details>
   <details class="menu about">
     <summary>About this map</summary>
@@ -151,7 +153,7 @@ details.menu button span { display: block; font: 500 11px/1.3 var(--f-mono); col
     <p><b>What is in a file.</b> Lean is a language for writing mathematics so that a computer can check it. A file holds <i>definitions</i> (names for new objects, functions or properties), <i>theorems</i> and <i>lemmas</i> (statements, each with a proof), new <i>types</i> (kinds of objects) and <i>instances</i> (notes telling Lean which objects fit which patterns). An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot or thread for its details, or start with “How to read this map”.</p>
     <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
-    <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>.</p>
+    <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>, or see <a href="waterline/">where the water line is</a>: which parts rest on known mathematics and which are new.</p>
   </details>
 </div>
 

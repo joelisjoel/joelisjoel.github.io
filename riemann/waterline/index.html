@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The Water Line · Riemann Proof Viz · Joel is Joel</title>
+<meta name="description" content="Which parts of the Lean proof of the Riemann Hypothesis people already know, and which are new and machine-written: every file coloured by its own note on the literature, with every citation linked.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="The Water Line">
+<meta property="og:description" content="The Lean proof of the Riemann Hypothesis, coloured by what people already know: the result, known theory, and the new, machine-written argument with no literature behind it.">
+<meta property="og:image" content="https://joelisjoel.org/riemann/waterline/poster.jpg">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000103; --fg: #eef0ff; --muted: #a3a9c6; --dim: rgba(238, 240, 255, 0.55);
+  --gold: #ffcc47; --green: #4df27a; --orange: #ff6b1f; --blue: #4d8cff; --pale: #6676a8; --line: #f4f7ff;
+  --panel: rgba(4, 6, 16, 0.66); --rule: rgba(160, 175, 255, 0.22);
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--f-body); overflow: hidden; }
+[hidden] { display: none !important; }
+a { color: #9fb6ff; text-underline-offset: 2px; }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#map:active { cursor: grabbing; }
+
+.hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); width: min(370px, calc(100vw - 28px));
+  padding: 14px 16px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.crumbs { margin: 0 0 8px; font: 11px/1.4 var(--f-mono); color: var(--dim); }
+.crumbs a { color: var(--dim); text-decoration: none; }
+.crumbs a:hover { color: var(--fg); }
+.eyebrow { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); }
+.sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.legend { display: grid; gap: 2px; margin: 10px 0 0; padding: 0; list-style: none; }
+.legend button { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 8px; width: 100%; padding: 5px 6px; margin: 0 -6px; border: 0; border-radius: 8px;
+  background: none; color: var(--fg); font: 500 13px/1.25 var(--f-body); text-align: left; cursor: pointer; }
+.legend button:hover { background: rgba(160, 175, 255, 0.08); }
+.legend button[aria-pressed="false"] { opacity: 0.38; }
+.legend .sw { width: 12px; height: 12px; border-radius: 50%; }
+.legend .sw.ln { height: 3px; border-radius: 2px; }
+.legend .sw.ring { background: none !important; border: 2px solid var(--blue); }
+.legend .n { font: 600 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend small { display: block; font-size: 11.5px; color: var(--muted); }
+.legend .short, .eyebrow .short, .phone { display: none; }
+.walkbtn { margin: 10px 0 0; padding: 7px 14px; border-radius: 16px; border: 1px solid rgba(255, 204, 71, 0.55); background: rgba(255, 204, 71, 0.12); color: var(--fg); font: 600 13px var(--f-body); cursor: pointer; }
+.walkbtn:disabled { opacity: 0.45; cursor: default; }
+
+.lbl { position: fixed; transform: translate(10px, -50%); padding: 3px 7px; border-radius: 6px; background: rgba(0, 1, 3, 0.66); font: 600 11px/1.2 var(--f-mono); color: var(--fg); white-space: nowrap; pointer-events: none; letter-spacing: 0.02em; }
+.lbl.left { transform: translate(calc(-100% - 10px), -50%); text-align: right; }
+.lbl span { display: block; font: 500 10.5px/1.25 var(--f-body); color: var(--muted); letter-spacing: 0; }
+
+.controls { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(0, 1, 3, 0.92), rgba(0, 1, 3, 0.55) 70%, rgba(0, 1, 3, 0)); pointer-events: none; }
+.row { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 980px; margin: 0 auto; pointer-events: auto; }
+.row button, .row a { padding: 9px 14px; border-radius: 20px; border: 1px solid var(--rule); background: rgba(160, 175, 255, 0.1); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; text-decoration: none; }
+.hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
+
+.side { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: grid; gap: 8px; justify-items: end; max-width: min(400px, calc(100vw - 28px)); }
+details.menu { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(6px); font-size: 13px; }
+details.menu summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: #9fb6ff; }
+details.menu p { margin: 8px 0; }
+details.menu[open] { max-height: 70vh; overflow: auto; }
+
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(86px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 28px)); max-height: 58vh; overflow: auto;
+  background: rgba(6, 8, 20, 0.94); border: 1px solid rgba(160, 175, 255, 0.4); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop .x { position: sticky; float: right; top: 0; margin: -6px -6px 0 0; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+.pop .kind { margin: 0; padding-right: 22px; font: 600 11px/1.4 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; }
+.pop .kind .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; }
+.pop .nm .dir { color: var(--muted); } .pop .nm b { color: #fff; font-weight: 700; }
+.pop .ttl { margin: 4px 0 0; font: 700 17px/1.25 var(--f-body); color: #fff; }
+.pop .why, .pop .story { margin: 9px 0 0; }
+.pop .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 14px; margin: 10px 0 0; }
+.pop .facts dt { font: 500 10px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); } .pop .facts dd { margin: 2px 0 0; font: 700 14px var(--f-mono); }
+.pop .lk { color: var(--dim); font: 600 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; margin: 12px 0 4px; }
+.pop .cites { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.pop .cites li { font-size: 12.5px; line-height: 1.4; }
+.pop .cites a { color: #c9d4ff; }
+.pop .cites .tag { display: inline-block; margin-left: 4px; font: 600 10px var(--f-mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+.pop .cites .st { display: block; font-size: 11.5px; color: var(--muted); }
+.pop .cites .st.ok { color: var(--green); }
+.pop details.lit { margin: 10px 0 0; }
+.pop details.lit summary { cursor: pointer; font: 600 11.5px/1.8 var(--f-mono); color: #9fb6ff; }
+.pop details.lit p { margin: 4px 0 0; font-size: 12.5px; color: var(--fg); }
+.pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
+.pop .lem { margin: 8px 0 0; font-size: 12px; color: var(--muted); } .pop code { font: 11.5px var(--f-mono); color: #d9dcff; }
+.pop .more { color: var(--dim); } .pop .note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
+.pop .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,204,71,0.5); background: rgba(255,204,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
+.pop .steps { margin: 4px 0 0; }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .hud { padding: 10px 12px 8px; }
+  h1 { font-size: 16px; margin-top: 2px; } .sub { display: none; } .crumbs { display: none; }
+  .eyebrow { font-size: 10px; }
+  .legend .full, .eyebrow .full { display: none; } .legend .short, .eyebrow .short { display: inline; }
+  .row .phone { display: inline-block; }
+  .side { display: none; } body.aboutopen .side { display: grid; } details.menu summary { display: none; }
+  body.popopen .legend, body.popopen .walkbtn { display: none; }
+  .legend { grid-template-columns: 1fr 1fr; gap: 0 8px; margin-top: 6px; }
+  .legend button { font-size: 12px; padding: 3px 6px; grid-template-columns: 10px 1fr auto; gap: 6px; }
+  .legend .sw { width: 9px; height: 9px; } .legend small { display: none; }
+  .legend .wide { grid-column: 1 / -1; }
+  .walkbtn { margin-top: 6px; padding: 5px 12px; font-size: 12px; }
+  .row { gap: 6px; } .row button, .row a { padding: 8px 11px; font-size: 12px; white-space: nowrap; } .row .opt { display: none; }
+  .lbl { font-size: 10px; padding: 2px 5px; }
+  details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(64px + env(safe-area-inset-bottom)); max-height: 60vh; }
+  .pop { left: 10px; right: 10px; width: auto; bottom: calc(64px + env(safe-area-inset-bottom)); max-height: 50vh; }
+  .pop .facts { grid-template-columns: repeat(2, auto); }
+  .hint { display: none; }
+  .lbl span { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="map" aria-label="3D map of the Lean proof's files, coloured by what people already know"></canvas>
+<div id="loading">Loading the map…</div>
+<div id="labels" aria-hidden="true"></div>
+
+<section class="hud">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/riemann/">Riemann Proof Viz</a><span aria-hidden="true"> / </span><a href="../">Map</a></nav>
+  <p class="eyebrow" id="eyebrow">Lean proof of the Riemann Hypothesis</p>
+  <h1>Where the water line is</h1>
+  <p class="sub">Which parts of the proof rest on mathematics people know, and which are new and machine-written. Tap a colour to hide it.</p>
+  <ul class="legend" id="legend"></ul>
+  <button type="button" class="walkbtn" id="walk" disabled>Walk through it ›</button>
+</section>
+
+<div class="side">
+  <details class="menu" id="about">
+    <summary>About this map</summary>
+    <div id="abouttext"></div>
+  </details>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <button type="button" class="x" id="popclose" aria-label="Close">×</button>
+  <div id="popbody"></div>
+</div>
+
+<div class="controls">
+  <div class="row">
+    <button type="button" id="wl" aria-pressed="true">Water line: on</button>
+    <button type="button" id="reset">Reset view</button>
+    <a href="../">Shrinking map</a>
+    <button type="button" id="aboutbtn" class="phone">About</button>
+  </div>
+  <p class="hint">Tap a dot for the file, its citations and links · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan</p>
+</div>
+
+<script type="module" src="waterline.js"></script>
+</body>
+</html>

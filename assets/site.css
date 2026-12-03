@@ -654,6 +654,40 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
 
+/* Gallery section page (page_style: gallery): equal cards, thumbnail on top,
+   tagline under the title, no article. The whole card opens the item's page. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 20px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.15s;
+}
+
+.gcard:hover, .gcard:focus-within { border-color: var(--accent); }
+.gcard .thumb { aspect-ratio: 16 / 9; border: 0; border-radius: 0; }
+.gcard .thumb-none { display: none; }
+.gcard-body { padding: 14px 16px 18px; }
+.gcard .meta { margin: 0 0 4px; }
+.gcard-title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.gcard-title a { color: inherit; text-decoration: none; }
+.gcard-title a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the link */
+.gcard:hover .gcard-title { color: var(--accent); }
+.gcard-tagline { margin: 6px 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+.gcard.is-todo { border-style: dashed; }
+
 /* Embedded YouTube player: full width of the text column, 16:9 */
 .player {
   display: block;

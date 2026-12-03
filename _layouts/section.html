@@ -2,7 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-  A full section page: every item with its tagline and article.
+  A full section page: every item with its tagline and article, or, for a
+  section with `page_style: gallery`, a grid of cards that open each item's page.
   The page's front matter sets `section:` to a section id from _data/home.yml.
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", page.section | first -%}
@@ -21,10 +22,18 @@ layout: default
   {%- if s.long %}
   <div class="long">{{ s.long | markdownify }}</div>
   {%- endif %}
+  {%- if s.page_style == "gallery" %}
+  <ul class="gallery">
+    {%- for item in s.items %}
+    {% include gallery-card.html item=item section=s %}
+    {%- endfor %}
+  </ul>
+  {%- else %}
   <ul class="entries">
     {%- for item in s.items %}
     {% include entry.html item=item section=s %}
     {%- endfor %}
   </ul>
+  {%- endif %}
   {{ content }}
 </div>

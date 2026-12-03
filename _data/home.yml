@@ -92,6 +92,7 @@ sections:
 
   - id: projects
     title: Projects
+    page_style: gallery
     blurb: Things I'm working on recently.
     page: /projects/
     see_all: All projects

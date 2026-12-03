@@ -12,7 +12,7 @@ Pushing to `main` publishes within about a minute.
 | `index.html` | Homepage template (hero + one block per section) |
 | `about/`, `thoughts/`, `projects/`, `archive/` | Section pages; each just names its section |
 | `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer |
-| `_layouts/section.html` | Full section page: every item plus its `more` text |
+| `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline) that open each item's page instead |
 | `_layouts/item.html` | One item on its own page, `/<section>/<id>/` (stub files hold only front matter) |
 | `_includes/card.html` | One homepage card; `home-section.html` is one homepage section; `thumb.html` is the shared thumbnail (image, letter mark or icon) |
 | `_includes/entry.html` | One item on a section page: thumbnail, tagline, full article (`more`, Markdown) and its link button (`cta`) |

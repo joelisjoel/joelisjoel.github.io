@@ -274,9 +274,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   <h1 class="vz-eyebrow">P vs NP · the evidence so far</h1>
   <span id="clk">Loading the record</span><span id="per">pequalnp.com public record</span>
   <dl class="nums">
-    <div class="eq"><dt>Proved P = NP</dt><dd id="nEq">–</dd></div>
+    <div class="eq"><dt>Supports P = NP</dt><dd id="nEq">–</dd></div>
     <div><dt>Open conjectures</dt><dd id="nOpen">–</dd></div>
-    <div class="neq"><dt>Proved P ≠ NP</dt><dd id="nNeq">–</dd></div>
+    <div class="neq"><dt>Supports P ≠ NP</dt><dd id="nNeq">–</dd></div>
     <div class="sm"><dt>Refuted</dt><dd id="nRef">–</dd></div>
     <div class="sm"><dt>Library</dt><dd id="nLib">–</dd></div>
     <div class="sm"><dt>Conditional (meta)</dt><dd id="nCond">–</dd></div>
@@ -846,8 +846,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     // zone lettering
     const zl = (s, txt) => { const [x, y] = sXY(s * (1 + Z / 2), 0.5); ctx.save(); ctx.translate(x, y); ctx.rotate(s * Math.PI / 2); ctx.fillStyle = c.zt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(geo.half * Z * 0.4)}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ctx.fillText(txt, 0, 0); ctx.restore(); };
     zl(-1, 'P = NP'); zl(1, 'P ≠ NP');
-    const zlab = (s, txt, colr) => { const [x, y] = sXY(s * (1 + Z / 2), 0.975); label(txt, x, y, `600 ${small ? 8.5 : 10}px "IBM Plex Mono", ui-monospace, monospace`, colr, 'center', 'bottom'); };
-    zlab(-1, small ? 'PROVED' : 'PROVED · P = NP', c.eq); zlab(1, small ? 'PROVED' : 'PROVED · P ≠ NP', c.neq);
     if (!eqProved) { const [x, y] = sXY(-0.6, 0.4), f = `700 ${small ? 13 : 18}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
       if (small) { label('Nothing proved', x, y - 8, f, c.muted); label('supports P = NP', x, y + 8, f, c.muted); } else label('Nothing proved supports P = NP', x, y, f, c.muted); }
     // open conjectures: farther from the middle = likelier true
@@ -890,6 +888,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     // the sides: biggest first so small ones stay visible
     const idx = []; for (let i = 0; i < N; i++) if (side[i] !== 0 && !sniper[i] && visible[i] && !shelved(i)) idx.push(i);
     idx.sort((a, b) => radius(b) - radius(a)); for (const i of idx) node(i, SX[i], SY[i], radius(i) * rz);
+    // the Proved zones' labels, over their lemmas on a plate: what is in the zone (proved lemmas) and what they do (support
+    // that side; none of them proves it). Two lines, or three in a narrow zone.
+    const zSmall = small, zs = zSmall ? 8.5 : 10, zlab = (s, lines, colr) => { const [x, y] = sXY(s * (1 + Z / 2), 0.975);
+      lines.forEach((t, k) => plate(t, x, y - zs * 0.75 - (lines.length - 1 - k) * zs * 1.5, zs, colr, 'center')); };
+    zlab(-1, zSmall ? ['PROVED', 'SUPPORTS', 'P = NP'] : ['PROVED', 'SUPPORTS P = NP'], c.eq);
+    zlab(1, zSmall ? ['PROVED', 'SUPPORTS', 'P ≠ NP'] : ['PROVED', 'SUPPORTS P ≠ NP'], c.neq);
     for (const i of idx) if (rows[i][7] === 3) label('target', SX[i] + radius(i) * rz + 5, SY[i] - (portrait ? 9 : 0), '600 10px "Inter", system-ui, sans-serif', c.fg, 'left');
     // walls: each ≠ plan's hard link, where it has stalled: a bar across its way to the question (dashed once proved)
     for (const i of walls) {
@@ -956,7 +960,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     gutRows();
     if ($('#oddsMenu')?.open) market();
     if ($('#aboutMenu')?.open) { reachRows(); gutText(); }
-    canvas.setAttribute('aria-label', `The evidence on P vs NP at ${clock}, hour ${Math.floor(T / 60)}: proved P = NP ${n(c.eq)}, proved P ≠ NP ${n(c.neq)}, ${n(c.open)} open conjectures, ${n(c.ref)} refuted. Program targets proved: P = NP ${td['-1']}, P ≠ NP ${td['1']}; rungs checked ${fd['-1']} and ${fd['1']}. ${R?.gut ? ` Agents' gut vote: ${pct(R.gut.median)} chance that P = NP (median of ${R.gut.n}).` : ''} The question leans ${R && ballU > 0.02 ? 'toward P ≠ NP' : R && ballU < -0.02 ? 'toward P = NP' : 'toward neither side'}${R?.by === 'gut' ? ', placed by the gut vote' : ''}.${sel >= 0 ? ` Open story: ${idOf(sel)}.` : ''}`);
+    canvas.setAttribute('aria-label', `The evidence on P vs NP at ${clock}, hour ${Math.floor(T / 60)}: proved lemmas supporting P = NP ${n(c.eq)}, supporting P ≠ NP ${n(c.neq)}, ${n(c.open)} open conjectures, ${n(c.ref)} refuted. Program targets proved: P = NP ${td['-1']}, P ≠ NP ${td['1']}; rungs checked ${fd['-1']} and ${fd['1']}. ${R?.gut ? ` Agents' gut vote: ${pct(R.gut.median)} chance that P = NP (median of ${R.gut.n}).` : ''} The question leans ${R && ballU > 0.02 ? 'toward P ≠ NP' : R && ballU < -0.02 ? 'toward P = NP' : 'toward neither side'}${R?.by === 'gut' ? ', placed by the gut vote' : ''}.${sel >= 0 ? ` Open story: ${idOf(sel)}.` : ''}`);
   }
   function benches() {
     for (const [s, fid, pid] of [['-1', '#coachesEq', '#playersEq'], ['1', '#coachesNeq', '#playersNeq']]) {

@@ -70,16 +70,22 @@ function decode(m, buf, index) {
     for (let c = 0; c < 3; c++) col[i * 3 + c] = COL.top[c] * (1 - f) + COL.bot[c] * f;
     const r = Math.hypot(pos[i * 3], pos[i * 3 + 2]); if (r > rmax) rmax = r;
   }
-  // A stage may colour each file by category instead of by depth (the water line page).
-  const cat = A('cat', Uint8Array);
-  if (cat && m.palette) for (let i = 0; i < N; i++) { const p = m.palette[cat[i]]; col[i * 3] = p[0]; col[i * 3 + 1] = p[1]; col[i * 3 + 2] = p[2]; }
-  const S = { ...m, index, info: STAGES[index], pos, par, depth, depthMax: dmax, size, col, rmax, cat, cross: A('cross', Int32Array),
+  const S = { ...m, index, info: STAGES[index], pos, par, depth, depthMax: dmax, size, col, rmax, cat: null, catCol: null, cross: null,
     flines: A('lines', Uint16Array), indeg: A('indeg', Uint16Array), thms: A('thms', Uint16Array), outdeg: A('outdeg', Uint16Array),
     defs: A('defs', Uint8Array), typs: A('typs', Uint8Array), insts: A('insts', Uint8Array),
     next: A('next', Int32Array), absorb: A('absorb', Int32Array), haze: A('haze', Int32Array) };
   S.hazeN = S.haze.length / 2;
   S.root = par.indexOf(-1);
   return S;
+}
+
+// A colour layer for one stage (data-tools/waterline.py --stage): each file's category
+// (what its note on the literature says), the category palette, and the imports that
+// cross from the new argument into known theory. Drawn when Viz.colorBy is set.
+export function addLayer(D, stage, L) {
+  const S = D.st[stage], cat = Uint8Array.from(L.cat), catCol = new Float32Array(S.N * 3);
+  for (let i = 0; i < S.N; i++) { const p = L.palette[cat[i]]; catCol[i * 3] = p[0]; catCol[i * 3 + 1] = p[1]; catCol[i * 3 + 2] = p[2]; }
+  Object.assign(S, { cat, catCol, cross: Int32Array.from(L.cross), layer: L });
 }
 
 // prev links and global file ids (same rule as webpack.py)
@@ -141,6 +147,8 @@ export class Viz {
   constructor(canvas, D, opts = {}) {
     this.canvas = canvas; this.D = D; this.dpr = opts.dpr || 1;
     this.v = 0; this.hls = []; this.chain = null; this.sel = null;
+    this.colorBy = false;   // colour stages that have a layer (addLayer) by category, the rest neutral
+    this.neutral = [0.34, 0.35, 0.38]; // "we don't know": stages with no layer, while colorBy is on
     this.catAlpha = null;   // optional per-category opacity, e.g. [1, 1, 0.1, 1, 1]
     this.pairs = null;      // optional overlay: { stage, list: [i, j, i, j, ...], color, alpha, width }
     this.rings = null;      // optional horizontal rings: [{ y, r, color, alpha }]
@@ -254,6 +262,12 @@ export class Viz {
   // Which stage index is "current" (for picking and labels).
   current() { const i = Math.min(Math.floor(this.v), this.D.loaded - 1); const u = this.v - i; return (u > 0.5 && i + 1 < this.D.loaded) ? i + 1 : i; }
 
+  greyOf(S) {
+    const key = this.neutral.join(',');
+    if (S.greyKey !== key) { S.greyCol = new Float32Array(S.N * 3); for (let i = 0; i < S.N * 3; i++) S.greyCol[i] = this.neutral[i % 3]; S.greyKey = key; }
+    return S.greyCol;
+  }
+
   // Positions, alpha and colour of every file at slider position v.
   build() {
     const D = this.D, v = this.v;
@@ -266,8 +280,9 @@ export class Viz {
     sa.hl.fill(0); if (hl) for (const n of hl.nodes) sa.hl[n] = 1;
     for (let k = 0; k < A.N; k++) {
       let x = A.pos[k * 3], y = A.pos[k * 3 + 1], z = A.pos[k * 3 + 2];
-      let a = 1, r = A.col[k * 3], g = A.col[k * 3 + 1], b = A.col[k * 3 + 2];
-      if (this.catAlpha && A.cat) a *= this.catAlpha[A.cat[k]];
+      const CA = this.colorBy ? (A.catCol || this.greyOf(A)) : A.col;
+      let a = 1, r = CA[k * 3], g = CA[k * 3 + 1], b = CA[k * 3 + 2];
+      if (this.colorBy && this.catAlpha && A.cat) a *= this.catAlpha[A.cat[k]];
       if (hl) {
         if (sa.hl[k]) { const s = hl.strength ?? 1; r += (COL.hl[0] - r) * s; g += (COL.hl[1] - g) * s; b += (COL.hl[2] - b) * s; a *= 1 + 1.5 * s; }
         else a *= 1 - (hl.dim ?? 0.6);
@@ -303,9 +318,11 @@ export class Viz {
       const sb = this.nodeState(B); sb.hl.fill(0);
       const hlB = this.hls.find(h => h.stage === i + 1) || null;
       if (hlB) for (const n of hlB.nodes) sb.hl[n] = 1;
+      const CB = this.colorBy ? (B.catCol || this.greyOf(B)) : B.col;
       for (let j = 0; j < B.N; j++) {
         let x = B.pos[j * 3], y = B.pos[j * 3 + 1], z = B.pos[j * 3 + 2];
-        let a = 1, r = B.col[j * 3], g = B.col[j * 3 + 1], b = B.col[j * 3 + 2];
+        let a = 1, r = CB[j * 3], g = CB[j * 3 + 1], b = CB[j * 3 + 2];
+        if (this.colorBy && this.catAlpha && B.cat) a *= this.catAlpha[B.cat[j]];
         if (hlB) { if (sb.hl[j]) { r = COL.hl[0]; g = COL.hl[1]; b = COL.hl[2]; a *= 2.5; } else a *= 1 - (hlB.dim ?? 0.6); }
         if (mode === 'collapse') {
           const gU = clamp((u - 0.5) / 0.5), f = B.depth[j] / B.depthMax, ra = smooth(f - 0.08, f, gU * 1.08), s = ease(ra);
@@ -357,7 +374,7 @@ export class Viz {
       const hA = 0.033 * Math.min(1, 9 / Math.sqrt(S.N)) * w / boost;
       if (hA > 0.002) for (let e = 0; e < S.hazeN; e++) {
         const i = S.haze[2 * e], j = S.haze[2 * e + 1], a = hA * Math.min(al[i], al[j]);
-        if (a >= 0.003) line(px, i, j, COL.haze[0], COL.haze[1], COL.haze[2], a);
+        if (a >= 0.003) { const hz = this.colorBy ? this.neutral : COL.haze; line(px, i, j, hz[0], hz[1], hz[2], a); }
       }
       for (let i = 0; i < S.N; i++) {
         const p = S.par[i]; if (p < 0) continue;
@@ -463,7 +480,7 @@ export class Viz {
   render(cam, w, h, fitDist, force = false) {
     const gl = this.gl;
     const boost = clamp(Math.sqrt((fitDist || cam.dist) / cam.dist), 1, 6);
-    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}|${this.catAlpha ? this.catAlpha.join(',') : ''}|${this.rings ? this.rings.map(r => r.y + ':' + r.alpha).join(',') : ''}`;
+    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}|${this.colorBy}|${this.catAlpha ? this.catAlpha.join(',') : ''}|${this.rings ? this.rings.map(r => r.y + ':' + r.alpha).join(',') : ''}`;
     if (force || key !== this.built) { this.build(); this.fill(boost); this.built = key; }
     this.fillOverlay();
     const { M, focal } = this.camMatrix(cam, w, h);

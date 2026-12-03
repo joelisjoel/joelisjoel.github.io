@@ -15,6 +15,8 @@
   color-scheme: dark;
   --bg: #000103; --fg: #eef0ff; --muted: #a3a9c6; --dim: rgba(238, 240, 255, 0.55);
   --violet: #b9a8ff; --cyan: #27f2ff; --amber: #ffb547; --panel: rgba(4, 6, 16, 0.62); --rule: rgba(185, 168, 255, 0.22);
+  /* "What people know" colours (the readable edition's literature notes) */
+  --k-gold: #ffcc47; --k-green: #4df27a; --k-orange: #ff6b1f; --k-blue: #4d8cff; --k-grey: #8d929c; --k-line: #f4f7ff;
   --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -97,6 +99,54 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
 .pop .story { margin: 10px 0 0; } .pop .lem { margin: 8px 0 0; font-size: 12px; color: var(--muted); } .pop code { font: 11.5px var(--f-mono); color: #d9d0ff; }
 .pop .act, .popacts .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
 .popacts { display: flex; }
+
+/* what people know: legend, ring labels, literature block */
+#knownbtn[aria-expanded="true"] { display: none; }
+#known { margin: 10px 0 0; border-top: 1px solid var(--rule); padding-top: 8px; }
+.khead { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-gold); }
+.khead button { background: none; border: 0; padding: 0; color: var(--dim); font: 500 11.5px var(--f-body); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.legend { display: grid; gap: 1px; margin: 6px 0 0; padding: 0; list-style: none; }
+.legend button { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 8px; width: calc(100% + 12px); padding: 4px 6px; margin: 0 -6px; border: 0; border-radius: 8px;
+  background: none; color: var(--fg); font: 500 13px/1.25 var(--f-body); text-align: left; cursor: pointer; }
+.legend button:hover { background: rgba(185, 168, 255, 0.08); }
+.legend button[aria-pressed="false"] { opacity: 0.38; }
+.legend .sw { width: 12px; height: 12px; border-radius: 50%; }
+.legend .sw.ln { height: 3px; border-radius: 2px; background: var(--k-line); }
+.legend .n { font: 600 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend small { display: block; font-size: 11.5px; color: var(--muted); }
+.legend .short { display: none; }
+#knownnote { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+body:not(.atR) #legend { display: none; }
+#knownnote .newto { margin: 0 0 0 4px; }
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.lbl { position: fixed; transform: translate(10px, -50%); padding: 3px 7px; border-radius: 6px; background: rgba(0, 1, 3, 0.66); font: 600 11px/1.2 var(--f-mono); color: var(--fg); white-space: nowrap; letter-spacing: 0.02em; }
+.lbl.left { transform: translate(calc(-100% - 10px), -50%); text-align: right; }
+.lbl span { display: block; font: 500 10.5px/1.25 var(--f-body); color: var(--muted); letter-spacing: 0; }
+.pop .litbox { margin: 12px 0 0; border-top: 1px solid var(--rule); padding-top: 8px; }
+.pop .litbox .lk { display: block; margin: 8px 0 4px; } .pop .litbox .lk:first-child { margin-top: 0; }
+.pop .cat { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pop .cat .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.pop .why { margin: 6px 0 0; font-size: 13px; }
+.pop .cites { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.pop .cites li { font-size: 12.5px; line-height: 1.4; }
+.pop .cites a { color: #c9d4ff; }
+.pop .cites .tag { display: inline-block; margin-left: 4px; font: 600 10px var(--f-mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+.pop .cites .st { display: block; font-size: 11.5px; color: var(--muted); }
+.pop .cites .st.ok { color: var(--k-green); }
+.pop details.litnote { margin: 10px 0 0; }
+.pop details.litnote summary { cursor: pointer; font: 600 11.5px/1.8 var(--f-mono); color: var(--violet); }
+.pop details.litnote p { margin: 4px 0 0; font-size: 12.5px; }
+.pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
+@media (max-width: 760px) {
+  body.known.atR .counts, body.known.atR #ratio, body.known.atR #beadnote, body.known.atR .hud .newto[data-ex] { display: none; }
+  #known { margin-top: 6px; padding-top: 6px; }
+  .legend { grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .legend button { font-size: 12px; padding: 3px 6px; grid-template-columns: 10px 1fr auto; gap: 6px; width: 100%; margin: 0; }
+  .legend .sw { width: 9px; height: 9px; } .legend small { display: none; }
+  .legend .full { display: none; } .legend .short { display: inline; }
+  .legend .wide { grid-column: 1 / -1; }
+  .lbl { font-size: 10px; padding: 2px 5px; } .lbl span { display: none; }
+}
 .pop .inside { margin: 8px 0 0; font-size: 13px; } .pop .lk { color: var(--dim); font: 600 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
 .pop .ttl { margin: 4px 0 0; font: 700 17px/1.25 var(--f-body); color: var(--cyan); }
 .pop pre { margin: 8px 0 0; padding: 8px 10px; background: rgba(185,168,255,0.08); border-radius: 8px; overflow-x: auto; font: 12px/1.45 var(--f-mono); color: #d9d0ff; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -135,6 +185,12 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
   <p id="ratio"></p>
   <p id="beadnote">Bigger dots = files more others import</p>
   <button type="button" class="newto" data-ex="read">New to Lean? How to read this map ›</button>
+  <button type="button" class="newto" id="knownbtn" aria-expanded="false" hidden>Which parts are new? Colour by what people know ›</button>
+  <div id="known" hidden>
+    <p class="khead">What people know · readable edition <button type="button" id="knownoff">Colours off</button></p>
+    <ul class="legend" id="legend"></ul>
+    <p id="knownnote" hidden>Only the readable edition has notes on the literature, so this stage is grey.<button type="button" class="newto" id="gor">Go to R ›</button></p>
+  </div>
   <p id="loadnote" class="eyebrow" style="color:var(--dim);text-transform:none;letter-spacing:0">Loading later stages…</p>
 </section>
 
@@ -145,7 +201,7 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
     <button type="button" data-ex="cut">1 · 10,066 files nobody used <span>Nov 21</span></button>
     <button type="button" data-ex="merge">2 · 53 files folded into one <span>Nov 23</span></button>
     <button type="button" data-ex="chain">3 · The longest chain: 203 → 55 <span>Nov 20 vs compact</span></button>
-    <a class="exlink" href="waterline/">4 · Where the water line is ↗ <span>Known, and new</span></a>
+    <button type="button" data-ex="known">4 · Where the water line is <span>What people know, and what is new</span></button>
   </details>
   <details class="menu about">
     <summary>About this map</summary>
@@ -153,9 +209,12 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
     <p><b>What is in a file.</b> Lean is a language for writing mathematics so that a computer can check it. A file holds <i>definitions</i> (names for new objects, functions or properties), <i>theorems</i> and <i>lemmas</i> (statements, each with a proof), new <i>types</i> (kinds of objects) and <i>instances</i> (notes telling Lean which objects fit which patterns). An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot or thread for its details, or start with “How to read this map”.</p>
     <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
-    <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>, or see <a href="waterline/">where the water line is</a>: which parts rest on known mathematics and which are new.</p>
+    <p><b>What people know.</b> In the readable edition almost every file opens with a note headed “Relation to the literature”. The colours show what those notes say: gold is the theorem and its reduction (<code>New/Reduction</code>); in the new argument (<code>New</code>) a file is green if its note says the result is known and orange if not; background files (<code>Lib</code>) are blue. Grey means there is nothing to go by: a <code>Lib</code> file with no note and no listed reference, or any other stage, since only the readable edition has these notes. “Colours off” brings back the colours by depth. White threads are the imports where the new argument rests on known theory. We report what the files say; we did not check each claim, and “known” means the mathematics is in the literature, not that a person has read this Lean proof of it. Tap a file for its citations: each links to the work (its own link, arXiv or DOI, otherwise a Google Scholar search) and says how the authors checked it (REFERENCES.md in the repository).</p>
+    <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>.</p>
   </details>
 </div>
+
+<div id="labels" aria-hidden="true"></div>
 
 <div class="pop" id="pop" hidden>
   <button type="button" class="x" id="popclose" aria-label="Close">×</button>
@@ -175,6 +234,6 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
   <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261203c"></script>
 </body>
 </html>

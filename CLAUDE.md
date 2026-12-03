@@ -66,6 +66,11 @@ Pushing to `main` publishes within about a minute.
   `assets/tabs.js` (highlights the current section tab, homepage only). The
   one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
+- Analytics: Google Tag Manager container `GTM-NVN5TL52` (added 2026-12-03
+  at Joel's request) loads on every page that uses the default layout, via
+  `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
+  www.googletagmanager.com and Google Analytics hosts for that and nothing
+  more. Standalone pages (`riemann/`, `pnp/`, `linkme/`) don't have it.
 - Style versions under `style/` are never edited in place: copy the current
   version to a new dated folder, change the copy, and update
   `style/README.md` and `style/index.json`.

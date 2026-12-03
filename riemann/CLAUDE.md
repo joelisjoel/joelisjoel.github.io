@@ -14,15 +14,20 @@ this map" as example 0.
 - New conventions invented here belong upstream in a new style version, not
   only in this page.
 
-## Where the water line is (`waterline/`)
+## What people know (the water line)
 
-A second page on the same renderer (`../viz.js`, which gained per-category
-colours, `catAlpha`, `rings` and `pairs`). It shows one commit of the
-community's readable edition, each file coloured by its own "Relation to the
-literature" note: gold the result and its reduction, green known results in
-`New`, orange the new argument, blue `Lib`, pale `Lib` with no source.
-`data/` is built by `video/riemann/data-tools/waterline.py` in
-dendroslabs.github.io (see its README); citations and their links come from
-the proof repo, so the page only links `https://` URLs. Say only what the
-files say: the colours report each file's note, not a check of it.
-`poster.jpg` is the 1200x630 share image (metadata stripped).
+A mode of this map, on the readable edition (stage R) only: "Colour by what
+people know" in the HUD, the example "4 · Where the water line is", or
+`/riemann/#waterline` (`waterline/` redirects there). Each file is coloured by
+its own "Relation to the literature" note: gold the result and its reduction,
+green known results in `New`, orange the new argument, blue `Lib`, pale `Lib`
+with no source; white threads are imports from the new argument into `Lib`.
+Data: `data/waterline-readable.json` (categories, crossings, counts, walk
+files) and `data/lit-readable.json` (notes, citations with links, GitHub
+permalinks), built by `video/riemann/data-tools/waterline.py --stage` in
+dendroslabs.github.io (see its README). `viz.js` draws it through
+`addLayer`, `colorBy`, `catAlpha`, `rings` and `pairs`. Citations and their
+links come from the proof repo, so only `https://` links are rendered. Say
+only what the files say: the colours report each file's note, not a check of
+it. The compact edition and the earlier stages have no such notes, so they
+keep the depth colours.

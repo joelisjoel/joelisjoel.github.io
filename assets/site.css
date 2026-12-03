@@ -763,6 +763,21 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .entry-cta:hover { border-color: var(--accent); }
 
+/* The main action on an item's own page: filled, near the title */
+.entry-cta-primary {
+  margin-top: 16px;
+  padding: 12px 22px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cta-note { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+.entry-cta-primary:hover { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--bg); }
+
 @media (min-width: 720px) {
   .entry { grid-template-columns: 280px minmax(0, 1fr); gap: 28px; }
   .entries .entry-list { grid-template-columns: 72px minmax(0, 1fr); gap: 20px; }

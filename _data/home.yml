@@ -35,63 +35,9 @@ hero:
     This is Joel's “just for fun” page with writing, philosophy and fun projects.
 
 sections:
-  - id: thoughts
-    title: Thoughts
-    blurb: Unpolished musings and short videos.
-    page: /thoughts/
-    see_all: All thoughts
-    items:
-      - id: decision-engineering
-        title: Decision Engineering
-        meta: Video · 3 min
-        blurb: The evolution from data engineering to decision engineering.
-        image: /images/home/video-decision-engineering.jpg
-        url: https://www.youtube.com/watch?v=q2ZdZNjGvws
-        youtube: q2ZdZNjGvws
-        # Summary drawn from the video's description; replace with a
-        # summary of the script when it's at hand.
-        more: |
-          A three-minute look at what still counts as a moat once AI can do
-          the work. The argument moves from customer service, through data
-          gravity, to the system of record: the place where a business writes
-          down what is true.
-
-          The claim is that owning that record is the durable advantage, and
-          that the people who build on it are changing jobs. Data engineering
-          was about moving and shaping data so that people could decide. As AI
-          starts to make and carry out decisions, the work becomes decision
-          engineering: choosing which decisions to automate, on what evidence,
-          and how their outcomes flow back into the record.
-
-      - id: pascals-bunker
-        title: Pascal's Bunker
-        meta: Video · 3 min
-        video: /videos/pascals-bunker.mp4
-        poster: /videos/pascals-bunker-poster.jpg
-        blurb: >-
-          If AI ends the world, will building a bunker help? The parallel
-          between the possibility of a digital god and Pascal's wager.
-        image: /images/home/video-pascals-bunker.jpg
-        more: |
-          In 1642 a nineteen-year-old built a machine that did arithmetic.
-          Blaise Pascal later made history's most famous bet on something
-          smarter than himself.
-
-          Now we are building something smarter than ourselves, and some of
-          its makers talk about bunkers. Pascal's Bunker is the modern wager:
-          assume the worst about AI and make one move you can't undo.
-
-          So when is the bunker the right call? Will AI become a kind of
-          digital god, and if it does, can anything you do now hedge against
-          it? If it never arrives, what did the bunker cost you? And if the
-          truth lands in the middle, where AI takes jobs and the world goes
-          on, which bets pay off in every future?
-
-          Three minutes, one ladder, and the question Pascal would ask first:
-          how much does your choice actually change the outcome?
-
   - id: projects
     title: Projects
+    page_style: gallery
     blurb: Things I'm working on recently.
     page: /projects/
     see_all: All projects
@@ -265,6 +211,61 @@ sections:
           tracks no one. Can games built this way add value? Small, free,
           ad-free games are gifts, and they show anyone with an idea how far a
           spec can now go.
+
+  - id: thoughts
+    title: Thoughts
+    blurb: Unpolished musings and short videos.
+    page: /thoughts/
+    see_all: All thoughts
+    items:
+      - id: decision-engineering
+        title: Decision Engineering
+        meta: Video · 3 min
+        blurb: The evolution from data engineering to decision engineering.
+        image: /images/home/video-decision-engineering.jpg
+        url: https://www.youtube.com/watch?v=q2ZdZNjGvws
+        youtube: q2ZdZNjGvws
+        # Summary drawn from the video's description; replace with a
+        # summary of the script when it's at hand.
+        more: |
+          A three-minute look at what still counts as a moat once AI can do
+          the work. The argument moves from customer service, through data
+          gravity, to the system of record: the place where a business writes
+          down what is true.
+
+          The claim is that owning that record is the durable advantage, and
+          that the people who build on it are changing jobs. Data engineering
+          was about moving and shaping data so that people could decide. As AI
+          starts to make and carry out decisions, the work becomes decision
+          engineering: choosing which decisions to automate, on what evidence,
+          and how their outcomes flow back into the record.
+
+      - id: pascals-bunker
+        title: Pascal's Bunker
+        meta: Video · 3 min
+        video: /videos/pascals-bunker.mp4
+        poster: /videos/pascals-bunker-poster.jpg
+        blurb: >-
+          If AI ends the world, will building a bunker help? The parallel
+          between the possibility of a digital god and Pascal's wager.
+        image: /images/home/video-pascals-bunker.jpg
+        more: |
+          In 1642 a nineteen-year-old built a machine that did arithmetic.
+          Blaise Pascal later made history's most famous bet on something
+          smarter than himself.
+
+          Now we are building something smarter than ourselves, and some of
+          its makers talk about bunkers. Pascal's Bunker is the modern wager:
+          assume the worst about AI and make one move you can't undo.
+
+          So when is the bunker the right call? Will AI become a kind of
+          digital god, and if it does, can anything you do now hedge against
+          it? If it never arrives, what did the bunker cost you? And if the
+          truth lands in the middle, where AI takes jobs and the world goes
+          on, which bets pay off in every future?
+
+          Three minutes, one ladder, and the question Pascal would ask first:
+          how much does your choice actually change the outcome?
 
   - id: about
     title: About

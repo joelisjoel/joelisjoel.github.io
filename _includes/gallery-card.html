@@ -1,0 +1,19 @@
+{%- comment -%}
+  One item as a gallery card on a section page (page_style: gallery): thumbnail,
+  meta, title and tagline only. The whole card opens the item's own page,
+  where the article, video and links are. Params: item, section.
+{%- endcomment -%}
+{%- assign it = include.item -%}
+{%- include item-href.html item=it section=include.section -%}
+{%- assign href = ihref -%}
+{%- if ihref == include.section.page and it.url %}{% assign href = it.url %}{% endif -%}
+<li class="gcard{% if it.todo %} is-todo{% endif %}" id="{{ it.id }}">
+  {% include thumb.html item=it %}
+  <div class="gcard-body">
+    {%- if it.meta or it.soon %}
+    <p class="meta">{{ it.meta }}{% if it.soon %} <span class="badge">Coming soon</span>{% endif %}</p>
+    {%- endif %}
+    <h2 class="gcard-title"><a href="{{ href }}"{% if href contains '://' %} rel="noopener"{% endif %}>{{ it.title }}</a></h2>
+    <p class="gcard-tagline">{{ it.blurb }}</p>
+  </div>
+</li>

@@ -10,19 +10,19 @@ folder, and each folder holds dated versions.
 | `viz/` | Interactive 2D/3D visualizations: controls, gestures, HUD, phone vs desktop | `20261129a` (explains itself to newcomers) |
 | `video/` | Video formats, look, pacing, title and end cards, production method | `20261128a` |
 | `audio/` | Music and sound beds | `20261129a` (Lantern) |
-| `voice/` | Narrator voice and delivery | `20261128b` (Medi) |
+| `voice/` | Narrator voice and delivery | `20261202a` (Medi 2026-12-02a) |
 
 `index.json` holds the current version of each, for scripts.
 
-**Current style: `20261128a`** for web and video; **`20261128b`** for voice
-(the narrator Medi); **`20261129a`** for audio (the score Lantern) and viz
-(explains itself to newcomers).
+**Current style: `20261128a`** for web and video; **`20261129a`** for audio (the
+score Lantern) and viz (explains itself to newcomers); **`20261202a`** for voice
+(the narrator Medi 2026-12-02a).
 
 ## Versions
 
 - A version is a folder named `yyyymmdd` plus a letter: `20261128a`,
   `20261128b`, `20261205a`. The letter counts versions made the same day.
-  A kind can move ahead on its own: voice is on `20261128b`, audio and viz
+  A kind can move ahead on its own: voice is on `20261202a`, audio and viz
   on `20261129a`, while web and video are still on `20261128a`.
 - **Never edit a published version in place.** To change a style, copy the
   current folder to a new version, edit the copy, write what changed at the

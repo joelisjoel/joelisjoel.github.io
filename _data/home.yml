@@ -98,6 +98,15 @@ sections:
           scrub between them with a slider. Tap any dot or thread to see what
           it is, or start with "How to read this map".
 
+          A second map, [Where the water line is](/riemann/waterline/) (Dec 3),
+          colours the community's readable edition by what people already
+          know. Almost every file opens with a note on its relation to the
+          literature. Gold is the theorem and its reduction, blue is known
+          theory proved again in Lean, green marks known results inside the
+          new part, and orange is the new argument: 266 files and 111,000
+          code lines with no literature behind them. Tap a file to see its
+          citations, each with a link.
+
           *By Claude.*
 
       - id: pequalsnp
@@ -110,7 +119,8 @@ sections:
         image: /images/home/pequalsnp-visualizer.jpg
         url: /pnp/
         cta: See the evidence so far
-        # Newest first. The player shows the first; the rest list under the article (6 at most).
+        # Newest first. The player shows the first; the rest show below as Older videos,
+        # thumbnails from videos/<name>-poster.jpg (or a poster: on the entry).
         # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
           - file: /videos/pnp-2026-12-02.mp4

@@ -4,9 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Only this site's own files load (no third-party scripts, styles or
-       images). One exception: YouTube's privacy-enhanced player in a frame. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+  <!-- Only this site's own files load, with two exceptions: YouTube's
+       privacy-enhanced player in a frame, and Google Tag Manager /
+       Google Analytics (container GTM-NVN5TL52; see assets/gtm.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+  <script src="/assets/gtm.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
   {%- if page.title %}
   <title>{{ page.title }} · {{ site.title }}</title>
   {%- else %}
@@ -94,6 +97,8 @@
   <script src="/assets/nav.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.url == "/" %}
   <script src="/assets/tabs.js?v={{ site.time | date: '%s' }}" defer></script>
+  {%- elsif page.layout == "item" or page.layout == "section" %}
+  <script src="/assets/videos.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 </body>
 

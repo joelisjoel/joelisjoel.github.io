@@ -11,7 +11,7 @@
 {%- assign href = it.url -%}
 {%- endif -%}
 <li class="card{% if it.todo %} is-todo{% endif %}" id="{{ include.section.id }}-{{ it.id }}">
-  <a href="{{ href }}"{% if href contains '://' %} rel="noopener"{% endif %}>
+  <a href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>
     {% include thumb.html item=it %}
     <span class="text">
       {%- if it.meta or it.soon %}

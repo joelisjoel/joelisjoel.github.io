@@ -70,7 +70,10 @@ function decode(m, buf, index) {
     for (let c = 0; c < 3; c++) col[i * 3 + c] = COL.top[c] * (1 - f) + COL.bot[c] * f;
     const r = Math.hypot(pos[i * 3], pos[i * 3 + 2]); if (r > rmax) rmax = r;
   }
-  const S = { ...m, index, info: STAGES[index], pos, par, depth, depthMax: dmax, size, col, rmax,
+  // A stage may colour each file by category instead of by depth (the water line page).
+  const cat = A('cat', Uint8Array);
+  if (cat && m.palette) for (let i = 0; i < N; i++) { const p = m.palette[cat[i]]; col[i * 3] = p[0]; col[i * 3 + 1] = p[1]; col[i * 3 + 2] = p[2]; }
+  const S = { ...m, index, info: STAGES[index], pos, par, depth, depthMax: dmax, size, col, rmax, cat, cross: A('cross', Int32Array),
     flines: A('lines', Uint16Array), indeg: A('indeg', Uint16Array), thms: A('thms', Uint16Array), outdeg: A('outdeg', Uint16Array),
     defs: A('defs', Uint8Array), typs: A('typs', Uint8Array), insts: A('insts', Uint8Array),
     next: A('next', Int32Array), absorb: A('absorb', Int32Array), haze: A('haze', Int32Array) };
@@ -138,6 +141,9 @@ export class Viz {
   constructor(canvas, D, opts = {}) {
     this.canvas = canvas; this.D = D; this.dpr = opts.dpr || 1;
     this.v = 0; this.hls = []; this.chain = null; this.sel = null;
+    this.catAlpha = null;   // optional per-category opacity, e.g. [1, 1, 0.1, 1, 1]
+    this.pairs = null;      // optional overlay: { stage, list: [i, j, i, j, ...], color, alpha, width }
+    this.rings = null;      // optional horizontal rings: [{ y, r, color, alpha }]
     this.look = { glow: 0.16, halo: 0.18, exposure: 1.0 };
     const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false, alpha: false, preserveDrawingBuffer: !!opts.preserve, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 unavailable');
@@ -261,6 +267,7 @@ export class Viz {
     for (let k = 0; k < A.N; k++) {
       let x = A.pos[k * 3], y = A.pos[k * 3 + 1], z = A.pos[k * 3 + 2];
       let a = 1, r = A.col[k * 3], g = A.col[k * 3 + 1], b = A.col[k * 3 + 2];
+      if (this.catAlpha && A.cat) a *= this.catAlpha[A.cat[k]];
       if (hl) {
         if (sa.hl[k]) { const s = hl.strength ?? 1; r += (COL.hl[0] - r) * s; g += (COL.hl[1] - g) * s; b += (COL.hl[2] - b) * s; a *= 1 + 1.5 * s; }
         else a *= 1 - (hl.dim ?? 0.6);
@@ -376,6 +383,14 @@ export class Viz {
         np++;
       }
     }
+    if (this.rings) for (const R of this.rings) {
+      const n = 96, A = Math.min(255, 255 * R.alpha), c = R.color.map(x => Math.min(255, 255 * x));
+      for (let s = 0; s < n; s++) {
+        const t0 = 2 * Math.PI * s / n, t1 = 2 * Math.PI * (s + 1) / n, o = nl * 6, q = nl * 8;
+        lnF[o] = R.r * Math.cos(t0); lnF[o + 1] = R.y; lnF[o + 2] = R.r * Math.sin(t0); lnF[o + 3] = R.r * Math.cos(t1); lnF[o + 4] = R.y; lnF[o + 5] = R.r * Math.sin(t1);
+        lnC[q] = lnC[q + 4] = c[0]; lnC[q + 1] = lnC[q + 5] = c[1]; lnC[q + 2] = lnC[q + 6] = c[2]; lnC[q + 3] = lnC[q + 7] = A; nl++;
+      }
+    }
     const gl = this.gl;
     const up = (buf, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); };
     up(this.seg.bufs[0], segF.subarray(0, ns * 54)); up(this.seg.bufs[1], segC.subarray(0, ns * 24));
@@ -394,6 +409,14 @@ export class Viz {
         for (let v = 0; v < 6; v++) { F.push(st.px[i * 3], st.px[i * 3 + 1], st.px[i * 3 + 2], st.px[p * 3], st.px[p * 3 + 1], st.px[p * 3 + 2], width * dpr, width * dpr, v); C.push(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255, alpha * 255); }
       }
     };
+    if (L && this.pairs && this.pairs.stage === L.S.index && this.pairs.alpha > 0.003) {
+      const P2 = this.pairs, col = P2.color, w = (P2.width ?? 1.2) * dpr, al = P2.alpha, st = L.st;
+      for (let k = 0; k + 1 < P2.list.length; k += 2) {
+        const i = P2.list[k], p = P2.list[k + 1], a = al * Math.min(st.a[i], st.a[p], 1);
+        if (a < 0.003) continue;
+        for (let v = 0; v < 6; v++) { F.push(st.px[i * 3], st.px[i * 3 + 1], st.px[i * 3 + 2], st.px[p * 3], st.px[p * 3 + 1], st.px[p * 3 + 2], w, w, v); C.push(col[0] * 255, col[1] * 255, col[2] * 255, a * 255); }
+      }
+    }
     if (L && this.chain && this.chain.stage === L.S.index) add(L.S, L.st, this.chain.nodes, this.chain.color || COL.hl, this.chain.alpha ?? 0.95, this.chain.width ?? 2.6);
     if (L && this.sel && this.sel.stage === L.S.index) {
       const i = this.sel.node, st = L.st;
@@ -440,7 +463,7 @@ export class Viz {
   render(cam, w, h, fitDist, force = false) {
     const gl = this.gl;
     const boost = clamp(Math.sqrt((fitDist || cam.dist) / cam.dist), 1, 6);
-    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}`;
+    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}|${this.catAlpha ? this.catAlpha.join(',') : ''}|${this.rings ? this.rings.map(r => r.y + ':' + r.alpha).join(',') : ''}`;
     if (force || key !== this.built) { this.build(); this.fill(boost); this.built = key; }
     this.fillOverlay();
     const { M, focal } = this.camMatrix(cam, w, h);

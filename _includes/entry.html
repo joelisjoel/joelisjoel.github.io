@@ -16,7 +16,7 @@
     {%- comment -%} Hosted on this site (allowed by the page's default-src 'self'); poster defaults to the thumbnail {%- endcomment %}
     {%- assign poster = it.poster | default: it.image %}
     <video class="player player-file{% if it.video_square %} player-square{% endif %}" src="{{ vfile }}"{% if poster %} poster="{{ poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }} (video)"></video>
-    {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
+    {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}
   </div>
   <div class="entry-body">
@@ -31,6 +31,10 @@
     <h2 class="entry-title"><a href="{{ ihref }}">{{ it.title }}</a></h2>
     {%- endif %}
     <p class="entry-tagline">{{ it.blurb }}</p>
+    {%- if include.single and it.url and it.youtube == nil %}
+    {%- comment -%} On an item's own page the main action sits up top, before the video and article {%- endcomment %}
+    <a class="entry-cta entry-cta-primary" href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ it.cta | default: "Open" }} <span aria-hidden="true">{% if it.url contains '://' %}↗{% else %}→{% endif %}</span></a>
+    {%- endif %}
     {%- if it.more %}
     <div class="article">{{ it.more | markdownify }}</div>
     {%- endif %}
@@ -45,7 +49,7 @@
     </div>
     {%- endif %}
     {%- if it.url and it.youtube == nil %}
-    <a class="entry-cta" href="{{ it.url }}"{% if it.url contains '://' %} rel="noopener"{% endif %}>{{ it.cta | default: "Open" }} <span aria-hidden="true">{% if it.url contains '://' %}↗{% else %}→{% endif %}</span></a>
+    <a class="entry-cta" href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ it.cta | default: "Open" }} <span aria-hidden="true">{% if it.url contains '://' %}↗{% else %}→{% endif %}</span></a>
     {%- endif %}
   </div>
 </li>

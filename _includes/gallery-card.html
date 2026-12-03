@@ -13,7 +13,7 @@
     {%- if it.meta or it.soon %}
     <p class="meta">{{ it.meta }}{% if it.soon %} <span class="badge">Coming soon</span>{% endif %}</p>
     {%- endif %}
-    <h2 class="gcard-title"><a href="{{ href }}"{% if href contains '://' %} rel="noopener"{% endif %}>{{ it.title }}</a></h2>
+    <h2 class="gcard-title"><a href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ it.title }}</a></h2>
     <p class="gcard-tagline">{{ it.blurb }}</p>
   </div>
 </li>

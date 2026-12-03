@@ -16,7 +16,7 @@
   --bg: #000103; --fg: #eef0ff; --muted: #a3a9c6; --dim: rgba(238, 240, 255, 0.55);
   --violet: #b9a8ff; --cyan: #27f2ff; --amber: #ffb547; --panel: rgba(4, 6, 16, 0.62); --rule: rgba(185, 168, 255, 0.22);
   /* "What people know" colours (the readable edition's literature notes) */
-  --k-gold: #ffcc47; --k-green: #4df27a; --k-orange: #ff6b1f; --k-blue: #4d8cff; --k-pale: #6676a8; --k-line: #f4f7ff;
+  --k-gold: #ffcc47; --k-green: #4df27a; --k-orange: #ff6b1f; --k-blue: #4d8cff; --k-grey: #8d929c; --k-line: #f4f7ff;
   --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -116,6 +116,7 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
 .legend small { display: block; font-size: 11.5px; color: var(--muted); }
 .legend .short { display: none; }
 #knownnote { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+body:not(.atR) #legend { display: none; }
 #knownnote .newto { margin: 0 0 0 4px; }
 #labels { position: fixed; inset: 0; pointer-events: none; }
 .lbl { position: fixed; transform: translate(10px, -50%); padding: 3px 7px; border-radius: 6px; background: rgba(0, 1, 3, 0.66); font: 600 11px/1.2 var(--f-mono); color: var(--fg); white-space: nowrap; letter-spacing: 0.02em; }
@@ -137,7 +138,7 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
 .pop details.litnote p { margin: 4px 0 0; font-size: 12.5px; }
 .pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
 @media (max-width: 760px) {
-  body.known .counts, body.known #ratio, body.known #beadnote, body.known .hud .newto[data-ex] { display: none; }
+  body.known.atR .counts, body.known.atR #ratio, body.known.atR #beadnote, body.known.atR .hud .newto[data-ex] { display: none; }
   #known { margin-top: 6px; padding-top: 6px; }
   .legend { grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .legend button { font-size: 12px; padding: 3px 6px; grid-template-columns: 10px 1fr auto; gap: 6px; width: 100%; margin: 0; }
@@ -188,7 +189,7 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
   <div id="known" hidden>
     <p class="khead">What people know · readable edition <button type="button" id="knownoff">Colours off</button></p>
     <ul class="legend" id="legend"></ul>
-    <p id="knownnote" hidden>These colours are for the readable edition.<button type="button" class="newto" id="gor">Go to R ›</button></p>
+    <p id="knownnote" hidden>Only the readable edition has notes on the literature, so this stage is grey.<button type="button" class="newto" id="gor">Go to R ›</button></p>
   </div>
   <p id="loadnote" class="eyebrow" style="color:var(--dim);text-transform:none;letter-spacing:0">Loading later stages…</p>
 </section>
@@ -208,7 +209,7 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
     <p><b>What is in a file.</b> Lean is a language for writing mathematics so that a computer can check it. A file holds <i>definitions</i> (names for new objects, functions or properties), <i>theorems</i> and <i>lemmas</i> (statements, each with a proof), new <i>types</i> (kinds of objects) and <i>instances</i> (notes telling Lean which objects fit which patterns). An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot or thread for its details, or start with “How to read this map”.</p>
     <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
-    <p><b>What people know.</b> In the readable edition almost every file opens with a note headed “Relation to the literature”. “Colour by what people know” shows what those notes say: gold is the theorem and its reduction (<code>New/Reduction</code>); in the new argument (<code>New</code>) a file is green if its note says the result is known and orange if not; background files (<code>Lib</code>) are blue, or pale when they name no source. White threads are the imports where the new argument rests on known theory. We report what the files say; we did not check each claim, and “known” means the mathematics is in the literature, not that a person has read this Lean proof of it. Tap a file for its citations: each links to the work (its own link, arXiv or DOI, otherwise a Google Scholar search) and says how the authors checked it (REFERENCES.md in the repository).</p>
+    <p><b>What people know.</b> In the readable edition almost every file opens with a note headed “Relation to the literature”. The colours show what those notes say: gold is the theorem and its reduction (<code>New/Reduction</code>); in the new argument (<code>New</code>) a file is green if its note says the result is known and orange if not; background files (<code>Lib</code>) are blue. Grey means there is nothing to go by: a <code>Lib</code> file with no note and no listed reference, or any other stage, since only the readable edition has these notes. “Colours off” brings back the colours by depth. White threads are the imports where the new argument rests on known theory. We report what the files say; we did not check each claim, and “known” means the mathematics is in the literature, not that a person has read this Lean proof of it. Tap a file for its citations: each links to the work (its own link, arXiv or DOI, otherwise a Google Scholar search) and says how the authors checked it (REFERENCES.md in the repository).</p>
     <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>.</p>
   </details>
 </div>
@@ -233,6 +234,6 @@ details.menu button span, details.menu a.exlink span { display: block; font: 500
   <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261203c"></script>
 </body>
 </html>

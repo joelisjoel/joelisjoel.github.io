@@ -16,12 +16,16 @@ this map" as example 0.
 
 ## What people know (the water line)
 
-A mode of this map, on the readable edition (stage R) only: "Colour by what
-people know" in the HUD, the example "4 · Where the water line is", or
-`/riemann/#waterline` (`waterline/` redirects there). Each file is coloured by
+On by default (Dec 3; Joel wants neutral colour where the labels are unknown): the readable edition (stage R) is
+coloured by what people know and every other stage is neutral grey, since
+only R has the notes. "Colours off" in the HUD brings back the depth colours
+(violet). The walk is example "4 · Where the water line is";
+`/riemann/#waterline` jumps to R (`waterline/` redirects there). Bump the
+`?v=` on `app.js` (in `index.html`) and on the `viz.js` import (in `app.js`)
+whenever either changes: Pages caches them for 10 minutes. Each file is coloured by
 its own "Relation to the literature" note: gold the result and its reduction,
-green known results in `New`, orange the new argument, blue `Lib`, pale `Lib`
-with no source; white threads are imports from the new argument into `Lib`.
+green known results in `New`, orange the new argument, blue `Lib`; a `Lib` file
+with no note and no listed reference is grey; white threads are imports from the new argument into `Lib`.
 Data: `data/waterline-readable.json` (categories, crossings, counts, walk
 files) and `data/lit-readable.json` (notes, citations with links, GitHub
 permalinks), built by `video/riemann/data-tools/waterline.py --stage` in
@@ -30,4 +34,4 @@ dendroslabs.github.io (see its README). `viz.js` draws it through
 links come from the proof repo, so only `https://` links are rendered. Say
 only what the files say: the colours report each file's note, not a check of
 it. The compact edition and the earlier stages have no such notes, so they
-keep the depth colours.
+show grey.

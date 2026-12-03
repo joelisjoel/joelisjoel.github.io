@@ -98,9 +98,9 @@ sections:
           scrub between them with a slider. Tap any dot or thread to see what
           it is, or start with "How to read this map".
 
-          The map can also colour the readable edition by what people
-          already know: choose "Colour by what people know", or the example
-          [Where the water line is](/riemann/#waterline). Almost every file
+          The map also colours the readable edition by what people already
+          know (the example [Where the water line is](/riemann/#waterline)
+          walks through it); stages without notes show grey. Almost every file
           opens with a note on its relation to the literature. Gold is the
           theorem and its reduction, blue is known theory proved again in
           Lean, green marks known results inside the new part, and orange is

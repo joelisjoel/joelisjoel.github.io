@@ -3,7 +3,7 @@
 // say in plain words what it is, fly to it, a guided walk for readers new to
 // Lean, three verified examples, and "what people know": the readable edition
 // coloured by each file's own note on the literature, with its citations.
-import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js';
+import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261203c';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -61,7 +61,7 @@ function fitNodes(stage, nodes) {
 // (data-tools/waterline.py in dendroslabs/video/riemann). Colours, threads
 // across the water line and ring labels show on that stage only.
 const RST = STAGES.findIndex(s => s.id === 'readable');
-const K = { on: false, show: [1, 1, 1, 1, 1], line: true, L: null, lit: null, rings: [] };
+const K = { on: true, show: [1, 1, 1, 1, 1], line: true, L: null, lit: null, rings: [] };
 const KCAT = [
   { css: 'var(--k-gold)', short: 'The result', label: 'The result, top down',
     why: 'Part of the theorem and its reduction (<code>Main</code>, <code>Statements</code>, <code>New/Reduction</code>): the steps that come down from the result. The repository’s guide tells readers to start here.' },
@@ -71,8 +71,8 @@ const KCAT = [
     why: 'In the new argument (<code>New</code>), and its note does not say the result is known. Written with Claude and checked by Lean, with no literature to compare it with: people may not have read it yet.' },
   { css: 'var(--k-blue)', short: 'Known theory', label: 'Known theory, re-proved (Lib)',
     why: 'Background theory (<code>Lib</code>): a result from the literature, proved again in Lean. Its note names the source or calls it known.' },
-  { css: 'var(--k-pale)', short: 'Lib, no source', label: 'Lib, no source named',
-    why: 'Background theory (<code>Lib</code>), but the file names no source.' },
+  { css: 'var(--k-grey)', short: 'No note', label: 'No note on the literature',
+    why: 'Background theory (<code>Lib</code>), but the file has no note on the literature and is not in the list of references, so the map cannot say whether people know it. Grey means we don’t know.' },
 ];
 const CSTATE = {
   confirmed: ['checked: the place cited was confirmed', true], second: ['checked at second hand', true],
@@ -90,6 +90,7 @@ async function loadLayer() {
   addLayer(D, RST, K.L);
   legend();
   $('knownbtn').hidden = false;
+  setKnown(K.on, false);
 }
 function setKnown(on, go = true) {
   if (!K.L) return;
@@ -98,6 +99,7 @@ function setKnown(on, go = true) {
   $('known').hidden = !on; $('knownbtn').setAttribute('aria-expanded', String(on));
   if (on && go && Math.abs(view.v - RST) > 0.01) { if (view.v < RST - 1) setV(RST); else animateV(RST, 1.2); }
   if (!on) $('labels').innerHTML = '';
+  viz.neutral = K.L.palette[4];
   view.dirty = true;
 }
 function legend() {
@@ -107,8 +109,9 @@ function legend() {
     row(0, 'the theorem and how it breaks into three theorems'),
     row(2, `${fmt(C[2].code / 1000)}k code lines of new, machine-written mathematics`),
     row(1, 'new folder, but the note says the result is known'),
-    row(3, `${fmt(C[3].code / 1000)}k code lines; ${fmt(C[4].files)} more (pale) name no source`),
-    `<li class="wide"><button type="button" data-line="1" aria-pressed="true"><span class="sw ln"></span><span><span class="full">The water line</span><span class="short">The water line</span><small>imports where the new argument rests on known theory</small></span><span class="n">${fmt(crossN())}</span></button></li>`,
+    row(3, `${fmt(C[3].code / 1000)}k code lines with a note or a source`),
+    row(4, 'nothing to go by; other stages are grey too'),
+    `<li><button type="button" data-line="1" aria-pressed="true"><span class="sw ln"></span><span><span class="full">The water line</span><span class="short">The water line</span><small>imports where the new argument rests on known theory</small></span><span class="n">${fmt(crossN())}</span></button></li>`,
   ].join('');
 }
 function ringRadius(d) {
@@ -168,7 +171,7 @@ function litHTML(f) {
 }
 const KWALK = [
   { at: 'main', title: 'The result', dist: 16, html: L => `<p class="story">At the top is the theorem. Its five statements use Mathlib’s own definitions and match a challenge that people wrote independently, so the question itself is human. The gold files below it are the reduction: how the theorem comes down to three theorems, A, B and C, and one main inequality. The repository’s guide tells readers to start here: <b>${L.cats[0].files} files</b>, ${fmt(L.cats[0].code)} code lines.</p>` },
-  { at: 'oddSha', title: 'Known theory', dist: 18, html: L => `<p class="story">Blue is <code>Lib</code>: results from the literature, proved again in Lean. Class field theory, Galois representations, Shimura varieties, the Siegel–Weil formula. This file bounds odd class groups, which for large primes follows from the main conjecture of Mazur and Wiles (1984). <b>${fmt(L.cats[3].files)} files</b> name a source or call the result known; ${L.cats[4].files} (pale) do not.</p>` },
+  { at: 'oddSha', title: 'Known theory', dist: 18, html: L => `<p class="story">Blue is <code>Lib</code>: results from the literature, proved again in Lean. Class field theory, Galois representations, Shimura varieties, the Siegel–Weil formula. This file bounds odd class groups, which for large primes follows from the main conjecture of Mazur and Wiles (1984). <b>${fmt(L.cats[3].files)} files</b> have a note on the literature or a listed source; ${L.cats[4].files} (grey) have neither, so we don’t know.</p>` },
   { at: 'energy', title: 'The new argument', dist: 18, html: L => `<p class="story">Orange is the new argument: <b>${fmt(L.cats[2].files)} files, ${fmt(L.cats[2].code)} code lines</b>, written with Claude and checked by Lean, with no literature to compare it with. This file bounds the main term of a second moment. Its note calls the ingredients known (Kloosterman sums, Siegel’s formula) and lists related work, but not the result. That is what makes it new.</p>` },
   { at: 'siegel', title: 'Known islands', dist: 18, html: L => `<p class="story">A few files in the new argument prove known results in the form it needs. This one is Siegel’s lemma over number fields (Bombieri and Vaaler, 1983). There are <b>${L.cats[1].files}</b> green files like it.</p>` },
   { at: null, title: 'The water line', html: L => `<p class="story">Every white thread is an import from the new argument into known theory: <b>${fmt(crossN())}</b> of them. No new file sits deeper than ${L.deepestNew} levels below the theorem; below that ring, everything is known theory. Under the map lies the floor: Mathlib, the library people wrote and reviewed.</p>
@@ -211,7 +214,8 @@ function hud() {
   $('beadnote').textContent = v >= 4.5 ? 'Dot size = lines in the file' : 'Bigger dots = files more others import';
   $('slider').value = v; $('slider').setAttribute('aria-valuetext', `${I.date}, ${I.title}`);
   document.querySelectorAll('.tick').forEach((t, k) => t.classList.toggle('on', k === i));
-  if (K.on) $('knownnote').hidden = nearR() > 0.9;
+  const atR = nearR() > 0.9; document.body.classList.toggle('atR', atR);
+  if (K.on) $('knownnote').hidden = atR;
 }
 
 // -------------------------------------------------------------- popup ----
@@ -418,7 +422,7 @@ function bind() {
   $('legend').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.line) { K.line = !K.line; b.setAttribute('aria-pressed', String(K.line)); view.dirty = true; return; }
-    const i = +b.dataset.cat, v = K.show[i] ? 0 : 1; K.show[i] = v; if (i === 3) K.show[4] = v;
+    const i = +b.dataset.cat, v = K.show[i] ? 0 : 1; K.show[i] = v;
     b.setAttribute('aria-pressed', String(!!v)); viz.catAlpha = K.show.map(x => x ? 1 : 0.05); view.dirty = true;
   });
   $('pop').addEventListener('click', e => {
@@ -434,7 +438,7 @@ function bind() {
     if (act === 'known') knownStep(+a.dataset.k);
     if (act === 'close') hidePop();
   });
-  document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { if (D.loaded < STAGES.length || !D.examples) return; $('exmenu').open = false; if (b.dataset.ex !== 'known' && K.on) setKnown(false, false); EX[b.dataset.ex](); }));
+  document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { if (D.loaded < STAGES.length || !D.examples) return; $('exmenu').open = false; EX[b.dataset.ex](); }));
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === ' ') { e.preventDefault(); $('play').click(); }
@@ -485,7 +489,7 @@ async function main() {
   try {
     D = await loadData('data/', p => { $('bar').style.width = `${(p * 100).toFixed(1)}%`; }, d => {
       D = d;
-      try { viz = new Viz(canvas, D); } catch (e) { $('loading').textContent = 'This page needs WebGL2, which this browser does not offer. The video on the Projects page shows the same thing.'; throw e; }
+      try { viz = new Viz(canvas, D); viz.colorBy = K.on; viz.look = K.on ? KLOOK : LOOK; document.body.classList.toggle('known', K.on); } catch (e) { $('loading').textContent = 'This page needs WebGL2, which this browser does not offer. The video on the Projects page shows the same thing.'; throw e; }
       bind(); $('loading').hidden = true; started = true; requestAnimationFrame(frame);
     });
   } catch (e) { console.error(e); return; }

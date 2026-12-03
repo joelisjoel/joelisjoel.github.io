@@ -147,7 +147,8 @@ export class Viz {
   constructor(canvas, D, opts = {}) {
     this.canvas = canvas; this.D = D; this.dpr = opts.dpr || 1;
     this.v = 0; this.hls = []; this.chain = null; this.sel = null;
-    this.colorBy = false;   // colour stages that have a layer (addLayer) by category
+    this.colorBy = false;   // colour stages that have a layer (addLayer) by category, the rest neutral
+    this.neutral = [0.34, 0.35, 0.38]; // "we don't know": stages with no layer, while colorBy is on
     this.catAlpha = null;   // optional per-category opacity, e.g. [1, 1, 0.1, 1, 1]
     this.pairs = null;      // optional overlay: { stage, list: [i, j, i, j, ...], color, alpha, width }
     this.rings = null;      // optional horizontal rings: [{ y, r, color, alpha }]
@@ -261,6 +262,12 @@ export class Viz {
   // Which stage index is "current" (for picking and labels).
   current() { const i = Math.min(Math.floor(this.v), this.D.loaded - 1); const u = this.v - i; return (u > 0.5 && i + 1 < this.D.loaded) ? i + 1 : i; }
 
+  greyOf(S) {
+    const key = this.neutral.join(',');
+    if (S.greyKey !== key) { S.greyCol = new Float32Array(S.N * 3); for (let i = 0; i < S.N * 3; i++) S.greyCol[i] = this.neutral[i % 3]; S.greyKey = key; }
+    return S.greyCol;
+  }
+
   // Positions, alpha and colour of every file at slider position v.
   build() {
     const D = this.D, v = this.v;
@@ -273,7 +280,7 @@ export class Viz {
     sa.hl.fill(0); if (hl) for (const n of hl.nodes) sa.hl[n] = 1;
     for (let k = 0; k < A.N; k++) {
       let x = A.pos[k * 3], y = A.pos[k * 3 + 1], z = A.pos[k * 3 + 2];
-      const CA = this.colorBy && A.catCol ? A.catCol : A.col;
+      const CA = this.colorBy ? (A.catCol || this.greyOf(A)) : A.col;
       let a = 1, r = CA[k * 3], g = CA[k * 3 + 1], b = CA[k * 3 + 2];
       if (this.colorBy && this.catAlpha && A.cat) a *= this.catAlpha[A.cat[k]];
       if (hl) {
@@ -311,7 +318,7 @@ export class Viz {
       const sb = this.nodeState(B); sb.hl.fill(0);
       const hlB = this.hls.find(h => h.stage === i + 1) || null;
       if (hlB) for (const n of hlB.nodes) sb.hl[n] = 1;
-      const CB = this.colorBy && B.catCol ? B.catCol : B.col;
+      const CB = this.colorBy ? (B.catCol || this.greyOf(B)) : B.col;
       for (let j = 0; j < B.N; j++) {
         let x = B.pos[j * 3], y = B.pos[j * 3 + 1], z = B.pos[j * 3 + 2];
         let a = 1, r = CB[j * 3], g = CB[j * 3 + 1], b = CB[j * 3 + 2];
@@ -367,7 +374,7 @@ export class Viz {
       const hA = 0.033 * Math.min(1, 9 / Math.sqrt(S.N)) * w / boost;
       if (hA > 0.002) for (let e = 0; e < S.hazeN; e++) {
         const i = S.haze[2 * e], j = S.haze[2 * e + 1], a = hA * Math.min(al[i], al[j]);
-        if (a >= 0.003) line(px, i, j, COL.haze[0], COL.haze[1], COL.haze[2], a);
+        if (a >= 0.003) { const hz = this.colorBy ? this.neutral : COL.haze; line(px, i, j, hz[0], hz[1], hz[2], a); }
       }
       for (let i = 0; i < S.N; i++) {
         const p = S.par[i]; if (p < 0) continue;

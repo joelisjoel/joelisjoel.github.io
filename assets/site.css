@@ -774,6 +774,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   font-weight: 700;
 }
 
+.cta-note { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
+
 .entry-cta-primary:hover { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--bg); }
 
 @media (min-width: 720px) {

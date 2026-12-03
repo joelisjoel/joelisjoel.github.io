@@ -123,6 +123,9 @@ sections:
         # thumbnails from videos/<name>-poster.jpg (or a poster: on the entry).
         # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
+          - file: /videos/pnp-2026-12-03.mp4
+            date: Dec 3, 2026
+            note: meta-complexity's program target is refuted by its negation
           - file: /videos/pnp-2026-12-02.mp4
             date: Dec 2, 2026
             note: the agents' gut vote now places the question; two searches come up empty
@@ -141,9 +144,6 @@ sections:
           - file: /videos/pnp-2026-11-27.mp4
             date: Nov 27, 2026
             note: a quiet night; the circuits target is open again
-          - file: /videos/pnp-2026-11-26.mp4
-            date: Nov 26, 2026
-            note: daily update with voiceover
         video_square: false
         poster: /images/home/pequalsnp-clip-poster.jpg
         more: |
@@ -168,11 +168,11 @@ sections:
           theorem; this shows the other kind of picture, a question still open
           with no theorem at the top.
 
-          As of December 2, 84,880 lemmas were checked. Nothing proved
+          As of December 3, 93,400 lemmas were checked. Nothing proved
           supports P = NP, and no lemma even states P ≠ NP. Each program's
           target is a stepping stone rather than the question itself, so the
-          question hasn't moved, and
-          the picture shows effort and shape, not distance. The project calls
+          question hasn't reached either side, and the picture shows effort
+          and shape, not distance. The project calls
           its own tally "a count, not a probability."
 
           The clip above is a daily update with voiceover: what changed since

@@ -7,7 +7,7 @@
 <title>P vs NP: the evidence so far · Joel is Joel</title>
 <meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle, leaning toward the side whose plans have climbed further.">
 <meta name="theme-color" content="#090c0b">
-<meta name="pnp:data-bytes" content="8067165">
+<meta name="pnp:data-bytes" content="8553648">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -513,7 +513,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   const statusAt = (i, t) => (t < appear[i] ? -1 : t < rows[i][3] ? 1 : rows[i][2]);
   const dead = (st) => st === 3 || st === 4 || st === 5;
   const shelved = (i) => attempt[i] && statusAt(i, T) === 0;   // a proved attempt: a shortcut for one small case, on the library shelf
-  const negation = (a) => a >= 0 && NEGATION.test(D.titles[idOf(a)] || '');
+  const negation = (a, v) => a >= 0 && (NEGATION.test(D.titles[idOf(a)] || '') || (v != null && D.story?.[idOf(v)]?.n === 1));   // by its title, or by the refuted lemma's record
 
   function init(data) {
     D = data; rows = data.rows; P = data.programs; N = rows.length;
@@ -658,7 +658,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     for (const q of reachPlan) {
       const done = q.chain.filter(ok).length, wall = ok(q.hard), target = ok(q.target), gap = ok(q.gap);
       const reach = Math.min(1, (q.chain.length ? REACH.rungs * done / q.chain.length : 0) + (wall ? REACH.wall : 0) + (target ? REACH.target : 0) + (gap ? REACH.gap : 0));
-      out.plans.push({ title: q.p.title, id: q.p.id, done, all: q.chain.length, wall, hasWall: q.hard >= 0, target, hasTarget: q.target >= 0, reach, weight: q.weight });
+      const gone = (i) => i >= 0 && (statusAt(i, t) === 3 || statusAt(i, t) === 4);   // refuted: the plan needs a new one
+      out.plans.push({ title: q.p.title, id: q.p.id, done, all: q.chain.length, wall, hasWall: q.hard >= 0, wallRef: gone(q.hard), target, hasTarget: q.target >= 0, targetRef: gone(q.target), reach, weight: q.weight });
       out.rungs += done; out.rungsAll += q.chain.length; if (q.hard >= 0) { out.wallsAll++; if (wall) out.walls++; } if (q.target >= 0) { out.targetsAll++; if (target) out.targets++; }
       best = Math.max(best, reach * q.weight); if (reach >= 1 && q.weight >= 1) settled = 1;
     }
@@ -1011,7 +1012,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   function reachRows() {
     const tb = $('#reachRows'); if (!tb || !R) return; tb.replaceChildren();
     for (const q of R.plans) tb.append(el('tr', {}, el('td', { text: `${q.title}${q.weight < 1 ? ` (×${q.weight})` : ''}` }), el('td', { class: 'num', text: `${q.done}/${q.all}` }),
-      el('td', { text: q.hasWall ? (q.wall ? 'proved' : 'open') : '–' }), el('td', { text: q.hasTarget ? (q.target ? 'proved' : 'open') : '–' }), el('td', { class: 'num', text: (q.reach * q.weight).toFixed(2) })));
+      el('td', { text: q.hasWall ? (q.wall ? 'proved' : q.wallRef ? 'refuted' : 'open') : '–' }), el('td', { text: q.hasTarget ? (q.target ? 'proved' : q.targetRef ? 'refuted' : 'open') : '–' }), el('td', { class: 'num', text: (q.reach * q.weight).toFixed(2) })));
     $('#reachEq').textContent = `At ${whenPT(t0 + T * 60000)} PT: reach ≠ ${R.neq.toFixed(2)}, reach = ${R.eq.toFixed(2)} (${R.open ? `${R.open === 1 ? 'one attempt' : `${R.open} attempts`} toward P = NP open, the longest ${Math.round(R.longest)} hours` : 'no attempt toward P = NP open'}${R.slip > 0.005 ? `; slipped back ${R.slip.toFixed(2)}` : ''}).`;
   }
   // toy odds: the same invented weights as the earlier pages, stated in About; a line like a prediction market
@@ -1192,7 +1193,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       : st === 0 ? `Proved · ${sd}${used[i] ? ` · a ${P[r[0]].id === 'library' ? 'library' : 'meta-complexity'} lemma this side rests on` : ''}`
       : st === 1 || st === 2 ? `open conjecture · our guess ${Math.round(lean[i] * 100)}% likely true` : `the ${sd} side`;
     const kb = killedBy[i], facts = [where];
-    if (kb !== -2) facts.push(kb < 0 ? 'refuted by a counterexample' : negation(kb) ? `refuted by its negation, ${idOf(kb)}` : `refuted by ${idOf(kb)}`);
+    if (kb !== -2) facts.push(kb < 0 ? 'refuted by a counterexample' : negation(kb, i) ? `refuted by its negation, ${idOf(kb)}` : `refuted by ${idOf(kb)}`);
     if (snipes[i].length) facts.push(`refutes ${snipes[i].slice(0, 3).map(idOf).join(', ')}`); if (faded[i]) facts.push('unused: everything that rested on it was refuted or withdrawn');
     if (walls.includes(i)) facts.push(statusAt(i, T) === 0 ? 'a wall, passed' : "a wall: its plan's hard link");
     tip.replaceChildren(el('div', { class: 'id', text: `${id} · ${WORD[STATUS[st]] ?? ''}` }), el('div', { class: 't', text: D.titles[id] || `${P[r[0]].title} lemma` }), el('div', { class: 'f', text: `${facts.join(' · ')} · click for its story` }));
@@ -1271,7 +1272,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       el('ul', {}, ...s.a.map(([a, b, by, oc]) => li(`${a != null ? at(a) : 'at an unrecorded time'}${by ? `, ${by}` : ''}: ${OUTCOME[oc] || oc || 'no outcome recorded'}${a != null && b != null ? (b - a < 1 ? ', in under a minute' : `, after ${dur(b - a)}`) : ''}.`)))));
     const kb = killedBy[i];
     if (st === 0) tl.append(li(`Proved ${at(r[3])}${s?.r ? `, by ${s.r[0]}${s.r[1] ? ` (${s.r[1]})` : ''}` : ''}.`));
-    if (st === 3 || st === 4) tl.append(li(`${st === 3 ? 'Refuted' : 'Ruled dead'} ${at(r[3])}${kb >= 0 ? (negation(kb) ? ', by its negation:' : ', by:') : kb === -1 ? ', by a counterexample' : ''}${kb === -1 && !s?.x ? '.' : ''}`,
+    if (st === 3 || st === 4) tl.append(li(`${st === 3 ? 'Refuted' : 'Ruled dead'} ${at(r[3])}${kb >= 0 ? (negation(kb, i) ? ', by its negation:' : ', by:') : kb === -1 ? ', by a counterexample' : ''}${kb === -1 && !s?.x ? '.' : ''}`,
       kb >= 0 ? lemmaLink(kb) : null, kb === -1 && s?.x ? el('q', { text: s.x }) : null));
     if (st === 5) tl.append(li(`Retired ${at(r[3])}.`));
     if (st === 1 || st === 2) tl.append(li(`Still open at the snapshot, ${whenPT(Date.parse(D.source.generated_at))} PT.`));

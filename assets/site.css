@@ -709,11 +709,71 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   aspect-ratio: 1;
   width: min(100%, 560px);
 }
-/* Earlier versions of an item's clip (videos: list), under its article */
-.clips { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
-.clips-title { margin: 0 0 6px; font: 600 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.clips ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--muted); }
-.clips a { color: var(--accent); }
+/* Older videos (videos: list after the first), below the entry: a row of
+   thumbnails that scrolls sideways and snaps; the next card peeks in at the edge */
+.older { min-width: 0; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.older-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.older-title { margin: 0; font: 600 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.older-nav { display: flex; gap: 6px; }
+.older-nav[hidden] { display: none; }
+.older-nav button {
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--ink);
+  font: 18px/1 var(--font); cursor: pointer;
+}
+.older-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.older-nav button:disabled { opacity: 0.35; cursor: default; }
+.older-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72%, 230px);
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 10px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.older-card { min-width: 0; scroll-snap-align: start; }
+.older-play {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.older-play img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+.older-play:hover, .older-play:focus-visible { border-color: var(--accent); }
+.older-play:hover img { opacity: 0.85; }
+/* Play mark, drawn in CSS: a dark disc with a triangle */
+.older-icon {
+  position: absolute; left: 8px; bottom: 8px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.older-icon::after {
+  content: ""; position: absolute; left: 11px; top: 8px;
+  border-style: solid; border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent #fff;
+}
+.older-card.is-playing .older-play { border-color: var(--accent); }
+.older-card.is-playing .older-date::after { content: " · playing"; color: var(--accent); }
+.older-date { margin: 8px 0 0; font: 600 13px/1.3 var(--mono); color: var(--ink); }
+.older-note { margin: 3px 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+/* Shown under the main player while it plays an older video */
+.now-playing { margin: 8px 0 0; font-size: 0.92rem; color: var(--muted); }
+/* The main player, when a card scrolls it into view, clears the sticky top bar */
+.player-file { scroll-margin-top: 72px; }
+.now-playing button {
+  padding: 0; border: 0; background: none; white-space: nowrap;
+  color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer;
+}
 
 .entry-body { min-width: 0; max-width: 68ch; }
 

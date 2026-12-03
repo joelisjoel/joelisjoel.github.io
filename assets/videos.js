@@ -1,0 +1,77 @@
+// Older videos (the row of thumbnails under an item, from its videos: list).
+// A card plays in the item's main player, which scrolls into view; a line under
+// the player says which video it is and leads back to the latest. The arrows
+// show only when the row is wider than the screen. Without this script each
+// card simply opens its video file.
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.older').forEach((box) => {
+    const entry = box.closest('.entry');
+    const player = entry && entry.querySelector('video.player-file');
+    const track = box.querySelector('.older-track');
+    const nav = box.querySelector('.older-nav');
+    const cards = [...box.querySelectorAll('.older-card')];
+
+    // Arrows: scroll by most of the visible width
+    if (nav && track) {
+      const [back, fwd] = nav.querySelectorAll('button');
+      const update = () => {
+        const over = track.scrollWidth > track.clientWidth + 2;
+        nav.hidden = !over;
+        back.disabled = track.scrollLeft <= 2;
+        fwd.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      nav.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        track.scrollBy({ left: Number(b.dataset.step) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    if (!player) return;
+    const latest = { src: player.getAttribute('src'), poster: player.getAttribute('poster') };
+    let note = null;
+
+    const mark = (card) => cards.forEach((c) => c.classList.toggle('is-playing', c === card));
+
+    const backToLatest = () => {
+      player.pause();
+      player.setAttribute('src', latest.src);
+      if (latest.poster) player.setAttribute('poster', latest.poster); else player.removeAttribute('poster');
+      player.load();
+      mark(null);
+      if (note) { note.remove(); note = null; }
+    };
+
+    box.addEventListener('click', (e) => {
+      const a = e.target.closest('a.older-play');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      player.setAttribute('src', a.getAttribute('href'));
+      if (a.dataset.poster) player.setAttribute('poster', a.dataset.poster); else player.removeAttribute('poster');
+      player.load();
+      const p = player.play();
+      if (p && p.catch) p.catch(() => {});
+      mark(a.closest('.older-card'));
+
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'now-playing';
+        note.setAttribute('aria-live', 'polite');
+        player.insertAdjacentElement('afterend', note);
+      }
+      note.textContent = `Playing the video of ${a.dataset.date}.`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Back to the latest';
+      btn.addEventListener('click', backToLatest);
+      note.append(' ', btn);
+
+      player.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+})();

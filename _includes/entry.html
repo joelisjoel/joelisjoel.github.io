@@ -45,18 +45,47 @@
     {%- if it.more %}
     <div class="article">{{ it.more | markdownify }}</div>
     {%- endif %}
-    {%- if it.videos.size > 1 %}
-    <div class="clips">
-      <p class="clips-title">Earlier clips</p>
-      <ul>
-        {%- for v in it.videos offset:1 limit:6 %}
-        <li><a href="{{ v.file }}">{{ v.date }}</a>{% if v.note %} · {{ v.note }}{% endif %}</li>
-        {%- endfor %}
-      </ul>
-    </div>
-    {%- endif %}
     {%- if it.url and it.youtube == nil %}{% unless include.single and it.more == nil %}
     <a class="entry-cta" href="{{ it.url }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ cta_label }} <span aria-hidden="true">{% if ext %}↗{% else %}→{% endif %}</span></a>
     {%- endunless %}{% endif %}
   </div>
+  {%- if it.videos.size > 1 %}
+  {%- comment -%}
+    Older videos: every entry of videos: after the first, as a row of thumbnails
+    that scrolls sideways. A card's picture is its poster: (if given), else
+    videos/<name>-poster.jpg next to the clip, else a plain dark box.
+    assets/videos.js plays a card in the main player above; without it the card
+    opens the file.
+  {%- endcomment %}
+  {%- if include.single %}{% assign oh = 'h2' %}{% else %}{% assign oh = 'h3' %}{% endif %}
+  <section class="older" aria-labelledby="older-{{ it.id }}">
+    <div class="older-head">
+      <{{ oh }} class="older-title" id="older-{{ it.id }}">Older videos</{{ oh }}>
+      <div class="older-nav" hidden>
+        <button type="button" data-step="-1" aria-label="Scroll to newer videos">‹</button>
+        <button type="button" data-step="1" aria-label="Scroll to older videos">›</button>
+      </div>
+    </div>
+    <ul class="older-track">
+      {%- for v in it.videos offset:1 %}
+      {%- assign vp = v.poster -%}
+      {%- unless vp %}
+        {%- assign guess = v.file | replace: '.mp4', '-poster.jpg' -%}
+        {%- assign hit = site.static_files | where: 'path', guess | first -%}
+        {%- if hit %}{% assign vp = guess %}{% endif -%}
+      {%- endunless %}
+      <li class="older-card">
+        <a class="older-play" href="{{ v.file }}" data-date="{{ v.date }}"{% if vp %} data-poster="{{ vp }}"{% endif %} aria-label="Play the video of {{ v.date }}">
+          {%- if vp %}<img src="{{ vp }}" alt="" width="1280" height="720" loading="lazy" decoding="async">{% endif -%}
+          <span class="older-icon" aria-hidden="true"></span>
+        </a>
+        <p class="older-date">{{ v.date }}</p>
+        {%- if v.note %}
+        <p class="older-note">{{ v.note }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 </li>

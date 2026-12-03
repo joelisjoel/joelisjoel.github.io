@@ -110,7 +110,8 @@ sections:
         image: /images/home/pequalsnp-visualizer.jpg
         url: /pnp/
         cta: See the evidence so far
-        # Newest first. The player shows the first; the rest list under the article (6 at most).
+        # Newest first. The player shows the first; the rest show below as Older videos,
+        # thumbnails from videos/<name>-poster.jpg (or a poster: on the entry).
         # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
           - file: /videos/pnp-2026-12-01.mp4

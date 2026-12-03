@@ -94,6 +94,8 @@
   <script src="/assets/nav.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.url == "/" %}
   <script src="/assets/tabs.js?v={{ site.time | date: '%s' }}" defer></script>
+  {%- elsif page.layout == "item" or page.layout == "section" %}
+  <script src="/assets/videos.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 </body>
 

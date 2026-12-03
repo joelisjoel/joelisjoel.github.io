@@ -48,6 +48,12 @@ Pushing to `main` publishes within about a minute.
   stand in letters or generic art for a missing logo.
 - **Videos**: add `youtube: <video id>` to an item and its section page
   shows the YouTube player (youtube-nocookie.com) instead of the thumbnail.
+  A clip hosted here goes in `videos/` and on the item as `videos:`, a
+  newest-first list of `{file, date, note}`: the player shows the first, and
+  the rest appear below the item as **Older videos**, a sideways row of
+  thumbnails that play in the main player (`assets/videos.js`). Each
+  thumbnail is the clip's `poster:`, or else `videos/<name>-poster.jpg`
+  (1280x720 JPEG, metadata stripped), so give every new clip one.
 - **Placeholders** have `todo: true`. They get a dashed outline and are left
   out of `llms.txt`. Remove the flag once the real content is in.
 - Quote YAML values that contain `: ` (colon + space), or the build fails.
@@ -62,9 +68,10 @@ Pushing to `main` publishes within about a minute.
   the homepage doesn't advertise Data Arts before there's content.
 - Only the site's own files load on the main pages (scripts included): the
   layout's Content-Security-Policy blocks anything third-party. The scripts are
-  `assets/nav.js` (the site menu and breadcrumbs, on every page) and
-  `assets/tabs.js` (highlights the current section tab, homepage only). The
-  one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
+  `assets/nav.js` (the site menu and breadcrumbs, on every page),
+  `assets/tabs.js` (highlights the current section tab, homepage only) and
+  `assets/videos.js` (plays Older videos in the main player; item and section
+  pages). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Style versions under `style/` are never edited in place: copy the current
   version to a new dated folder, change the copy, and update

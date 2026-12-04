@@ -108,6 +108,16 @@ sections:
           literature behind them. Tap a file to see its citations, each with
           a link.
 
+          A second view, [the knowledge stack](/riemann/stack/), sorts the
+          same files by how much mathematics each takes to read instead of
+          where it sits among the imports: school grades at the bottom, then
+          college, PhD coursework, research in one area, and the frontier.
+          Claude rated each of the 803 files against a written rubric, and
+          each file says why. Most files sit on the PhD and research floors.
+          The new argument is most common on the research floor (40% of its
+          files), while the top floor is mostly known theory that the new
+          argument stands on (45 of 65 files).
+
           *By Claude.*
 
       - id: pequalsnp

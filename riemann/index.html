@@ -202,6 +202,7 @@ body:not(.atR) #legend { display: none; }
     <button type="button" data-ex="merge">2 · 53 files folded into one <span>Nov 23</span></button>
     <button type="button" data-ex="chain">3 · The longest chain: 203 → 55 <span>Nov 20 vs compact</span></button>
     <button type="button" data-ex="known">4 · Where the water line is <span>What people know, and what is new</span></button>
+    <a class="exlink" href="stack/">5 · The knowledge stack ›<span>Each file by the maths it takes to read</span></a>
   </details>
   <details class="menu about">
     <summary>About this map</summary>
@@ -210,6 +211,7 @@ body:not(.atR) #legend { display: none; }
     <p>Seven stages: the submission by Levent Alpöge with Claude (Nov 20); four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>); and the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
     <p><b>What people know.</b> In the readable edition almost every file opens with a note headed “Relation to the literature”. The colours show what those notes say: gold is the theorem and its reduction (<code>New/Reduction</code>); in the new argument (<code>New</code>) a file is green if its note says the result is known and orange if not; background files (<code>Lib</code>) are blue. Grey means there is nothing to go by: a <code>Lib</code> file with no note and no listed reference, or any other stage, since only the readable edition has these notes. “Colours off” brings back the colours by depth. White threads are the imports where the new argument rests on known theory. We report what the files say; we did not check each claim, and “known” means the mathematics is in the literature, not that a person has read this Lean proof of it. Tap a file for its citations: each links to the work (its own link, arXiv or DOI, otherwise a Google Scholar search) and says how the authors checked it (REFERENCES.md in the repository).</p>
+    <p><b>How hard is each part?</b> Height on this map is depth in the import tree, not difficulty. <a href="stack/">The knowledge stack</a> puts each file of the readable edition on a floor by how much mathematics it takes to read, from school grades to frontier research.</p>
     <p>Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/">Watch the video</a>.</p>
   </details>
 </div>
@@ -234,6 +236,6 @@ body:not(.atR) #legend { display: none; }
   <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="app.js?v=20261203c"></script>
+<script type="module" src="app.js?v=20261204b"></script>
 </body>
 </html>

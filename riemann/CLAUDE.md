@@ -35,3 +35,21 @@ links come from the proof repo, so only `https://` links are rendered. Say
 only what the files say: the colours report each file's note, not a check of
 it. The compact edition and the earlier stages have no such notes, so they
 show grey.
+
+## The knowledge stack (`stack/`)
+
+Added Dec 4 after Joel pointed out that height on the map is import depth,
+not how hard a file is. `stack/` is a separate page (`stack.js`, same
+renderer, readable edition only via `loadStage`): each file is lifted onto
+a floor by the mathematics it takes to read (K, grades 1-12, College, PhD,
+Research, Frontier, the theorem on top); inside a floor a file sits above the
+same-floor files it imports. `viz.alt` animates tree ↔ stack (the page opens
+on the tree and lifts; `#tree` stays there), `viz.extra` draws the Mathlib
+topics (school and college maths found in the code by Lean names, a text
+match), `viz.threadA` fades the tree's threads. Colours are the same
+what-people-know layer as the map.
+Data: `data/stack-readable.json`, built by `video/riemann/data-tools/stack.py`
+in dendroslabs.github.io from `levels-readable.json` (Claude's rating of each
+file against `STACK-RUBRIC.md`, with a reason and a confidence). Say that the
+floors are Claude's estimate wherever they are shown. A future video should
+show the transformation from the dependency tree to the stack (Joel's idea).

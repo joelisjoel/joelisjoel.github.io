@@ -51,6 +51,16 @@ export async function loadData(base, onProgress = () => {}, onFirst = () => {}) 
   return D;
 }
 
+// One stage only (the knowledge stack page needs just the readable edition): D.st[index] is set, earlier slots stay empty.
+export async function loadStage(base, id) {
+  const D = { base, meta: null, st: [], loaded: 0, names: new Map(), lemmas: new Map(), examples: null, nextGid: 0 };
+  D.meta = await (await fetch(base + 'stages.json')).json();
+  const i = D.meta.findIndex(m => m.id === id), m = D.meta[i];
+  const buf = await (await fetch(base + m.file)).arrayBuffer();
+  D.st[i] = decode(m, buf, i); D.loaded = i + 1;
+  return D;
+}
+
 function decode(m, buf, index) {
   const A = (name, T) => { const a = m.arrays[name]; return a ? new T(buf, a[0], a[2]) : null; };
   const N = m.N, q16 = A('pos', Int16Array), inv = 1 / m.q;
@@ -145,13 +155,16 @@ export function fate(D, k, j) {
 // ------------------------------------------------------------ renderer ----
 export class Viz {
   constructor(canvas, D, opts = {}) {
-    this.canvas = canvas; this.D = D; this.dpr = opts.dpr || 1;
+    this.canvas = canvas; this.D = D; this.dpr = opts.dpr || 1; this.opts = opts;
     this.v = 0; this.hls = []; this.chain = null; this.sel = null;
     this.colorBy = false;   // colour stages that have a layer (addLayer) by category, the rest neutral
     this.neutral = [0.34, 0.35, 0.38]; // "we don't know": stages with no layer, while colorBy is on
     this.catAlpha = null;   // optional per-category opacity, e.g. [1, 1, 0.1, 1, 1]
     this.pairs = null;      // optional overlay: { stage, list: [i, j, i, j, ...], color, alpha, width }
     this.rings = null;      // optional horizontal rings: [{ y, r, color, alpha }]
+    this.alt = null;        // optional second layout for one stage: { stage, pos (N*3), t } — files move to pos as t goes 0 → 1
+    this.extra = null;      // optional extra dots: { pos (n*3), col (n*3), rad (n), a (n), key } drawn with the files
+    this.threadA = 1;       // opacity of threads and haze (the knowledge stack fades the tree's threads)
     this.look = { glow: 0.16, halo: 0.18, exposure: 1.0 };
     const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false, alpha: false, preserveDrawingBuffer: !!opts.preserve, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 unavailable');
@@ -227,7 +240,7 @@ export class Viz {
     this.over = vao([[0, 3, gl.FLOAT, false, 36, 0, 0], [1, 3, gl.FLOAT, false, 36, 12, 0], [2, 3, gl.FLOAT, false, 36, 24, 0], [3, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
     this.overPt = vao([[0, 4, gl.FLOAT, false, 16, 0, 0], [1, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
     this.quad = gl.createVertexArray();
-    const maxN = 2 * 175187 + 4000, maxQ = 140000;
+    const maxN = this.opts.maxN || 2 * 175187 + 4000, maxQ = this.opts.maxQ || 140000;
     this.maxQuad = maxQ;
     this.segF = new Float32Array(maxQ * 54); this.segC = new Uint8Array(maxQ * 24);
     this.lnF = new Float32Array((maxN + 60000) * 6); this.lnC = new Uint8Array((maxN + 60000) * 8);
@@ -274,12 +287,15 @@ export class Viz {
     const i = Math.min(Math.floor(v), D.loaded - 1);
     const A = D.st[i], B = (v > i && D.st[i + 1] && i + 1 < D.loaded) ? D.st[i + 1] : null;
     const u = B ? v - i : 0, mode = MODES[i], eu = ease(u);
+    const altB = B && this.alt && this.alt.stage === i + 1 && this.alt.t > 0 ? this.alt : null;
     const layers = [];
     const sa = this.nodeState(A);
     const hl = this.hls.find(h => h.stage === i) || null;
     sa.hl.fill(0); if (hl) for (const n of hl.nodes) sa.hl[n] = 1;
+    const altA = this.alt && this.alt.stage === i && this.alt.t > 0 ? this.alt : null;
     for (let k = 0; k < A.N; k++) {
       let x = A.pos[k * 3], y = A.pos[k * 3 + 1], z = A.pos[k * 3 + 2];
+      if (altA) { const t = altA.t, P = altA.pos; x += (P[k * 3] - x) * t; y += (P[k * 3 + 1] - y) * t; z += (P[k * 3 + 2] - z) * t; }
       const CA = this.colorBy ? (A.catCol || this.greyOf(A)) : A.col;
       let a = 1, r = CA[k * 3], g = CA[k * 3 + 1], b = CA[k * 3 + 2];
       if (this.colorBy && this.catAlpha && A.cat) a *= this.catAlpha[A.cat[k]];
@@ -304,7 +320,9 @@ export class Viz {
         }
       } else if (B && mode === 'soft') {
         const j = A.next ? A.next[k] : -1;
-        if (j >= 0) { x += (B.pos[j * 3] - x) * eu; y += (B.pos[j * 3 + 1] - y) * eu; z += (B.pos[j * 3 + 2] - z) * eu; }
+        if (j >= 0) { const P = altB ? altB.pos : B.pos, tb = altB ? altB.t : 0;
+          const bx = B.pos[j * 3] + (P[j * 3] - B.pos[j * 3]) * tb, by = B.pos[j * 3 + 1] + (P[j * 3 + 1] - B.pos[j * 3 + 1]) * tb, bz = B.pos[j * 3 + 2] + (P[j * 3 + 2] - B.pos[j * 3 + 2]) * tb;
+          x += (bx - x) * eu; y += (by - y) * eu; z += (bz - z) * eu; }
         else a *= 1 - smooth(0.2, 0.75, u);
       } else if (B && mode === 'collapse') {
         const w = ease(clamp(u / 0.5)), rx = A.pos[A.root * 3], ry = A.pos[A.root * 3 + 1], rz = A.pos[A.root * 3 + 2];
@@ -371,14 +389,14 @@ export class Viz {
       if (w <= 0.002) continue;
       const k = Math.min(1, 0.85 * 9 / Math.sqrt(S.N) * boost), kb = 0.85 * 30 / Math.sqrt(S.N) * boost;
       const px = st.px, al = st.a, cc = st.c;
-      const hA = 0.033 * Math.min(1, 9 / Math.sqrt(S.N)) * w / boost;
+      const hA = 0.033 * Math.min(1, 9 / Math.sqrt(S.N)) * w / boost * this.threadA;
       if (hA > 0.002) for (let e = 0; e < S.hazeN; e++) {
         const i = S.haze[2 * e], j = S.haze[2 * e + 1], a = hA * Math.min(al[i], al[j]);
         if (a >= 0.003) { const hz = this.colorBy ? this.neutral : COL.haze; line(px, i, j, hz[0], hz[1], hz[2], a); }
       }
       for (let i = 0; i < S.N; i++) {
         const p = S.par[i]; if (p < 0) continue;
-        const a0 = Math.min(al[i], al[p]) * w; if (a0 < 0.003) continue;
+        const a0 = Math.min(al[i], al[p]) * w * this.threadA; if (a0 < 0.003) continue;
         const lw = Math.log2(1 + S.size[i]);
         const a = Math.min(1, (0.22 + 0.16 * lw) * k) * a0;
         const w0 = wpx(lw);
@@ -398,6 +416,13 @@ export class Viz {
         ptC[o] = Math.min(255, 255 * (isRoot ? 1 : cc[i * 3])); ptC[o + 1] = Math.min(255, 255 * (isRoot ? 1 : cc[i * 3 + 1]));
         ptC[o + 2] = Math.min(255, 255 * (isRoot ? 1 : cc[i * 3 + 2])); ptC[o + 3] = Math.min(255, 255 * Math.min(1, a * bb));
         np++;
+      }
+    }
+    if (this.extra) { const E = this.extra, n = E.rad.length;
+      for (let k = 0; k < n && np < this.ptF.length / 4; k++) {
+        if (E.a[k] < 0.004) continue;
+        const o = np * 4; ptF[o] = E.pos[k * 3]; ptF[o + 1] = E.pos[k * 3 + 1]; ptF[o + 2] = E.pos[k * 3 + 2]; ptF[o + 3] = E.rad[k];
+        ptC[o] = Math.min(255, 255 * E.col[k * 3]); ptC[o + 1] = Math.min(255, 255 * E.col[k * 3 + 1]); ptC[o + 2] = Math.min(255, 255 * E.col[k * 3 + 2]); ptC[o + 3] = Math.min(255, 255 * E.a[k]); np++;
       }
     }
     if (this.rings) for (const R of this.rings) {
@@ -480,7 +505,7 @@ export class Viz {
   render(cam, w, h, fitDist, force = false) {
     const gl = this.gl;
     const boost = clamp(Math.sqrt((fitDist || cam.dist) / cam.dist), 1, 6);
-    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}|${this.colorBy}|${this.catAlpha ? this.catAlpha.join(',') : ''}|${this.rings ? this.rings.map(r => r.y + ':' + r.alpha).join(',') : ''}`;
+    const key = `${this.v.toFixed(4)}|${this.hls.map(h => h.stage + ':' + h.nodes.length + ':' + (h.dim ?? '')).join(',')}|${this.beadLines}|${Math.round(Math.log(boost) * 8)}|${this.colorBy}|${this.catAlpha ? this.catAlpha.join(',') : ''}|${this.rings ? this.rings.map(r => r.y + ':' + r.alpha).join(',') : ''}|${this.alt ? this.alt.stage + ':' + this.alt.t.toFixed(4) : ''}|${this.extra ? this.extra.key : ''}|${this.threadA}`;
     if (force || key !== this.built) { this.build(); this.fill(boost); this.built = key; }
     this.fillOverlay();
     const { M, focal } = this.camMatrix(cam, w, h);

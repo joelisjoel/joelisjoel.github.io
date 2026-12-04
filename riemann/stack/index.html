@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Knowledge Stack · Riemann Proof Viz · Joel is Joel</title>
+<meta name="description" content="The Lean proof of the Riemann Hypothesis as a knowledge stack: every file on the floor of mathematics it takes to read, from school grades to frontier research, with the new argument coloured against known theory.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="The knowledge stack · Riemann Proof Viz">
+<meta property="og:description" content="Every file of the Lean proof of the Riemann Hypothesis on the floor of mathematics it takes to read, from school to frontier research.">
+<meta property="og:image" content="https://joelisjoel.org/videos/riemann-proof-viz-poster.jpg">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000103; --fg: #eef0ff; --muted: #a3a9c6; --dim: rgba(238, 240, 255, 0.55);
+  --violet: #b9a8ff; --cyan: #27f2ff; --amber: #ffb547; --panel: rgba(4, 6, 16, 0.62); --rule: rgba(185, 168, 255, 0.22);
+  --k-gold: #ffcc47; --k-green: #4df27a; --k-orange: #ff6b1f; --k-blue: #4d8cff; --k-grey: #8d929c; --mathlib: #dbe5ff;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--f-body); overflow: hidden; }
+[hidden] { display: none !important; }
+a { color: var(--violet); text-underline-offset: 2px; }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#map:active { cursor: grabbing; }
+
+.hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); width: min(360px, calc(100vw - 28px));
+  padding: 14px 16px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.crumbs { margin: 0 0 8px; font: 11px/1.4 var(--f-mono); color: var(--dim); }
+.crumbs a { color: var(--dim); text-decoration: none; }
+.crumbs a:hover { color: var(--fg); }
+.eyebrow { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.eyebrow a { color: inherit; text-decoration: none; }
+h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); }
+#who { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.khead { margin: 12px 0 0; font: 600 10.5px/1.3 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }
+#chart { display: grid; gap: 5px; margin: 6px 0 0; padding: 0; list-style: none; }
+#chart li { display: grid; grid-template-columns: 64px 1fr 58px; align-items: center; gap: 8px; font-size: 12.5px; }
+#chart .fl { color: var(--fg); }
+#chart .bars { display: flex; height: 10px; }
+#chart .bars span { display: block; height: 100%; }
+#chart .bars span:first-child { border-radius: 2px 0 0 2px; } #chart .bars span:last-child { border-radius: 0 2px 2px 0; }
+#chart .n { font: 600 12px var(--f-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+#chart .n small { display: block; font: 500 10px var(--f-mono); color: var(--k-orange); }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 5px; }
+.legend .sw { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.legend .sw.ml { border-radius: 2px; background: var(--mathlib); }
+#note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+#note b { color: var(--fg); font-weight: 600; }
+.newto { padding: 0; border: 0; background: none; color: var(--violet); font: 600 12px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.short { display: none; }
+
+.side { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: grid; gap: 8px; justify-items: end; max-width: min(400px, calc(100vw - 28px)); }
+details.menu { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(6px); font-size: 13px; }
+details.menu[open] { max-height: calc(100vh - 160px); overflow: auto; }
+details.menu summary { cursor: pointer; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
+details.menu p { margin: 8px 0; }
+details.menu ol { margin: 6px 0; padding-left: 20px; } details.menu li { margin: 3px 0; }
+a.back { display: inline-block; padding: 6px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; backdrop-filter: blur(6px); }
+
+.controls { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(0, 1, 3, 0.92), rgba(0, 1, 3, 0.6) 70%, rgba(0, 1, 3, 0)); }
+.row { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 980px; margin: 0 auto; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 22px; padding: 3px; background: rgba(185, 168, 255, 0.06); }
+.seg button { border: 0; border-radius: 19px; padding: 0 16px; height: 38px; background: none; color: var(--muted); font: 600 13.5px/1 var(--f-body); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: rgba(39, 242, 255, 0.16); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(39, 242, 255, 0.5); }
+#reset { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--rule); background: rgba(185, 168, 255, 0.12); color: var(--fg); font: 600 12.5px/1 var(--f-body); cursor: pointer; }
+.hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.lbl { position: fixed; transform: translate(10px, -50%); padding: 3px 7px; border-radius: 6px; background: rgba(0, 1, 3, 0.66); font: 600 11px/1.2 var(--f-mono); color: var(--fg); white-space: nowrap; }
+.lbl.school { color: #bfeaff; }
+.lbl span { display: block; font: 500 10.5px/1.25 var(--f-body); color: var(--muted); }
+
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 56vh; overflow: auto;
+  background: rgba(6, 8, 20, 0.93); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+.pop .kind { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; }
+.pop .nm .dir { color: var(--muted); } .pop .nm b { color: #fff; }
+.pop .ttl { margin: 4px 0 0; font: 700 17px/1.25 var(--f-body); color: var(--cyan); }
+.pop .lk { color: var(--dim); font: 600 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.pop .floor, .pop .why, .pop .stands, .pop .topics, .pop .story { margin: 8px 0 0; }
+.pop .floor small { display: block; font-size: 12px; color: var(--muted); }
+.pop .conf { display: inline-block; font: 500 11px var(--f-mono); color: var(--dim); }
+.pop .cat { margin: 8px 0 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pop .cat .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.pop .note { color: var(--muted); font-size: 12.5px; }
+.pop .lem { margin: 8px 0 0; font-size: 12px; color: var(--muted); } .pop code { font: 11.5px var(--f-mono); color: #d9d0ff; } .pop .more { color: var(--dim); }
+.pop .topic { margin: 2px 2px 0 0; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(219, 229, 255, 0.35); background: rgba(219, 229, 255, 0.08); color: var(--fg); font: 500 12px var(--f-body); cursor: pointer; }
+.pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
+.pop .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .hud { padding: 10px 12px 9px; }
+  h1 { font-size: 17px; margin-top: 4px; }
+  #who, .crumbs { display: none; }
+  .khead { margin-top: 6px; }
+  .eyebrow { font-size: 10px; }
+  #chart { gap: 2px; } #chart li { grid-template-columns: 54px 1fr auto; font-size: 11px; line-height: 1.25; } #chart .bars { height: 7px; }
+  #chart .n { font-size: 10.5px; } #chart .n small { display: inline; margin-left: 5px; font-size: 10px; }
+  .legend { margin-top: 6px; font-size: 11px; gap: 2px 9px; }
+  #note { font-size: 11px; margin-top: 5px; }
+  body.popopen .hud .khead, body.popopen #chart, body.popopen .legend, body.popopen #note { display: none; }
+  .side { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); max-width: none; }
+  .side .back, details.menu:not([open]) { display: none; }
+  details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 58vh; }
+  a.back { padding: 4px 10px; }
+  .pop { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 46vh; }
+  .seg button { padding: 0 16px; font-size: 13.5px; }
+  .full { display: none; } .short { display: inline; }
+  .hint { display: none; }
+  .lbl { font-size: 10px; padding: 2px 5px; } .lbl span { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="map" aria-label="3D view of the proof's files stacked by how much mathematics each takes to read"></canvas>
+<div id="loading">Loading the stack…</div>
+
+<section class="hud">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/riemann/">Riemann Proof Viz</a><span aria-hidden="true"> / </span><a href="../">Map</a></nav>
+  <p class="eyebrow"><a href="../">Lean proof of the Riemann Hypothesis</a></p>
+  <h1>The knowledge stack</h1>
+  <p id="who">Each file of the readable edition sits on the floor of mathematics it takes to read: school at the bottom, frontier research at the top. A file stands on the files it imports.</p>
+  <p class="khead">Files per floor, coloured by what people know</p>
+  <ul id="chart"></ul>
+  <ul class="legend">
+    <li><span class="sw" style="background:var(--k-gold)"></span>The result</li>
+    <li><span class="sw" style="background:var(--k-orange)"></span>New argument</li>
+    <li><span class="sw" style="background:var(--k-green)"></span>Known, new file</li>
+    <li><span class="sw" style="background:var(--k-blue)"></span>Known theory</li>
+    <li><span class="sw" style="background:var(--k-grey)"></span>No note</li>
+    <li><span class="sw ml"></span>Mathlib topic</li>
+  </ul>
+  <p id="note"><b>Floors are Claude’s estimate</b>, one file at a time. Tap a file to see why. <button type="button" class="newto" id="aboutbtn">How this works ›</button></p>
+</section>
+
+<div class="side">
+  <a class="back" href="../">‹ The map</a>
+  <details class="menu" id="about">
+    <summary>About</summary>
+    <p>The <a href="../">map</a> puts each file of the proof at the depth of its longest chain of imports below the theorem. That says how the proof is built, not how hard it is. This view lifts every file of the readable edition onto a floor by how much mathematics it takes to read:</p>
+    <ol>
+      <li><b>School</b>, by US grade, kindergarten to grade 12</li>
+      <li><b>College</b>: undergraduate courses</li>
+      <li><b>PhD</b>: standard graduate textbooks</li>
+      <li><b>Research</b>: specialist research in one area</li>
+      <li><b>Frontier</b>: hard even for experts, or several research areas at once</li>
+    </ol>
+    <p>Inside a floor, a file sits above the files of that floor it imports, so harder results stack on what they depend on. Two files that hold only settings and notation sit on the ground.</p>
+    <p><b>How the floors were chosen.</b> Claude rated each of the 803 files against a written rubric, from the file’s own summary and overview and its note on the literature, taking what it imports as given. A rating says what it takes to read the file, not whether it is new: the colours (gold, orange, green, blue, grey) come from the files’ own notes, as on the map. These are estimates by one reader, not a survey of mathematicians; each popup gives the reason and how sure Claude was.</p>
+    <p><b>Mathlib topics.</b> The school and college mathematics the proof uses mostly lives in Mathlib, the library people wrote and reviewed, so it has no file of its own here. The pale dots are topics such as fractions, polynomials and integrals, placed at the grade where people usually first meet them. A file uses a topic if its code contains Lean names for it (ℚ, Polynomial, ∫…). That is a text match, not Lean’s own check. Tap a dot to light up the files that use it.</p>
+    <p>Rubric, ratings and code: <a href="https://github.com/dendroslabs/dendroslabs.github.io/tree/claude/riemann-proof-animation-k36esm/video/riemann/data-tools" rel="noopener">data-tools</a> (stack.py, STACK-RUBRIC.md). Source: the readable edition by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>). Machine-checked; not yet read through by a mathematician.</p>
+  </details>
+</div>
+
+<div id="labels" aria-hidden="true"></div>
+
+<div class="pop" id="pop" hidden>
+  <button type="button" class="x" id="popclose" aria-label="Close">×</button>
+  <div id="popbody"></div>
+  <div class="popacts"><button type="button" class="act" data-act="fly">Fly here</button></div>
+</div>
+
+<div class="controls">
+  <div class="row">
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" data-mode="tree" aria-pressed="true"><span class="full">Dependency tree</span><span class="short">Tree</span></button>
+      <button type="button" data-mode="stack" aria-pressed="false"><span class="full">Knowledge stack</span><span class="short">Stack</span></button>
+    </div>
+    <button id="reset" type="button">Reset view</button>
+  </div>
+  <p class="hint">Tap a file or a pale Mathlib dot · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
+</div>
+
+<script type="module" src="stack.js?v=20261204b"></script>
+</body>
+</html>

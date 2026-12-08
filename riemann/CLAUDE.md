@@ -53,3 +53,9 @@ in dendroslabs.github.io from `levels-readable.json` (Claude's rating of each
 file against `STACK-RUBRIC.md`, with a reason and a confidence). Say that the
 floors are Claude's estimate wherever they are shown. A future video should
 show the transformation from the dependency tree to the stack (Joel's idea).
+
+"Every import" (Dec 8, Joel: "give the banyan / DAG a try"; `#banyan` opens
+with it on) adds the 931 imports that are not a file's longest-chain thread as
+pale gold `viz.pairs` (1,733 in all; 420 files are imported by more than one
+file). The banyan is the metaphor: aerial roots that drop from the branches
+and grow into new trunks. Popups say how many files import a file.

@@ -3,7 +3,7 @@
 // say in plain words what it is, fly to it, a guided walk for readers new to
 // Lean, three verified examples, and "what people know": the readable edition
 // coloured by each file's own note on the literature, with its citations.
-import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261204b';
+import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261208a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');

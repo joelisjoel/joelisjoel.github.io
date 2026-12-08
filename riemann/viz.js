@@ -452,11 +452,13 @@ export class Viz {
       }
     };
     if (L && this.pairs && this.pairs.stage === L.S.index && this.pairs.alpha > 0.003) {
-      const P2 = this.pairs, col = P2.color, w = (P2.width ?? 1.2) * dpr, al = P2.alpha, st = L.st;
+      // cols (optional): one rgb per pair, in place of color
+      const P2 = this.pairs, w = (P2.width ?? 1.2) * dpr, al = P2.alpha, st = L.st, cs = P2.cols;
       for (let k = 0; k + 1 < P2.list.length; k += 2) {
         const i = P2.list[k], p = P2.list[k + 1], a = al * Math.min(st.a[i], st.a[p], 1);
         if (a < 0.003) continue;
-        for (let v = 0; v < 6; v++) { F.push(st.px[i * 3], st.px[i * 3 + 1], st.px[i * 3 + 2], st.px[p * 3], st.px[p * 3 + 1], st.px[p * 3 + 2], w, w, v); C.push(col[0] * 255, col[1] * 255, col[2] * 255, a * 255); }
+        const r = cs ? cs[k / 2 * 3] : P2.color[0], g = cs ? cs[k / 2 * 3 + 1] : P2.color[1], b = cs ? cs[k / 2 * 3 + 2] : P2.color[2];
+        for (let v = 0; v < 6; v++) { F.push(st.px[i * 3], st.px[i * 3 + 1], st.px[i * 3 + 2], st.px[p * 3], st.px[p * 3 + 1], st.px[p * 3 + 2], w, w, v); C.push(r * 255, g * 255, b * 255, a * 255); }
       }
     }
     if (L && this.chain && this.chain.stage === L.S.index) add(L.S, L.st, this.chain.nodes, this.chain.color || COL.hl, this.chain.alpha ?? 0.95, this.chain.width ?? 2.6);

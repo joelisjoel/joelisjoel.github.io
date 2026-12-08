@@ -10,7 +10,7 @@
 // The renderer is the map's (../viz.js): viz.alt moves files from the import tree
 // to the stack, viz.extra draws the Mathlib topics, viz.rings the floors.
 
-import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../viz.js?v=20261204b';
+import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../viz.js?v=20261208a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -71,6 +71,23 @@ function layout() {
   }
 }
 
+// --------------------------------------------------------------- banyan ----
+// The map draws one thread per file: to the file above it on its longest chain.
+// The proof has more imports than that. "Every import" adds the others, the way a
+// banyan's aerial roots drop from its branches and grow into new trunks.
+const BAN = { on: false, list: null, users: null, shared: 0 };
+function banyanData() {
+  const list = [], users = Array.from({ length: S.N }, () => []);
+  ST.imports.forEach((js, i) => { for (const j of js) { users[j].push(i); if (S.par[j] !== i) list.push(i, j); } });
+  Object.assign(BAN, { list, users, shared: users.filter(u => u.length > 1).length, total: ST.imports.reduce((a, x) => a + x.length, 0) });
+  $('bn-total').textContent = fmt(BAN.total); $('bn-tree').textContent = fmt(S.N - 1);
+  $('bn-extra').textContent = fmt(BAN.list.length / 2); $('bn-shared').textContent = fmt(BAN.shared);
+}
+function setBanyan(on) {
+  BAN.on = on; $('banyan').setAttribute('aria-pressed', String(on)); $('banyannote').hidden = !on;
+  document.body.classList.toggle('banyan', on); view.dirty = true;
+}
+
 // ------------------------------------------------------------- overlays ----
 const conceptOn = { k: -1 };
 function overlays() {
@@ -90,6 +107,7 @@ function overlays() {
     a[k] = smooth(0.35, 0.9, t) * (on ? 1 : 0.85);
   }
   viz.extra = { pos: L.cpos, col, rad, a, key: `${t.toFixed(3)}:${conceptOn.k}:${dpr}` };
+  viz.pairs = BAN.on ? { stage: ST_I, list: BAN.list, color: [1.0, 0.88, 0.62], alpha: narrow() ? 0.11 : 0.15, width: 0.8 } : null;
 }
 
 // Floor labels at each ring's right-hand edge; lower-priority floors give way when they would overlap.
@@ -228,7 +246,8 @@ function showFile(i) {
   const above = Object.keys(by).map(Number).filter(f => f > d.f).sort((a, b) => b - a);
   const list = fs => fs.map(f => `${by[f].length} on ${f < 0 ? 'the ground' : f === d.f ? 'its own floor' : ST.floors[f]}`).join(', ');
   const topics = d.uses.map(id => ST.concepts.find(c2 => c2.id === id)).filter(Boolean);
-  viz.hls = [{ stage: ST_I, nodes: [i, ...imps], dim: 0.62, strength: 0 }];
+  const users = BAN.users[i];
+  viz.hls = [{ stage: ST_I, nodes: [i, ...imps, ...users], dim: 0.62, strength: 0 }];
   const fl = d.f === F - 1 ? 'The theorem' : floorName(d.f);
   $('popbody').innerHTML = `<p class="kind">File · ${esc(fl)}</p>
     <p class="nm">${nameHTML(modOf(i))}</p>
@@ -237,6 +256,7 @@ function showFile(i) {
     <p class="cat" style="color:${KCAT[c].css}"><span class="sw" style="background:${KCAT[c].css}"></span>${KCAT[c].label}</p>
     ${imps.length ? `<p class="stands"><span class="lk">Stands on:</span> ${list(below) || 'no file on its own floor or lower'}${above.length ? `.<br><span class="lk">Takes as given:</span> ${list(above)} <span class="note">(harder files it imports; a reader can use their results without reading them)</span>` : ''}</p>` : '<p class="stands">Imports no other file of the proof.</p>'}
     ${topics.length ? `<p class="topics"><span class="lk">School and college maths in its code:</span> ${topics.filter(t => t.floor < F - 1).map(t => `<button type="button" class="topic" data-c="${ST.concepts.indexOf(t)}">${esc(t.name)}</button>`).join(' ')}</p>` : ''}
+    <p class="stands"><span class="lk">Imported by:</span> ${users.length ? `${users.length} file${users.length === 1 ? '' : 's'}${users.length > 1 ? ' <span class="note">(a tree would allow one; turn on “Every import” to see them all)</span>' : ''}` : 'no file: this is the top'}</p>
     <div id="decls"></div>
     <a class="gh" href="${esc(safeURL(LIT[i].gh))}" target="_blank" rel="noopener">Read the file on GitHub ↗</a>`;
   openPop(i);
@@ -286,7 +306,7 @@ function frame(now) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && view.idle > 3 && !drag.pts.size && $('pop').hidden) { view.yaw += dt * 0.08; view.dirty = true; }
   const [w, h] = size();
   if (view.dirty) {
-    viz.alt.t = view.t; viz.threadA = lerp(1, 0.4, smooth(0.3, 1, view.t));
+    viz.alt.t = view.t; viz.threadA = lerp(1, BAN.on ? 0.75 : 0.4, smooth(0.3, 1, view.t));
     overlays();
     const c = camera(w, h);
     viz.render(c, w, h, c.fit);
@@ -302,6 +322,7 @@ function bind() {
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode === 'stack'));
   $('reset').addEventListener('click', () => { Object.assign(view, { yaw: 0.55, pitch: 0.16, auto: true, fly: null, dirty: true }); hidePop(); });
   $('popclose').addEventListener('click', hidePop);
+  $('banyan').addEventListener('click', () => setBanyan(!BAN.on));
   $('aboutbtn').addEventListener('click', () => { $('about').open = !$('about').open; if ($('about').open) hidePop(); });
   $('pop').addEventListener('click', e => {
     const t = e.target.closest('.topic'); if (t) { showConcept(+t.dataset.c); return; }
@@ -363,7 +384,8 @@ async function main() {
     catch (e) { $('loading').textContent = 'This page needs WebGL2, which this browser does not offer.'; throw e; }
   } catch (e) { console.error(e); if (!viz) $('loading').textContent = 'Could not load the data. Try reloading the page.'; return; }
   viz.v = ST_I; viz.colorBy = true; viz.neutral = WL.palette[4]; viz.look = { glow: 0.12, halo: 0.12, exposure: 1.0 };
-  layout(); chart(); bind();
+  layout(); chart(); banyanData(); bind();
+  if (/^#(banyan|dag)$/.test(location.hash)) setBanyan(true);
   $('loading').hidden = true;
   // Open on the import tree, then lift every file onto its floor (#tree stays on the tree).
   setMode(false, 0.01);

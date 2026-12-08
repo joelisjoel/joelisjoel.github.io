@@ -67,6 +67,11 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 22px; padding: 3px; background: rgba(185, 168, 255, 0.06); }
 .seg button { border: 0; border-radius: 19px; padding: 0 16px; height: 38px; background: none; color: var(--muted); font: 600 13.5px/1 var(--f-body); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: rgba(39, 242, 255, 0.16); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(39, 242, 255, 0.5); }
+#banyan { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--rule); background: rgba(185, 168, 255, 0.06); color: var(--muted); font: 600 12.5px/1 var(--f-body); cursor: pointer; }
+#banyan[aria-pressed="true"] { color: var(--fg); background: rgba(255, 230, 179, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 230, 179, 0.6); }
+#banyannote { margin: 10px 0 0; border-top: 1px solid var(--rule); }
+#banyannote p:last-child { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+#banyannote b { color: #ffe6b3; }
 #reset { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--rule); background: rgba(185, 168, 255, 0.12); color: var(--fg); font: 600 12.5px/1 var(--f-body); cursor: pointer; }
 .hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
 
@@ -113,6 +118,11 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
   .pop { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 46vh; }
   .seg button { padding: 0 16px; font-size: 13.5px; }
   .full { display: none; } .short { display: inline; }
+  .row { gap: 8px; } #banyan, #reset { padding: 0 11px; height: 44px; font-size: 12px; }
+  body.popopen #banyannote { display: none; }
+  body.banyan #charthead, body.banyan #chart { display: none; }
+  body.banyan #banyannote { margin-top: 6px; }
+  #banyannote p:last-child { font-size: 11px; }
   .hint { display: none; }
   .lbl { font-size: 10px; padding: 2px 5px; } .lbl span { display: none; }
 }
@@ -127,7 +137,7 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
   <p class="eyebrow"><a href="../">Lean proof of the Riemann Hypothesis</a></p>
   <h1>The knowledge stack</h1>
   <p id="who">Each file of the readable edition sits on the floor of mathematics it takes to read: school at the bottom, frontier research at the top. A file stands on the files it imports.</p>
-  <p class="khead">Files per floor, coloured by what people know</p>
+  <p class="khead" id="charthead">Files per floor, coloured by what people know</p>
   <ul id="chart"></ul>
   <ul class="legend">
     <li><span class="sw" style="background:var(--k-gold)"></span>The result</li>
@@ -137,6 +147,10 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
     <li><span class="sw" style="background:var(--k-grey)"></span>No note</li>
     <li><span class="sw ml"></span>Mathlib topic</li>
   </ul>
+  <div id="banyannote" hidden>
+    <p class="khead">Every import: the banyan</p>
+    <p><b id="bn-total">–</b> imports, not <span id="bn-tree">–</span>. A tree gives each file one thread up to the file that uses it; the pale threads are the other <span id="bn-extra">–</span>. <b id="bn-shared">–</b> files are used by more than one file. Like a banyan, whose roots drop from its branches and grow into new trunks, the proof is a web that rises to one theorem.</p>
+  </div>
   <p id="note"><b>Floors are Claude’s estimate</b>, one file at a time. Tap a file to see why. <button type="button" class="newto" id="aboutbtn">How this works ›</button></p>
 </section>
 
@@ -153,6 +167,7 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
       <li><b>Frontier</b>: hard even for experts, or several research areas at once</li>
     </ol>
     <p>Inside a floor, a file sits above the files of that floor it imports, so harder results stack on what they depend on. Two files that hold only settings and notation sit on the ground.</p>
+    <p><b>Every import.</b> Like the map, this view draws one thread per file, to the file above it on its longest chain, so it looks like a tree. The proof is really a web (a directed acyclic graph): about half the files are used by more than one other file. “Every import” adds the missing threads in pale gold, like the aerial roots of a banyan, which drop from its branches and grow into new trunks.</p>
     <p><b>How the floors were chosen.</b> Claude rated each of the 803 files against a written rubric, from the file’s own summary and overview and its note on the literature, taking what it imports as given. A rating says what it takes to read the file, not whether it is new: the colours (gold, orange, green, blue, grey) come from the files’ own notes, as on the map. These are estimates by one reader, not a survey of mathematicians; each popup gives the reason and how sure Claude was.</p>
     <p><b>Mathlib topics.</b> The school and college mathematics the proof uses mostly lives in Mathlib, the library people wrote and reviewed, so it has no file of its own here. The pale dots are topics such as fractions, polynomials and integrals, placed at the grade where people usually first meet them. A file uses a topic if its code contains Lean names for it (ℚ, Polynomial, ∫…). That is a text match, not Lean’s own check. Tap a dot to light up the files that use it.</p>
     <p>Rubric, ratings and code: <a href="https://github.com/dendroslabs/dendroslabs.github.io/tree/claude/riemann-proof-animation-k36esm/video/riemann/data-tools" rel="noopener">data-tools</a> (stack.py, STACK-RUBRIC.md). Source: the readable edition by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>). Machine-checked; not yet read through by a mathematician.</p>
@@ -173,11 +188,12 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
       <button type="button" data-mode="tree" aria-pressed="true"><span class="full">Dependency tree</span><span class="short">Tree</span></button>
       <button type="button" data-mode="stack" aria-pressed="false"><span class="full">Knowledge stack</span><span class="short">Stack</span></button>
     </div>
-    <button id="reset" type="button">Reset view</button>
+    <button id="banyan" type="button" aria-pressed="false"><span class="full">Every import</span><span class="short">All imports</span></button>
+    <button id="reset" type="button"><span class="full">Reset view</span><span class="short">Reset</span></button>
   </div>
   <p class="hint">Tap a file or a pale Mathlib dot · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="stack.js?v=20261204b"></script>
+<script type="module" src="stack.js?v=20261208a"></script>
 </body>
 </html>

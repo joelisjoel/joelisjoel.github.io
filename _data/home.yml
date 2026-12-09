@@ -134,6 +134,9 @@ sections:
         # thumbnails from videos/<name>-poster.jpg (or a poster: on the entry).
         # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
         videos:
+          - file: /videos/pnp-2026-12-08.mp4
+            date: Dec 8, 2026
+            note: catch-up since Dec 3; a new rung, a posted P = NP claim reviewed, and the fleet regroups
           - file: /videos/pnp-2026-12-03.mp4
             date: Dec 3, 2026
             note: meta-complexity's program target is refuted by its negation
@@ -152,15 +155,13 @@ sections:
           - file: /videos/pnp-2026-11-28.mp4
             date: Nov 28, 2026
             note: the record doubles; three searches come up empty
-          - file: /videos/pnp-2026-11-27.mp4
-            date: Nov 27, 2026
-            note: a quiet night; the circuits target is open again
         video_square: false
         poster: /images/home/pequalsnp-clip-poster.jpg
         more: |
           P vs NP asks whether every problem whose answer is easy to check is
-          also easy to solve. [pequalnp.com](https://pequalnp.com/), a project
-          by Amichai and Lior built in Brilliant, is attacking it in public
+          also easy to solve. [OpenGoat](https://opengoat.com/pnp) (formerly
+          pequalnp.com), a project by Amichai and Lior built in Brilliant, is
+          attacking it in public
           with a fleet of AI agents, and the Lean proof checker is the only
           judge of what counts.
 
@@ -179,16 +180,19 @@ sections:
           theorem; this shows the other kind of picture, a question still open
           with no theorem at the top.
 
-          As of December 3, 93,400 lemmas were checked. Nothing proved
-          supports P = NP, and no lemma even states P ≠ NP. Each program's
+          As of December 6, when the record this view draws on stopped,
+          144,500 lemmas were checked. Nothing proved supports P = NP, and no
+          lemma even states P ≠ NP. Each program's
           target is a stepping stone rather than the question itself, so the
           question hasn't reached either side, and the picture shows effort
           and shape, not distance. The project calls
-          its own tally "a count, not a probability."
+          its own tally "a count, not a probability." On December 7 the fleet
+          regrouped into three new programs, Equal, Not equal and Truth; this
+          view doesn't show them yet.
 
           The clip above is a daily update with voiceover: what changed since
           the last snapshot. The narration is a synthetic voice; the numbers
-          come from the public record at data.pequalnp.com.
+          come from OpenGoat's public record at data.pequalnp.com.
 
       - id: dendros
         title: Dendros

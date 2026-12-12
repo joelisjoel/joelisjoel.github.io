@@ -26,6 +26,14 @@ Known differences, kept on purpose:
   cold open, because the first frame is X's thumbnail; one continuous render
   of the live page, with camera shots for the 2–5 s scenes; the end card adds
   where the question stands.
+- Music: Joel chose **Seven Eighths** for the P vs NP series on Dec 12 (felt
+  piano with pizzicato answers in 7/8 on the 120 bpm grid, double bass on each
+  group, soft string pad and click, D minor to D major). The house default
+  stays Lantern (`audio/20261129a`). Use it from the next substantial change
+  to the clips; clips already published keep their music. Source: repo
+  `dendroslabs.github.io`, `video/score-lab/cues/r4_05_seven_eighths.py`
+  (laid out for a 55 s excerpt; the score-lab session is turning it into a
+  kit that fits any clip's timing).
 
 The v2 tug of war lives at `/projects/pnp/tug/` (`index.html` and `tug_v2.json`), written by
 `pipeline/site_tug.py` from `pages/tug_v2.html` in the same repo; edit the source there. `/pnp/tug/` and

@@ -34,8 +34,8 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
   `riemann-knowtree2` (knowtree2). They moved there from `/videos/` on Dec 12;
   mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
-  no longer work. Riemann music from now on: Lantern Grand (the knowtree2 cut
-  still uses Lantern, with its stem kept apart so the audio can be swapped).
+  no longer work. Riemann music from now on: Lantern Grand (Joel's pick,
+  Dec 12); the knowtree2 video uses it, the older videos keep Lantern.
 - **A new version**: a folder `projects/riemann/<id>/`, a new entry at the top
   of the item's `versions:` (its explainer, numbers, videos and source), and a
   link to it from the version before.

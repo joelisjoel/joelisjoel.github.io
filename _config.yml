@@ -12,3 +12,4 @@ exclude:
   - CLAUDE.md
   - riemann/CLAUDE.md
   - pnp/CLAUDE.md
+  - lts/CLAUDE.md

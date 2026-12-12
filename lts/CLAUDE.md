@@ -1,0 +1,104 @@
+# Left to Solve tree
+
+Style: `viz/20261129a` (see `/style/README.md`). Built Dec 12, 2026, from an
+approved prototype; keep its look (dark ground `#000103`, cyan structure,
+additive glow for the twigs, normal blending for the dense family fans and
+canopy dots, violet shared-claim hubs, yellow for everything RH in the RH
+view, amber eyebrow and "look here", gold ground glow, crown widened by
+`KX = 1.28`). One change from the prototype: the ground glow is a flattened
+radial ellipse, where the prototype clipped it to a band with hard edges.
+
+The whole of [Left to Solve](https://lefttosolve.com/) (open maths problems
+that AI agents prove in Lean) as one radial tree: root → six source families
+→ problems on the canopy → reductions → steps → reductions … Claims that
+turn up in two or more problems' trees are violet hubs wired to every copy.
+`#rh` opens the RH view.
+
+- `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
+  HUD, legend, About, control bar. Links the shared kit
+  `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette
+  on top.
+- `app.js`: everything else (layout, rendering, picking, popovers, guided
+  walk, controls).
+- `data.js`: `window.LTS`, generated (below). Never edit by hand.
+
+## Known differences, kept on purpose
+
+- 2D: a one-finger drag pans; no orbit, no idle auto-rotate. Pick radius
+  16px (the 2D value). The gesture code is ported into `app.js` from
+  `controls.ts` with the same constants, not imported.
+- No play button or scrubber: the data is one snapshot. The control bar
+  holds Whole site / Highlight RH (state in `#rh`), How to read this tree,
+  Reset view. There is no examples menu and no dated stories: the guided
+  walk (example 0) is reached from the control bar and from the HUD.
+- The walk's last step does two moves: it flies to the RH hub, holds for
+  1.8 s, then zooms out to the whole tree with its totals.
+- Rendering for phones (176,762 nodes): the full scene is drawn into an
+  offscreen layer; during pan, pinch, wheel and flights the page shows that
+  bitmap transformed, over a whole-tree layer kept per mode so nothing is
+  ever blank, and redraws the scene 150 ms after the motion ends. DPR is
+  capped at 2. Labels and the selection (amber) are drawn live on top.
+- Labels are drawn on the canvas, placed greedily so they never overlap a
+  panel or each other; phones get fewer, one-line labels.
+- Phones (≤ 760px): the HUD folds its numbers and the legend behind
+  "Numbers and colours"; About sits above the control bar; the popover is a
+  sheet above the controls, and a tapped thing slides into view above it.
+
+## Numbers
+
+Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
+`families`, `meta`). Written in by hand, so check them after a rebuild:
+
+- the download size in the loading box (`index.html`);
+- `SHORT` (labels for the one-step problems in the RH view) and
+  `WALK_PROBLEM` (Collatz) in `app.js`; unknown ids fall back to titles;
+- the walk's Erdős 1052 quote (shown only while the biggest tree is
+  Erdős 1052) and its Schanuel sentence (only while the most shared plain
+  claim is a Schanuel claim);
+- the Projects article in `_data/home.yml` (its numbers are from the
+  Dec 12 snapshot).
+
+The card thumbnail `/images/home/left-to-solve.jpg` (also the page's
+`og:image`) is this page's own render: 1280x860 at DPR 2 with the panels
+hidden and canvas text turned off, cropped to 16:9 around the whole tree and
+saved at 640x360 without metadata. Make it again the same way if the look
+changes.
+
+## Rebuilding the data
+
+The scripts live in `dendroslabs.github.io`, `research/lts-tree/`:
+`build_db.py` (a SQLite model of every problem, reduction, step and claim)
+and `export_layout.py` (the radial layout and hubs, written as `data.js`).
+Run them against a fresh checkout of `lefttosolve2/open-math-agents` (a git
+clone: the commit and date are read with `git log`):
+
+```bash
+git clone --depth 1 https://github.com/lefttosolve2/open-math-agents oma
+python3 -I build_db.py oma lts.db          # also writes grh_candidates.json next to lts.db
+# GRH is matched by hand: read grh_candidates.json, list the claim ids that
+# really are GRH in grh_confirmed.json (same folder), then run build_db.py again.
+# RH restated in other words (no zeros of zeta with 1/2 < Re s < 1) is matched by
+# hand too, in rh_confirmed.json: search the claims for riemannZeta zero-free forms.
+python3 -I export_layout.py lts.db data.js
+cp data.js <this repo>/lts/data.js
+```
+
+Then bump the `?v=` on `data.js` (`DATA_URL` in `app.js`) and on `app.js`
+(in `index.html`): Pages caches them for 10 minutes.
+
+## What is not verified
+
+Say only what the data says. Steps are matched by their Lean text, not
+checked in Lean: two steps are the same claim when their text is identical
+once spacing is tidied. Different wordings of one claim stay separate,
+except RH and GRH, whose wordings were matched by hand. The layout's angles show
+how much work hangs off a problem and mean nothing mathematically.
+Statuses are as the repository recorded them at the snapshot.
+
+## Testing
+
+`window.LTSVIZ` exposes the view, the mode, the full-render times
+(`renderMs`), `pick`, `hubScreen`, `nodeScreen`, `problemNode`, `showHit`,
+`walk`, `setMode` and `resetView` for Playwright. Serve the repo root
+statically (`python3 -m http.server`) and open `/lts/`; Jekyll isn't needed
+for this page.

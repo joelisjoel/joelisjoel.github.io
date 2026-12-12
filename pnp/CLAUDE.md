@@ -26,3 +26,7 @@ Known differences, kept on purpose:
   cold open, because the first frame is X's thumbnail; one continuous render
   of the live page, with camera shots for the 2–5 s scenes; the end card adds
   where the question stands.
+
+The v2 tug of war lives at `/projects/pnp/tug/` (`index.html` and `tug_v2.json`), written by
+`pipeline/site_tug.py` from `pages/tug_v2.html` in the same repo; edit the source there. `/pnp/tug/` and
+`/projects/pnp/` are redirects (to it and to the project page).

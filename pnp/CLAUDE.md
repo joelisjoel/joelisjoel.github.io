@@ -29,8 +29,9 @@ Known differences, kept on purpose:
 - Music: Joel chose **Seven Eighths** for the P vs NP series on Dec 12 (felt
   piano with pizzicato answers in 7/8 on the 120 bpm grid, double bass on each
   group, soft string pad and click, D minor to D major). The house default
-  stays Lantern (`audio/20261129a`). Use it from the next substantial change
-  to the clips; clips already published keep their music. Source: repo
+  stays Lantern (`audio/20261129a`). Joel, Dec 12: "use 78 for the pnp scores
+  for now", starting with the tug-of-war explainer; clips already published
+  keep their music. Source: repo
   `dendroslabs.github.io`, `video/score-lab/cues/r4_05_seven_eighths.py`
   (laid out for a 55 s excerpt; the score-lab session is turning it into a
   kit that fits any clip's timing).

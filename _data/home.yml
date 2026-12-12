@@ -53,13 +53,16 @@ sections:
           @b1rkh0ff's jellyfish viz.
         image: /images/home/riemann-proof-viz.jpg
         videos:
+          - file: /videos/riemann-knowledge-tree.mp4
+            date: Dec 12, 2026
+            note: "from jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
           - file: /videos/riemann-tour.mp4
             date: Nov 29, 2026
             note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
           - file: /videos/riemann-proof-viz.mp4
             date: Nov 27, 2026
             note: the first cut, 1½ min
-        poster: /videos/riemann-tour-poster.jpg
+        poster: /videos/riemann-knowledge-tree-poster.jpg
         url: /riemann/
         cta: Fly through the map
         more: |
@@ -115,8 +118,10 @@ sections:
           Claude rated each of the 803 files against a written rubric, and
           each file says why. Most files sit on the PhD and research floors.
           The new argument is most common on the research floor (40% of its
-          files), while the top floor is mostly known theory that the new
-          argument stands on (45 of 65 files).
+          files), while the top floor is mostly known theory (45 of 65 files),
+          which two thirds of the new argument builds on. The newest video,
+          *From jellyfish to knowledge tree*, shows the files moving from the
+          map onto those floors.
 
           *By Claude.*
 

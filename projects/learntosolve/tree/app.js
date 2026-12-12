@@ -1,4 +1,4 @@
-/* Left to Solve tree (joelisjoel.org/lts/). Style: viz/20261129a.
+/* Left to Solve tree (joelisjoel.org/projects/learntosolve/tree/; /lts/ redirects here). Style: viz/20261129a.
    The whole of lefttosolve.com as one radial tree: root → six source families → problems (the canopy)
    → reductions → steps → reductions … Claims shared by several problems' trees are violet hubs wired
    to every copy. The RH view colours everything that touches the Riemann Hypothesis yellow.

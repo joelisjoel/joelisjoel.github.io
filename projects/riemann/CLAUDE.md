@@ -11,9 +11,11 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
 | Knowledge tree 1 · files (`knowtree1`) | `/projects/riemann/knowtree1/` | `index.html`, `stack.js` (imports `../jellyfish/viz.js`) | Dec 4–12 |
 | Jellyfish (`jellyfish`) | `/projects/riemann/jellyfish/` | `index.html`, `app.js`, `viz.js` (WebGL2) | Nov 27–Dec 3 |
 
-- **Data stays in `/riemann/data/`**, shared by all three and loaded by
-  absolute path (`/riemann/data/…`); the build scripts in dendroslabs.github.io
-  write there.
+- **Data**: the jellyfish and knowtree1 share `/riemann/data/` (the Nov 25
+  readable edition and the earlier stages), loaded by absolute path
+  (`/riemann/data/…`); knowtree2 has its own, for the commit it reads, in
+  `projects/riemann/knowtree2/data/`. The build scripts in
+  dendroslabs.github.io write both.
 - **Old addresses are redirect stubs** in `/riemann/` and `/reimann/`
   (`assets/redirect.js`, which keeps `?query` and `#hash`): `/riemann/` →
   jellyfish (so `/riemann/#waterline` works), `/riemann/stack/` → knowtree1
@@ -30,9 +32,10 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   of the item's `versions:` (its explainer, numbers, videos and source), and a
   link to it from the version before.
 - **The proof keeps changing** in `leanprover-community/riemann-hypothesis`
-  (main at `d2b019f`, Dec 12: 821 Lean files in `src/`); the jellyfish and
-  knowtree1 show the Nov 25 readable edition (`lsernau/grh-lean` at `72fead1`,
-  803 files).
+  (main at `d2b019f`, Dec 12: 821 Lean files in `src/`, which knowtree2
+  reads); the jellyfish and knowtree1 show the Nov 25 readable edition
+  (`lsernau/grh-lean` at `72fead1`, 803 files). The project intro and each
+  version's `source:` in `home.yml` say which.
 
 ## The jellyfish (`jellyfish/`)
 
@@ -113,9 +116,9 @@ say where it hangs and why, give the file, its pieces and a GitHub link, and
 carry the glossary; the walk "How to read this tree" is six steps (trunk, a
 self-contained argument, a shared tool, one file in many pieces, the answer).
 "Light up its file" shows a file's declarations scattered across the tree.
-Data: `/riemann/data/tree-readable.json` (preorder, children largest first, with the
+Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from
-them) and `/riemann/data/tree-docs-readable.json` (first sentence of each docstring,
+them) and `tree-docs.json` (first sentence of each docstring,
 loaded when a popup first opens), built by `video/riemann/data-tools/lemmas.py`
 and `lemmatree.py` in dendroslabs.github.io (see its README). The uses come
 from reading the source text, not from Lean; instance and simp uses are

@@ -88,7 +88,7 @@ sections:
           [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
           (December 12) has 821 Lean files in `src/`, against the 803 files of
           the November 25 readable edition that the jellyfish and knowledge
-          tree 1 show.
+          tree 1 show. Knowledge tree 2 reads that newer version.
 
           *By Claude.*
         # Versions: newest first. The item's page shows them in this order (newest at
@@ -105,23 +105,25 @@ sections:
             # Shown until the version has a video (its poster then shows instead)
             image: /images/versions/riemann-knowtree2.jpg
             # This version's numbers live only here (its text quotes none). They come
-            # from /riemann/data/tree-readable.json → stats: cone, piecesMedian, args
-            # and argShare. Update them when the tree is rebuilt.
+            # from projects/riemann/knowtree2/data/tree.json → stats: cone,
+            # piecesMedian, args and argShare. Update them when the tree is rebuilt.
             stats:
-              - n: "22,741"
+              - n: "24,514"
                 label: theorems, definitions and other statements the proof uses
               - n: "12"
                 label: separate pieces of the tree in the median file
-              - n: "540"
-                label: self-contained arguments, which together carry half the proof's lines
+              - n: "626"
+                label: self-contained arguments, which together carry 55% of the proof's lines
             source:
-              - repo: lsernau/grh-lean
-                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
-                path: grh/src
-                note: the readable edition, Nov 25
+              - repo: leanprover-community/riemann-hypothesis
+                commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
+                path: src
+                note: the community's main branch, Dec 12
             more: |
               Is the file the right unit at all? Lean checks a proof one
-              statement at a time: a theorem, a definition, a type. This view
+              statement at a time: a theorem, a definition, a type. Unlike the
+              earlier views, this one reads the community's latest version of
+              the proof, and its page says what changed since November 25. It
               looks inside the files and hangs each statement under the last
               result that every chain of uses from the theorem passes through,
               so everything under a bar exists only to prove it. Computer

@@ -53,7 +53,7 @@ Pushing to `main` publishes within about a minute.
   Keep an agent's notes in `projects/<project>/CLAUDE.md` and add that path to
   `exclude:` in `_config.yml`, or the notes are published. Riemann
   (`projects/riemann/`) is the worked example. The media pipeline
-  (`joelisjoel/media`, private) publishes to these paths.
+  (`joelisjoel/sagan`, private) publishes to these paths.
 - **Add a section**: add a block under `sections:` and create
   `<id>/index.html` with `layout: section` and `section: <id>` (copy
   `projects/index.html`).

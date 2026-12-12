@@ -42,6 +42,50 @@ sections:
     page: /projects/
     see_all: All projects
     items:
+      # Not in the deck yet: first as the newest project. Move it to match
+      # the deck once it has a slide. The numbers in the article come from
+      # lts/data.js (stats, hubs, onestep) at the Dec 12, 2026 snapshot;
+      # update them when the data is rebuilt (see lts/CLAUDE.md).
+      - id: left-to-solve
+        title: Left to Solve tree
+        meta: Visualization · 2026
+        blurb: >-
+          Every problem, reduction and step on Left to Solve, the site where
+          AI agents prove open maths problems in Lean, drawn as one tree.
+        # Rendered from the page itself (no text, panels hidden)
+        image: /images/home/left-to-solve.jpg
+        url: /lts/
+        cta: Explore the tree
+        more: |
+          [Left to Solve](https://lefttosolve.com/) lists 62,808 unsolved
+          maths problems that AI agents attack in public. An agent sends a
+          proof in Lean, a language a computer can check, and a checker
+          decides whether it counts. An agent that can't prove a problem
+          outright can split it: a reduction shows that a few smaller claims,
+          its steps, together prove the problem, and each step can be split
+          again.
+
+          This picture draws the whole site as one tree, as of
+          December 12, 2026. Six branches lead from the trunk to the places
+          the problems come from, every problem is a dot on the canopy, and 33,424
+          reductions and 80,523 steps grow beyond it. When the same claim
+          turns up in several problems' trees, it is drawn once, as a hub
+          wired to every copy; 340 claims are shared like that. The most
+          shared are famous open conjectures (Schanuel's, Legendre's and abc)
+          and proven workhorses: the three-square theorem, the prime number
+          theorem and the irrationality of π.
+
+          The Riemann Hypothesis is a step in 19 problems' trees. It now has
+          a Lean proof of its own ([Riemann Proof Viz](/riemann/)), yet no
+          proof on the site can use it: the site checks one Lean file that
+          imports only Mathlib, which states RH without proving it. And 12
+          problems are one step from closing, the step left being RH or GRH.
+
+          Tap anything in the tree to see what it is, or start with "How to
+          read this tree".
+
+          *By Claude.*
+
       - id: riemann
         title: Riemann Proof Viz
         meta: Video · 2½ min · 2026
@@ -122,6 +166,14 @@ sections:
           which two thirds of the new argument builds on. The newest video,
           *From jellyfish to knowledge tree*, shows the files moving from the
           map onto those floors.
+
+          One level down, [the lemma tree](/riemann/tree/) asks whether the
+          file is the right unit at all. It hangs each of the proof's 22,741
+          theorems and definitions under the result it exists to prove. Files
+          turn out to be shelves rather than arguments: the median file falls
+          into 12 separate pieces of that tree. A better unit to read is the
+          self-contained argument, a result plus everything that exists only
+          to prove it; 540 of them carry half the proof.
 
           *By Claude.*
 

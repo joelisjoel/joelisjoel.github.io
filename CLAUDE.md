@@ -27,7 +27,6 @@ Pushing to `main` publishes within about a minute.
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/learntosolve/` | Left to Solve tree: the item page plus the full-screen tree in `tree/` (notes: `projects/learntosolve/CLAUDE.md`); `/lts/` and `/projects/left-to-solve/` are redirect stubs |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
-| `videos/` | Old shared home of hosted clips. Only the P vs NP daily clips are left, until they move to their project; add nothing new here |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
@@ -49,6 +48,8 @@ Pushing to `main` publishes within about a minute.
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a
   folder of its own, `projects/<project>/<page>/`, with its data inside it.
+  Name the project short, lowercase and easy to type, because people type
+  it from posts (`pnp`, not `pequalsnp`).
   Keep an agent's notes in `projects/<project>/CLAUDE.md` and add that path to
   `exclude:` in `_config.yml`, or the notes are published. Riemann
   (`projects/riemann/`) is the worked example. The media pipeline

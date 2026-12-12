@@ -12,7 +12,7 @@ full-screen view of its own:
 
 Old addresses are redirect stubs (`assets/redirect.js` keeps the #hash): `/pnp/` → `tug1/`, `/pnp/tug/` → `tug/`,
 `/projects/pequalsnp/` → this page. Published clips and posts use them: never delete a stub. The daily clips are
-still in `/videos/` (the media pipeline may move them to `projects/pnp/videos/`).
+in `projects/pnp/videos/` (moved from `/videos/` on Dec 12); new clips go there too.
 
 Style: viz/20261128a for the views (tug 1 from Nov 29); video and audio 20261128a for the daily clips (from the
 Nov 28e cut); voice 20261128b, the narrator Medi, for clips from Nov 29 to Dec 2, and voice 20261202a (Medi

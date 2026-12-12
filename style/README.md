@@ -62,7 +62,7 @@ score Lantern) and viz (explains itself to newcomers); **`20261202a`** for voice
 | P vs NP (`pnp/`) | `viz/20261128a`; clips `video/`, `audio/` `20261128a`, `voice/20261202a` (Medi 2026-12-02a) | Moved Nov 29 with zoom and lemma stories; clips narrated by Medi from Nov 29 (`voice/20261128b` to Dec 2, `20261202a` from Dec 3); known differences in `pnp/CLAUDE.md` |
 | Data Arts (`data_arts/`) | own (`data_arts/style.css`) | Generated section; align with `web/` when its build is next changed |
 | Older toys (`cube/`, `metacube/`, `snake*/`, `worldview/`, `globe2/`) | none | Leave as is |
-| Videos (`videos/`) | as shipped | Not retrofitted; new videos use `video/`, `audio/`, `voice/` |
+| Videos (each project's `videos/`; the shared `videos/` folder was retired Dec 12) | as shipped | Not retrofitted; new videos use `video/`, `audio/`, `voice/` |
 | Riemann tour (repo `dendroslabs.github.io`, `video/riemann-tour`) | `voice/20261128b`, `audio/20261129a` | First piece narrated by Medi and scored with Lantern; its `tools/voice.mjs` is the worked example |
 | Skywyrm (repo `joelisjoel/skywyrm`) | own game look and voice | Game UI and the Mandarin announcer voice stay its own; promo videos and anything on joelisjoel.org use the current style |
 

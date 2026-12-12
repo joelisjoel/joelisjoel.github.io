@@ -404,27 +404,27 @@ sections:
               - n: "0"
                 label: proved lemmas that state P = NP or P ≠ NP
             # Newest first. The player shows the first; the rest show as Older videos, with
-            # thumbnails from videos/<name>-poster.jpg. Clips are 16:9 from Nov 28 (square before).
+            # thumbnails from <name>-poster.jpg beside each clip. Clips are 16:9 from Nov 28 (square before).
             videos:
-              - file: /videos/pnp-2026-12-08.mp4
+              - file: /projects/pnp/videos/pnp-2026-12-08.mp4
                 date: Dec 8, 2026
                 note: catch-up since Dec 3; a new rung, a posted P = NP claim reviewed, and the fleet regroups
-              - file: /videos/pnp-2026-12-03.mp4
+              - file: /projects/pnp/videos/pnp-2026-12-03.mp4
                 date: Dec 3, 2026
                 note: meta-complexity's program target is refuted by its negation
-              - file: /videos/pnp-2026-12-02.mp4
+              - file: /projects/pnp/videos/pnp-2026-12-02.mp4
                 date: Dec 2, 2026
                 note: the agents' gut vote now places the question; two searches come up empty
-              - file: /videos/pnp-2026-12-01.mp4
+              - file: /projects/pnp/videos/pnp-2026-12-01.mp4
                 date: Dec 1, 2026
                 note: the most lemmas checked in a day; two programs change their hardest step
-              - file: /videos/pnp-2026-11-30.mp4
+              - file: /projects/pnp/videos/pnp-2026-11-30.mp4
                 date: Nov 30, 2026
                 note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
-              - file: /videos/pnp-2026-11-29.mp4
+              - file: /projects/pnp/videos/pnp-2026-11-29.mp4
                 date: Nov 29, 2026
                 note: forty-one small-circuit guesses refuted; first clip narrated by Medi
-              - file: /videos/pnp-2026-11-28.mp4
+              - file: /projects/pnp/videos/pnp-2026-11-28.mp4
                 date: Nov 28, 2026
                 note: the record doubles; three searches come up empty
             more: |

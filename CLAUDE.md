@@ -22,8 +22,10 @@ Pushing to `main` publishes within about a minute.
 | `style/` | **House style, versioned** (`web/ viz/ video/ audio/ voice/`, each in dated folders like `20261128a`): conventions, prompts and shared code. Start new visualizations, videos and sound from the current version listed in `style/README.md` |
 | `images/home/` | Card thumbnails, 640x360 JPEG |
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
+| `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
+| `videos/` | Old shared home of hosted clips. Only the P vs NP daily clips are left, until they move to their project; add nothing new here |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
@@ -41,6 +43,14 @@ Pushing to `main` publishes within about a minute.
   the full section page says more than a page of their own would.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
+- **Project layout**: a project with pages of its own lives in one folder,
+  `projects/<project>/`: `index.html` is its landing page (the item page),
+  `videos/` holds every cut of its videos, and each sub-visualization gets a
+  folder of its own, `projects/<project>/<page>/`, with its data inside it.
+  Keep an agent's notes in `projects/<project>/CLAUDE.md` and add that path to
+  `exclude:` in `_config.yml`, or the notes are published. Riemann
+  (`projects/riemann/`) is the worked example. The media pipeline
+  (`joelisjoel/media`, private) publishes to these paths.
 - **Add a section**: add a block under `sections:` and create
   `<id>/index.html` with `layout: section` and `section: <id>` (copy
   `projects/index.html`).
@@ -53,12 +63,17 @@ Pushing to `main` publishes within about a minute.
   stand in letters or generic art for a missing logo.
 - **Videos**: add `youtube: <video id>` to an item and its section page
   shows the YouTube player (youtube-nocookie.com) instead of the thumbnail.
-  A clip hosted here goes in `videos/` and on the item as `videos:`, a
+  A clip hosted here goes in the `videos/` folder next to its page
+  (`projects/<project>/videos/`, or `<section>/<id>/videos/` for an item
+  that isn't a project) and on the item as `videos:`, a
   newest-first list of `{file, date, note}`: the player shows the first, and
   the rest appear below the item as **Older videos**, a sideways row of
   thumbnails that play in the main player (`assets/videos.js`). Each
-  thumbnail is the clip's `poster:`, or else `videos/<name>-poster.jpg`
-  (1280x720 JPEG, metadata stripped), so give every new clip one. A version
+  thumbnail is the clip's `poster:`, or else `<name>-poster.jpg` next to the
+  clip (1280x720 JPEG, metadata stripped), so give every new clip one.
+  Name daily clips `<project>-<yyyy-mm-dd>.mp4` (Pacific date). Pages can't
+  redirect a video file, so moving a clip breaks direct links to it: put it in
+  the right folder the first time. A version
   (see Versions) takes the same `videos:` list, and its section plays them
   the same way.
 - **Versions**: when a project is shown in successive versions (new

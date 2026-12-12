@@ -21,7 +21,7 @@
   // Gesture constants from /style/viz/20261129a/controls.ts (2D pages pick with 16px).
   const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_PX = 16;
   const RENDER_AFTER_MS = 150;
-  const DATA_URL = 'data.js?v=20261212b';
+  const DATA_URL = 'data.js?v=20261212c';
 
   // ---- geometry: depth → radius in world units (crown radius 1); KX widens the crown ----
   const R2 = 0.6, RMAX = 1.0, KX = 1.28, ROOT_Y = 0.34;

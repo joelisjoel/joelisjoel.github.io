@@ -1,9 +1,11 @@
-// Riemann Proof Viz: page UI around viz.js. Slider + play over seven stages,
-// orbit / zoom / pan, tap a dot (file) or thread (import) to identify it and
-// say in plain words what it is, fly to it, a guided walk for readers new to
-// Lean, three verified examples, and "what people know": the readable edition
-// coloured by each file's own note on the literature, with its citations.
-import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261208a';
+// Riemann Proof Viz, the jellyfish (/projects/riemann/jellyfish/): page UI around
+// viz.js. Its data, shared with the other views, is in /riemann/data/ (absolute
+// paths). Slider + play over seven stages, orbit / zoom / pan, tap a dot (file)
+// or thread (import) to identify it and say in plain words what it is, fly to
+// it, a guided walk for readers new to Lean, three verified examples, and "what
+// people know": the readable edition coloured by each file's own note on the
+// literature, with its citations.
+import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261212a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -81,12 +83,12 @@ const CSTATE = {
 };
 const LINK = { link: 'link', arxiv: 'arXiv', doi: 'DOI', search: 'search' };
 const LOOK = { glow: 0.16, halo: 0.18, exposure: 1.0 }, KLOOK = { glow: 0.12, halo: 0.12, exposure: 1.0 };
-const lit = () => (K.lit ||= fetch('data/lit-readable.json').then(r => r.json()));
+const lit = () => (K.lit ||= fetch('/riemann/data/lit-readable.json').then(r => r.json()));
 const crossN = () => K.L.cross.length / 2;
 const nearR = () => 1 - smooth(0.02, 0.4, Math.abs(view.v - RST));
 
 async function loadLayer() {
-  K.L = await (await fetch('data/waterline-readable.json')).json();
+  K.L = await (await fetch('/riemann/data/waterline-readable.json')).json();
   addLayer(D, RST, K.L);
   legend();
   $('knownbtn').hidden = false;
@@ -487,7 +489,7 @@ async function main() {
   });
   let started = false;
   try {
-    D = await loadData('data/', p => { $('bar').style.width = `${(p * 100).toFixed(1)}%`; }, d => {
+    D = await loadData('/riemann/data/', p => { $('bar').style.width = `${(p * 100).toFixed(1)}%`; }, d => {
       D = d;
       try { viz = new Viz(canvas, D); viz.colorBy = K.on; viz.look = K.on ? KLOOK : LOOK; document.body.classList.toggle('known', K.on); } catch (e) { $('loading').textContent = 'This page needs WebGL2, which this browser does not offer. The video on the Projects page shows the same thing.'; throw e; }
       bind(); $('loading').hidden = true; started = true; requestAnimationFrame(frame);

@@ -11,4 +11,5 @@ exclude:
   - README.md
   - CLAUDE.md
   - riemann/CLAUDE.md
+  - projects/riemann/CLAUDE.md
   - pnp/CLAUDE.md

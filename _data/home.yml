@@ -104,7 +104,7 @@ sections:
           tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
         # Card: the three views, oldest to newest (jellyfish, stack, lemma tree)
         image: /images/home/riemann-versions.jpg
-        poster: /videos/riemann-knowledge-tree-poster.jpg
+        poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
           On November 20, 2026, Levent Alpöge released a Lean proof of the
           Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
@@ -213,7 +213,7 @@ sections:
               - n: "1,733"
                 label: imports in all, where a tree draws only 802
             videos:
-              - file: /videos/riemann-knowledge-tree.mp4
+              - file: /projects/riemann/videos/riemann-knowledge-tree.mp4
                 date: Dec 12, 2026
                 note: "from jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
             source:
@@ -265,10 +265,10 @@ sections:
               - n: "196×"
                 label: smaller from Nov 20 to the compact edition, counting only lines of code
             videos:
-              - file: /videos/riemann-tour.mp4
+              - file: /projects/riemann/videos/riemann-tour.mp4
                 date: Nov 29, 2026
                 note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
-              - file: /videos/riemann-proof-viz.mp4
+              - file: /projects/riemann/videos/riemann-proof-viz.mp4
                 date: Nov 27, 2026
                 note: the first cut, 1½ min
             source:

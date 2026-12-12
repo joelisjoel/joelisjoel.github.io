@@ -28,6 +28,14 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   links to the neighbouring versions (the jellyfish's Examples menu, the
   stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone: their
   own CSP, no GTM.
+- **Videos** live in `projects/riemann/videos/` (Joel's layout: each
+  project keeps every version's videos in its own `videos/`, each with its
+  `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
+  `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
+  `riemann-knowtree2` (knowtree2). They moved there from `/videos/` on Dec 12;
+  mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
+  no longer work. Riemann music from now on: Lantern Grand (the knowtree2 cut
+  still uses Lantern, with its stem kept apart so the audio can be swapped).
 - **A new version**: a folder `projects/riemann/<id>/`, a new entry at the top
   of the item's `versions:` (its explainer, numbers, videos and source), and a
   link to it from the version before.
@@ -111,7 +119,9 @@ declarations. Each declaration hangs under the last result that every chain of
 uses from the theorem passes through, so everything under a bar exists only to
 prove it; a bar is as wide as its lines of Lean (own plus subtree). Colours:
 the file's water-line colour (default), its stack floor (Claude's estimate,
-per file), or the declaration's kind. Popups name the kind in plain words,
+per file; the 28 files new in `d2b019f` that the proof reaches were rated
+on the same rubric in dendroslabs `video/riemann/data-tools/levels-d2b019f-new.json`,
+the rest keep their Nov 25 rating by module name), or the declaration's kind. Popups name the kind in plain words,
 say where it hangs and why, give the file, its pieces and a GitHub link, and
 carry the glossary; the walk "How to read this tree" is six steps (trunk, a
 self-contained argument, a shared tool, one file in many pieces, the answer).

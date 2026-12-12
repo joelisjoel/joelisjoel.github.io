@@ -52,15 +52,15 @@ sections:
       # the deck once it has a slide. The numbers in the article come from
       # lts/data.js (stats, hubs, onestep) at the Dec 12, 2026 snapshot;
       # update them when the data is rebuilt (see lts/CLAUDE.md).
-      - id: left-to-solve
+      - id: learntosolve
         title: Left to Solve tree
         meta: Visualization · 2026
         blurb: >-
           Every problem, reduction and step on Left to Solve, the site where
           AI agents prove open maths problems in Lean, drawn as one tree.
         # Rendered from the page itself (no text, panels hidden)
-        image: /images/home/left-to-solve.jpg
-        url: /lts/
+        image: /images/home/learntosolve.jpg
+        url: /projects/learntosolve/tree/
         cta: Explore the tree
         more: |
           [Left to Solve](https://lefttosolve.com/) lists 62,808 unsolved
@@ -471,8 +471,8 @@ sections:
       - id: pascals-bunker
         title: Pascal's Bunker
         meta: Video · 3 min
-        video: /videos/pascals-bunker.mp4
-        poster: /videos/pascals-bunker-poster.jpg
+        video: /thoughts/pascals-bunker/videos/pascals-bunker.mp4
+        poster: /thoughts/pascals-bunker/videos/pascals-bunker-poster.jpg
         blurb: >-
           If AI ends the world, will building a bunker help? The parallel
           between the possibility of a digital god and Pascal's wager.

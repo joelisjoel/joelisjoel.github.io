@@ -1,4 +1,5 @@
-// Older videos (the row of thumbnails under an item, from its videos: list).
+// Older videos (the row of thumbnails under an item or one of its versions,
+// from its videos: list).
 // A card plays in the item's main player, which scrolls into view; a line under
 // the player says which video it is and leads back to the latest. The arrows
 // show only when the row is wider than the screen. Without this script each
@@ -7,7 +8,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('.older').forEach((box) => {
-    const entry = box.closest('.entry');
+    const entry = box.closest('.entry, .version');
     const player = entry && entry.querySelector('video.player-file');
     const track = box.querySelector('.older-track');
     const nav = box.querySelector('.older-nav');

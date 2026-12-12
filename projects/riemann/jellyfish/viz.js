@@ -1,5 +1,6 @@
-// viz.js: the renderer and data model behind joelisjoel.org/riemann (also used
-// to render the tour video). WebGL2, no dependencies.
+// viz.js: the renderer and data model behind joelisjoel.org/projects/riemann/jellyfish/
+// (the knowledge stack in ../knowtree1/ imports it too; also used to render the
+// tour video). WebGL2, no dependencies.
 //
 // Map (Mirza's method, bosnadev.com/lab/riemann): one dot per Lean file, one
 // thread per import, the theorem at the top, height = the longest chain of

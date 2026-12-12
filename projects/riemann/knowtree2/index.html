@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Knowledge tree 2 · statements · Riemann Proof Viz · Joel is Joel</title>
+<meta name="description" content="The Lean proof of the Riemann Hypothesis one level below files: every statement (theorem, definition, type, instance), hung under the result it exists to prove. From the latest community version of the proof.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="Knowledge tree 2 · statements · Riemann Proof Viz">
+<meta property="og:description" content="Is the file the right atom? Every statement of the Lean proof of the Riemann Hypothesis, hung under the result it exists to prove.">
+<meta property="og:image" content="https://joelisjoel.org/projects/riemann/videos/riemann-knowtree2-poster.jpg">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000103; --fg: #eef0ff; --muted: #a3a9c6; --dim: rgba(238, 240, 255, 0.55);
+  --violet: #b9a8ff; --cyan: #27f2ff; --amber: #ffb547; --panel: rgba(4, 6, 16, 0.82); --rule: rgba(185, 168, 255, 0.22);
+  --k-gold: #ffcc47; --k-green: #4df27a; --k-orange: #ff6b1f; --k-blue: #4d8cff; --k-grey: #8d929c;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--f-body); overflow: hidden; }
+[hidden] { display: none !important; }
+a { color: var(--violet); text-underline-offset: 2px; }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+.hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); width: min(340px, calc(100vw - 28px));
+  padding: 14px 16px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.crumbs { margin: 0 0 8px; font: 11px/1.4 var(--f-mono); color: var(--dim); }
+.crumbs a { color: var(--dim); text-decoration: none; }
+.crumbs a:hover { color: var(--fg); }
+.eyebrow { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.eyebrow a { color: inherit; text-decoration: none; }
+h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); }
+#who { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 0; }
+.nums div { font: 700 17px/1.1 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.nums small { display: block; margin-top: 2px; font: 500 10.5px/1.25 var(--f-body); color: var(--muted); }
+.answer { margin: 10px 0 0; padding: 8px 10px; border-left: 2px solid var(--amber); background: rgba(255, 181, 71, 0.07); font-size: 12.5px; color: var(--muted); }
+.answer b { color: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 5px; }
+.legend .sw { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+#note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+#src { margin: 6px 0 0; font: 11px/1.45 var(--f-mono); color: var(--dim); }
+#src a { color: var(--muted); }
+#since { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+#since b { color: var(--fg); font-weight: 600; }
+.newto { padding: 0; border: 0; background: none; color: var(--violet); font: 600 12px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#litchip { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255, 181, 71, 0.5); background: rgba(255, 181, 71, 0.08); font-size: 12px; color: var(--fg); }
+#litchip span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#litchip button { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+
+#trail { position: fixed; display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; overflow: hidden; height: 26px; font: 500 11.5px/26px var(--f-mono); color: var(--dim); white-space: nowrap; }
+#trail button { border: 0; background: none; padding: 0 3px; color: var(--muted); font: inherit; cursor: pointer; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
+#trail button:last-child { color: var(--fg); }
+#trail button:hover { color: var(--cyan); }
+#trail i { font-style: normal; color: var(--dim); }
+
+.side { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: grid; gap: 8px; justify-items: end; max-width: min(560px, calc(100vw - 400px)); }
+.menu { position: relative; background: rgba(6, 8, 20, 0.96); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; font-size: 13px; color: var(--muted); max-height: calc(100vh - 170px); overflow: auto; }
+.menu .mhead { margin: 2px 0 6px; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
+.menu .x { position: absolute; top: 4px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+.menu p { margin: 8px 0; }
+.menu b { color: var(--fg); }
+.sidebtns { display: flex; gap: 8px; }
+a.back, button.walkbtn, button.aboutbtn { display: inline-block; white-space: nowrap; padding: 6px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--violet); backdrop-filter: blur(6px); cursor: pointer; }
+button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
+
+.controls { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(0, 1, 3, 0.95), rgba(0, 1, 3, 0.75) 70%, rgba(0, 1, 3, 0)); }
+.row { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 980px; margin: 0 auto; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 22px; padding: 3px; background: rgba(185, 168, 255, 0.06); }
+.seg button { border: 0; border-radius: 19px; padding: 0 14px; height: 38px; background: none; color: var(--muted); font: 600 13px/1 var(--f-body); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: rgba(39, 242, 255, 0.16); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(39, 242, 255, 0.5); }
+.ctl { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--rule); background: rgba(185, 168, 255, 0.12); color: var(--fg); font: 600 12.5px/1 var(--f-body); cursor: pointer; }
+.ctl:disabled { opacity: 0.4; cursor: default; }
+.hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
+.short { display: none; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
+#loading .bar { width: 220px; height: 4px; margin: 10px auto 0; border-radius: 2px; background: rgba(185, 168, 255, 0.15); overflow: hidden; }
+#loading .bar span { display: block; height: 100%; width: 0; background: var(--cyan); transition: width 0.2s; }
+
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 60vh; overflow: auto;
+  background: rgba(6, 8, 20, 0.95); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+.pop .kind { margin: 0; padding-right: 24px; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; }
+.pop .nm .dir { color: var(--muted); } .pop .nm b { color: #fff; }
+.pop .ttl { margin: 4px 0 0; padding-right: 24px; font: 700 17px/1.25 var(--f-body); color: var(--cyan); }
+.pop .doc { margin: 8px 0 0; color: var(--fg); font-size: 13px; }
+.pop .doc code, .pop code { font: 12px var(--f-mono); color: #d9d0ff; }
+.pop p { margin: 8px 0 0; }
+.pop .muted { color: var(--muted); font-size: 12.5px; }
+.pop .lk { color: var(--dim); font: 600 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.pop .cat { font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pop .cat .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.pop a.go { color: var(--cyan); cursor: pointer; }
+.pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
+.pop .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.pop .act { padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
+.pop details { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.pop details summary { cursor: pointer; color: var(--violet); font-weight: 600; }
+.pop details p { margin: 5px 0 0; } .pop details b { color: var(--fg); }
+.pop .step { font: 600 11px var(--f-mono); color: var(--dim); }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .hud { padding: 9px 12px 8px; width: auto; right: max(10px, env(safe-area-inset-right)); left: max(10px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+  .crumbs, #who, #since { display: none; }
+  #src { margin-top: 3px; font-size: 10px; }
+  .legend { margin-top: 5px; font-size: 10.5px; gap: 1px 8px; }
+  h1 { font-size: 17px; margin-top: 2px; }
+  .eyebrow { font-size: 10px; }
+  .nums { margin-top: 6px; } .nums div { font-size: 14px; } .nums small { font-size: 10px; }
+  .answer { margin-top: 6px; padding: 5px 8px; font-size: 11.5px; }
+  .sidebtns { display: none; }
+  .side { max-width: calc(100vw - 20px); }
+  .menu { position: fixed; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 62vh; }
+  .nums { display: none; }
+  #note { display: block; margin-top: 5px; font-size: 11.5px; }
+  .pop { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 50vh; }
+  .full { display: none; } .short { display: inline; }
+  .row { gap: 8px; } .seg button { padding: 0 11px; font-size: 12.5px; } .ctl { padding: 0 11px; font-size: 12px; }
+  .hint { display: none; }
+  #trail { font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+<canvas id="map" aria-label="Icicle chart of the proof's statements: each bar hangs under the result it exists to prove, as wide as the Lean it carries"></canvas>
+<div id="loading" data-bytes="1555000"><div>Loading the statements of the proof…<div class="bar"><span id="loadbar"></span></div></div></div>
+
+<section class="hud" id="hud">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/riemann/">Riemann Proof Viz</a><span aria-hidden="true"> / </span><a href="/projects/riemann/knowtree2/">Knowledge tree 2</a></nav>
+  <p class="eyebrow"><a href="/projects/riemann/">Lean proof of the Riemann Hypothesis</a></p>
+  <h1>Knowledge tree 2 · statements</h1>
+  <p id="who">One level below the files: every statement the proof uses (its theorems, definitions, types and instances), hung under the result it exists to prove. A bar is as wide as the Lean it carries.</p>
+  <p id="src"></p>
+  <div class="nums">
+    <div id="n-decl">–<small>statements</small></div>
+    <div id="n-trunk">–<small>results in the trunk</small></div>
+    <div id="n-args">–<small>self-contained arguments</small></div>
+  </div>
+  <p class="answer" id="answer"><b>Is the file the right atom?</b> …</p>
+  <p id="since"></p>
+  <ul class="legend" id="legend"></ul>
+  <div id="litchip" hidden><span id="littext"></span><button type="button" id="litclear" aria-label="Stop lighting up this file">×</button></div>
+  <p id="note"><span class="full">Read from the source text, so the counts are close, not exact.</span> <button type="button" class="newto" id="walklink">How to read this tree ›</button> <button type="button" class="newto" id="aboutbtn">How this works ›</button></p>
+</section>
+
+<nav id="trail" aria-label="Where you are in the tree"></nav>
+
+<div class="side">
+  <div class="sidebtns">
+    <a class="back" href="/projects/riemann/knowtree1/">‹ Knowledge tree 1</a>
+    <button type="button" class="walkbtn" id="walkbtn">How to read this tree</button>
+    <button type="button" class="aboutbtn" id="aboutbtn2">About</button>
+  </div>
+  <div class="menu" id="about" hidden>
+    <button type="button" class="x" id="aboutclose" aria-label="Close">×</button>
+    <p class="mhead">About knowledge tree 2</p>
+    <p><b>The source.</b> <span id="ab-src"></span></p>
+    <p><b>The bars.</b> Each bar is one statement of the proof (Lean calls it a declaration), the unit Lean checks: a <b>theorem</b> (a claim with its proof), a <b>definition</b> (a new object or function), a <b>type</b> (a kind of object, such as a structure or class) or an <b>instance</b> (a fact Lean finds by itself when it needs it). A bar is as wide as the lines of Lean it carries: its own, plus everything under it.</p>
+    <p><b>Where a bar hangs.</b> Follow every chain of uses from the theorem down to a statement. The last result that all those chains pass through is where it hangs. A lemma used by one result hangs under that result; a lemma used across the proof hangs where its users’ paths meet, high up. So everything under a bar exists only to prove it: drop the bar and nothing under it is needed any more. (Computer scientists call this the dominator tree.)</p>
+    <p><b>Is the file the right atom?</b> <span id="ab-atom"></span></p>
+    <p><b>Colours.</b> <i>What people know</i> is each file’s own note on the literature, as on the map: gold the result, orange the new argument, green known results in new files, blue known theory, grey no note. <i>Floor</i> is the knowledge stack’s floor for the file, Claude’s estimate of the mathematics it takes to read. <span id="ab-floors"></span> <i>Kind</i> says what each statement is. A statement takes its file’s colour and floor; nobody has rated single lemmas.</p>
+    <p id="ab-since-p" hidden><b id="ab-since-h">Since the earlier edition.</b> <span id="ab-since"></span></p>
+    <p><b>How it was measured, and its limits.</b> <span id="ab-method"></span> <span id="ab-limits"></span></p>
+    <p>Code: <a href="https://github.com/dendroslabs/dendroslabs.github.io/tree/claude/riemann-proof-animation-k36esm/video/riemann/data-tools" rel="noopener">data-tools</a> (lemmas.py, lemmatree.py, waterline.py, stack.py). The proof is Levent Alpöge’s, with Claude; the readable edition is by Luke Sernau and colleagues at Anthropic, with Claude; the Lean community keeps it at <a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">leanprover-community/riemann-hypothesis</a>. Machine-checked; not yet read through by a mathematician.</p>
+  </div>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <button type="button" class="x" id="popclose" aria-label="Close">×</button>
+  <div id="popbody"></div>
+</div>
+
+<div class="controls">
+  <div class="row">
+    <div class="seg" role="group" aria-label="Colour by">
+      <button type="button" data-mode="know" aria-pressed="true"><span class="full">What people know</span><span class="short">Known</span></button>
+      <button type="button" data-mode="floor" aria-pressed="false">Floor</button>
+      <button type="button" data-mode="kind" aria-pressed="false">Kind</button>
+    </div>
+    <button class="ctl" id="up" type="button" disabled><span class="full">Up one level</span><span class="short">Up</span></button>
+    <button class="ctl" id="reset" type="button"><span class="full">Reset view</span><span class="short">Reset</span></button>
+  </div>
+  <p class="hint">Tap a bar to see what it is · double-tap to zoom into it · drag to pan · scroll or pinch to zoom · double-tap empty space to go back to the top</p>
+</div>
+
+<script type="module" src="tree.js?v=20261212c"></script>
+</body>
+</html>

@@ -1,16 +1,16 @@
-// The knowledge stack (joelisjoel.org/riemann/stack/): the readable edition of the
+// The knowledge stack (joelisjoel.org/projects/riemann/knowtree1/): the readable edition of the
 // Lean proof with every file lifted onto the floor of mathematics it takes to read,
 // from school grades at the bottom to frontier research at the top. Within a floor a
 // file sits above the files of that floor it imports. Under the proof's own files are
 // the school and college topics its code uses, from Mathlib.
 //
-// Data: ../data/stack-readable.json (video/riemann/data-tools/stack.py in
+// Data: /riemann/data/stack-readable.json (video/riemann/data-tools/stack.py in
 // dendroslabs.github.io; difficulty is Claude's rating of each file against
 // STACK-RUBRIC.md there) and the map's own readable-edition data and colours.
-// The renderer is the map's (../viz.js): viz.alt moves files from the import tree
+// The renderer is the map's (../jellyfish/viz.js): viz.alt moves files from the import tree
 // to the stack, viz.extra draws the Mathlib topics, viz.rings the floors.
 
-import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../viz.js?v=20261208a';
+import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../jellyfish/viz.js?v=20261212a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -373,10 +373,10 @@ function bind() {
 async function main() {
   try {
     const [d, st, wl, lit] = await Promise.all([
-      loadStage('../data/', 'readable'),
-      fetch('../data/stack-readable.json').then(r => r.json()),
-      fetch('../data/waterline-readable.json').then(r => r.json()),
-      fetch('../data/lit-readable.json').then(r => r.json()),
+      loadStage('/riemann/data/', 'readable'),
+      fetch('/riemann/data/stack-readable.json').then(r => r.json()),
+      fetch('/riemann/data/waterline-readable.json').then(r => r.json()),
+      fetch('/riemann/data/lit-readable.json').then(r => r.json()),
     ]);
     D = d; ST = st; WL = wl; LIT = lit; ST_I = D.loaded - 1; S = D.st[ST_I];
     addLayer(D, ST_I, WL);

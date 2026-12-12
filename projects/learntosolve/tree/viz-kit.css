@@ -1,4 +1,5 @@
-/* Viz kit · 20261128a. Shared frame for full-screen visualizations:
+/* copy of style/viz/20261129a/viz-kit.css in joelisjoel/sagan (the house style moved there on 2026-12-12), pinned to that version. Unchanged. */
+/* Viz kit · 20261129a. Shared frame for full-screen visualizations:
    HUD panel, breadcrumb, control bar, hint line, popover, loading box.
    Pages set their own palette by overriding the custom properties. */
 
@@ -53,6 +54,17 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
   color: var(--vz-muted); font-size: 22px; cursor: pointer; }
 .vz-act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255, 200, 90, 0.5);
   background: rgba(255, 181, 71, 0.12); color: var(--vz-fg); font: 600 12.5px var(--vz-sans); cursor: pointer; }
+/* 20261129a: explain to newcomers. "Inside: …" counts, a quoted source line or
+   snippet, a collapsed glossary, a link from the HUD to the guided walk. */
+.vz-pop .vz-inside { margin: 8px 0 0; font-size: 13px; }
+.vz-pop pre, .vz-pop code.vz-line { margin: 8px 0 0; padding: 6px 10px; background: rgba(185, 168, 255, 0.08); border-radius: 8px;
+  font: 12px/1.45 var(--vz-mono); color: #d9d0ff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vz-pop code.vz-line { display: block; width: fit-content; max-width: 100%; }
+.vz-gloss { margin: 10px 0 0; border-top: 1px solid var(--vz-rule); padding-top: 6px; }
+.vz-gloss summary { cursor: pointer; font: 600 11.5px/1.8 var(--vz-mono); color: var(--vz-main); }
+.vz-gloss p { margin: 6px 0 0; font-size: 12.5px; }
+.vz-newto { margin: 8px 0 0; padding: 0; border: 0; background: none; color: var(--vz-main); font: 600 12.5px var(--vz-sans);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 .vz-loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--vz-muted); font-size: 13px; }
 .vz-bar { height: 3px; margin-top: 8px; background: var(--vz-rule); border-radius: 2px; overflow: hidden; }

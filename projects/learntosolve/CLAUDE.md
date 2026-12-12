@@ -11,7 +11,7 @@ Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#has
 "joelisjoel dot org slash L T S", so keep it) and `/projects/left-to-solve/` → the item page.
 
 
-Style: `viz/20261129a` (see `/style/README.md`). Built Dec 12, 2026, from an
+Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/sagan`). Built Dec 12, 2026, from an
 approved prototype; keep its look (dark ground `#000103`, cyan structure,
 additive glow for the twigs, normal blending for the dense family fans and
 canopy dots, violet shared-claim hubs, yellow for everything RH in the RH
@@ -26,9 +26,10 @@ turn up in two or more problems' trees are violet hubs wired to every copy.
 `#rh` opens the RH view.
 
 - `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
-  HUD, legend, About, control bar. Links the shared kit
-  `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette
-  on top.
+  HUD, legend, About, control bar. Links `viz-kit.css` next to it, a pinned
+  copy of the shared kit `style/viz/20261129a/viz-kit.css` from
+  `joelisjoel/sagan` (private, so pages can't load it from there), and sets
+  the palette on top.
 - `app.js`: everything else (layout, rendering, picking, popovers, guided
   walk, controls).
 - `data.js`: `window.LTS`, generated (below). Never edit by hand.

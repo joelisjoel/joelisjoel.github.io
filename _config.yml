@@ -13,3 +13,4 @@ exclude:
   - riemann/CLAUDE.md
   - projects/riemann/CLAUDE.md
   - pnp/CLAUDE.md
+  - lts/CLAUDE.md

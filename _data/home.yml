@@ -161,7 +161,7 @@ sections:
             videos:
               - file: /projects/riemann/videos/riemann-knowtree2.mp4
                 date: Dec 12, 2026
-                note: "is the file the right atom? 2 min: the proof's statements, each hung under the result it exists to prove"
+                note: "is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
             source:
               - repo: leanprover-community/riemann-hypothesis
                 commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
@@ -190,8 +190,9 @@ sections:
               file's note on the literature, as in the jellyfish, or its floor
               from knowledge tree 1.
 
-              The video *Knowledge tree 2 · statements* goes from the files to
-              their statements and through the tree. The narration is a
+              The video *Knowledge tree 2 · statements* opens with what the
+              proof is and how the jellyfish and knowledge tree 1 got here, then
+              goes from the files to their statements and through the tree. The narration is a
               synthetic voice. Music: "Lantern Grand", written in code by
               Claude; piano: Salamander Grand Piano by Alexander Holm (CC BY
               3.0); strings, horns, harp and timpani: VSCO 2 Community Edition

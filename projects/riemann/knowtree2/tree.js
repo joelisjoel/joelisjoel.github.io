@@ -95,7 +95,7 @@ const fileName = (f) => T.files[f].split('/').pop() + '.lean';
 const gh = (i) => `${T.repo}/blob/${T.commit}/${T.path}/${filePath(T.f[i])}.lean#L${T.l[i]}`;
 
 function loadDocs() {
-  if (!docsP) docsP = getJSON(`../data/tree-docs-readable.json?v=${V}`).then((d) => {
+  if (!docsP) docsP = getJSON(`/riemann/data/tree-docs-readable.json?v=${V}`).then((d) => {
     docs = d;
     if (sel >= 0 && walkAt < 0 && !$('pop').hidden) $('popdoc') && ($('popdoc').innerHTML = docHTML(sel));
   }).catch(() => { docsP = null; });
@@ -530,7 +530,7 @@ function fillText() {
 (async () => {
   const bytes = +$('loading').dataset.bytes || 1;
   try {
-    T = await getJSON(`../data/tree-readable.json?v=${V}`, (got) => { $('loadbar').style.width = `${Math.min(100, (100 * got) / bytes)}%`; });
+    T = await getJSON(`/riemann/data/tree-readable.json?v=${V}`, (got) => { $('loadbar').style.width = `${Math.min(100, (100 * got) / bytes)}%`; });
   } catch (err) {
     $('loading').textContent = `Could not load the lemma tree (${err.message}).`;
     return;

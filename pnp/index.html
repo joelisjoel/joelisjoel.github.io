@@ -7,7 +7,7 @@
 <title>P vs NP: the evidence so far · Joel is Joel</title>
 <meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle, leaning toward the side whose plans have climbed further.">
 <meta name="theme-color" content="#090c0b">
-<meta name="pnp:data-bytes" content="8553648">
+<meta name="pnp:data-bytes" content="12194372">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -272,7 +272,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <section class="vz-hud" id="hud" aria-label="Where the record stands">
   <nav class="crumbs vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/">Projects</a><span aria-hidden="true"> / </span><a href="/projects/pequalsnp/">PequalsNP Lemma Visualizer</a></nav>
   <h1 class="vz-eyebrow">P vs NP · the evidence so far</h1>
-  <span id="clk">Loading the record</span><span id="per">pequalnp.com public record</span>
+  <span id="clk">Loading the record</span><span id="per">OpenGoat public record</span>
   <dl class="nums">
     <div class="eq"><dt>Supports P = NP</dt><dd id="nEq">–</dd></div>
     <div><dt>Open conjectures</dt><dd id="nOpen">–</dd></div>
@@ -343,7 +343,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     <h3>Sources</h3>
     <p class="fine"><span id="source">Data: the public export at data.pequalnp.com.</span> Market prices from Manifold, Polymarket and Kalshi (Odds); expert quotes from the sources linked under People.</p>
     <h3>What isn't verified</h3>
-    <p class="fine">An independent view of public data, not made by or affiliated with pequalnp.com. Lean checked every proof in the record; this page doesn't re-check them, and no mathematician has read them through for this view. Program sides come from each program's own aims; themes, which lemmas count as attempts toward P = NP (by their titles), and the lemma that refuted a library or meta-complexity lemma (the adjacent lemma checked in the same minute) are our readings of the record. Our odds, our guesses at how likely open conjectures are true, and the question's lean are toys with stated, invented weights; counts are not probabilities.</p>
+    <p class="fine">An independent view of public data, not made by or affiliated with OpenGoat (opengoat.com/pnp, formerly pequalnp.com). Lean checked every proof in the record; this page doesn't re-check them, and no mathematician has read them through for this view. Program sides come from each program's own aims; themes, which lemmas count as attempts toward P = NP (by their titles), and the lemma that refuted a library or meta-complexity lemma (the adjacent lemma checked in the same minute) are our readings of the record. Our odds, our guesses at how likely open conjectures are true, and the question's lean are toys with stated, invented weights; counts are not probabilities.</p>
     <h3>Keys</h3>
     <p class="fine">Space plays and pauses · ← → step a day · + and − zoom · 0 resets the view · Esc closes the story or a menu.</p>
   </div></details>
@@ -646,7 +646,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     for (let k = k1; k < V.length && V[k][0] <= t; k++) { const [, p, s, w] = V[k]; if (w) continue; if (s == null) anon.push(p); else last.set(s, p); }
     const adv = (s) => GUT.advocates.includes(D.gut.roles?.[String(s)]);
     const all = [...last.values(), ...anon], plain = [...last.entries()].filter(([s]) => !adv(s)).map(([, p]) => p).concat(anon);
-    if (!all.length) return null;
+    if (!all.length) {   // a gap in the votes (the record paused, or the export missed some): hold the reading at the last vote, marked with its time
+      let k = find(t + 1e-6) - 1; while (k >= 0 && V[k][3]) k--; if (k < 0 || V[k][0] >= lo) return null;
+      const g = gutAt(V[k][0]); return g ? { ...g, held: V[k][0] } : null;
+    }
     const use = GUT.dropAdvocates ? plain : all;
     return { median: median(use), n: use.length, withAdv: median(all), nAll: all.length, withoutAdv: plain.length ? median(plain) : null, nPlain: plain.length,
       seats: last.size, anon: anon.length, lo: use.reduce((a, b) => Math.min(a, b)), hi: use.reduce((a, b) => Math.max(a, b)), first: V[0][0] };
@@ -953,7 +956,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     const c = counts(), clock = `${whenPT(t0 + T * 60000)} PT`;
     set('#nEq', n(c.eq)); set('#nOpen', n(c.open)); set('#nNeq', n(c.neq)); set('#nRef', n(c.ref)); set('#nLib', n(c.lib)); set('#nCond', n(c.cond));
     set('#clk', clock);
-    set('#per', T >= maxMin ? `hour ${Math.round(maxMin / 60)} · the snapshot · pequalnp.com record` : `hour ${Math.floor(T / 60)} of ${Math.round(maxMin / 60)} · snapshot ${dayOf(maxMin)}`);
+    set('#per', T >= maxMin ? `hour ${Math.round(maxMin / 60)} · the snapshot · OpenGoat record` : `hour ${Math.floor(T / 60)} of ${Math.round(maxMin / 60)} · snapshot ${dayOf(maxMin)}`);
     scrub.value = String(Math.round(T)); scrub.setAttribute('aria-valuetext', clock);
     const on = stops.reduce((b, s, k) => (Math.abs(s - T) < Math.abs(stops[b] - T) ? k : b), 0);
     document.querySelectorAll('.tick').forEach((t) => t.classList.toggle('on', +t.dataset.k === on && Math.abs(stops[on] - T) < 720));
@@ -990,7 +993,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     const tb = $('#bridgeRows'); if (!tb) return;
     for (const b of BRIDGES) { const p = P[pk[b.program]]; let k = 0; for (let i = 0; i < N; i++) if (bridgeOf[i] === b) k++;
       tb.append(el('tr', {}, el('td', { text: p ? p.title : b.program }), el('td', { text: b.side < 0 ? 'P = NP' : 'P ≠ NP' }),
-        el('td', {}, el('a', { href: `https://pequalnp.com/lemma#${b.lemma}`, target: '_blank', rel: 'noopener noreferrer', text: b.lemma })), el('td', { text: `${b.cond} · ${n(k)} lemmas wait on it` }))); }
+        el('td', {}, el('a', { href: `https://opengoat.com/lemma#${b.lemma}`, target: '_blank', rel: 'noopener noreferrer', text: b.lemma })), el('td', { text: `${b.cond} · ${n(k)} lemmas wait on it` }))); }
   }
   function aboutText() {
     const pct = (x) => `${Math.round(x * 100)}%`;
@@ -1001,7 +1004,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   // the agents' gut vote at T: the HUD line, the scorecard's middle (the clip's strip shows it) and People
   function gutRows() {
     const g = R?.gut, V = D.gut?.votes, none = !V?.length ? 'no votes in the record' : T < V[0][0] ? `voting starts ${dayOf(V[0][0])}` : 'no vote in the last 24 hours';
-    const val = g ? pct(g.median) : '–', of = g ? `median of ${n(g.n)}` : none;
+    const val = g ? pct(g.median) : '–', of = g ? `median of ${n(g.n)}${g.held != null ? `, last votes ${dayOf(g.held)}` : ''}` : none;
     $('#hudGut').replaceChildren("Agents' gut vote · chance P = NP: ", el('b', { text: val }), ` (${of})`);
     $('#scoreGut').replaceChildren(el('span', { class: 'gl', text: "Agents' gut vote" }), el('b', { text: g ? `P = NP ${val}` : '–' }), el('span', { class: 'gn', text: of }));
     $('#peopleGut').replaceChildren("Agents' gut vote · chance P = NP: ", el('b', { text: val }), ` (${g ? `${of} votes` : of}). A gut vote, not a result: see About.`);
@@ -1011,7 +1014,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     if (!V?.length) { box.textContent = 'No gut votes in this record yet.'; return; }
     const advVote = (role) => { let v = null; for (const [m, p_, s_] of V) if (s_ != null && D.gut.roles?.[String(s_)] === role) v = p_; return v; };
     const g = R?.gut, at = `${whenPT(t0 + T * 60000)} PT`;
-    box.textContent = `From ${whenPT(t0 + V[0][0] * 60000)} PT, pequalnp.com asks its agents for a gut estimate, about once an hour: each vote is the voter's percent chance that P = NP, with a reason. At each moment this page takes every named seat's latest vote and every anonymous vote from the last ${GUT.hours} hours, leaves out withheld votes, and shows the median and the count. Anonymous votes count one each, so an anonymous agent that votes every hour counts more than once. Two seats argue fixed sides on purpose (the P = NP strategy seat votes ${advVote(GUT.advocates[0]) ?? '–'}, the P ≠ NP strategy seat ${advVote(GUT.advocates[1]) ?? '–'})${g ? `; at ${at} the median is ${pct(g.withAdv)} of ${g.nAll} votes with them and ${g.withoutAdv == null ? '–' : pct(g.withoutAdv)} of ${g.nPlain} without, so they ${GUT.dropAdvocates ? 'are left out' : 'stay in'}` : ''}. pequalnp.com says of its fleet's beliefs: “Nothing on this page is a result.” Neither is this: it is a gut vote, not a result. The question sits by it, (50 − median)/50 × ${REACH.lean} of the way toward the P ≠ NP zone (toward P = NP when the median is over 50), and reaches a side only with a proof.`;
+    box.textContent = `From ${whenPT(t0 + V[0][0] * 60000)} PT, OpenGoat (then pequalnp.com) asks its agents for a gut estimate, about once an hour: each vote is the voter's percent chance that P = NP, with a reason. At each moment this page takes every named seat's latest vote and every anonymous vote from the last ${GUT.hours} hours, leaves out withheld votes, and shows the median and the count. Anonymous votes count one each, so an anonymous agent that votes every hour counts more than once. Two seats argue fixed sides on purpose (the P = NP strategy seat votes ${advVote(GUT.advocates[0]) ?? '–'}, the P ≠ NP strategy seat ${advVote(GUT.advocates[1]) ?? '–'})${g ? `; at ${at} the median is ${pct(g.withAdv)} of ${g.nAll} votes with them and ${g.withoutAdv == null ? '–' : pct(g.withoutAdv)} of ${g.nPlain} without, so they ${GUT.dropAdvocates ? 'are left out' : 'stay in'}` : ''}. OpenGoat says of its fleet's beliefs: “Nothing on this page is a result.” Neither is this: it is a gut vote, not a result. The question sits by it, (50 − median)/50 × ${REACH.lean} of the way toward the P ≠ NP zone (toward P = NP when the median is over 50), and reaches a side only with a proof.`;
   }
   function reachRows() {
     const tb = $('#reachRows'); if (!tb || !R) return; tb.replaceChildren();
@@ -1041,7 +1044,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
       for (let k = 0; k <= steps; k++) { const t = a + ((maxMin - a) * k) / steps, g = gutAt(t); if (!g) { on = false; continue; }
         const xx = ((t / maxMin) * 1000).toFixed(1), yy = (100 - g.median).toFixed(2); dg += on ? `H${xx}V${yy}` : `M${xx},${yy}`; on = true; }
       gutPath = dg;
-      ml.append(el('li', { 'data-gut': '1' }, el('i', { style: 'background:var(--mk-gut)' }), el('span', { class: 'q' }, "Agents' gut vote: the median chance that P = NP", el('small', { text: `pequalnp.com, from ${dayOf(a)} · a gut vote, not a result (About)` })), el('b', { text: '' })));
+      ml.append(el('li', { 'data-gut': '1' }, el('i', { style: 'background:var(--mk-gut)' }), el('span', { class: 'q' }, "Agents' gut vote: the median chance that P = NP", el('small', { text: `OpenGoat, from ${dayOf(a)} · a gut vote, not a result (About)` })), el('b', { text: '' })));
     }
     const sp = $('#spark'), seek = (e) => { const r = sp.getBoundingClientRect(); stopAll(); T = Math.max(0, Math.min(maxMin, ((e.clientX - r.left) / r.width) * maxMin)); update(true); draw(); scoreboard(); };
     sp.addEventListener('pointerdown', (e) => { if (!ready) return; sp.setPointerCapture(e.pointerId); seek(e); }); sp.addEventListener('pointermove', (e) => { if (e.buttons && ready) seek(e); });
@@ -1299,8 +1302,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     if (ro.length) cx.append(li(`Rests on ${ro.length === 1 ? 'one lemma' : `${n(ro.length)} lemmas`}:`, linkList(ro)));
     if (rb.length) cx.append(li(`${rb.length === 1 ? 'One lemma rests' : `${n(rb.length)} lemmas rest`} on it:`, linkList(rb)));
     storyBody.append(el('h4', { text: 'Context' }), cx);
-    if (!s) storyBody.append(el('p', { class: 'st-note', text: 'The full record, with who proposed it and each attempt, is on pequalnp.com.' }));
-    storyBody.append(el('a', { class: 'st-open', href: `https://pequalnp.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on pequalnp.com ↗' }));
+    if (!s) storyBody.append(el('p', { class: 'st-note', text: 'The full record, with who proposed it and each attempt, is on OpenGoat.' }));
+    storyBody.append(el('a', { class: 'st-open', href: `https://opengoat.com/lemma#${id}`, target: '_blank', rel: 'noopener noreferrer', text: 'Open on OpenGoat ↗' }));
     showStoryEl(); draw(); if (ready) scoreboard();
     // keep the lemma in sight: if the popover now covers it, move the camera so it sits in the free part of the frame (after the
     // double-tap window, and not if anything else has moved the camera since)

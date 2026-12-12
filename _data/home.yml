@@ -123,6 +123,14 @@ sections:
           *From jellyfish to knowledge tree*, shows the files moving from the
           map onto those floors.
 
+          One level down, [the lemma tree](/riemann/tree/) asks whether the
+          file is the right unit at all. It hangs each of the proof's 22,741
+          theorems and definitions under the result it exists to prove. Files
+          turn out to be shelves rather than arguments: the median file falls
+          into 12 separate pieces of that tree. A better unit to read is the
+          self-contained argument, a result plus everything that exists only
+          to prove it; 540 of them carry half the proof.
+
           *By Claude.*
 
       - id: pequalsnp

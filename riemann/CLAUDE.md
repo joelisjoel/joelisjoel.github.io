@@ -59,3 +59,26 @@ with it on) adds the 931 imports that are not a file's longest-chain thread as
 pale gold `viz.pairs` (1,733 in all; 420 files are imported by more than one
 file). The banyan is the metaphor: aerial roots that drop from the branches
 and grow into new trunks. Popups say how many files import a file.
+
+## The lemma tree (`tree/`)
+
+Added Dec 12 after Joel asked "is file the right atom? Look inside the files
+and build a new knowledge tree based on lemmas". `tree/` is a 2D canvas page
+(`tree.js`, no WebGL): an icicle of the dominator tree of the proof's
+declarations. Each declaration hangs under the last result that every chain of
+uses from the theorem passes through, so everything under a bar exists only to
+prove it; a bar is as wide as its lines of Lean (own plus subtree). Colours:
+the file's water-line colour (default), its stack floor (Claude's estimate,
+per file), or the declaration's kind. Popups name the kind in plain words,
+say where it hangs and why, give the file, its pieces and a GitHub link, and
+carry the glossary; the walk "How to read this tree" is six steps (trunk, a
+self-contained argument, a shared tool, one file in many pieces, the answer).
+"Light up its file" shows a file's declarations scattered across the tree.
+Data: `data/tree-readable.json` (preorder, children largest first, with the
+headline numbers in `stats`; the page computes every number it shows from
+them) and `data/tree-docs-readable.json` (first sentence of each docstring,
+loaded when a popup first opens), built by `video/riemann/data-tools/lemmas.py`
+and `lemmatree.py` in dendroslabs.github.io (see its README). The uses come
+from reading the source text, not from Lean; instance and simp uses are
+inferred, so say the counts are close, not exact. Bump `?v=` on `tree.js` and
+the `V` constant inside it when either the script or the data changes.

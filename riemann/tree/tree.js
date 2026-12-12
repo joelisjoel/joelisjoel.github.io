@@ -1,0 +1,548 @@
+// The lemma tree: the knowledge tree one level below files. Every declaration of the
+// proof hangs under the last result that every chain of uses from the theorem to it
+// passes through (the dominator tree), drawn as an icicle: the theorem on top, each bar
+// as wide as the Lean it carries. Data: ../data/tree-readable.json, built by
+// video/riemann/data-tools/lemmatree.py in dendroslabs.github.io.
+const V = '20261212a';
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const pctOf = (a, b) => Math.round((100 * a) / b);
+const plural = (n, one, many = one + 's') => `${fmt(n)} ${n === 1 ? one : many}`;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
+
+const KNOW = { gold: ['#ffcc47', 'The result'], orange: ['#ff6b1f', 'New argument'], green: ['#4df27a', 'Known, new file'], blue: ['#4d8cff', 'Known theory'], grey: ['#8d929c', 'No note'] };
+const KINDS = { r: ['The theorem', '#ffcc47'], t: ['Theorem', '#27f2ff'], d: ['Definition', '#b9a8ff'], y: ['Type', '#4df27a'], i: ['Instance', '#8d929c'] };
+const KIND_SAY = {
+  t: 'a statement together with its proof.',
+  d: 'gives a name to a new object, number or function.',
+  y: 'a kind of object, such as a structure or a class, with the fields every such object has.',
+  i: 'a fact Lean finds by itself whenever it needs it, such as “this set of numbers can be added”.',
+};
+const FLOORS = [['School', '#5fd4ff'], ['College', '#7f9cff'], ['PhD', '#b98cff'], ['Research', '#f07ad9'], ['Frontier', '#ff5f64'], ['The theorem', '#ffffff']];
+const floorGroup = (name) => ({ College: 1, PhD: 2, Research: 3, Frontier: 4, 'The theorem': 5 }[name] ?? 0);
+
+let T = null, N = 0, docs = null, docsP = null;
+let depth, size, wsum, md, X0, X1, kids, SHORT, trunkSet, branch, argRoot, fileNodes, hasLit;
+let PAL = [], CI = null, mode = 'know';
+let sel = -1, hov = -1, focus = 0, lit = -1, walkAt = -1, steps = [];
+const cv = $('map'), ctx = cv.getContext('2d');
+let W = 0, H = 0, CW = 6.6;
+const box = { l: 0, r: 0, t: 0, b: 0 };
+let view = { a: 0, b: 1, d0: 0, rh: 18 }, anim = null, dirty = true;
+
+// ------------------------------------------------------------------ data ----
+async function getJSON(url, onprog) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  if (!onprog || !r.body) return r.json();
+  const rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length; onprog(got);
+  }
+  const buf = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+function prep() {
+  N = T.n.length;
+  const p = T.p, s = T.s;
+  depth = new Int16Array(N); size = new Int32Array(N).fill(1); wsum = new Float64Array(N); md = new Int16Array(N);
+  for (let i = 1; i < N; i++) depth[i] = depth[p[i]] + 1;
+  for (let i = N - 1; i >= 0; i--) {
+    wsum[i] += s[i]; md[i] = Math.max(md[i], depth[i]);
+    if (i) { size[p[i]] += size[i]; wsum[p[i]] += wsum[i]; md[p[i]] = Math.max(md[p[i]], md[i]); }
+  }
+  kids = Array.from({ length: N }, () => []);
+  for (let i = 1; i < N; i++) kids[p[i]].push(i);
+  X0 = new Float64Array(N); X1 = new Float64Array(N); X1[0] = 1;
+  for (let i = 0; i < N; i++) {          // preorder: a parent is placed before its children
+    let x = X0[i];
+    const span = X1[i] - X0[i], w = wsum[i] || 1;
+    for (const k of kids[i]) { X0[k] = x; x += span * wsum[k] / w; X1[k] = x; }
+  }
+  SHORT = T.n.map((n, i) => (i === 0 ? n : n.slice(n.lastIndexOf('.') + 1)));
+  trunkSet = new Set(T.trunk);
+  branch = new Int32Array(N).fill(-1);
+  for (let i = 1; i < N; i++) branch[i] = trunkSet.has(i) ? -1 : trunkSet.has(p[i]) ? i : branch[p[i]];
+  const isArg = new Set(T.args);
+  argRoot = new Int32Array(N).fill(-1);
+  for (let i = 1; i < N; i++) argRoot[i] = isArg.has(i) ? i : argRoot[p[i]];
+  fileNodes = new Map();
+  for (let i = 1; i < N; i++) {
+    if (!fileNodes.has(T.f[i])) fileNodes.set(T.f[i], []);
+    fileNodes.get(T.f[i]).push(i);
+  }
+  hasLit = new Uint8Array(N);
+}
+
+const piecesOf = (f) => (fileNodes.get(f) || []).filter((i) => T.p[i] <= 0 || T.f[T.p[i]] !== f).length;
+function filesUnder(i) {
+  const s = new Set();
+  for (let j = i; j < i + size[i]; j++) s.add(T.f[j]);
+  return s.size;
+}
+const filePath = (f) => T.files[f];
+const fileName = (f) => T.files[f].split('/').pop() + '.lean';
+const gh = (i) => `${T.repo}/blob/${T.commit}/${T.path}/${filePath(T.f[i])}.lean#L${T.l[i]}`;
+
+function loadDocs() {
+  if (!docsP) docsP = getJSON(`../data/tree-docs-readable.json?v=${V}`).then((d) => {
+    docs = d;
+    if (sel >= 0 && walkAt < 0 && !$('pop').hidden) $('popdoc') && ($('popdoc').innerHTML = docHTML(sel));
+  }).catch(() => { docsP = null; });
+  return docsP;
+}
+const docHTML = (i) => (docs ? (docs[i] ? esc(docs[i]).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') : '<span class="muted">No docstring.</span>') : '<span class="muted">Loading its docstring…</span>');
+
+// ---------------------------------------------------------------- colour ----
+function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function colours() {
+  let cols;
+  CI = new Uint8Array(N);
+  if (mode === 'know') {
+    cols = T.cats.map((c) => (KNOW[c.key] || KNOW.grey)[0]).concat(KNOW.gold[0]);
+    for (let i = 0; i < N; i++) CI[i] = T.f[i] < 0 ? cols.length - 1 : T.fcat[T.f[i]];
+  } else if (mode === 'floor') {
+    cols = FLOORS.map((x) => x[1]);
+    for (let i = 0; i < N; i++) CI[i] = T.f[i] < 0 ? 5 : floorGroup(T.floors[T.ffloor[T.f[i]]]);
+  } else {
+    const ks = 'rtdyi';
+    cols = [...ks].map((k) => KINDS[k][1]);
+    for (let i = 0; i < N; i++) CI[i] = ks.indexOf(T.k[i]);
+  }
+  PAL = cols.map((hex) => {
+    const [r, g, b] = rgb(hex);
+    return { hex, fill: `rgba(${r},${g},${b},0.34)`, edge: `rgba(${r},${g},${b},0.95)`, solid: `rgba(${r},${g},${b},0.8)`, dim: `rgba(${r},${g},${b},0.08)` };
+  });
+  const items = mode === 'know' ? T.cats.map((c) => KNOW[c.key] || KNOW.grey)
+    : mode === 'floor' ? FLOORS.slice(0, 5).map(([l, h]) => [h, l])
+      : 'tdyi'.split('').map((k) => [KINDS[k][1], KINDS[k][0]]);
+  $('legend').innerHTML = items.map(([h, l]) => `<li><span class="sw" style="background:${h}"></span>${esc(l)}</li>`).join('')
+    + (mode === 'floor' ? '<li>Claude’s estimate, per file</li>' : '');
+  dirty = true;
+}
+
+// ---------------------------------------------------------------- layout ----
+function layout() {
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const narrow = matchMedia('(max-width: 760px), (orientation: portrait)').matches;
+  const hud = $('hud').getBoundingClientRect(), ctl = document.querySelector('.controls').getBoundingClientRect();
+  const side = document.querySelector('.sidebtns').getBoundingClientRect();
+  if (narrow) { box.l = 10; box.r = W - 10; box.t = hud.bottom + 6 + 28; }
+  else { box.l = hud.right + 18; box.r = W - 18; box.t = Math.max(side.bottom, 14) + 8 + 28; }
+  box.b = Math.max(box.t + 120, ctl.top + 4);
+  const tr = $('trail');
+  Object.assign(tr.style, { left: `${box.l}px`, top: `${box.t - 28}px`, width: `${box.r - box.l}px` });
+  ctx.font = `600 11px ${MONO}`;
+  CW = ctx.measureText('0000000000').width / 10;
+  if (T) { view.rh = target(focus).rh; renderTrail(); }
+  dirty = true;
+}
+
+function target(i) {
+  const d0 = Math.max(0, depth[i] - 1);
+  return { a: X0[i], b: X1[i], d0, rh: clamp((box.b - box.t) / (md[i] - d0 + 1), 14, 44) };
+}
+function around(i, k = 40) {                 // a window around a thin bar, inside its parent
+  const p = T.p[i] >= 0 ? T.p[i] : 0, w = Math.max((X1[i] - X0[i]) * k, (X1[p] - X0[p]) * 0.02), c = (X0[i] + X1[i]) / 2;
+  const a = clamp(c - w / 2, X0[p], Math.max(X0[p], X1[p] - w));
+  const t = target(p);
+  return { a, b: Math.min(a + w, 1), d0: t.d0, rh: t.rh };
+}
+function setView(a, b, d0) {
+  const w = clamp(b - a, 1e-9, 1);
+  a = clamp(a, 0, 1 - w);
+  view = { a, b: a + w, d0: clamp(d0, 0, Math.max(0, md[0] - 1)), rh: view.rh };
+  dirty = true;
+}
+function go(v, ms = 560) {
+  if (REDUCE || ms === 0) { view = { ...v }; anim = null; dirty = true; return; }
+  anim = { from: { ...view }, to: v, t0: performance.now(), ms };
+}
+function focusOn(i) { focus = i; go(target(i)); renderTrail(); }
+
+function renderTrail() {
+  const path = [];
+  for (let j = focus; j >= 0; j = T.p[j]) path.unshift(j);
+  const max = W < 760 ? 3 : 6;
+  const show = path.length > max ? [path[0], -1, ...path.slice(-(max - 1))] : path;
+  $('trail').innerHTML = show.map((j) => (j < 0 ? '<i>…</i>'
+    : `<button type="button" data-go="${j}" title="${esc(T.n[j])}">${esc(j === 0 ? 'The theorem' : SHORT[j])}</button>`)).join('<i>›</i>');
+  $('up').disabled = focus === 0;
+}
+
+// ------------------------------------------------------------------ draw ----
+function frame(now) {
+  if (anim) {
+    const u = Math.min(1, (now - anim.t0) / anim.ms), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const f = anim.from, t = anim.to;
+    const lw = Math.log(f.b - f.a) + (Math.log(t.b - t.a) - Math.log(f.b - f.a)) * e, w = Math.exp(lw);
+    const c = (f.a + f.b) / 2 + ((t.a + t.b) / 2 - (f.a + f.b) / 2) * e;
+    view = { a: c - w / 2, b: c + w / 2, d0: f.d0 + (t.d0 - f.d0) * e, rh: f.rh + (t.rh - f.rh) * e };
+    if (u >= 1) { view = { ...t }; anim = null; }
+    dirty = true;
+  }
+  if (dirty) { dirty = false; draw(); }
+  requestAnimationFrame(frame);
+}
+
+function rectOf(i) {
+  const { a, b, d0, rh } = view, sc = (box.r - box.l) / (b - a);
+  return { x0: box.l + (X0[i] - a) * sc, x1: box.l + (X1[i] - a) * sc, y: box.t + (depth[i] - d0) * rh };
+}
+
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#000103';
+  ctx.fillRect(0, 0, W, H);
+  if (!T) return;
+  const { a, b, d0, rh } = view, L = box.l, R = box.r, top = box.t, bot = box.b, sc = (R - L) / (b - a);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(L - 3, top - 1, R - L + 6, bot - top + 1); ctx.clip();
+  const lab = [], litOn = lit >= 0, h = rh - 1.5;
+  let i = 0;
+  while (i < N) {
+    const y = top + (depth[i] - d0) * rh;
+    const x0 = L + (X0[i] - a) * sc, x1 = L + (X1[i] - a) * sc;
+    if (y > bot || x1 < L - 2 || x0 > R + 2 || (x1 - x0 < 0.15 && !(litOn && hasLit[i]))) { i += size[i]; continue; }
+    if (y + rh > top) {
+      const cx0 = Math.max(x0, L - 2), cx1 = Math.min(x1, R + 2), w = cx1 - cx0, P = PAL[CI[i]];
+      if (litOn && T.f[i] === lit) {
+        const ww = Math.max(w, 3), xx = cx0 - (ww - w) / 2;
+        ctx.fillStyle = '#ffb547'; ctx.fillRect(xx, y + 0.5, ww, h);
+        if (w > 6) { ctx.fillStyle = P.solid; ctx.fillRect(xx + 2, y + 3, ww - 4, h - 5); }
+      } else if (litOn) {
+        ctx.fillStyle = P.dim; ctx.fillRect(cx0, y + 0.5, Math.max(w, 0.5), h);
+      } else if (w >= 3) {
+        ctx.fillStyle = P.fill; ctx.fillRect(cx0 + 0.5, y + 0.5, w - 1, h);
+        const tr = trunkSet.has(i);
+        ctx.fillStyle = tr ? '#ffb547' : P.edge; ctx.fillRect(cx0 + 0.5, y + 0.5, w - 1, tr ? 2.5 : 1.25);
+      } else {
+        ctx.fillStyle = P.solid; ctx.fillRect(cx0, y + 0.5, Math.max(w, 0.5), h);
+      }
+      if (w > 30 && rh >= 13) lab.push(i, cx0, cx1, y);
+    }
+    i++;
+  }
+  ctx.font = `600 11px ${MONO}`;
+  ctx.textBaseline = 'middle';
+  for (let j = 0; j < lab.length; j += 4) {
+    const k = lab[j], x = Math.max(lab[j + 1], L) + 4, room = Math.min(lab[j + 2], R) - x - 3, n = Math.floor(room / CW);
+    if (n < 3) continue;
+    let s = SHORT[k];
+    if (s.length > n) s = s.slice(0, n - 1) + '…';
+    ctx.fillStyle = litOn && T.f[k] !== lit ? 'rgba(238,240,255,0.28)' : trunkSet.has(k) ? '#ffe2b0' : '#eef0ff';
+    ctx.fillText(s, x, lab[j + 3] + rh / 2 + 0.5);
+  }
+  for (const [j, col, lw] of [[hov, 'rgba(255,255,255,0.75)', 1], [sel, '#ffb547', 2]]) {
+    if (j < 0) continue;
+    let { x0, x1, y } = rectOf(j);
+    if (x1 < L - 3 || x0 > R + 3 || y > bot || y + rh < top) continue;
+    x0 = Math.max(x0, L - 2); x1 = Math.min(x1, R + 2);
+    if (x1 - x0 < 4) { const c = (x0 + x1) / 2; x0 = c - 2; x1 = c + 2; }
+    ctx.strokeStyle = col; ctx.lineWidth = lw;
+    ctx.strokeRect(x0, y + lw / 2, x1 - x0, rh - lw);
+    if (j === sel && x1 - x0 < 8) {          // a thin selection: a marker above it
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo((x0 + x1) / 2, y - 1); ctx.lineTo((x0 + x1) / 2 - 5, y - 9); ctx.lineTo((x0 + x1) / 2 + 5, y - 9); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ pick ----
+function pick(px, py) {
+  if (!T || px < box.l - 4 || px > box.r + 4 || py < box.t || py > box.b) return -1;
+  const { a, b, d0, rh } = view, sc = (box.r - box.l) / (b - a);
+  const D = Math.floor((py - box.t) / rh + d0);
+  const fx = a + (px - box.l) / sc, tol = 7 / sc;
+  if (D < 0 || fx < X0[0] - tol || fx > X1[0] + tol) return -1;
+  let i = 0;
+  while (depth[i] < D) {
+    let best = -1, bd = Infinity;
+    for (const k of kids[i]) {
+      if (X1[k] < fx - tol) continue;
+      if (X0[k] > fx + tol) break;
+      const d = fx < X0[k] ? X0[k] - fx : fx > X1[k] ? fx - X1[k] : 0;
+      if (d < bd) { bd = d; best = k; if (d === 0) break; }
+    }
+    if (best < 0) return -1;
+    i = best;
+  }
+  return i;
+}
+
+// ----------------------------------------------------------------- popup ----
+function openPop(html) {
+  $('about').hidden = true;
+  $('popbody').innerHTML = html;
+  $('pop').hidden = false; $('pop').scrollTop = 0;
+  document.body.classList.add('popopen');
+  dirty = true;
+}
+function closePop() {
+  $('pop').hidden = true;
+  document.body.classList.remove('popopen');
+  sel = -1; walkAt = -1; dirty = true;
+}
+const goLink = (j) => (j === 0 ? '<a class="go" data-go="0">the theorem</a>' : `<a class="go" data-go="${j}"><code>${esc(SHORT[j])}</code></a>`);
+
+function nodeHTML(i) {
+  const st = T.stats;
+  if (i === 0) {
+    return `<p class="kind">The theorem · Main.lean</p><p class="ttl">The Riemann Hypothesis, and its generalisation to Dirichlet L-functions</p>
+      <p>The statements in <code>Main.lean</code>, among them <code>riemannHypothesis</code>. Everything under this bar, ${plural(N - 1, 'declaration')} and ${fmt(wsum[0])} lines of Lean, is what they need.</p>
+      <p class="muted">${st.trunk.length} results under it form a trunk (amber edges) that nearly everything hangs under.</p>
+      <div class="acts"><button type="button" class="act" data-act="walk">How to read this tree</button></div>`;
+  }
+  const k = T.k[i], own = T.s[i], par = T.p[i], f = T.f[i], name = T.n[i], dot = name.lastIndexOf('.');
+  let h = `<p class="kind">${KINDS[k][0]} · ${plural(own, 'line')} of Lean</p>`;
+  h += `<p class="nm">${dot > 0 ? `<span class="dir">${esc(name.slice(0, dot + 1))}</span>` : ''}<b>${esc(name.slice(dot + 1))}</b></p>`;
+  h += `<p class="doc" id="popdoc">${docHTML(i)}</p>`;
+  if (size[i] > 1) h += `<p>Everything under it, ${plural(size[i] - 1, 'declaration')} and ${fmt(wsum[i] - own)} more lines, exists only to prove it.</p>`;
+  if (trunkSet.has(i)) h += '<p class="muted">Part of the trunk: the results that nearly everything hangs under.</p>';
+  const u = T.u[i];
+  if (par === 0 && u === 0) h += '<p class="muted">One of the statements in <code>Main.lean</code>.</p>';
+  else if (u === 1) h += `<p class="muted">Used only by ${goLink(par)}, so it hangs under it.</p>`;
+  else h += `<p class="muted">Used by ${plural(u, 'declaration')}. Every chain of uses from the theorem down to it passes through ${goLink(par)}, so it hangs there.</p>`;
+  if (T.x[i]) h += `<p class="muted">No declaration in the proof names it: it is reached only through an inferred ${k === 'i' ? 'instance' : 'simp'} use, so its place is a guess.</p>`;
+  const ar = argRoot[i];
+  if (ar === i) h += `<p>A self-contained argument: nothing outside this bar uses anything inside it. ${plural(size[i], 'declaration')}, ${fmt(wsum[i])} lines, from ${plural(filesUnder(i), 'file')}.</p>`;
+  else if (ar >= 0) h += `<p class="muted">Inside the self-contained argument for ${goLink(ar)} (${plural(size[ar], 'declaration')}, ${fmt(wsum[ar])} lines, from ${plural(filesUnder(ar), 'file')}).</p>`;
+  const cat = T.cats[T.fcat[f]], kn = KNOW[cat.key] || KNOW.grey;
+  h += `<p class="cat"><span class="sw" style="background:${kn[0]}"></span>${esc(cat.label)}</p>`;
+  const nf = (fileNodes.get(f) || []).length, sp = piecesOf(f);
+  h += `<p class="muted"><span class="lk">File</span><code>${esc(filePath(f))}.lean</code>, line ${T.l[i]}<br><span class="lk">Floor</span>${esc(T.floors[T.ffloor[f]])} (Claude’s estimate for the whole file)<br>
+    Its file has ${plural(nf, 'declaration')} in the proof, in ${sp === 1 ? 'one piece' : `${fmt(sp)} separate pieces`} of this tree.</p>`;
+  h += `<a class="gh" href="${esc(gh(i))}" rel="noopener" target="_blank">See it on GitHub ›</a>`;
+  h += '<div class="acts">';
+  if (size[i] > 1 && focus !== i) h += '<button type="button" class="act" data-act="zoom">Zoom in</button>';
+  h += `<button type="button" class="act" data-act="lite">${lit === f ? 'Stop lighting its file' : 'Light up its file'}</button></div>`;
+  h += `<details><summary>What do these words mean?</summary>
+    <p><b>${KINDS[k][0]}</b>: ${KIND_SAY[k]}</p>
+    <p><b>Declaration</b>: one named piece of Lean: a theorem, definition, type or instance. Lean checks the proof one declaration at a time.</p>
+    <p><b>Hangs under</b>: the last result that every chain of uses from the theorem down to this declaration passes through. Drop that result and this one is no longer needed.</p>
+    <p><b>Piece</b>: a run of one file’s declarations that hang under one another. A file that were one unit of the argument would be one piece.</p>
+    <p><b>Self-contained argument</b>: a bar of at most ${fmt(st.argCap)} lines whose insides nothing else uses.</p>
+    <p>A file holds many declarations; where a declaration hangs comes from how it is used, not from its file.</p></details>`;
+  return h;
+}
+
+function select(i) {
+  walkAt = -1; sel = i;
+  if (!docs) loadDocs();
+  openPop(nodeHTML(i));
+}
+
+function setLit(f) {
+  lit = f;
+  hasLit.fill(0);
+  if (f >= 0) {
+    for (const i of fileNodes.get(f) || []) hasLit[i] = 1;
+    for (let i = N - 1; i > 0; i--) if (hasLit[i]) hasLit[T.p[i]] = 1;
+    const n = (fileNodes.get(f) || []).length;
+    const pc = piecesOf(f);
+    $('littext').textContent = `${fileName(f)}: ${plural(n, 'declaration')}, ${pc === 1 ? 'one piece' : `${fmt(pc)} pieces`}`;
+  }
+  $('litchip').hidden = f < 0;
+  dirty = true;
+  if (sel > 0 && walkAt < 0 && !$('pop').hidden) openPop(nodeHTML(sel));
+}
+
+// ------------------------------------------------------------------ walk ----
+function makeSteps() {
+  const st = T.stats, tr = T.trunk;
+  const star = tr.find((i) => T.n[i].endsWith('.star_inequality')) ?? tr[Math.min(5, tr.length - 1)];
+  const big = T.args.reduce((m, i) => (wsum[i] > wsum[m] ? i : m), T.args[0]);
+  let tool = -1;
+  for (const t of tr) for (const k of kids[t]) if (size[k] === 1 && T.k[k] === 't' && (tool < 0 || T.u[k] > T.u[tool])) tool = k;
+  // a file of the new argument, mostly theorems, whose declarations reach the most big branches
+  const orange = T.cats.findIndex((c) => c.key === 'orange');
+  const bigBranches = (f) => new Set(fileNodes.get(f).map((i) => branch[i]).filter((b) => b >= 0 && size[b] >= 100)).size;
+  let file = -1, fr = -1;
+  for (const [f, list] of fileNodes) {
+    if (f < 0 || T.fcat[f] !== orange || list.length < 20 || list.length > 60) continue;
+    if (list.filter((i) => T.k[i] === 't').length < 0.7 * list.length) continue;
+    const r = bigBranches(f);
+    if (r > fr) { fr = r; file = f; }
+  }
+  const fb = piecesOf(file);
+  const argPct = Math.round(st.argShare * 100), oneIn = Math.round(1 / st.importShareMedian);
+  return [
+    { title: 'The theorem at the top', act() { setLit(-1); focus = 0; go(target(0)); renderTrail(); sel = 0; },
+      text: `The bar at the top is the theorem: the statements in <code>Main.lean</code>. Every bar under it is one declaration of the proof, ${fmt(st.cone)} in all: a theorem, a definition, a type or an instance. A bar is as wide as the Lean it carries, its own lines plus everything under it.` },
+    { title: 'The trunk', act() { setLit(-1); focus = 0; go(target(0)); renderTrail(); sel = star; },
+      text: `A bar hangs under the last result that every chain of uses from the theorem down to it passes through. ${st.trunk.length} results form a trunk, with amber edges. Under <code>${esc(SHORT[star])}</code> alone hang ${fmt(size[star] - 1)} declarations, ${fmt(wsum[star])} lines of Lean: all of it exists only to prove that one inequality.` },
+    { title: 'An argument you can read on its own', act() { setLit(-1); focusOn(big); sel = big; },
+      text: `Everything under <code>${esc(SHORT[big])}</code> exists only for it: ${fmt(size[big])} declarations, ${fmt(wsum[big])} lines of Lean, from ${plural(filesUnder(big), 'file')}. Nothing outside this bar uses anything inside it, so it can be read on its own. The tree has ${fmt(st.args)} such self-contained arguments of at most ${fmt(st.argCap)} lines.` },
+    { title: 'Shared tools hang high', act() { setLit(-1); focus = T.p[tool]; go(around(tool)); renderTrail(); sel = tool; },
+      text: `<code>${esc(SHORT[tool])}</code> is used by ${fmt(T.u[tool])} declarations all over the proof, so it hangs where their chains meet: right on the trunk, under <code>${esc(SHORT[T.p[tool]])}</code>. The thin bars around it are shared tools too. Self-contained arguments carry ${argPct}% of the proof’s lines; the trunk and the shared tools carry the rest.` },
+    { title: 'One file, many pieces', act() { setLit(file); focus = 0; go(target(0)); renderTrail(); sel = -1; },
+      text: `The file <code>${esc(fileName(file))}</code>, part of the new argument, holds ${fmt(fileNodes.get(file).length)} declarations of the proof, lit up in amber. They fall into ${fmt(fb)} separate pieces, in ${fmt(fr)} different large branches of the tree. The median file falls into ${st.piecesMedian}; only ${fmt(st.onePiece)} of ${fmt(st.pieceFiles)} files hang together as one piece. A file is a shelf of related lemmas, not one argument: when a file imports another, it uses a median 1 in ${oneIn} of that file’s declarations by name.` },
+    { title: 'Is the file the right atom?', act() { setLit(-1); focus = 0; go(target(0)); renderTrail(); sel = -1; },
+      text: `${fmt(st.cone)} declarations, ${fmt(st.linesCone)} lines of Lean, from ${fmt(st.files)} files. Lean checks the proof one declaration at a time, so for Lean the declaration is the atom. For reading, files cut across the argument: only ${fmt(st.onePiece)} of ${fmt(st.pieceFiles)} files hang together as one piece. The tree suggests a unit to read instead: the self-contained argument. ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, carry ${argPct}% of the proof. Tap any bar to see what it is and where it hangs.` },
+  ];
+}
+function showStep(k) {
+  walkAt = k;
+  const s = steps[k];
+  s.act();
+  const n = steps.length;
+  openPop(`<p class="kind">How to read this tree · ${k + 1} / ${n}</p><p class="ttl">${s.title}</p><p>${s.text}</p>
+    <div class="acts">${k > 0 ? '<button type="button" class="act" data-act="back">‹ Back</button>' : ''}${k < n - 1 ? '<button type="button" class="act" data-act="next">Next ›</button>' : '<button type="button" class="act" data-act="done">Done</button>'}</div>`);
+  walkAt = k;
+}
+
+// -------------------------------------------------------------- gestures ----
+const ptrs = new Map();
+let g = null, lastTap = { t: 0, x: 0, y: 0 };
+function snap() {
+  const ps = [...ptrs.values()];
+  g = { v: { ...view }, ps: ps.map((p) => ({ x: p.x, y: p.y })), moved: g ? g.moved : false };
+}
+cv.addEventListener('pointerdown', (e) => {
+  cv.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() });
+  anim = null;
+  if (ptrs.size === 1) g = null;
+  snap();
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!ptrs.has(e.pointerId)) {
+    if (e.pointerType === 'mouse' && T) {
+      const h = pick(e.clientX, e.clientY);
+      if (h !== hov) { hov = h; cv.style.cursor = h >= 0 ? 'pointer' : 'crosshair'; dirty = true; }
+    }
+    return;
+  }
+  const p = ptrs.get(e.pointerId);
+  p.x = e.clientX; p.y = e.clientY;
+  if (Math.hypot(p.x - p.sx, p.y - p.sy) > 8) g.moved = true;
+  if (!g.moved || !T) return;
+  const v = g.v, ps = [...ptrs.values()], sc = (box.r - box.l) / (v.b - v.a);
+  if (ps.length === 1 && g.ps.length === 1) {
+    const dx = ps[0].x - g.ps[0].x, dy = ps[0].y - g.ps[0].y;
+    setView(v.a - dx / sc, v.b - dx / sc, v.d0 - dy / v.rh);
+  } else if (ps.length >= 2 && g.ps.length >= 2) {
+    const m0 = { x: (g.ps[0].x + g.ps[1].x) / 2, y: (g.ps[0].y + g.ps[1].y) / 2 }, m = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
+    const d0 = Math.max(20, Math.abs(g.ps[0].x - g.ps[1].x)), d = Math.max(20, Math.abs(ps[0].x - ps[1].x));
+    const fx = v.a + (m0.x - box.l) / sc, w = (v.b - v.a) * d0 / d, a = fx - (m.x - box.l) * w / (box.r - box.l);
+    setView(a, a + w, v.d0 - (m.y - m0.y) / v.rh);
+  }
+});
+function up(e) {
+  const p = ptrs.get(e.pointerId);
+  if (!p) return;
+  ptrs.delete(e.pointerId);
+  const tap = g && !g.moved && ptrs.size === 0 && performance.now() - p.t < 500;
+  if (ptrs.size) snap();
+  if (!tap || !T) return;
+  const now = performance.now(), dbl = now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24;
+  lastTap = dbl ? { t: 0, x: 0, y: 0 } : { t: now, x: e.clientX, y: e.clientY };
+  const i = pick(e.clientX, e.clientY);
+  if (dbl) { if (i >= 0) focusOn(i); else { closePop(); focusOn(0); } return; }
+  if (i >= 0) select(i); else closePop();
+}
+cv.addEventListener('pointerup', up);
+cv.addEventListener('pointercancel', (e) => { ptrs.delete(e.pointerId); g = null; });
+cv.addEventListener('pointerleave', () => { if (hov >= 0) { hov = -1; dirty = true; } });
+cv.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if (!T) return;
+  anim = null;
+  const { a, b } = view, sc = (box.r - box.l) / (b - a);
+  if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    const d = (e.shiftKey ? e.deltaY : e.deltaX) / sc;
+    setView(a + d, b + d, view.d0);
+    return;
+  }
+  const k = Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)), fx = a + (e.clientX - box.l) / sc;
+  setView(fx - (fx - a) * k, fx + (b - fx) * k, view.d0);
+}, { passive: false });
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go],[data-act]');
+  if (!t || !T) return;
+  if (t.dataset.go !== undefined) {
+    const j = +t.dataset.go;
+    if (t.closest('#trail')) { focusOn(j); return; }
+    focusOn(j === 0 ? 0 : T.p[j]);
+    select(j);
+    return;
+  }
+  const act = t.dataset.act;
+  if (act === 'zoom' && sel >= 0) { focusOn(sel); openPop(nodeHTML(sel)); }
+  else if (act === 'lite' && sel > 0) setLit(lit === T.f[sel] ? -1 : T.f[sel]);
+  else if (act === 'next') showStep(Math.min(walkAt + 1, steps.length - 1));
+  else if (act === 'back') showStep(Math.max(walkAt - 1, 0));
+  else if (act === 'done') closePop();
+  else if (act === 'walk') showStep(0);
+});
+document.addEventListener('keydown', (e) => {
+  if (!T || e.target.closest('input, textarea')) return;
+  if (e.key === 'Escape') { closePop(); about(false); }
+  else if (walkAt >= 0 && e.key === 'ArrowRight') showStep(Math.min(walkAt + 1, steps.length - 1));
+  else if (walkAt >= 0 && e.key === 'ArrowLeft') showStep(Math.max(walkAt - 1, 0));
+  else if ((e.key === 'Backspace' || e.key === 'u') && focus > 0) { e.preventDefault(); focusOn(T.p[focus]); }
+});
+$('popclose').addEventListener('click', closePop);
+$('up').addEventListener('click', () => { if (focus > 0) focusOn(T.p[focus]); });
+$('reset').addEventListener('click', () => { closePop(); setLit(-1); focusOn(0); });
+$('litclear').addEventListener('click', () => setLit(-1));
+$('walkbtn').addEventListener('click', () => { if (T) { about(false); showStep(0); } });
+function about(show) { $('about').hidden = !show; if (show) { closePop(); $('about').scrollTop = 0; } }
+for (const id of ['aboutbtn', 'aboutbtn2']) $(id).addEventListener('click', () => about($('about').hidden));
+$('aboutclose').addEventListener('click', () => about(false));
+$('walklink').addEventListener('click', () => { if (T) { about(false); showStep(0); } });
+for (const b of document.querySelectorAll('.seg button')) {
+  b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    for (const o of document.querySelectorAll('.seg button')) o.setAttribute('aria-pressed', String(o === b));
+    if (T) colours();
+  });
+}
+addEventListener('resize', layout);
+new ResizeObserver(() => layout()).observe($('hud'));
+
+// ------------------------------------------------------------------ start ----
+function fillText() {
+  const st = T.stats, pct = Math.round(st.importShareMedian * 100), argPct = Math.round(st.argShare * 100);
+  $('n-decl').firstChild.textContent = fmt(st.cone);
+  $('n-trunk').firstChild.textContent = fmt(st.trunk.length);
+  $('n-args').firstChild.textContent = fmt(st.args);
+  $('answer').innerHTML = `<b>Is the file the right atom?</b> Not for reading the argument. A file uses a median 1 in ${Math.round(1 / st.importShareMedian)} of the declarations in each file it imports, and the median file falls into ${st.piecesMedian} separate pieces of this tree. Self-contained arguments fit better.`;
+  $('ab-atom').innerHTML = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} declarations. When a file imports another, it uses a median ${pct}% of that file’s declarations by name: ${fmt(st.importsOne)} of the ${fmt(st.imports)} imports use just one, and ${fmt(st.importsNone)} use none by name. About half of all declarations (${fmt(st.usedOutside)}) are used outside their own file. Only ${pctOf(st.parentSameFile, st.cone)}% of declarations hang under a declaration of their own file. Of the ${fmt(st.pieceFiles)} files with at least three declarations in the proof, ${fmt(st.onePiece)} hang together as one piece of the tree; the median file falls into ${st.piecesMedian} pieces (one in ten into ${st.piecesP90} or more), and its largest piece holds a median ${Math.round(st.largestPieceMedian * 100)}% of its declarations. The tree suggests a better unit for reading: the <b>self-contained argument</b>, a bar of at most ${fmt(st.argCap)} lines that nothing outside uses. ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, carry ${argPct}% of the proof’s lines. The rest is the trunk and the shared tools, which hang high because many results use them.`;
+  $('ab-method').textContent = T.method;
+  $('ab-limits').textContent = `${fmt(st.decls - st.cone)} of the ${fmt(st.decls)} declarations are not reached from the theorem: unused, or used in ways the text does not show. ${fmt(st.cone - st.named)} are reached only through inferred instance or simp uses. Lean records exactly what each proof uses; checking these counts against that record needs a full build of the proof and is still to do.`;
+  cv.setAttribute('aria-label', `Icicle chart of the proof's ${fmt(st.cone)} declarations: each bar hangs under the result it exists to prove, as wide as the Lean it carries`);
+}
+
+(async () => {
+  const bytes = +$('loading').dataset.bytes || 1;
+  try {
+    T = await getJSON(`../data/tree-readable.json?v=${V}`, (got) => { $('loadbar').style.width = `${Math.min(100, (100 * got) / bytes)}%`; });
+  } catch (err) {
+    $('loading').textContent = `Could not load the lemma tree (${err.message}).`;
+    return;
+  }
+  prep();
+  fillText();
+  colours();
+  steps = makeSteps();
+  layout();
+  focus = 0; view = target(0); renderTrail();
+  $('loading').hidden = true;
+  if (location.hash === '#walk') showStep(0);
+  requestAnimationFrame(frame);
+})();
+layout();

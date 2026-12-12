@@ -373,9 +373,9 @@ sections:
               aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
               re-proves known theorems in Lean and supports neither. Here they
               play tug of war. Open lemmas stand on each team's half of the
-              field and pull on the question, brighter the harder we judge they
-              pull: how far along each is, how much it would settle, how fresh
-              it is and how often it has failed. Proved lemmas that open work
+              field and pull on the question, brighter the stronger we judge
+              them. Strength is our own score: how far along each is, how much
+              it would settle, how fresh it is and how often it has failed. Proved lemmas that open work
               still rests on hold the end zones; proved lemmas nothing open
               needs any more retire to the stands behind; refuted ones are
               marked ×. Truth's library fills the stands below.

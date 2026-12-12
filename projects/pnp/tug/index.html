@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>P vs NP tug of war · Joel is Joel</title>
-<meta name="description" content="A static picture of OpenGoat v2's public attack on P vs NP as a tug of war: the Equal and Not equal attacks pull on the question from opposite ends of a field. Open propositions glow on the field by an estimated hope, proved lemmas still serving them fill each end zone, and proved lemmas that serve nothing open retire to the stands behind; Truth's re-checked library sits in the stands below. Hover or tap a dot to read its statement.">
+<meta name="description" content="A static picture of OpenGoat v2's public attack on P vs NP as a tug of war: the Equal and Not equal attacks pull on the question from opposite ends of a field. Open propositions glow on the field by an estimated strength, proved lemmas still serving them fill each end zone, and proved lemmas that serve nothing open retire to the stands behind; Truth's re-checked library sits in the stands below. Hover or tap a dot to read its statement.">
 <meta name="theme-color" content="#090c0b">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -69,8 +69,8 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   </div>
   <div class="how">
     <h2 style="color:var(--fg)">How the pull is scored</h2>
-    <p>An open proposition's <b>hope</b> runs from 0 to 1: how <b>ready</b> it is (the share of what it rests on that is already proved), its <b>reach</b> (1 if its statement names P vs NP; otherwise up to 0.7, more the more open propositions build on it), its <b>momentum</b> (being worked now, and how recently it changed) and its <b>grit</b> (fewer failed attempts). A side's <b>pull</b> is the sum of its hope; the knot leans toward the stronger pull.</p>
-    <p>A proved lemma's <b>service</b> is the best hope it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands. Blocked propositions are parked at the back of the field and pull at a sixth of their hope.</p>
+    <p>An open proposition's <b>strength</b> runs from 0 to 1: how <b>ready</b> it is (the share of what it rests on that is already proved), its <b>reach</b> (1 if its statement names P vs NP; otherwise up to 0.7, more the more open propositions build on it), its <b>momentum</b> (being worked now, and how recently it changed) and its <b>grit</b> (fewer failed attempts). A side's <b>pull</b> is the sum of its strength; the knot leans toward the stronger pull.</p>
+    <p>A proved lemma's <b>service</b> is the best strength it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands. Blocked propositions are parked at the back of the field and pull at a sixth of their strength.</p>
     <p>These are our own fuzzy scores, not odds and not evidence: a way to see where effort and promise sit.</p>
   </div>
 </section>
@@ -116,7 +116,7 @@ function init(d) {
     `<tr><td colspan="3"><span class="sw" style="background:var(--tru)"></span>Truth, in the stands below: ${n(T.count.truth)} units. ${n(T.rows.filter((r) => r[1] === 0).length)} checked (pale); the rest still open, doubted or withdrawn (amber)</td></tr>`;
   const top = (s, name, cls) => { const sd = d.sides[s];
     return `<div><h3 style="color:var(--${cls})">${name}: pulling hardest</h3><ol>${sd.top.map((id) => { const r = sd.rows[sd.ids.indexOf(id)];
-      return `<li>${esc(d.titles[id] || 'Statement not loaded in this view')} <span>hope ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
+      return `<li>${esc(d.titles[id] || 'Statement not loaded in this view')} <span>strength ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
   $('#tops').innerHTML = top('-1', 'Equal', 'eq') + top('1', 'Not equal', 'neq');
   $('#load').hidden = true;
   const ro = new ResizeObserver(() => draw()); ro.observe(fig);
@@ -210,8 +210,8 @@ function show(i, x, y) {
   if (i < 0) { card.hidden = true; return; }
   const u = U[i], side = u.s < 0 ? 'Equal' : u.s > 0 ? 'Not equal' : 'Truth', t = D.titles[u.id], nt = D.notes[u.id];
   let fig2 = '';
-  if (nt) fig2 = `Hope ${u.v.toFixed(2)}: ready ${Math.round(nt[0] * 100)}%, reach ${nt[1].toFixed(2)}${nt[6] ? ' (names P vs NP)' : ''}, momentum ${nt[2].toFixed(2)}, grit ${nt[3].toFixed(2)}${nt[4] ? ` (${nt[4]} failed attempt${nt[4] > 1 ? 's' : ''})` : ''}. Rests on ${n(nt[5])} proved.`;
-  else if (u.cat === 'endzone' || u.cat === 'stands') fig2 = u.v > 0 ? `Service ${u.v.toFixed(2)}: the best hope it supports, fading with each step.` : 'Serves nothing open now.';
+  if (nt) fig2 = `Strength ${u.v.toFixed(2)}: ready ${Math.round(nt[0] * 100)}%, reach ${nt[1].toFixed(2)}${nt[6] ? ' (names P vs NP)' : ''}, momentum ${nt[2].toFixed(2)}, grit ${nt[3].toFixed(2)}${nt[4] ? ` (${nt[4]} failed attempt${nt[4] > 1 ? 's' : ''})` : ''}. Rests on ${n(nt[5])} proved.`;
+  else if (u.cat === 'endzone' || u.cat === 'stands') fig2 = u.v > 0 ? `Service ${u.v.toFixed(2)}: the best strength it supports, fading with each step.` : 'Serves nothing open now.';
   card.innerHTML = `<div class="k">${esc(u.id)} · ${esc(side)} · ${STW[u.st]}</div><p><b>${esc(CATW[u.cat])}</b></p><p>${esc(t || 'Statement not loaded in this view; open it on OpenGoat.')}</p>${fig2 ? `<p class="k">${esc(fig2)}</p>` : ''}<a href="https://opengoat.com/lemma#${esc(u.id)}" target="_blank" rel="noopener noreferrer">Open on OpenGoat ↗</a>`;
   card.hidden = false;
   const W = fig.clientWidth, H = fig.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;

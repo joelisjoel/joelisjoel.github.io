@@ -1,5 +1,16 @@
 # Left to Solve tree
 
+## Where things are
+
+Joel's project layout (see `projects/riemann/CLAUDE.md`): the item page is
+`/projects/learntosolve/` (item `learntosolve` in `_data/home.yml`), the full-screen tree
+is `/projects/learntosolve/tree/` (`index.html`, `app.js`, `data.js`), and the project's
+videos go in `projects/learntosolve/videos/` with a `<name>-poster.jpg` beside each.
+Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#hash`):
+`/lts/` → the tree (`/lts/#rh` opens the RH view; the explainer video says
+"joelisjoel dot org slash L T S", so keep it) and `/projects/left-to-solve/` → the item page.
+
+
 Style: `viz/20261129a` (see `/style/README.md`). Built Dec 12, 2026, from an
 approved prototype; keep its look (dark ground `#000103`, cyan structure,
 additive glow for the twigs, normal blending for the dense family fans and
@@ -58,7 +69,7 @@ Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
 - the Projects article in `_data/home.yml` (its numbers are from the
   Dec 12 snapshot).
 
-The card thumbnail `/images/home/left-to-solve.jpg` (also the page's
+The card thumbnail `/images/home/learntosolve.jpg` (also the page's
 `og:image`) is this page's own render: 1280x860 at DPR 2 with the panels
 hidden and canvas text turned off, cropped to 16:9 around the whole tree and
 saved at 640x360 without metadata. Make it again the same way if the look
@@ -80,7 +91,7 @@ python3 -I build_db.py oma lts.db          # also writes grh_candidates.json nex
 # RH restated in other words (no zeros of zeta with 1/2 < Re s < 1) is matched by
 # hand too, in rh_confirmed.json: search the claims for riemannZeta zero-free forms.
 python3 -I export_layout.py lts.db data.js
-cp data.js <this repo>/lts/data.js
+cp data.js <this repo>/projects/learntosolve/tree/data.js
 ```
 
 Then bump the `?v=` on `data.js` (`DATA_URL` in `app.js`) and on `app.js`
@@ -100,5 +111,5 @@ Statuses are as the repository recorded them at the snapshot.
 `window.LTSVIZ` exposes the view, the mode, the full-render times
 (`renderMs`), `pick`, `hubScreen`, `nodeScreen`, `problemNode`, `showHit`,
 `walk`, `setMode` and `resetView` for Playwright. Serve the repo root
-statically (`python3 -m http.server`) and open `/lts/`; Jekyll isn't needed
+statically (`python3 -m http.server`) and open `/projects/learntosolve/tree/`; Jekyll isn't needed
 for this page.

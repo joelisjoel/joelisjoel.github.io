@@ -24,6 +24,7 @@ Pushing to `main` publishes within about a minute.
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
+| `projects/learntosolve/` | Left to Solve tree: the item page plus the full-screen tree in `tree/` (notes: `projects/learntosolve/CLAUDE.md`); `/lts/` and `/projects/left-to-solve/` are redirect stubs |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `videos/` | Old shared home of hosted clips. Only the P vs NP daily clips are left, until they move to their project; add nothing new here |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |

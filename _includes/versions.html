@@ -1,0 +1,76 @@
+{%- comment -%}
+  An item's versions (versions: in _data/home.yml, newest first) on the item's
+  own page: a short index, then one section per version, newest at the top and
+  the first version at the bottom, so the history reads by scrolling down.
+  Each section: version number and dates, title, tagline, its video (or its
+  picture, linked to the viz), an Open button to its full-screen page, its key
+  numbers (stats:), its explainer (more:, Markdown), what it is built from
+  (source:) and its older videos. Params: item.
+{%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign vn = it.versions.size -%}
+<nav class="vindex" aria-labelledby="vindex-h">
+  <h2 class="vindex-title" id="vindex-h">{{ vn }} versions · newest first</h2>
+  <ol>
+    {%- for v in it.versions %}
+    <li><a href="#{{ v.id }}"><span class="vindex-name">{{ v.title }}</span><span class="vindex-date">{{ v.dates }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+<div class="versions">
+  {%- for v in it.versions %}
+  {%- assign num = vn | minus: forloop.index0 %}
+  {%- assign vfile = v.videos.first.file %}
+  {%- comment -%} The player's poster: the version's poster:, else its first video's poster: or videos/<name>-poster.jpg, else its image: {%- endcomment %}
+  {%- assign vposter = v.poster | default: v.videos.first.poster %}
+  {%- if vfile and vposter == nil %}
+    {%- assign guess = vfile | replace: '.mp4', '-poster.jpg' %}
+    {%- assign hit = site.static_files | where: 'path', guess | first %}
+    {%- if hit %}{% assign vposter = guess %}{% endif %}
+  {%- endif %}
+  {%- assign vposter = vposter | default: v.image %}
+  <section class="version{% if v.todo %} is-todo{% endif %}" id="{{ v.id }}" aria-labelledby="{{ v.id }}-h">
+    <p class="meta">Version {{ num }} · {{ v.dates }}{% if forloop.first %} <span class="badge">Latest</span>{% endif %}</p>
+    <h2 class="version-title" id="{{ v.id }}-h">{{ v.title }}</h2>
+    {%- if v.blurb %}
+    <p class="entry-tagline">{{ v.blurb }}</p>
+    {%- endif %}
+    <div class="version-media">
+      {%- if vfile %}
+      <video class="player player-file" src="{{ vfile }}"{% if vposter %} poster="{{ vposter }}"{% endif %} controls preload="none" playsinline title="{{ v.title }} (video)"></video>
+      {%- elsif v.image and v.url %}
+      <a href="{{ v.url }}" tabindex="-1" aria-hidden="true">{% include thumb.html item=v %}</a>
+      {%- elsif v.image %}
+      {% include thumb.html item=v %}
+      {%- endif %}
+    </div>
+    {%- if v.url %}
+    <a class="entry-cta entry-cta-primary version-open" href="{{ v.url }}">{{ v.cta | default: 'Open' }} <span aria-hidden="true">→</span></a>
+    {%- endif %}
+    {%- if v.stats %}
+    <dl class="vstats">
+      {%- for st in v.stats %}
+      <div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+    {%- if v.more %}
+    <div class="article">{{ v.more | markdownify }}</div>
+    {%- endif %}
+    {%- if v.source %}
+    <div class="vsource">
+      <p class="vsource-title">Built from</p>
+      <ul>
+        {%- for src in v.source %}
+        {%- capture shref %}https://github.com/{{ src.repo }}/tree/{{ src.commit }}{% if src.path %}/{{ src.path }}{% endif %}{% endcapture %}
+        <li><a href="{{ shref }}" rel="noopener">{{ src.repo }} @ <code>{{ src.commit | slice: 0, 7 }}</code></a>{% if src.note %} · {{ src.note }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if v.videos.size > 1 %}
+    {% include older-videos.html videos=v.videos id=v.id level='h3' %}
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>

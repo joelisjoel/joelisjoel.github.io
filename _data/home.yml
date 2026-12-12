@@ -23,6 +23,12 @@
 #   soon     true = adds a "Coming soon" badge
 #   todo     true = placeholder you still need to fill in (dashed outline;
 #            left out of llms.txt). Search this file for "todo: true".
+#   videos   a newest-first list of {file, date, note}: the item's page plays the
+#            first and shows the rest as Older videos (see CLAUDE.md)
+#   versions a newest-first list of the item's versions (e.g. Riemann Proof Viz):
+#            its page shows one section per version, newest at the top. Each has
+#            id, title, dates, blurb, url, cta, image, stats, videos, source, more
+#            (see "Versions" in CLAUDE.md)
 
 hero:
   status: "Now building a P vs NP visualizer"
@@ -44,94 +50,219 @@ sections:
     items:
       - id: riemann
         title: Riemann Proof Viz
-        meta: Video · 2½ min · 2026
-        # Tagline and order from the deck's "Reimann Proof Viz" slide
+        meta: Visualization · 3 versions · 2026
+        # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
+        # the credit), with the first sentence brought up to date for the versions (Dec 12)
         blurb: >-
-          A quick video showing the slim down of the Riemann Lean proof. AI
-          is going to 100x the complexity of systems we are working with, and
-          we'll need better visualization tools to keep up. Inspired by
-          @b1rkh0ff's jellyfish viz.
-        image: /images/home/riemann-proof-viz.jpg
-        videos:
-          - file: /videos/riemann-knowledge-tree.mp4
-            date: Dec 12, 2026
-            note: "from jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
-          - file: /videos/riemann-tour.mp4
-            date: Nov 29, 2026
-            note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
-          - file: /videos/riemann-proof-viz.mp4
-            date: Nov 27, 2026
-            note: the first cut, 1½ min
+          Three views of the Lean proof of the Riemann Hypothesis, from
+          jellyfish to knowledge trees. AI is going to 100x the complexity of
+          systems we are working with, and we'll need better visualization
+          tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
+        # Card: the three views, oldest to newest (jellyfish, stack, lemma tree)
+        image: /images/home/riemann-versions.jpg
         poster: /videos/riemann-knowledge-tree-poster.jpg
-        url: /riemann/
-        cta: Fly through the map
         more: |
           On November 20, 2026, Levent Alpöge released a Lean proof of the
-          Riemann Hypothesis, written with Claude. It is 17,374,215 lines in
-          175,187 files. [Mirza](https://bosnadev.com/lab/riemann) drew it as
-          a map: each dot is a file, each thread an import, and the theorem
-          sits at the top. A file's height is set by the longest chain of
-          imports above it.
+          Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
+          files. Lean is a language for writing mathematics so that a computer
+          can check every step. The Lean community then cut the proof down in
+          rounds, and on November 25 Luke Sernau and colleagues at Anthropic,
+          with Claude, published a readable edition (803 files, 477,124 lines)
+          and a compact one (112,827 lines, 154 times shorter than the
+          original). Computers have checked the proof, but no mathematician has
+          read it through yet.
 
-          This video uses the same method to show what happened next. The Lean
-          community cut the proof in rounds. First went unused files, then came
-          a move to a newer Lean, then small files were merged into the files
-          above them. By November 25 it was 58,947 files and 13.7 million
-          lines. The same day, Luke Sernau and colleagues at Anthropic, with
-          Claude, published a shorter version. Its readable edition has
-          477,124 lines and its compact edition 112,827, which is 154 times
-          shorter than the original.
+          How do you see a proof this big, let alone read it? Each version
+          below is a new view that asks a sharper question. The
+          [jellyfish](#jellyfish), drawn with
+          [Mirza](https://bosnadev.com/lab/riemann)'s map method, asks what
+          shape the proof has and how it shrank. [Knowledge tree 1](#knowtree1)
+          asks how much mathematics each file takes to read. [Knowledge tree
+          2](#knowtree2) asks whether the file is the right unit at all, and
+          looks inside at the statements. The newest view is at the top; scroll
+          down for the earlier ones.
 
-          Every number is counted from the Lean source at each stage. Files
-          are just packaging, so the fairest measure is lines of code, leaving
-          out comments, blank lines and imports. By that count the compact
-          edition is 196 times smaller. Computers have checked the proof, but
-          no mathematician has read it through yet.
-
-          The video is a 2½-minute tour. It starts with what is inside a Lean
-          file, for anyone new to Lean: a theorem is a name, a statement and a
-          proof that Lean checks; an import lets one file use another's
-          results; a definition names an idea without claiming it. Then it
-          follows three of the cuts up close. The narration is a synthetic
-          voice. Music: "Lantern", written in code by Claude; piano: Salamander
-          Grand Piano by Alexander Holm (CC BY 3.0); strings and harp: VSCO 2
-          Community Edition by Versilian Studios (CC0).
-
-          The interactive map below lets you fly through all seven stages and
-          scrub between them with a slider. Tap any dot or thread to see what
-          it is, or start with "How to read this map".
-
-          The map also colours the readable edition by what people already
-          know (the example [Where the water line is](/riemann/#waterline)
-          walks through it); stages without notes show grey. Almost every file
-          opens with a note on its relation to the literature. Gold is the
-          theorem and its reduction, blue is known theory proved again in
-          Lean, green marks known results inside the new part, and orange is
-          the new argument: 271 files and 111,500 code lines with no
-          literature behind them. Tap a file to see its citations, each with
-          a link.
-
-          A second view, [the knowledge stack](/riemann/stack/), sorts the
-          same files by how much mathematics each takes to read instead of
-          where it sits among the imports: school grades at the bottom, then
-          college, PhD coursework, research in one area, and the frontier.
-          Claude rated each of the 803 files against a written rubric, and
-          each file says why. Most files sit on the PhD and research floors.
-          The new argument is most common on the research floor (40% of its
-          files), while the top floor is mostly known theory (45 of 65 files),
-          which two thirds of the new argument builds on. The newest video,
-          *From jellyfish to knowledge tree*, shows the files moving from the
-          map onto those floors.
-
-          One level down, [the lemma tree](/riemann/tree/) asks whether the
-          file is the right unit at all. It hangs each of the proof's 22,741
-          theorems and definitions under the result it exists to prove. Files
-          turn out to be shelves rather than arguments: the median file falls
-          into 12 separate pieces of that tree. A better unit to read is the
-          self-contained argument, a result plus everything that exists only
-          to prove it; 540 of them carry half the proof.
+          The proof keeps changing in the community repository,
+          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis):
+          its main branch at commit
+          [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
+          (December 12) has 821 Lean files in `src/`, against the 803 files of
+          the November 25 readable edition that the jellyfish and knowledge
+          tree 1 show.
 
           *By Claude.*
+        # Versions: newest first. The item's page shows them in this order (newest at
+        # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
+        versions:
+          - id: knowtree2
+            title: "Knowledge tree 2 · statements"
+            dates: Dec 12–13, 2026
+            blurb: >-
+              Inside the files: every theorem and definition, hung under the
+              result it exists to prove.
+            url: /projects/riemann/knowtree2/
+            cta: Open knowledge tree 2
+            # Shown until the version has a video (its poster then shows instead)
+            image: /images/versions/riemann-knowtree2.jpg
+            # This version's numbers live only here (its text quotes none). They come
+            # from /riemann/data/tree-readable.json → stats: cone, piecesMedian, args
+            # and argShare. Update them when the tree is rebuilt.
+            stats:
+              - n: "22,741"
+                label: theorems, definitions and other statements the proof uses
+              - n: "12"
+                label: separate pieces of the tree in the median file
+              - n: "540"
+                label: self-contained arguments, which together carry half the proof's lines
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: the readable edition, Nov 25
+            more: |
+              Is the file the right unit at all? Lean checks a proof one
+              statement at a time: a theorem, a definition, a type. This view
+              looks inside the files and hangs each statement under the last
+              result that every chain of uses from the theorem passes through,
+              so everything under a bar exists only to prove it. Computer
+              scientists call this the dominator tree. A bar is as wide as the
+              lines of Lean it carries.
+
+              Files turn out to be shelves rather than arguments: a file's
+              statements scatter into separate pieces that serve different
+              parts of the proof. A better unit to read is the self-contained
+              argument, a result plus everything that exists only to prove it.
+              The rest of the proof is the trunk and the shared tools, which
+              hang high because many results use them.
+
+              The uses are read from the source text, not from Lean's own
+              record, so the counts are close, not exact. The colours are each
+              file's note on the literature, as in the jellyfish, or its floor
+              from knowledge tree 1.
+
+          - id: knowtree1
+            title: "Knowledge tree 1 · files"
+            dates: Dec 4–12, 2026
+            blurb: >-
+              The same files, each on the floor of mathematics it takes to read,
+              from school grades to frontier research.
+            url: /projects/riemann/knowtree1/
+            cta: Open knowledge tree 1
+            stats:
+              - n: "803"
+                label: files of the readable edition, each rated by Claude
+              - n: "40%"
+                label: of the research floor is the new argument
+              - n: "1,733"
+                label: imports in all, where a tree draws only 802
+            videos:
+              - file: /videos/riemann-knowledge-tree.mp4
+                date: Dec 12, 2026
+                note: "from jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: the readable edition, Nov 25
+            more: |
+              Height on the jellyfish is import depth: it shows how the proof is
+              built, not how hard a file is. This view sorts the same files by
+              how much mathematics each takes to read instead: school grades at
+              the bottom, then college, PhD coursework, research in one area,
+              and the frontier. Inside a floor, a file sits above the files it
+              imports. Claude rated each of the 803 files against a written
+              rubric, and each file says why; these are one reader's estimates,
+              not a survey of mathematicians.
+
+              Most files sit on the PhD and research floors. The new argument
+              is most common on the research floor (40% of its files), while
+              the top floor is mostly known theory (45 of 65 files), which two
+              thirds of the new argument builds on.
+
+              A tree gives each file one thread, to the file that uses it on its
+              longest chain. "Every import" adds the other 931 in pale gold, and
+              the tree turns out to be a web: 420 files are used by more than
+              one file. Like a banyan, whose roots drop from its branches and
+              grow into new trunks, the proof rises to one theorem.
+
+              The video *From jellyfish to knowledge tree* shows the files
+              moving from the map onto those floors. The narration is a
+              synthetic voice. Music: "Lantern", written in code by Claude;
+              piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0);
+              strings and harp: VSCO 2 Community Edition by Versilian Studios
+              (CC0).
+
+          - id: jellyfish
+            title: Jellyfish
+            dates: Nov 27 – Dec 3, 2026
+            blurb: >-
+              Mirza's map of the proof, each dot a file and each thread an
+              import, through seven stages as it shrank 154 times in five days.
+            url: /projects/riemann/jellyfish/
+            cta: Fly through the map
+            stats:
+              - n: "17,374,215"
+                label: lines in the submission, Nov 20
+              - n: "112,827"
+                label: lines in the compact edition, Nov 25
+              - n: "196×"
+                label: smaller from Nov 20 to the compact edition, counting only lines of code
+            videos:
+              - file: /videos/riemann-tour.mp4
+                date: Nov 29, 2026
+                note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
+              - file: /videos/riemann-proof-viz.mp4
+                date: Nov 27, 2026
+                note: the first cut, 1½ min
+            source:
+              - repo: leanprover-community/riemann-hypothesis
+                commit: 40e56bab026552e089d7afcfeff08d2defb9c005
+                note: the submission, Nov 20
+              - repo: leanprover-community/riemann-hypothesis
+                commit: 756a70250dcba9162b99d4ea35c186558434c17e
+                note: after the community's rounds, Nov 25 (three stages in between)
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                note: the readable and compact editions, Nov 25
+            more: |
+              [Mirza](https://bosnadev.com/lab/riemann) drew the submission as
+              a map: each dot is a file, each thread an import, and the theorem
+              sits at the top. A file's height is set by the longest chain of
+              imports above it, and the whole thing looks like a jellyfish.
+              This view uses the same method to show what happened next. The
+              Lean community cut the proof in rounds. First went unused files,
+              then came a move to a newer Lean, then small files were merged
+              into the files above them. By November 25 it was 58,947 files and
+              13.7 million lines. The same day, the readable edition came out
+              with 477,124 lines and the compact edition with 112,827, which is
+              154 times shorter than the original.
+
+              Every number is counted from the Lean source at each stage. Files
+              are just packaging, so the fairest measure is lines of code,
+              leaving out comments, blank lines and imports. By that count the
+              compact edition is 196 times smaller.
+
+              The map lets you fly through all seven stages and scrub between
+              them with a slider. Tap any dot or thread to see what it is, or
+              start with "How to read this map". It also colours the readable
+              edition by what people already know (the example [Where the water
+              line is](/projects/riemann/jellyfish/#waterline) walks through
+              it); stages without notes show grey. Almost every file opens with
+              a note on its relation to the literature. Gold is the theorem and
+              its reduction, blue is known theory proved again in Lean, green
+              marks known results inside the new part, and orange is the new
+              argument: 271 files and 111,500 code lines with no literature
+              behind them. Tap a file to see its citations, each with a link.
+
+              The tour starts with what is inside a Lean file, for anyone new to
+              Lean: a theorem is a name, a statement and a proof that Lean
+              checks; an import lets one file use another's results; a
+              definition names an idea without claiming it. Then it follows
+              three of the cuts up close. The first cut shows the whole
+              slim-down in one sweep. Both are narrated by a synthetic voice.
+              Music for the tour: "Lantern", written in code by Claude; piano:
+              Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and
+              harp: VSCO 2 Community Edition by Versilian Studios (CC0).
 
       - id: pequalsnp
         title: PequalsNP Lemma Visualizer

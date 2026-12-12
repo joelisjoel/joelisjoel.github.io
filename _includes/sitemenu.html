@@ -1,6 +1,7 @@
 {%- comment -%}
-  Left-hand site menu: Home, then every section with its items, then the
-  item's own page (e.g. Riemann Proof Viz → Fly through the map). Closed by
+  Left-hand site menu: Home, then every section with its items, then under an
+  item its full-screen page (url:, when on this site) or each of its versions
+  (e.g. Riemann Proof Viz → Knowledge tree 2, …, Jellyfish). Closed by
   default; assets/nav.js opens and closes it. Built from _data/home.yml, so
   new items show up here automatically. Placeholders (todo: true) are left out.
 {%- endcomment -%}
@@ -27,6 +28,9 @@
           {%- if first == "/" %}
           <a class="sm-sub" href="{{ it.url }}"{% if page.url == it.url %} aria-current="page"{% endif %}>{{ it.cta | default: "Open" }}</a>
           {%- endif %}
+          {%- for v in it.versions %}
+          <a class="sm-sub" href="{{ v.url | default: ihref }}">{{ v.title }}</a>
+          {%- endfor %}
         </li>
         {%- endunless %}
         {%- endfor %}

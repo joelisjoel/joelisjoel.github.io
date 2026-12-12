@@ -4,7 +4,8 @@ layout: default
 {%- comment -%}
   One item on its own page (/section/id/): the same entry as on the section
   page, under its own clean URL. The page's front matter sets `section:` and
-  `item:` (ids from _data/home.yml) and `title:`.
+  `item:` (ids from _data/home.yml) and `title:`. An item with versions:
+  lists them below its article, newest first (_includes/versions.html).
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", page.section | first -%}
 {%- assign it = s.items | where: "id", page.item | first -%}
@@ -19,6 +20,9 @@ layout: default
   <ul class="entries">
     {% include entry.html item=it section=s single=true %}
   </ul>
+  {%- if it.versions %}
+  {% include versions.html item=it %}
+  {%- endif %}
   <p class="item-back"><a href="{{ s.page }}">{{ s.see_all | default: s.title }} <span aria-hidden="true">→</span></a></p>
   {{ content }}
 </div>

@@ -1,7 +1,9 @@
 {%- comment -%}
   One item: thumbnail, tagline and the full article. Used on section pages
   (the title links to the item's own page) and on that page (single=true:
-  the title is the page's h1). Params: item, section, single.
+  the title is the page's h1). On its own page an item with versions: shows no
+  picture here: each version below brings its own (versions.html).
+  Params: item, section, single.
 {%- endcomment -%}
 {%- assign it = include.item -%}
 {%- comment -%} Links to other sites name where they go and open a new tab {%- endcomment -%}
@@ -12,7 +14,8 @@
 {%- comment -%} A video file on this site: video: <file>, or videos: a newest-first list of {file, date, note} {%- endcomment -%}
 {%- assign vfile = it.video -%}
 {%- if it.videos %}{% assign vfile = it.videos.first.file %}{% endif -%}
-<li class="entry{% if it.todo %} is-todo{% endif %}{% if include.section.style == 'list' %} entry-list{% endif %}{% if it.youtube or vfile %} entry-video{% endif %}" id="{{ it.id }}">
+<li class="entry{% if it.todo %} is-todo{% endif %}{% if include.section.style == 'list' %} entry-list{% endif %}{% if it.youtube or vfile %} entry-video{% endif %}{% if include.single and it.versions %} entry-versions{% endif %}" id="{{ it.id }}">
+  {%- unless include.single and it.versions %}
   <div class="entry-media">
     {%- if it.youtube %}
     <iframe class="player" src="https://www.youtube-nocookie.com/embed/{{ it.youtube }}?rel=0" title="{{ it.title }} (YouTube video)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -23,6 +26,7 @@
     {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}
   </div>
+  {%- endunless %}
   <div class="entry-body">
     {%- if it.meta or it.soon %}
     <p class="meta">{{ it.meta }}{% if it.soon %} <span class="badge">Coming soon</span>{% endif %}</p>
@@ -50,42 +54,8 @@
     {%- endunless %}{% endif %}
   </div>
   {%- if it.videos.size > 1 %}
-  {%- comment -%}
-    Older videos: every entry of videos: after the first, as a row of thumbnails
-    that scrolls sideways. A card's picture is its poster: (if given), else
-    videos/<name>-poster.jpg next to the clip, else a plain dark box.
-    assets/videos.js plays a card in the main player above; without it the card
-    opens the file.
-  {%- endcomment %}
+  {%- comment -%} Older videos: the rest of videos:, a sideways row of thumbnails (older-videos.html) {%- endcomment %}
   {%- if include.single %}{% assign oh = 'h2' %}{% else %}{% assign oh = 'h3' %}{% endif %}
-  <section class="older" aria-labelledby="older-{{ it.id }}">
-    <div class="older-head">
-      <{{ oh }} class="older-title" id="older-{{ it.id }}">Older videos</{{ oh }}>
-      <div class="older-nav" hidden>
-        <button type="button" data-step="-1" aria-label="Scroll to newer videos">‹</button>
-        <button type="button" data-step="1" aria-label="Scroll to older videos">›</button>
-      </div>
-    </div>
-    <ul class="older-track">
-      {%- for v in it.videos offset:1 %}
-      {%- assign vp = v.poster -%}
-      {%- unless vp %}
-        {%- assign guess = v.file | replace: '.mp4', '-poster.jpg' -%}
-        {%- assign hit = site.static_files | where: 'path', guess | first -%}
-        {%- if hit %}{% assign vp = guess %}{% endif -%}
-      {%- endunless %}
-      <li class="older-card">
-        <a class="older-play" href="{{ v.file }}" data-date="{{ v.date }}"{% if vp %} data-poster="{{ vp }}"{% endif %} aria-label="Play the video of {{ v.date }}">
-          {%- if vp %}<img src="{{ vp }}" alt="" width="1280" height="720" loading="lazy" decoding="async">{% endif -%}
-          <span class="older-icon" aria-hidden="true"></span>
-        </a>
-        <p class="older-date">{{ v.date }}</p>
-        {%- if v.note %}
-        <p class="older-note">{{ v.note }}</p>
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
+  {% include older-videos.html videos=it.videos id=it.id level=oh %}
   {%- endif %}
 </li>

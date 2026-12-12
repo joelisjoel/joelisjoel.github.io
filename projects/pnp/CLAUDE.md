@@ -1,16 +1,25 @@
-# P vs NP: the evidence so far
+# P vs NP (projects/pnp/)
 
-Style: viz/20261128a for the page (from Nov 29); video and audio 20261128a
-for the daily clips (from the Nov 28e cut); voice 20261128b, the narrator
-Medi, for clips from Nov 29 to Dec 2, and voice 20261202a (Medi 2026-12-02a)
-from Dec 3. See `/style/README.md`.
+The project page is `index.html` (item `pnp` in `_data/home.yml`, with `versions:`), and each version has a
+full-screen view of its own:
 
-The page here is generated: `pipeline/site_game.py` in `joelisjoel/joelisjoel`
-(folder `pnp/`) writes `index.html` and `data.json` from `pages/game.html`
-each day, so edit the source there, not these files. The full list of known
-differences is in that folder's README, under "Style".
+- `tug/`: version 2, the tug of war (`index.html` and `tug_v2.json`), written by `pipeline/site_tug.py` from
+  `pages/tug_v2.html` in `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there.
+- `tug1/`: version 1, "the evidence so far" (`index.html` and `data.json`), frozen at the record of Dec 6 (the
+  export changed shape on Dec 7). It was written by `pipeline/site_game.py` from `pages/game.html`, but that
+  source has moved on since, so don't regenerate it: its breadcrumb, title and description were edited in
+  place on Dec 12.
 
-Known differences, kept on purpose:
+Old addresses are redirect stubs (`assets/redirect.js` keeps the #hash): `/pnp/` → `tug1/`, `/pnp/tug/` → `tug/`,
+`/projects/pequalsnp/` → this page. Published clips and posts use them: never delete a stub. The daily clips are
+still in `/videos/` (the media pipeline may move them to `projects/pnp/videos/`).
+
+Style: viz/20261128a for the views (tug 1 from Nov 29); video and audio 20261128a for the daily clips (from the
+Nov 28e cut); voice 20261128b, the narrator Medi, for clips from Nov 29 to Dec 2, and voice 20261202a (Medi
+2026-12-02a) from Dec 3. See `/style/README.md`; the full list of known differences is in `pnp/README.md`
+under "Style".
+
+Known differences, kept on purpose (tug 1 unless noted):
 - Its own near-black green ground and grey-green structure; blue P = NP vs red
   P ≠ NP for the two sides (the viz style's convention), amber for "look here".
 - 2D: no orbit or auto-rotate; a one-finger drag pans; zoom 1x to 12x.
@@ -35,7 +44,3 @@ Known differences, kept on purpose:
   `dendroslabs.github.io`, `video/score-lab/cues/r4_05_seven_eighths.py`
   (laid out for a 55 s excerpt; the score-lab session is turning it into a
   kit that fits any clip's timing).
-
-The v2 tug of war lives at `/projects/pnp/tug/` (`index.html` and `tug_v2.json`), written by
-`pipeline/site_tug.py` from `pages/tug_v2.html` in the same repo; edit the source there. `/pnp/tug/` and
-`/projects/pnp/` are redirects (to it and to the project page).

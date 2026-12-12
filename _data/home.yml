@@ -32,7 +32,7 @@
 
 hero:
   status: "Now building a P vs NP visualizer"
-  status_url: /projects/pequalsnp/
+  status_url: /projects/pnp/
   headline_start: "Learning to surf the wave of"
   headline_em: "superintelligence"
   # One line per line on the page
@@ -321,81 +321,141 @@ sections:
               Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and
               harp: VSCO 2 Community Edition by Versilian Studios (CC0).
 
-      - id: pequalsnp
+      - id: pnp
         title: PequalsNP Lemma Visualizer
-        meta: Visualization · 2026
+        meta: Visualization · 2 versions · 2026
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
           time.
         image: /images/home/pequalsnp-visualizer.jpg
-        url: /pnp/
-        cta: See the evidence so far
-        # Newest first. The player shows the first; the rest show below as Older videos,
-        # thumbnails from videos/<name>-poster.jpg (or a poster: on the entry).
-        # Clips are 16:9 from Nov 28 (square before); the daily update adds one (see pnp/RUNBOOK.md in joelisjoel/joelisjoel).
-        videos:
-          - file: /videos/pnp-2026-12-08.mp4
-            date: Dec 8, 2026
-            note: catch-up since Dec 3; a new rung, a posted P = NP claim reviewed, and the fleet regroups
-          - file: /videos/pnp-2026-12-03.mp4
-            date: Dec 3, 2026
-            note: meta-complexity's program target is refuted by its negation
-          - file: /videos/pnp-2026-12-02.mp4
-            date: Dec 2, 2026
-            note: the agents' gut vote now places the question; two searches come up empty
-          - file: /videos/pnp-2026-12-01.mp4
-            date: Dec 1, 2026
-            note: the most lemmas checked in a day; two programs change their hardest step
-          - file: /videos/pnp-2026-11-30.mp4
-            date: Nov 30, 2026
-            note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
-          - file: /videos/pnp-2026-11-29.mp4
-            date: Nov 29, 2026
-            note: forty-one small-circuit guesses refuted; first clip narrated by Medi
-          - file: /videos/pnp-2026-11-28.mp4
-            date: Nov 28, 2026
-            note: the record doubles; three searches come up empty
-        video_square: false
         poster: /images/home/pequalsnp-clip-poster.jpg
         more: |
           P vs NP asks whether every problem whose answer is easy to check is
           also easy to solve. [OpenGoat](https://opengoat.com/pnp) (formerly
           pequalnp.com), a project by Amichai and Lior built in Brilliant, is
-          attacking it in public
-          with a fleet of AI agents, and the Lean proof checker is the only
-          judge of what counts.
+          attacking it in public with a fleet of AI agents, and the Lean proof
+          checker is the only judge of what counts.
 
-          The live view sorts that record by the answer each result supports.
-          Proved lemmas sit at each end, each in front of what it rests on;
-          open conjectures wait between, placed by our guess at how likely each
-          is true. Attempts toward P = NP, candidate algorithms and searches
-          for a way past a lower bound, start on the P = NP side; when one is
-          refuted it flips across to the result that refuted it, leaving a
-          faint ×. Meta-complexity's tens of thousands of small circuit facts
-          sit in a band of their own: they would count toward P ≠ NP only if a
-          bridge lemma's condition is met. A timeline sets our toy odds that
-          P = NP, the surprising answer, beside the prediction markets. Mirza's
-          [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
-          of the Riemann Hypothesis hangs every file below one finished
-          theorem; this shows the other kind of picture, a question still open
-          with no theorem at the top.
+          Each version below is a new way to read that record. [Tug 1](#tug1)
+          sorted it by the answer each result supports and followed it day by
+          day until December 6. On December 7 the fleet regrouped into three
+          teams, Equal, Not equal and Truth, and the [tug of war](#tug) shows
+          them pulling on the question. The newest view is at the top; scroll
+          down for the first.
 
-          As of December 6, when the record this view draws on stopped,
-          144,500 lemmas were checked. Nothing proved supports P = NP, and no
-          lemma even states P ≠ NP. Each program's
-          target is a stepping stone rather than the question itself, so the
-          question hasn't reached either side, and the picture shows effort
-          and shape, not distance. The project calls
-          its own tally "a count, not a probability." On December 7 the fleet
-          regrouped into three new programs, Equal, Not equal and Truth. This
-          view doesn't show them yet; the [tug of war](/projects/pnp/tug/) does: each
-          team's open lemmas pulling on the question, the proved lemmas still
-          holding them up, and the rest retired to the stands.
+          The narration in the clips is a synthetic voice; the numbers come
+          from OpenGoat's public record at data.pequalnp.com. This is an
+          independent visualization, not made by OpenGoat.
+        # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
+        # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
+        versions:
+          - id: tug
+            title: "Tug of war · Equal vs Not equal"
+            dates: Dec 12, 2026
+            blurb: >-
+              The fleet's three new teams: open lemmas pull on the question,
+              proved ones hold the end zones, retired ones fill the stands.
+            url: /projects/pnp/tug/
+            cta: Open the tug of war
+            # Shown until the version has a video
+            image: /images/versions/pnp-tug.jpg
+            # From projects/pnp/tug/tug_v2.json (the record of Dec 12). Update them when it's rebuilt.
+            stats:
+              - n: "244,311"
+                label: lemmas in the whole record
+              - n: "265 to 168"
+                label: Not equal's pull against Equal's, from 1,092 and 619 open lemmas
+              - n: "22,567"
+                label: results re-checked by Truth, which supports neither side
+            more: |
+              On December 7 the fleet regrouped into three programs: Equal,
+              aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
+              re-proves known theorems in Lean and supports neither. Here they
+              play tug of war. Open lemmas stand on each team's half of the
+              field and pull on the question, brighter the harder we judge they
+              pull: how far along each is, how much it would settle, how fresh
+              it is and how often it has failed. Proved lemmas that open work
+              still rests on hold the end zones; proved lemmas nothing open
+              needs any more retire to the stands behind; refuted ones are
+              marked ×. Truth's library fills the stands below.
 
-          The clip above is a daily update with voiceover: what changed since
-          the last snapshot. The narration is a synthetic voice; the numbers
-          come from OpenGoat's public record at data.pequalnp.com.
+              On December 12 Not equal pulls harder. Its strongest lemmas are
+              bridges that would tie P vs NP to other famous questions; Equal's
+              are broad directions, like a fast search for short proofs, then
+              small puzzles about tables of numbers. The scores are our own
+              judgment, not probabilities, and nothing on either side has
+              reached the question. Tap any dot to read its statement.
+
+          - id: tug1
+            title: "Tug 1 · the evidence so far"
+            dates: Nov 26 – Dec 8, 2026
+            blurb: >-
+              The record sorted by the answer each result supports, with a
+              daily clip of what changed.
+            url: /projects/pnp/tug1/
+            cta: Open tug 1
+            # From projects/pnp/tug1/data.json (the record of Dec 6, frozen)
+            stats:
+              - n: "144,691"
+                label: lemmas checked by Lean, Nov 22 to Dec 6
+              - n: "40,425"
+                label: attempts refuted, each marked × where it fell
+              - n: "0"
+                label: proved lemmas that state P = NP or P ≠ NP
+            # Newest first. The player shows the first; the rest show as Older videos, with
+            # thumbnails from videos/<name>-poster.jpg. Clips are 16:9 from Nov 28 (square before).
+            videos:
+              - file: /videos/pnp-2026-12-08.mp4
+                date: Dec 8, 2026
+                note: catch-up since Dec 3; a new rung, a posted P = NP claim reviewed, and the fleet regroups
+              - file: /videos/pnp-2026-12-03.mp4
+                date: Dec 3, 2026
+                note: meta-complexity's program target is refuted by its negation
+              - file: /videos/pnp-2026-12-02.mp4
+                date: Dec 2, 2026
+                note: the agents' gut vote now places the question; two searches come up empty
+              - file: /videos/pnp-2026-12-01.mp4
+                date: Dec 1, 2026
+                note: the most lemmas checked in a day; two programs change their hardest step
+              - file: /videos/pnp-2026-11-30.mp4
+                date: Nov 30, 2026
+                note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
+              - file: /videos/pnp-2026-11-29.mp4
+                date: Nov 29, 2026
+                note: forty-one small-circuit guesses refuted; first clip narrated by Medi
+              - file: /videos/pnp-2026-11-28.mp4
+                date: Nov 28, 2026
+                note: the record doubles; three searches come up empty
+            more: |
+              The first view sorts the record by the answer each result
+              supports. Proved lemmas sit at each end, each in front of what it
+              rests on; open conjectures wait between, placed by our guess at
+              how likely each is true. Attempts toward P = NP, candidate
+              algorithms and searches for a way past a lower bound, start on
+              the P = NP side; when one is refuted it flips across to the
+              result that refuted it, leaving a faint ×. Meta-complexity's tens
+              of thousands of small circuit facts sit in a band of their own:
+              they would count toward P ≠ NP only if a bridge lemma's condition
+              is met. A timeline sets our toy odds that P = NP, the surprising
+              answer, beside the prediction markets. Mirza's
+              [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
+              of the Riemann Hypothesis hangs every file below one finished
+              theorem; this shows the other kind of picture, a question still
+              open with no theorem at the top.
+
+              As of December 6, when the record this view draws on stopped,
+              144,691 lemmas were checked. Nothing proved supports P = NP, and
+              no lemma even states P ≠ NP. Each program's target is a stepping
+              stone rather than the question itself, so the question hasn't
+              reached either side, and the picture shows effort and shape, not
+              distance. The project calls its own tally "a count, not a
+              probability."
+
+              The clips are daily updates with voiceover, from November 28 to
+              December 8: what changed since the last snapshot. They stopped
+              when the fleet regrouped on December 7; this view stays as it was
+              on December 6.
 
       - id: dendros
         title: Dendros

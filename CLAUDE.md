@@ -24,6 +24,7 @@ Pushing to `main` publishes within about a minute.
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
+| `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/learntosolve/` | Left to Solve tree: the item page plus the full-screen tree in `tree/` (notes: `projects/learntosolve/CLAUDE.md`); `/lts/` and `/projects/left-to-solve/` are redirect stubs |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `videos/` | Old shared home of hosted clips. Only the P vs NP daily clips are left, until they move to their project; add nothing new here |
@@ -120,7 +121,7 @@ Pushing to `main` publishes within about a minute.
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
   more. Standalone pages (the Riemann views in `projects/riemann/jellyfish/`,
-  `knowtree1/` and `knowtree2/`, `pnp/`, `linkme/`, and the redirect stubs)
+  `knowtree1/` and `knowtree2/`, the P vs NP views in `projects/pnp/tug/` and `tug1/`, `linkme/`, and the redirect stubs)
   don't have it.
 - Style versions under `style/` are never edited in place: copy the current
   version to a new dated folder, change the copy, and update

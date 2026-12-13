@@ -35,7 +35,8 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
   `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
-  `riemann-knowtree2` (knowtree2). They moved there from `/videos/` on Dec 12;
+  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (2:19,
+no end hold; not listed on the page; Saga #56). They moved there from `/videos/` on Dec 12;
   mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
   no longer work. Riemann music from now on: Lantern Grand (Joel's pick,
   Dec 12); the knowtree2 video uses it, the older videos keep Lantern.
@@ -129,6 +130,14 @@ say where it hangs and why, give the file, its pieces and a GitHub link, and
 carry the glossary; the walk "How to read this tree" is six steps (trunk, a
 self-contained argument, a shared tool, one file in many pieces, the answer).
 "Light up its file" shows a file's declarations scattered across the tree.
+"Light up" in the HUD (and a button in walk steps 3 and 4) lights two sets
+the video shows: every self-contained argument (`argRoot >= 0`, 626, drawn at
+true width) and the shared tools on the trunk (single statements right under
+a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
+for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
+e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
+`#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
+the page keeps the hash in step with what is open.
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from
 them) and `tree-docs.json` (first sentence of each docstring,

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>P vs NP tug of war · Joel is Joel</title>
-<meta name="description" content="A static picture of OpenGoat v2's public attack on P vs NP as a tug of war: the Equal and Not equal attacks pull on the question from opposite ends of a field. Open propositions glow on the field by an estimated strength, proved lemmas still serving them fill each end zone, and proved lemmas that serve nothing open retire to the stands behind; Truth's re-checked library sits in the stands below. Hover or tap a dot to read its statement.">
+<meta name="description" content="A picture of OpenGoat v2's public attack on P vs NP as a tug of war, with a replay from the split on Dec 7 to the snapshot: the Equal and Not equal attacks pull on the question from opposite ends of a field. Open propositions glow on the field by an estimated strength, proved lemmas still serving them fill each end zone, and proved lemmas that serve nothing open retire to the stands behind; Truth's re-checked library sits in the stands below. Hover or tap a dot to read its statement.">
 <meta name="theme-color" content="#090c0b">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <script src="/assets/gtm.js"></script>
@@ -47,11 +47,20 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .sw{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;vertical-align:baseline}
 .how{color:var(--muted);font-size:15px;max-width:70ch}
 .how b{color:var(--fg);font-weight:600}
+.how ul{padding-left:1.2em;margin:.4em 0}
+.how li{margin:.3em 0}
 .tops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .tops ol{margin:0;padding-left:1.4em}
 .tops li{margin:0 0 8px;font-size:15px}
 .tops li span{font:13px var(--mono);color:var(--muted);white-space:nowrap}
 .tops h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
+.replay{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;padding-bottom:0}
+.replay button{min-height:44px;padding:0 16px;border:1px solid var(--amber);border-radius:22px;background:transparent;color:var(--fg);font:600 15px system-ui,sans-serif;cursor:pointer}
+.replay button:hover{background:rgba(255,181,71,.12)}
+.replay button:focus-visible,.replay input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.replay input[type=range]{flex:1 1 240px;height:44px;accent-color:var(--amber);background:transparent}
+.replay .clock{font:14px/1.3 var(--mono);color:var(--fg);white-space:nowrap}
+.replay .note{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
 .foot{color:var(--muted);font-size:13px}
 .foot a{color:var(--muted)}
 @media(max-width:720px){.grid,.tops{grid-template-columns:minmax(0,1fr)}.fig{height:auto;aspect-ratio:4/5;max-height:none}}
@@ -64,6 +73,12 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <p class="asof" id="asof">OpenGoat v2 public record</p>
 </header>
 <div class="fig" id="fig"><canvas id="cv" aria-label="The tug of war field"></canvas><div id="load">Loading the record…</div><div id="card" hidden></div></div>
+<div class="band replay" id="replay">
+  <button type="button" id="play">Play Dec 7 to 12</button>
+  <input type="range" id="scrub" min="0" max="100" step="1" value="100" aria-label="Moment in the replay">
+  <span class="clock" id="clock" aria-live="polite">The snapshot</span>
+  <p class="note" id="rnote">Replays the record from the split on Dec 7: lemmas are born on the field, move to the end zone when proved, and retire to the stands. Birth times are estimated, so open counts during the replay are lower bounds.</p>
+</div>
 <section class="band grid">
   <div>
     <h2>Where each lemma stands</h2>
@@ -71,7 +86,14 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   </div>
   <div class="how">
     <h2 style="color:var(--fg)">How the pull is scored</h2>
-    <p>An open proposition's <b>strength</b> runs from 0 to 1: how <b>ready</b> it is (the share of what it rests on that is already proved), its <b>reach</b> (1 if its statement names P vs NP; otherwise up to 0.7, more the more open propositions build on it), its <b>momentum</b> (being worked now, and how recently it changed) and its <b>grit</b> (fewer failed attempts). A side's <b>pull</b> is the sum of its strength; the knot leans toward the stronger pull.</p>
+    <p>An open proposition's <b>strength</b> runs from 0 to 1. It combines four things:</p>
+    <ul>
+      <li><b>Ready:</b> the share of what it rests on that is already proved.</li>
+      <li><b>Reach:</b> 1 if its statement names P vs NP. Otherwise up to 0.7, more the more open propositions build on it.</li>
+      <li><b>Momentum:</b> being worked now, and how recently it changed.</li>
+      <li><b>Grit:</b> fewer failed attempts.</li>
+    </ul>
+    <p>A side's <b>pull</b> is the sum of its strength. The knot leans toward the stronger pull.</p>
     <p>A proved lemma's <b>service</b> is the best strength it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands. Blocked propositions are parked at the back of the field and pull at a sixth of their strength.</p>
     <p>These are our own fuzzy scores, not odds and not evidence: a way to see where effort and promise sit.</p>
   </div>
@@ -91,6 +113,9 @@ const n = (x) => Math.round(x).toLocaleString('en-US');
 const hash = (a, b) => { let x = Math.imul(a + 1, 73856093) ^ Math.imul(b + 7, 19349663); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let D = null, U = [], grid = null, pinned = -1, geo = null;
+// the replay (tug_hist.json, written by pipeline/build_tug_history.py and loaded on first use): each unit's moves
+// from the split (Dec 7) to the snapshot, in minutes since HI.start. NOW is the minute shown, or null for the snapshot.
+let HI = null, HC = null, KEYM = null, H_END = 0, NOW = null, CNT = null, histLoading = null;
 
 async function load() {
   const r = await fetch('tug_v2.json'); if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -112,6 +137,7 @@ function init(d) {
   const t = new Date(d.generated_at);
   $('#asof').textContent = `OpenGoat v2 record, ${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · ${n(d.counters.lemmas)} lemmas in the whole record`;
   $('#smin').textContent = d.service_min;
+  $('#clock').textContent = `${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · the snapshot`;
   const row = (c, sw) => `<tr><td><span class="sw" style="background:${sw}"></span>${CATW[c]}</td><td class="n">${n(E.count[c])}</td><td class="n">${n(N.count[c])}</td></tr>`;
   $('#key tbody').innerHTML = row('field', '#ffffff') + row('parked', '#55605a') + row('endzone', '#9fb3c8') + row('stands', '#3b4741') + row('refuted', '#8a4b4e') + row('withdrawn', '#232b27') +
     `<tr><th>Pull</th><td class="n" style="color:var(--eq)">${n(E.pull)}</td><td class="n" style="color:var(--neq)">${n(N.pull)}</td></tr>` +
@@ -127,15 +153,106 @@ function init(d) {
 // zones along the field, as depth from the centre line (0) out to the far stands (1)
 const Z = { field: [0.04, 0.53], end: [0.56, 0.79], stands: [0.82, 0.99] };
 function depth(u) {
+  if (NOW !== null) return u.dd;
   if (u.cat === 'field') return Z.field[0] + (Z.field[1] - Z.field[0]) * (1 - u.a) * (0.92 + 0.08 * u.j1);
   if (u.cat === 'parked') return 0.47 + 0.06 * u.j1;
   if (u.cat === 'endzone') return Z.end[0] + (Z.end[1] - Z.end[0]) * (1 - Math.min(1, u.v / 0.6)) * (0.85 + 0.15 * u.j1);
   return Z.stands[0] + (Z.stands[1] - Z.stands[0]) * u.j1;
 }
+const LIVE = new Set(['field', 'parked', 'endzone']);
+const smooth = (t) => t * t * (3 - 2 * t);
+// depth for a category and its value (strength x100 on the field, service x100 in the end zone), as depth() does
+function depthOf(u, c, val) {
+  const cat = HC[c], v = val / 100;
+  if (cat === 'field') return Z.field[0] + (Z.field[1] - Z.field[0]) * (1 - v) * (0.92 + 0.08 * u.j1);
+  if (cat === 'parked') return 0.47 + 0.06 * u.j1;
+  if (cat === 'endzone') return Z.end[0] + (Z.end[1] - Z.end[0]) * (1 - Math.min(1, v / 0.6)) * (0.85 + 0.15 * u.j1);
+  return Z.stands[0] + (Z.stands[1] - Z.stands[0]) * u.j1;
+}
+// put every unit where it was at minute m; a unit that moved less than tr minutes before is shown on its way
+function setTime(m, tr = 90) {
+  if (m === null) { for (const u of U) { u.cat = u.fcat; u.v = u.fv; u.a = u.fa; u.deps = u.fdeps; } NOW = null; return; }
+  NOW = m; CNT = { '-1': {}, '1': {}, '0': {} };
+  for (const s of ['-1', '1', '0']) for (const c of HC) CNT[s][c] = 0;
+  for (const u of U) {
+    if (!u.s) { u.cat = u.bm != null && u.bm <= m ? 'truth' : 'unborn'; CNT['0'][u.cat]++; continue; }
+    const t = u.tr; let lo = 0, hi = t ? t.length / 4 - 1 : -1, i = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (t[mid * 4] <= m) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+    if (i < 0 || t[i * 4 + 1] === 0) { u.cat = 'unborn'; CNT[u.s].unborn++; u.deps = []; continue; }
+    const c = t[i * 4 + 1], val = t[i * 4 + 2], h = t[i * 4 + 3];
+    u.cat = HC[c]; CNT[u.s][u.cat]++;
+    if (c === 1 || c === 2) { u.v = h / 100; u.a = val / 100; } else { u.v = c === 3 ? val / 100 : 0; u.a = 0; }
+    let d = depthOf(u, c, val); const age = m - t[i * 4], from = i > 0 ? t[(i - 1) * 4 + 1] : 0;
+    if (age < tr && from !== 0) { const d0 = depthOf(u, from, t[(i - 1) * 4 + 2]); d = d0 + (d - d0) * smooth(Math.max(0, age) / tr); }
+    u.dd = d; u.deps = u.cat === 'field' && u.hd ? u.hd : [];
+  }
+}
+function pullAt(s, m) {
+  const P = HI.sides[s].pull; let k = 0;
+  while (k < KEYM.length - 2 && KEYM[k + 1] <= m) k++;
+  const p = Math.max(0, Math.min(1, (m - KEYM[k]) / (KEYM[k + 1] - KEYM[k])));
+  return P[k] + (P[Math.min(k + 1, P.length - 1)] - P[k]) * p;
+}
+const when = (m) => new Date((HI.start + m * 60) * 1000).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT';
+function attachHist(h) {
+  HI = h; HC = h.cats; KEYM = h.keys.map((t) => (t - h.start) / 60); H_END = Math.round((h.end - h.start) / 60);
+  const bySK = { '-1': [], '1': [], '0': [] }; for (const u of U) bySK[u.s][u.k] = u;
+  for (const s of ['-1', '1']) h.sides[s].track.forEach((tr, k) => { const u = bySK[s][k]; if (u) { u.tr = tr; u.hd = h.sides[s].deps[k] || null; } });
+  h.sides['0'].born.forEach((b, k) => { const u = bySK['0'][k]; if (u) u.bm = b; });
+  for (const u of U) { u.fcat = u.cat; u.fv = u.v; u.fa = u.a; u.fdeps = u.deps; }
+  scrub.max = Math.ceil(H_END / 60) * 60; scrub.step = 60; scrub.value = scrub.max;   // the last stop is the snapshot
+}
+function loadHist() {
+  if (!histLoading) histLoading = (async () => {
+    const r = await fetch('tug_hist.json'); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; playBtn.textContent = `Loading the replay… ${(got / 1e6).toFixed(1)} MB`; }
+    attachHist(JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer())));
+  })();
+  return histLoading;
+}
+// controls: play runs Dec 7 to the snapshot in about 45 s (day by day if the viewer prefers less motion); the slider scrubs
+const playBtn = $('#play'), scrub = $('#scrub'), clock = $('#clock');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = false, head = 0, lastTs = 0, timer = 0;
+function showAt(m, tr) {
+  if (m >= H_END) { setTime(null); clock.textContent = `${when(H_END)} · the snapshot`; }
+  else { setTime(m, tr); clock.textContent = when(m); }
+  if (pinned >= 0 && U[pinned].cat === 'unborn') { pinned = -1; card.hidden = true; }
+  draw();
+}
+function stop(label) { playing = false; cancelAnimationFrame(timer); clearTimeout(timer); playBtn.textContent = label; }
+function tick(ts) {
+  if (!playing) return;
+  const dt = lastTs ? Math.min(100, ts - lastTs) : 16; lastTs = ts;
+  head = Math.min(H_END, head + dt / 1000 * H_END / 45);
+  scrub.value = head; showAt(head, 90);
+  if (head >= H_END) stop('Play again'); else timer = requestAnimationFrame(tick);
+}
+function stepDay() {
+  if (!playing) return;
+  head = Math.min(H_END, head + 1440); scrub.value = head; showAt(head, 0);
+  if (head >= H_END) stop('Play again'); else timer = setTimeout(stepDay, 1200);
+}
+playBtn.addEventListener('click', async () => {
+  if (!D) return;
+  if (playing) { stop('Play'); return; }
+  try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; clock.textContent = e.message; return; }
+  if (+scrub.value >= H_END) head = 0; else head = +scrub.value;
+  playing = true; playBtn.textContent = 'Pause'; lastTs = 0;
+  if (still.matches) { showAt(head, 0); timer = setTimeout(stepDay, 1200); } else timer = requestAnimationFrame(tick);
+});
+scrub.addEventListener('input', async () => {
+  if (!D) return;
+  if (playing) stop('Play');
+  if (!HI) { const want = +scrub.value / +scrub.max; try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; return; } scrub.value = Math.round(want * H_END / 60) * 60; playBtn.textContent = 'Play'; }
+  head = +scrub.value; showAt(head, 0);
+});
 function draw() {
   if (!D) return;
   const W = fig.clientWidth, H = fig.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const narrow = W < 900, pad = narrow ? 8 : 14, fieldEnd = H * 0.77, lab = narrow ? 22 : 34;
   // along: 0 = Equal's far stands, 1 = Not equal's; cross: 0..1 across the field
   const P = (A, c) => [pad + A * (W - 2 * pad), pad + lab + c * (fieldEnd - pad - lab - 6)];
@@ -155,13 +272,15 @@ function draw() {
   // links: each open proposition to what it rests on
   ctx.lineWidth = 0.6;
   for (const u of U) { if (u.cat !== 'field' || !u.deps.length) continue; ctx.strokeStyle = COL[u.s]; ctx.globalAlpha = 0.025 + 0.1 * u.v;
-    ctx.beginPath(); for (const dk of u.deps) { const w = byK[u.s][dk]; if (!w || w.cat === 'stands') continue; ctx.moveTo(u.x, u.y); ctx.lineTo(w.x, w.y); } ctx.stroke(); }
+    ctx.beginPath(); for (const dk of u.deps) { const w = byK[u.s][dk]; if (!w || !LIVE.has(w.cat)) continue; ctx.moveTo(u.x, u.y); ctx.lineTo(w.x, w.y); } ctx.stroke(); }
   ctx.globalAlpha = 1;
   // dots, faint first
-  const order = ['truth', 'withdrawn', 'stands', 'refuted', 'endzone', 'parked', 'field'];
+  const order = ['truth', 'withdrawn', 'stands', 'refuted', 'endzone', 'parked', 'field']; // 'unborn' isn't drawn
   for (const c of order) for (const u of U) { if (u.cat !== c) continue; dot(u); }
   // the rope and the knot
-  const E = D.sides['-1'], N = D.sides['1'], lean = (N.pull - E.pull) / (N.pull + E.pull || 1);
+  const E = D.sides['-1'], N = D.sides['1'];
+  const pullOf = (s) => NOW === null ? D.sides[s].pull : pullAt(s, NOW), cnt = (s, c) => NOW === null ? D.sides[s].count[c] : CNT[s][c];
+  const lean = (pullOf('1') - pullOf('-1')) / (pullOf('1') + pullOf('-1') || 1);
   const [r0x, r0y] = P(along(-1, 0.545), 0.5), [r1x, r1y] = P(along(1, 0.545), 0.5), [kx, ky] = P(0.5 + lean * 0.12, 0.5);
   ctx.strokeStyle = 'rgba(255,181,71,.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(r0x, r0y); ctx.lineTo(r1x, r1y); ctx.stroke();
   ctx.fillStyle = '#090c0b'; ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(kx - 38, ky - 14, 76, 28, 14); ctx.fill(); ctx.stroke();
@@ -172,16 +291,17 @@ function draw() {
     if (narrow) { label(`${top} · ${sub}`, x, pad + lab + 6, '600 11px ui-monospace, monospace', colr, 'right', true); return; }
     ctx.font = '600 12px ui-monospace, monospace'; const half = Math.max(ctx.measureText(top).width, ctx.measureText(sub).width) / 2 + 4, cx = Math.max(half, Math.min(W - half, x));
     label(top, cx, 12, '600 12px ui-monospace, monospace', colr, 'center'); label(sub, cx, 27, '12px ui-monospace, monospace', colr, 'center'); };
-  const names = { '-1': ['EQUAL', E], '1': ['NOT EQUAL', N] };
-  for (const s of [-1, 1]) { const [nm, sd] = names[s], colr = COL[s];
-    zl(s, 0.28, narrow ? 'FIELD' : `${nm} · FIELD`, `${n(sd.count.field)} open`, colr);
-    zl(s, 0.675, 'END ZONE', narrow ? n(sd.count.endzone) : `${n(sd.count.endzone)} in service`, colr);
-    zl(s, 0.905, 'STANDS', narrow ? n(sd.count.stands) : `${n(sd.count.stands)} retired`, 'rgba(238,241,239,.62)');
-    if (narrow) { const [tx] = P(along(s, 0.5), 0); label(`${nm} · pull ${n(sd.pull)}`, tx, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); }
-    else { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(sd.pull)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); } }
-  label(narrow ? `TRUTH · ${n(D.sides['0'].count.truth)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(D.sides['0'].count.truth)} RE-CHECKED RESULTS, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
+  const names = { '-1': 'EQUAL', '1': 'NOT EQUAL' };
+  for (const s of [-1, 1]) { const nm = names[s], colr = COL[s], f = cnt(s, 'field'), ez = cnt(s, 'endzone'), st = cnt(s, 'stands'), pl = pullOf(String(s));
+    zl(s, 0.28, narrow ? 'FIELD' : `${nm} · FIELD`, `${n(f)} open`, colr);
+    zl(s, 0.675, 'END ZONE', narrow ? n(ez) : `${n(ez)} in service`, colr);
+    zl(s, 0.905, 'STANDS', narrow ? n(st) : `${n(st)} retired`, 'rgba(238,241,239,.62)');
+    if (narrow) { const [tx] = P(along(s, 0.5), 0); label(`${nm} · pull ${n(pl)}`, tx, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); }
+    else { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(pl)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); } }
+  const tr = cnt('0', 'truth');
+  label(narrow ? `TRUTH · ${n(tr)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(tr)} RE-CHECKED RESULTS, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
   // hit grid
-  grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i], key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
+  grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
   if (pinned >= 0) ring(U[pinned]);
 }
 function dot(u) {
@@ -212,7 +332,8 @@ function show(i, x, y) {
   if (i < 0) { card.hidden = true; return; }
   const u = U[i], side = u.s < 0 ? 'Equal' : u.s > 0 ? 'Not equal' : 'Truth', t = D.titles[u.id], nt = D.notes[u.id];
   let fig2 = '';
-  if (nt) fig2 = `Strength ${u.v.toFixed(2)}: ready ${Math.round(nt[0] * 100)}%, reach ${nt[1].toFixed(2)}${nt[6] ? ' (names P vs NP)' : ''}, momentum ${nt[2].toFixed(2)}, grit ${nt[3].toFixed(2)}${nt[4] ? ` (${nt[4]} failed attempt${nt[4] > 1 ? 's' : ''})` : ''}. Rests on ${n(nt[5])} proved.`;
+  if (NOW !== null) fig2 = `Where it stood at ${when(NOW)}. Scores are shown for the snapshot only.`;
+  else if (nt) fig2 = `Strength ${u.v.toFixed(2)}: ready ${Math.round(nt[0] * 100)}%, reach ${nt[1].toFixed(2)}${nt[6] ? ' (names P vs NP)' : ''}, momentum ${nt[2].toFixed(2)}, grit ${nt[3].toFixed(2)}${nt[4] ? ` (${nt[4]} failed attempt${nt[4] > 1 ? 's' : ''})` : ''}. Rests on ${n(nt[5])} proved.`;
   else if (u.cat === 'endzone' || u.cat === 'stands') fig2 = u.v > 0 ? `Service ${u.v.toFixed(2)}: the best strength it supports, fading with each step.` : 'Serves nothing open now.';
   card.innerHTML = `<div class="k">${esc(u.id)} · ${esc(side)} · ${STW[u.st]}</div><p><b>${esc(CATW[u.cat])}</b></p><p>${esc(t || 'Statement not loaded in this view; open it on OpenGoat.')}</p>${fig2 ? `<p class="k">${esc(fig2)}</p>` : ''}<a href="https://opengoat.com/lemma#${esc(u.id)}" target="_blank" rel="noopener noreferrer">Open on OpenGoat ↗</a>`;
   card.hidden = false;

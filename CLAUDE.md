@@ -78,7 +78,10 @@ Pushing to `main` publishes within about a minute.
   redirect a video file, so moving a clip breaks direct links to it: put it in
   the right folder the first time. A version
   (see Versions) takes the same `videos:` list, and its section plays them
-  the same way.
+  the same way. Under each player is a share row (`_includes/share.html`,
+  web style 20261213a: Share, Copy link, X, Email, each tagged `?source=`);
+  `share: false` on the first video (or on an item) leaves it out, for a cut
+  that shouldn't be passed around yet.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the
@@ -113,9 +116,10 @@ Pushing to `main` publishes within about a minute.
 - Only the site's own files load on the main pages (scripts included): the
   layout's Content-Security-Policy blocks anything third-party. The scripts are
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
-  `assets/tabs.js` (highlights the current section tab, homepage only) and
+  `assets/tabs.js` (highlights the current section tab, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item and section
-  pages). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
+  pages) and `assets/share.js` (Copy link and the share sheet in the share
+  row under videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Analytics: Google Tag Manager container `GTM-NVN5TL52` (added 2026-12-03
   at Joel's request) loads on every page that uses the default layout, via

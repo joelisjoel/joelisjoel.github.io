@@ -38,7 +38,10 @@
     <div class="version-media">
       {%- if vfile %}
       <video class="player player-file" src="{{ vfile }}"{% if vposter %} poster="{{ vposter }}"{% endif %} controls preload="none" playsinline title="{{ v.title }} (video)"></video>
+      {%- comment -%} Share row (web style 20261213a), unless the video says share: false {%- endcomment %}
+      {%- unless v.videos.first.share == false %}
       {% include share.html url=page.url anchor=v.id id=v.id title=v.title text=v.blurb %}
+      {%- endunless %}
       {%- elsif v.image and v.url %}
       <a href="{{ v.url }}" tabindex="-1" aria-hidden="true">{% include thumb.html item=v %}</a>
       {%- elsif v.image %}

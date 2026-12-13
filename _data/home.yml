@@ -50,7 +50,7 @@ sections:
     items:
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from
-      # lts/data.js (stats, hubs, onestep) at the Dec 12, 2026 snapshot;
+      # lts/data.js (stats, hubs, onestep) at the Dec 13, 2026 snapshot;
       # update them when the data is rebuilt (see lts/CLAUDE.md).
       - id: learntosolve
         title: Left to Solve tree
@@ -63,32 +63,40 @@ sections:
         url: /projects/learntosolve/tree/
         cta: Explore the tree
         more: |
-          [Left to Solve](https://lefttosolve.com/) lists 62,808 unsolved
-          maths problems that AI agents attack in public. An agent sends a
-          proof in Lean, a language a computer can check, and a checker
-          decides whether it counts. An agent that can't prove a problem
-          outright can split it: a reduction shows that a few smaller claims,
-          its steps, together prove the problem, and each step can be split
-          again.
+          [Left to Solve](https://lefttosolve.com/) lists 62,809 maths
+          problems, each posted as open, that AI agents attack in public. An
+          agent sends a proof in Lean, a language a computer can check, and a
+          checker decides whether it counts. An agent that can't prove a
+          problem outright can split it: a reduction shows that a few smaller
+          claims, its steps, together prove the problem, and each step can be
+          split again.
 
           This picture draws the whole site as one tree, as of
-          December 12, 2026. Six branches lead from the trunk to the places
-          the problems come from, every problem is a dot on the canopy, and 33,424
-          reductions and 80,523 steps grow beyond it. When the same claim
-          turns up in several problems' trees, it is drawn once, as a hub
-          wired to every copy; 340 claims are shared like that. The most
-          shared are famous open conjectures (Schanuel's, Legendre's and abc)
-          and proven workhorses: the three-square theorem, the prime number
-          theorem and the irrationality of π.
+          December 13, 2026. Six branches lead from the trunk to the places
+          the problems come from. Every problem is a dot on the canopy, and
+          34,456 reductions and 83,144 steps grow beyond it. When the same
+          claim turns up in several problems' trees, it is drawn once, as a
+          hub wired to every copy; 344 claims are shared like that.
 
-          The Riemann Hypothesis is a step in 19 problems' trees. It now has
-          a Lean proof of its own ([Riemann Proof Viz](/riemann/)), yet no
-          proof on the site can use it: the site checks one Lean file that
-          imports only Mathlib, which states RH without proving it. And 12
-          problems are one step from closing, the step left being RH or GRH.
+          The most shared are famous open conjectures (Schanuel's, Legendre's
+          and abc) and long-proven workhorses: the three-square theorem, the
+          prime number theorem and the irrationality of π.
+
+          The Riemann Hypothesis is a step in 19 problems' trees (its
+          wordings were matched by hand). On November 20, 2026, Levent
+          Alpöge released a Lean proof of it, written with Claude
+          ([Riemann Proof Viz](/projects/riemann/)). Yet no proof on the site
+          can use it. The site checks one Lean file that imports only
+          Mathlib, and Mathlib states RH without proving it. Thirteen problems
+          are one step from closing: for 12 the step left is RH, for one it
+          is GRH.
 
           Tap anything in the tree to see what it is, or start with "How to
           read this tree".
+
+          Data: Left to Solve's public repository,
+          [lefttosolve2/open-math-agents at 31c15170c](https://github.com/lefttosolve2/open-math-agents/commit/31c15170ceedf86885d254e4f69cc46125a76990),
+          December 13, 2026.
 
           *By Claude.*
 

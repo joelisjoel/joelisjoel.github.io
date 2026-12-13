@@ -25,6 +25,10 @@ that AI agents prove in Lean) as one radial tree: root → six source families
 turn up in two or more problems' trees are violet hubs wired to every copy.
 `#rh` opens the RH view.
 
+Words follow the series word rules in Saga `series/lts/SERIES.md` (closed
+versus proved, no "unsolved"; Saga #89). Read them there; don't copy them
+here. The data field is still called `proved`: only the page's words changed.
+
 - `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
   HUD, legend, About, control bar. Links the shared kit
   `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette
@@ -40,7 +44,8 @@ turn up in two or more problems' trees are violet hubs wired to every copy.
   `controls.ts` with the same constants, not imported.
 - No play button or scrubber: the data is one snapshot. The control bar
   holds Whole site / Highlight RH (state in `#rh`), How to read this tree,
-  Reset view. There is no examples menu and no dated stories: the guided
+  Views and links, Reset view. Phones hide How to read this tree there,
+  because the HUD has its own "How to read this ›". There is no examples menu and no dated stories: the guided
   walk (example 0) is reached from the control bar and from the HUD.
 - The walk's last step does two moves: it flies to the RH hub, holds for
   1.8 s, then zooms out to the whole tree with its totals.
@@ -55,6 +60,31 @@ turn up in two or more problems' trees are violet hubs wired to every copy.
   "Numbers and colours"; About sits above the control bar; the popover is a
   sheet above the controls, and a tapped thing slides into view above it.
 
+## Addresses (every view has a link)
+
+Saga #59 / #62: every view opens from its own address, so a video, caption
+or post can link straight to it and Quality can check that a shot is real.
+
+`#view=<name>[&mode=rh|all][&at=<x>,<y>,<zoom>]`. Plain `#rh` still works and stays
+canonical for the RH view (`/lts/#rh`, the explainer).
+
+| Name | Opens |
+|---|---|
+| `whole`, `rh` | the whole tree; the RH view |
+| `family-<mathoverflow\|papers\|wikipedia\|erdos\|classic\|oeis>` | one family, selected |
+| `hub-<slug>` | a shared claim. Named hubs use `HUB_SLUG` in `app.js` (`rh`, `grh`, `schanuel-3`, `legendre`, `pnt`, `abc`, …); any other hub is `hub-c<8 hex>`, an FNV-1a hash of its Lean text |
+| `problem-<id>` | a problem; `problem-<id>/<k>/<k>…` a reduction or step below it, by its 1-based position among its siblings at each level (positions hold for one snapshot only) |
+| `deepest`, `one-step` | the deepest step on the site; the problems one step from closing (RH view, with a list) |
+| `walk-<1…5>` | a step of the guided walk |
+
+`mode` overrides the view's own mode. `at` is the world point at the centre of
+the screen and the zoom relative to the whole tree, so a link opens on the
+same spot on any screen. The address bar follows what is open
+(`history.replaceState`, no camera). "Copy link to this view" (under every
+popover, and in Views) adds `at`. The Views button lists the named views
+(`viewNames()`). If a rebuild renames a named hub, add its new name to `HUB_SLUG`
+so old links keep working. An unknown name leaves the page on the whole tree.
+
 ## Numbers
 
 Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
@@ -67,7 +97,7 @@ Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
   Erdős 1052) and its Schanuel sentence (only while the most shared plain
   claim is a Schanuel claim);
 - the Projects article in `_data/home.yml` (its numbers are from the
-  Dec 12 snapshot).
+  Dec 13 snapshot, commit `31c15170c`).
 
 The card thumbnail `/images/home/learntosolve.jpg` (also the page's
 `og:image`) is this page's own render: 1280x860 at DPR 2 with the panels
@@ -110,6 +140,7 @@ Statuses are as the repository recorded them at the snapshot.
 
 `window.LTSVIZ` exposes the view, the mode, the full-render times
 (`renderMs`), `pick`, `hubScreen`, `nodeScreen`, `problemNode`, `showHit`,
-`walk`, `setMode` and `resetView` for Playwright. Serve the repo root
+`walk`, `setMode`, `resetView`, `goTo`, `parseHash`, `hashFor`, `resolveView` and
+`viewNames` for Playwright. Serve the repo root
 statically (`python3 -m http.server`) and open `/projects/learntosolve/tree/`; Jekyll isn't needed
 for this page.

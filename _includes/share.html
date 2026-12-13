@@ -1,0 +1,38 @@
+{%- comment -%}
+  Copy of style/web/20261213a/share/share.html in joelisjoel/sagan, pinned to
+  that version. Unchanged below this comment.
+  Share row under a video (web style 20261213a, share/). Goes directly under
+  the player, inside .entry-media or .version-media.
+  Params: url (the page the link opens), anchor (optional: the #anchor of the
+  video on that page, for a version or an item without a page of its own),
+  id (the video's id, for the share count), title, text (one line: the
+  tagline).
+  X and Email are plain links with ?source= already set, so they work without
+  JavaScript; Copy link and Share appear when assets/share.js runs.
+{%- endcomment -%}
+{%- assign base = include.url | absolute_url -%}
+{%- if include.anchor %}{% capture hash %}#{{ include.anchor }}{% endcapture %}{% else %}{% assign hash = '' %}{% endif -%}
+{%- capture xurl %}{{ base }}?source=x{{ hash }}{% endcapture -%}
+{%- capture murl %}{{ base }}?source=email{{ hash }}{% endcapture -%}
+{%- capture mbody %}{{ include.text }}
+
+{{ murl }}{% endcapture -%}
+<div class="share" data-share-url="{{ base | append: hash | escape }}" data-share-id="{{ include.id | escape }}" data-share-title="{{ include.title | escape }}" data-share-text="{{ include.text | escape }}">
+  <button type="button" class="share-btn" data-method="share" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+    <span class="share-label">Share</span>
+  </button>
+  <button type="button" class="share-btn" data-method="copy" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+    <span class="share-label">Copy link</span>
+  </button>
+  <a class="share-btn share-icon-only" data-method="x" href="https://x.com/intent/post?text={{ include.title | url_encode }}&amp;url={{ xurl | url_encode }}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+    <span class="share-sr">Post on X (opens x.com)</span>
+  </a>
+  <a class="share-btn" data-method="email" href="mailto:?subject={{ include.title | url_encode | replace: '+', '%20' }}&amp;body={{ mbody | url_encode | replace: '+', '%20' }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    <span class="share-label">Email</span>
+  </a>
+  <span class="share-status" role="status" aria-live="polite"></span>
+</div>

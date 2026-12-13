@@ -277,6 +277,8 @@ sections:
               - file: /projects/riemann/videos/riemann-tour.mp4
                 date: Nov 29, 2026
                 note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
+                # No share row until the re-cut (Sagan #75 credit, #76 pronunciation)
+                share: false
               - file: /projects/riemann/videos/riemann-proof-viz.mp4
                 date: Nov 27, 2026
                 note: the first cut, 1½ min

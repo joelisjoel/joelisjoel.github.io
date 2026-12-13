@@ -134,7 +134,8 @@ a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
 for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
 e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
 `#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
-the page keeps the hash in step with what is open.
+the page keeps the hash in step with what is open. "Copy link to this view" (in each popup, and "Link" in
+the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from
 them) and `tree-docs.json` (first sentence of each docstring,

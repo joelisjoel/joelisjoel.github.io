@@ -53,6 +53,7 @@ h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); }
 #litchip { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255, 181, 71, 0.5); background: rgba(255, 181, 71, 0.08); font-size: 12px; color: var(--fg); }
 #litchip span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #litchip button { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+#litchip button.link { font: 600 11.5px var(--f-body); color: var(--violet); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 #trail { position: fixed; display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; overflow: hidden; height: 26px; font: 500 11.5px/26px var(--f-mono); color: var(--dim); white-space: nowrap; }
 #trail button { border: 0; background: none; padding: 0 3px; color: var(--muted); font: inherit; cursor: pointer; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
@@ -149,7 +150,7 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
   <p id="since"></p>
   <ul class="legend" id="legend"></ul>
   <p id="lights">Light up <button type="button" class="newto" data-light="args" aria-pressed="false"><span id="l-args">–</span> <span class="full">self-contained arguments</span><span class="short">arguments</span></button> · <button type="button" class="newto" data-light="tools" aria-pressed="false"><span id="l-tools">–</span> shared tools</button></p>
-  <div id="litchip" hidden><span id="littext"></span><button type="button" id="litclear" aria-label="Stop lighting up">×</button></div>
+  <div id="litchip" hidden><span id="littext"></span><button type="button" class="link" data-act="copylink" title="Copy link to this view">Link</button><button type="button" id="litclear" aria-label="Stop lighting up">×</button></div>
   <p id="note"><span class="full">Read from the source text, so the counts are close, not exact.</span> <button type="button" class="newto" id="walklink">How to read this tree ›</button> <button type="button" class="newto" id="aboutbtn">How this works ›</button></p>
 </section>
 

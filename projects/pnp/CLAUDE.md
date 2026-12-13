@@ -16,7 +16,7 @@ in `projects/pnp/videos/` (moved from `/videos/` on Dec 12); new clips go there 
 
 Style: viz/20261128a for the views (tug 1 from Nov 29); video and audio 20261128a for the daily clips (from the
 Nov 28e cut); voice 20261128b, the narrator Medi, for clips from Nov 29 to Dec 2, and voice 20261202a (Medi
-2026-12-02a) from Dec 3. See `style/README.md` in `joelisjoel/sagan`; the full list of known differences is in `pnp/README.md`
+2026-12-02a) from Dec 3. See `/style/README.md`; the full list of known differences is in `pnp/README.md`
 under "Style".
 
 Known differences, kept on purpose (tug 1 unless noted):

@@ -4,7 +4,10 @@ The project page is `index.html` (item `pnp` in `_data/home.yml`, with `versions
 full-screen view of its own:
 
 - `tug/`: version 2, the tug of war (`index.html` and `tug_v2.json`), written by `pipeline/site_tug.py` from
-  `pages/tug_v2.html` in `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there.
+  `pages/tug_v2.html` in `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. Tag Manager was
+  added to the page here on Dec 13 (two script tags before `</head>`, Google hosts in its CSP; see Analytics in
+  the root `CLAUDE.md`): until the source has them too, the next regeneration drops them, so check after
+  each rebuild.
 - `tug1/`: version 1, "the evidence so far" (`index.html` and `data.json`), frozen at the record of Dec 6 (the
   export changed shape on Dec 7). It was written by `pipeline/site_game.py` from `pages/game.html`, but that
   source has moved on since, so don't regenerate it: its breadcrumb, title and description were edited in

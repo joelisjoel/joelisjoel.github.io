@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Knowledge Tree 1 · Riemann Proof Viz · Joel is Joel</title>
 <meta name="description" content="The Lean proof of the Riemann Hypothesis as a knowledge stack: every file on the floor of mathematics it takes to read, from school grades to frontier research, with the new argument coloured against known theory.">
 <meta name="theme-color" content="#000103">
@@ -127,6 +127,8 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
   .lbl { font-size: 10px; padding: 2px 5px; } .lbl span { display: none; }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="map" aria-label="3D view of the proof's files stacked by how much mathematics each takes to read"></canvas>

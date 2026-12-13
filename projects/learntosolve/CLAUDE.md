@@ -25,7 +25,9 @@ that AI agents prove in Lean) as one radial tree: root → six source families
 turn up in two or more problems' trees are violet hubs wired to every copy.
 `#rh` opens the RH view.
 
-- `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
+- `index.html`: the frame, CSP (`script-src 'self'` plus Tag Manager's
+  host: no inline scripts; Tag Manager since Dec 13, see Analytics in the root
+  `CLAUDE.md`),
   HUD, legend, About, control bar. Links the shared kit
   `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette
   on top.

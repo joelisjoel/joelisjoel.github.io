@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Jellyfish · Riemann Proof Viz · Joel is Joel</title>
 <meta name="description" content="Fly through the import map of the Lean proof of the Riemann Hypothesis as it shrank 154 times in five days, using Mirza's map method: each dot is a file, each thread an import.">
 <meta name="theme-color" content="#000103">
@@ -164,6 +164,8 @@ body:not(.atR) #legend { display: none; }
   .pop .facts { grid-template-columns: repeat(2, auto); }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="map" aria-label="3D map of the Lean proof's files and imports"></canvas>

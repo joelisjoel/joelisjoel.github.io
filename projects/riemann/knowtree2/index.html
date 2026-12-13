@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Knowledge tree 2 · statements · Riemann Proof Viz · Joel is Joel</title>
 <meta name="description" content="The Lean proof of the Riemann Hypothesis one level below files: every statement (theorem, definition, type, instance), hung under the result it exists to prove. From the latest community version of the proof.">
 <meta name="theme-color" content="#000103">
@@ -127,6 +127,8 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
   #trail { font-size: 10.5px; }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="map" aria-label="Icicle chart of the proof's statements: each bar hangs under the result it exists to prove, as wide as the Lean it carries"></canvas>

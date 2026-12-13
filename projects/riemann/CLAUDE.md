@@ -26,8 +26,11 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Viz / <version>` (no Projects level, so it fits one line on a phone), an
   eyebrow to `/projects/riemann/`, and
   links to the neighbouring versions (the jellyfish's Examples menu, the
-  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone: their
-  own CSP, no GTM.
+  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone, with
+  their own CSP, but they load Tag Manager like the rest of the site (since
+  Dec 13): the two GTM script tags before `</head>` and the Google hosts in
+  their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
+  needs both, or its visits aren't counted.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and

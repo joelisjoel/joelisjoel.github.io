@@ -4,7 +4,7 @@
 // each bar as wide as the Lean it carries. Data: data/tree.json (the latest community commit,
 // with its comparison to the Nov 25 edition), built by video/riemann/data-tools/lemmatree.py
 // in dendroslabs.github.io.
-const V = '20261213d';
+const V = '20261213e';
 const DATA = '/projects/riemann/knowtree2/data/';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -403,13 +403,16 @@ function toggleSet(set) {
 // ------------------------------------------------------------------- url ----
 // The view can be linked: #sel=<statement> opens its popup, #lit=args or #lit=tools lights a set,
 // #file=<path or name> lights a file, #walk starts the walk. Parts join with &.
-function syncHash() {
-  if (!T || walkAt >= 0) return;
+function viewHash() {                    // the hash that reopens what is shown now, walk or not
   const parts = [];
   if (sel > 0) parts.push(`sel=${encodeURIComponent(T.n[sel])}`);
   if (lit && lit.set) parts.push(`lit=${lit.set}`);
   else if (lit) parts.push(`file=${encodeURIComponent(T.files[lit.file])}`);
-  const h = parts.length ? `#${parts.join('&')}` : '';
+  return parts.length ? `#${parts.join('&')}` : '';
+}
+function syncHash() {                    // during the walk the address keeps #walk
+  if (!T || walkAt >= 0) return;
+  const h = viewHash();
   if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
 }
 function findFile(q) {
@@ -565,8 +568,8 @@ document.addEventListener('click', (e) => {
   else if (act === 'copylink') {
     const was = t.textContent, small = t.classList.contains('link');
     const done = (ok) => { t.textContent = ok ? (small ? 'Copied' : 'Link copied') : (small ? 'Use the address bar' : 'Copy the address bar'); setTimeout(() => { t.textContent = was; }, 1800); };
-    syncHash();
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false)); else done(false);
+    const url = location.origin + location.pathname + location.search + viewHash();
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   }
   else if (act === 'light') { setLit(t.dataset.set); focus = 0; go(target(0)); renderTrail(); }
   else if (act === 'next') showStep(Math.min(walkAt + 1, steps.length - 1));

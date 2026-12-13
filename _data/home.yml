@@ -109,12 +109,13 @@ sections:
           On November 20, 2026, Levent Alpöge released a Lean proof of the
           Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
           files. Lean is a language for writing mathematics so that a computer
-          can check every step. The Lean community then cut the proof down in
-          rounds, and on November 25 Luke Sernau and colleagues at Anthropic,
-          with Claude, published a readable edition (803 files, 477,124 lines)
-          and a compact one (112,827 lines, 154 times shorter than the
-          original). Computers have checked the proof, but no mathematician has
-          read it through yet.
+          can check every step.
+
+          The Lean community then cut the proof down in rounds. On November
+          25, Luke Sernau and colleagues at Anthropic, with Claude, published
+          a readable edition (803 files, 477,124 lines) and a compact one
+          (112,827 lines, 154 times shorter than the original). Computers have
+          checked the proof, but no mathematician has read it through yet.
 
           How do you see a proof this big, let alone read it? Each version
           below is a new view that asks a sharper question.
@@ -127,12 +128,12 @@ sections:
           down for the earlier ones.
 
           The proof keeps changing in the community repository,
-          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis):
-          its main branch at commit
+          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
+          Its main branch at commit
           [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
-          (December 12) has 821 Lean files in `src/`, against the 803 files of
-          the November 25 readable edition that Mirza's Jellyfish and knowledge
-          tree 1 show. Knowledge tree 2 reads that newer version.
+          (December 12) has 821 Lean files in `src/`. The November 25 readable
+          edition, which Mirza's Jellyfish and knowledge tree 1 show, has 803.
+          Knowledge tree 2 reads the newer version.
 
           *By Claude.*
         # Versions: newest first. The item's page shows them in this order (newest at
@@ -171,8 +172,9 @@ sections:
               Is the file the right unit at all? Lean checks a proof one
               statement at a time: a theorem, a definition, a type. Unlike the
               earlier views, this one reads the community's latest version of
-              the proof, and its page says what changed since November 25. It
-              looks inside the files and hangs each statement under the last
+              the proof, and its page says what changed since November 25.
+
+              It looks inside the files and hangs each statement under the last
               result that every chain of uses from the theorem passes through,
               so everything under a bar exists only to prove it. Computer
               scientists call this the dominator tree. A bar is as wide as the
@@ -287,8 +289,9 @@ sections:
               a map: each dot is a file, each thread an import, and the theorem
               sits at the top. A file's height is set by the longest chain of
               imports above it, and the whole thing looks like a jellyfish.
-              This view uses the same method to show what happened next. The
-              Lean community cut the proof in rounds. First went unused files,
+              This view uses the same method to show what happened next.
+
+              The Lean community cut the proof in rounds. First went unused files,
               then came a move to a newer Lean, then small files were merged
               into the files above them. By November 25 it was 58,947 files and
               13.7 million lines. The same day, the readable edition came out
@@ -302,21 +305,30 @@ sections:
 
               The map lets you fly through all seven stages and scrub between
               them with a slider. Tap any dot or thread to see what it is, or
-              start with "How to read this map". It also colours the readable
-              edition by what people already know (the example [Where the water
+              start with "How to read this map".
+
+              It also colours the readable edition by what people already know.
+              Almost every file opens with a note on its relation to the
+              literature, and the example [Where the water
               line is](/projects/riemann/jellyfish/#waterline) walks through
-              it); stages without notes show grey. Almost every file opens with
-              a note on its relation to the literature. Gold is the theorem and
-              its reduction, blue is known theory proved again in Lean, green
-              marks known results inside the new part, and orange is the new
-              argument: 271 files and 111,500 code lines with no literature
-              behind them. Tap a file to see its citations, each with a link.
+              them. Stages without notes show grey.
+
+              - Gold is the theorem and its reduction.
+              - Blue is known theory proved again in Lean.
+              - Green marks known results inside the new part.
+              - Orange is the new argument: 271 files and 111,500 code lines
+                with no literature behind them.
+
+              Tap a file to see its citations, each with a link.
 
               The tour starts with what is inside a Lean file, for anyone new to
-              Lean: a theorem is a name, a statement and a proof that Lean
-              checks; an import lets one file use another's results; a
-              definition names an idea without claiming it. Then it follows
-              three of the cuts up close. The first cut shows the whole
+              Lean:
+
+              - a theorem is a name, a statement and a proof that Lean checks;
+              - an import lets one file use another's results;
+              - a definition names an idea without claiming it.
+
+              Then it follows three of the cuts up close. The first cut shows the whole
               slim-down in one sweep. Both are narrated by a synthetic voice.
               Music for the tour: "Lantern", written in code by Claude; piano:
               Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and

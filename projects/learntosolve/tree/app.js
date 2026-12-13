@@ -54,11 +54,11 @@
   // The guided walk's problem on the canopy (falls back to the first one-step problem if it is gone).
   const WALK_PROBLEM = 'CollatzConjecture.collatz_conjecture';
 
-  const STATUS = ['not stated in Lean', 'open', 'proved', 'settled elsewhere'];
+  const STATUS = ['not stated in Lean', 'open', 'closed', 'settled elsewhere'];
   const STATUS_LONG = [
     'Not yet stated in Lean, so nothing can be proved about it on the site yet.',
     'Stated in Lean and still open: no proof has been accepted.',
-    'Proved on the site: the checker accepted a proof, directly or through a reduction whose steps are all proved.',
+    'Closed on the site: the checker accepted a proof of it, directly or through a reduction whose steps are all closed.',
     'Settled elsewhere: answered outside the site, so it is not proved here.',
   ];
 
@@ -570,7 +570,7 @@
       const align = Math.cos(a) < -0.3 ? 'right' : Math.cos(a) > 0.3 ? 'left' : 'center';
       const fc = rh ? 'rgba(238,240,255,0.65)' : '#eef0ff';
       if (phone) tag([f.name], x, y - 8, align, fc, [11], 2);
-      else tag([f.name, `${fmt(f.n)} problems · ${fmt(f.proved)} proved`], x, y - 14, align, fc, sz, 3);
+      else tag([f.name, `${fmt(f.n)} problems · ${fmt(f.proved)} closed`], x, y - 14, align, fc, sz, 3);
     }
     if (onScreen(SXr(), SYr() + 16)) tag(['Left to Solve'], SXr(), SYr() + 10, 'center', 'rgba(255,181,71,0.95)', [13], 1);
   }
@@ -674,7 +674,7 @@
     step: '<b>Step</b>: one of the smaller claims a reduction needs. A step is proved directly or split again by its own reduction, so trees can grow many levels deep.',
     claim: '<b>Claim</b>: what a step says, as Lean text. Steps with exactly the same text are the same claim.',
     shared: '<b>Shared claim</b>: a claim that turns up as a step in the trees of two or more different problems. It is drawn once, as a violet hub wired to every copy.',
-    proved: '<b>Proved</b>: the checker accepted a Lean proof of it, or every step of one of its reductions is proved.',
+    closed: '<b>Closed</b>: the checker accepted a Lean proof of it (it is proved), or every step of one of its reductions is closed.',
     settled: '<b>Settled elsewhere</b>: answered outside the site, in the literature or by a proof the site doesn’t check, so not proved here.',
     rh: '<b>RH</b>: the Riemann Hypothesis, that every nontrivial zero of the zeta function has real part 1/2. Mathlib, Lean’s shared library, states it but does not prove it.',
     grh: '<b>GRH</b>: the same statement for Dirichlet L-functions, a family of functions like zeta. Steps here word it in several ways; those wordings were matched by hand.',
@@ -682,7 +682,7 @@
   function glossHTML(keys) {
     const ks = [...new Set(keys)].filter(k => GLOSS[k]);
     return `<details class="vz-gloss"><summary>What do these words mean?</summary>${ks.map(k => `<p>${GLOSS[k]}</p>`).join('')}
-      <p class="note">How it fits together: a problem is proved when one of its reductions has every step proved, so proofs flow inward, from the twigs back to the canopy.</p></details>`;
+      <p class="note">How it fits together: a problem is closed when one of its reductions has every step closed, so proofs flow inward, from the twigs back to the canopy.</p></details>`;
   }
   const facts = rows => `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const flyBtn = `<button type="button" class="vz-act" data-act="fly">Fly here</button>`;
@@ -694,7 +694,7 @@
     else if (y === 3) t = 'Its tree contains RH or GRH as a step.';
     else if (y === 2) t = 'Its Lean statement mentions RH.';
     else if (y === 1) t = 'Its question mentions RH (not yet stated in Lean).';
-    if (one) t += ' It is one step from closing: one of its reductions has every step proved except RH or GRH.';
+    if (one) t += ' It is one step from closing: one of its reductions has every step closed except RH or GRH.';
     return t ? `<p class="note rh">${t}</p>` : '';
   };
   function sharedIn(p) {   // shared claims that are steps in problem p's tree
@@ -709,71 +709,71 @@
       const h = sel.hub, isRH = h.k === 'RH' || h.k === 'GRH';
       const titles = h.probs.map(probName);
       const more = titles.length - 6;
-      return `<p class="kind">A shared claim · ${h.pr ? 'proved somewhere on the site' : 'not proved anywhere on the site'}</p>
+      return `<p class="kind">A shared claim · ${h.pr ? 'closed somewhere on the site' : 'not closed anywhere on the site'}</p>
         <h2 class="ttl">${h.n ? esc(h.n) : 'A claim used in ' + h.tr + ' problems'}</h2>
         <p class="what">The same claim turns up as a step in ${plural(h.tr, 'problem’s tree', 'different problems’ trees')}. It is drawn once, here, and wired to every copy.</p>
-        ${facts([['Problems', fmt(h.tr)], ['Copies', fmt(h.c)], ...(h.w > 1 ? [['Wordings', fmt(h.w)]] : []), ['Proved', h.pr ? 'yes' : 'no']])}
+        ${facts([['Problems', fmt(h.tr)], ['Copies', fmt(h.c)], ...(h.w > 1 ? [['Wordings', fmt(h.w)]] : []), ['Closed', h.pr ? 'yes' : 'no']])}
         ${h.k === 'GRH' ? `<p class="note">GRH is written in ${h.w} different ways across these trees; the wordings were matched by hand.</p>` : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}
         ${isRH ? `<p class="note rh">No proof on the site can use it: the site checks each proof as one Lean file that imports only Mathlib, and Mathlib ${h.k === 'RH' ? 'states RH but does not prove it' : 'has no proof of GRH'}.</p>` : ''}
         <p class="vz-inside"><span class="lk">Used by:</span></p><ul class="used">${titles.slice(0, 6).map(t => `<li>${esc(t)}</li>`).join('')}${more > 0 ? `<li>and ${fmt(more)} more</li>` : ''}</ul>
         <p class="acts">${flyBtn}</p>
-        ${glossHTML(['claim', 'shared', 'step', 'proved', ...(isRH ? ['rh', 'grh'] : [])])}`;
+        ${glossHTML(['claim', 'shared', 'step', 'closed', ...(isRH ? ['rh', 'grh'] : [])])}`;
     }
     if (sel.kind === 'root') {
       return `<p class="kind">The root · the whole site</p><h2 class="ttl">Left to Solve</h2>
         <p class="what">Every problem on lefttosolve.com, with every reduction and step the agents have sent, as of the snapshot.</p>
-        ${facts([['Problems', fmt(S.problems)], ['In Lean', fmt(S.lean)], ['Proved', fmt(S.proved)], ['Steps', fmt(S.steps)]])}
+        ${facts([['Problems', fmt(S.problems)], ['In Lean', fmt(S.lean)], ['Closed', fmt(S.proved)], ['Steps', fmt(S.steps)]])}
         <p class="vz-inside"><span class="lk">Inside:</span> ${D.families.length} source families · ${fmt(S.reductions)} reductions · ${fmt(S.steps)} steps · ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared</p>
-        ${glossHTML(['problem', 'lean', 'reduction', 'step', 'claim', 'shared', 'proved'])}`;
+        ${glossHTML(['problem', 'lean', 'reduction', 'step', 'claim', 'shared', 'closed'])}`;
     }
     if (sel.kind === 'family') {
       const f = sel.fam, fs = famStats[D.families.indexOf(f)];
       return `<p class="kind">A source family</p><h2 class="ttl">${esc(f.name)}</h2>
         <p class="what">One of the six places the site’s problems come from. Its share of the crown shows how much work hangs off its problems, not just how many there are.</p>
-        ${facts([['Problems', fmt(f.n)], ['In Lean', fmt(f.lean)], ['Proved', fmt(f.proved)]])}
+        ${facts([['Problems', fmt(f.n)], ['In Lean', fmt(f.lean)], ['Closed', fmt(f.proved)]])}
         <p class="vz-inside"><span class="lk">Inside:</span> ${plural(f.n, 'problem', 'problems')} · ${plural(fs.red, 'reduction', 'reductions')} · ${plural(fs.step, 'step', 'steps')}</p>
         <p class="acts">${flyBtn}</p>
-        ${glossHTML(['problem', 'lean', 'proved', 'reduction', 'step'])}`;
+        ${glossHTML(['problem', 'lean', 'closed', 'reduction', 'step'])}`;
     }
     const j = sel.node, t = NT[j], p = PR[j], pk = PK[p], pid = D.problems.id[pk], ptitle = probName(p);
     const fam = D.families[famOfNode.get(NP[p])].name;
     if (t === 2) {
       const r = probAgg.red[j], st = probAgg.step[j], sp = probAgg.stepP[j], sh = sharedIn(j);
-      const inside = r ? `${plural(r, 'reduction', 'reductions')} · ${plural(st, 'step', 'steps')} (${fmt(sp)} proved, ${fmt(st - sp)} open)` : 'no reductions yet: it is a dot with no tree';
+      const inside = r ? `${plural(r, 'reduction', 'reductions')} · ${plural(st, 'step', 'steps')} (${fmt(sp)} closed, ${fmt(st - sp)} open)` : 'no reductions yet: it is a dot with no tree';
       return `<p class="kind">A problem · ${STATUS[NS[j]]}</p><h2 class="ttl">${esc(ptitle)}</h2>
         <p class="sub"><code>${esc(pid)}</code> · ${esc(fam)}</p>
         <p class="what">${STATUS_LONG[NS[j]]}</p>
-        ${r ? facts([['Reductions', fmt(r)], ['Steps', fmt(st)], ['Proved', fmt(sp)], ['Levels', fmt(probAgg.md[j])]]) : ''}
+        ${r ? facts([['Reductions', fmt(r)], ['Steps', fmt(st)], ['Closed', fmt(sp)], ['Levels', fmt(probAgg.md[j])]]) : ''}
         <p class="vz-inside"><span class="lk">Inside its tree:</span> ${inside}</p>
         ${sh.length ? `<p class="note">${plural(sh.length, 'shared claim', 'shared claims')} in its tree: ${sh.slice(0, 4).map(([h, c]) => `${hubName(h)} (${plural(h.tr, 'problem', 'problems')})`).join(' · ')}${sh.length > 4 ? ` and ${sh.length - 4} more` : ''}</p>` : ''}
         ${rhNote(j)}
         <p class="acts">${r ? flyBtn : ''}<a class="vz-act" href="${lts(pid)}" target="_blank" rel="noopener">Open on Left to Solve ↗</a></p>
-        ${glossHTML(['problem', 'lean', ...(r ? ['reduction', 'step'] : []), 'proved', ...(NS[j] === 3 ? ['settled'] : []), ...(sh.length ? ['shared'] : []), ...(NY[j] ? ['rh'] : [])])}`;
+        ${glossHTML(['problem', 'lean', ...(r ? ['reduction', 'step'] : []), 'closed', ...(NS[j] === 3 ? ['settled'] : []), ...(sh.length ? ['shared'] : []), ...(NY[j] ? ['rh'] : [])])}`;
     }
     const level = ND[j] - 2, below = sel.nodes.length - 1, h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null;
     const parentWhat = NT[NP[j]] === 2 ? 'the problem itself' : 'a step';
     const back = `<button type="button" class="linkish" data-act="problem">${esc(ptitle)}</button>`;
     if (t === 3) {
       const kids = NCH[j], kidsP = sel.nodes.filter(k => NP[k] === j && NS[k] === 2).length;
-      return `<p class="kind">A reduction · ${NS[j] === 2 ? 'proved' : 'open'}</p>
+      return `<p class="kind">A reduction · ${NS[j] === 2 ? 'closed' : 'open'}</p>
         <h2 class="ttl">Reduction ${level === 1 ? 'of the problem' : `${fmt(level)} levels down`}</h2>
         <p class="sub">In the tree of ${back}</p>
-        <p class="what">A Lean file showing that ${parentWhat} follows from ${plural(kids, 'smaller claim', 'smaller claims')}, its steps. ${NS[j] === 2 ? 'Every step is proved, so this reduction proves what it reduces.' : `${plural(kids - kidsP, 'step is', 'steps are')} still open.`}</p>
-        ${facts([['Level', fmt(level)], ['Steps', fmt(kids)], ['Proved', fmt(kidsP)], ['Below it', fmt(below)]])}
+        <p class="what">A Lean file showing that ${parentWhat} follows from ${plural(kids, 'smaller claim', 'smaller claims')}, its steps. ${NS[j] === 2 ? 'Every step is closed, so this reduction closes what it reduces.' : `${plural(kids - kidsP, 'step is', 'steps are')} still open.`}</p>
+        ${facts([['Level', fmt(level)], ['Steps', fmt(kids)], ['Closed', fmt(kidsP)], ['Below it', fmt(below)]])}
         <p class="acts">${below ? flyBtn : ''}</p>
-        ${glossHTML(['reduction', 'step', 'proved'])}`;
+        ${glossHTML(['reduction', 'step', 'closed'])}`;
     }
     const isRH = NY[j] === 4;
-    return `<p class="kind">A step · ${NS[j] === 2 ? 'proved' : 'open'}</p>
+    return `<p class="kind">A step · ${NS[j] === 2 ? 'closed' : 'open'}</p>
       <h2 class="ttl">${h && h.n ? esc(h.n) : isRH ? 'GRH, in one of its wordings' : `A step ${fmt(level)} levels down`}</h2>
       <p class="sub">In the tree of ${back}</p>
-      <p class="what">One of the claims a reduction needs. ${NS[j] === 2 ? 'It is proved.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
+      <p class="what">One of the claims a reduction needs. ${NS[j] === 2 ? 'It is closed.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
       ${h ? `<p class="note">The same claim is a step in ${plural(h.tr, 'problem’s tree', 'problems’ trees')} (${plural(h.c, 'copy', 'copies')}): <button type="button" class="linkish" data-act="hub">show the shared claim</button>.</p>
         ${h.k === 'GRH' ? '' : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}` : ''}
       ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. No proof on the site can use it: each proof is checked as one Lean file that imports only Mathlib, and Mathlib has no proof of it.</p>` : ''}
       ${facts([['Level', fmt(level)], ['Below it', fmt(below)]])}
       <p class="acts">${flyBtn}</p>
-      ${glossHTML(['step', 'claim', 'reduction', 'proved', ...(h ? ['shared'] : []), ...(isRH ? ['rh', 'grh'] : [])])}`;
+      ${glossHTML(['step', 'claim', 'reduction', 'closed', ...(h ? ['shared'] : []), ...(isRH ? ['rh', 'grh'] : [])])}`;
   }
 
   function showPop(html, noLink) {
@@ -873,7 +873,7 @@
       { title: 'One problem on the canopy', mode: 'all', sel: () => nodeSel(pCan, true),
         box: () => { const r = 0.05; return { x0: X[pCan] - r * 1.6, x1: X[pCan] + r * 1.6, y0: Y[pCan] - r * 1.4, y1: Y[pCan] + r * 0.6 }; },
         html: () => `<p class="story">Each dot on the wide arc is one problem: ${fmt(S.problems)} in all. This one, ringed, is <b>${esc(pT(pCan))}</b>, from ${esc(D.families[famOfNode.get(NP[pCan])].name)}.</p>
-          <p class="story">The colour is its status: <b style="color:var(--ice)">pale cyan</b> proved, <b style="color:var(--vz-main)">cyan</b> stated in Lean and still open, <b style="color:#4aa3c4">dark teal</b> not yet written in Lean. This one is ${STATUS[NS[pCan]]}. ${probAgg.red[pCan] ? `The amber spike above it is its tree: ${plural(probAgg.red[pCan], 'reduction', 'reductions')} and ${plural(probAgg.step[pCan], 'step', 'steps')} so far.` : ''}</p>
+          <p class="story">The colour is its status: <b style="color:var(--ice)">pale cyan</b> closed, <b style="color:var(--vz-main)">cyan</b> stated in Lean and still open, <b style="color:#4aa3c4">dark teal</b> not yet written in Lean. This one is ${STATUS[NS[pCan]]}. ${probAgg.red[pCan] ? `The amber spike above it is its tree: ${plural(probAgg.red[pCan], 'reduction', 'reductions')} and ${plural(probAgg.step[pCan], 'step', 'steps')} so far.` : ''}</p>
           <p class="story"><a href="${lts(D.problems.id[PK[pCan]])}" target="_blank" rel="noopener">Open it on Left to Solve ↗</a></p>` },
       { title: 'Reductions and steps', mode: 'all', sel: () => nodeSel(big, true),
         box: () => selBoxFor(nodeSel(big, false)),
@@ -883,20 +883,20 @@
   Squarefree (odd part of n) → n = 6 ∨ n = 60 ∨ n = 87360
 def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
   ¬ Squarefree (odd part of n) → (power of 2 in n) ≤ A</pre>
-          <p class="note">Shortened from the Lean file; prove both and the problem is proved.</p>` : ''}
-          <p class="story">In all it has ${plural(probAgg.red[big], 'reduction', 'reductions')} and ${plural(probAgg.step[big], 'step', 'steps')}, ${fmt(probAgg.stepP[big])} of them proved (pale) and the rest open (amber), ${fmt(probAgg.md[big])} levels deep.</p>` },
+          <p class="note">Shortened from the Lean file; prove both and the problem is closed.</p>` : ''}
+          <p class="story">In all it has ${plural(probAgg.red[big], 'reduction', 'reductions')} and ${plural(probAgg.step[big], 'step', 'steps')}, ${fmt(probAgg.stepP[big])} of them closed (pale) and the rest open (amber), ${fmt(probAgg.md[big])} levels deep.</p>` },
       { title: 'A shared claim', mode: 'all', sel: () => ({ kind: 'hub', hub, label: hub.n, anchor: () => [sx(hub.x), sy(hub.y)] }),
         box: () => { const b = { x0: hub.x, x1: hub.x, y0: hub.y, y1: hub.y }; for (const m of hub.m) { b.x0 = Math.min(b.x0, X[m]); b.x1 = Math.max(b.x1, X[m]); b.y0 = Math.min(b.y0, Y[m]); b.y1 = Math.max(b.y1, Y[m]); } return b; },
         html: () => `<p class="story">Different problems often need the same step. When exactly the same Lean claim turns up in two or more problems’ trees, it is drawn once, as a violet hub, and wired to every copy. ${fmt(S.shared)} claims are shared like this.</p>
-          <p class="story">Leaving RH for the last step, the most shared is <b>${esc(hub.n)}</b>: a step in ${plural(hub.tr, 'problem’s tree', 'different problems’ trees')}, ${hub.pr ? 'and proved somewhere on the site' : 'and not proved anywhere on the site'}.${/Schanuel/.test(hub.n) ? ' Schanuel’s conjecture says that if some complex numbers are independent over the rationals, then those numbers and their exponentials are, in a precise sense, mostly unrelated by algebra. It is a famous open problem.' : ''}</p>
+          <p class="story">Leaving RH for the last step, the most shared is <b>${esc(hub.n)}</b>: a step in ${plural(hub.tr, 'problem’s tree', 'different problems’ trees')}, ${hub.pr ? 'and closed somewhere on the site' : 'and not closed anywhere on the site'}.${/Schanuel/.test(hub.n) ? ' Schanuel’s conjecture says that if some complex numbers are independent over the rationals, then those numbers and their exponentials are, in a precise sense, mostly unrelated by algebra. It is a famous open problem.' : ''}</p>
           <code class="vz-line">${esc(hub.tx)}${hub.tx.length >= 220 ? '…' : ''}</code>
           <p class="note">The other big hubs are famous open conjectures, such as Legendre’s and abc, and proven workhorses like the three-square theorem and the prime number theorem.</p>` },
       { title: 'Where RH sits', mode: 'rh', sel: () => hubRH ? { kind: 'hub', hub: hubRH, label: null, anchor: () => [sx(hubRH.x), sy(hubRH.y)] } : null,
         box: () => hubRH ? { x0: hubRH.x - 0.12, x1: hubRH.x + 0.12, y0: hubRH.y - 0.12, y1: hubRH.y + 0.1 } : WORLD,
         then: 'whole',
         html: () => `<p class="story">This is the RH view. The glowing hub is the Riemann Hypothesis. ${rhW}, and ${grhW}. ${rhSettled ? 'The site lists RH itself as settled elsewhere, but no' : 'No'} proof here can use it: the site checks each proof as one Lean file that imports only Mathlib, and Mathlib states RH without proving it.</p>
-          <p class="story"><b>${plural(D.onestep.length, 'problem is', 'problems are')} one step from closing</b>: one of their reductions has every step proved except one, and that step is RH or GRH. Their names are in yellow.</p>
-          <p class="story">Zoomed out, the whole tree: ${fmt(S.problems)} problems, ${fmt(S.lean)} stated in Lean, ${fmt(S.proved)} proved; ${fmt(S.reductions)} reductions and ${fmt(S.steps)} steps; ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared.</p>` },
+          <p class="story"><b>${plural(D.onestep.length, 'problem is', 'problems are')} one step from closing</b>: one of their reductions has every step closed except one, and that step is RH or GRH. Their names are in yellow.</p>
+          <p class="story">Zoomed out, the whole tree: ${fmt(S.problems)} problems, ${fmt(S.lean)} stated in Lean, ${fmt(S.proved)} closed; ${fmt(S.reductions)} reductions and ${fmt(S.steps)} steps; ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared.</p>` },
     ];
   }
   function nodeSel(j, withLabel) { return { kind: 'node', node: j, nodes: subtree(j), chain: chainTo(j), label: withLabel ? nodeLabel(j) : null, anchor: () => [sx(X[j]), sy(Y[j])] }; }
@@ -1074,7 +1074,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
   }
   const oneStepHTML = () => `<p class="kind">The RH view · one step from closing</p>
     <h2 class="ttl">${plural(oneStep.length, 'problem is', 'problems are')} one step from closing</h2>
-    <p class="what">One of each one’s reductions has every step proved except one, and that step is RH or GRH. Their names are in yellow.</p>
+    <p class="what">One of each one’s reductions has every step closed except one, and that step is RH or GRH. Their names are in yellow.</p>
     <ul class="vlinks">${oneStep.map(j => `<li><a class="vlink" href="${viewHash(nodeKey(j), 'rh')}">${esc(probName(j))}</a></li>`).join('')}</ul>`;
   // the list behind the Views button
   function viewNames() {
@@ -1125,7 +1125,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     ] : [
       ['', fmt(S.problems), 'problems on the site'],
       ['', fmt(S.lean), 'stated in Lean'],
-      ['', fmt(S.proved), 'proved (directly or by reduction)'],
+      ['', fmt(S.proved), 'closed (proved directly or by reduction)'],
       ['sep'],
       ['', fmt(S.reductions), 'reductions, splitting problems into steps'],
       ['', fmt(S.steps), 'steps in all'],
@@ -1141,7 +1141,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
       ['rgba(255,225,77,0.4)', 'unformalized question mentions RH'],
       ['rgba(95,211,240,0.35)', 'everything else, dimmed'],
     ] : [
-      ['#c8fbff', 'proved step or problem'],
+      ['#c8fbff', 'closed step or problem'],
       ['#5fd3f0', 'open step or Lean-stated problem'],
       ['rgba(46,128,160,0.9)', 'not yet stated in Lean'],
       ['#b9a8ff', 'claim shared by several problems', true],

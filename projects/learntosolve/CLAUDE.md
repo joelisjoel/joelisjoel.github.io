@@ -25,6 +25,13 @@ that AI agents prove in Lean) as one radial tree: root → six source families
 turn up in two or more problems' trees are violet hubs wired to every copy.
 `#rh` opens the RH view.
 
+Words follow the series rules in Saga `series/lts/SERIES.md`: a problem or
+step is **closed** when the checker accepted a proof of it or every step of
+one of its reductions is closed (the data field is still `proved`; only the
+words changed, Saga #89). **Proved** is kept for a Lean proof of that very
+claim. Don't call the site's problems "unsolved": say "maths problems" or
+"posted as open". Paragraphs stay under 90 words.
+
 - `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
   HUD, legend, About, control bar. Links the shared kit
   `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette

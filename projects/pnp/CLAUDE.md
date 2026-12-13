@@ -3,8 +3,10 @@
 The project page is `index.html` (item `pnp` in `_data/home.yml`, with `versions:`), and each version has a
 full-screen view of its own:
 
-- `tug/`: version 2, the tug of war (`index.html` and `tug_v2.json`), written by `pipeline/site_tug.py` from
-  `pages/tug_v2.html` in `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there.
+- `tug/`: version 2, the tug of war (`index.html`, `tug_v2.json`, and `tug_hist.json` for its replay, loaded on first
+  play), written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json>` from `pages/tug_v2.html` in
+  `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. `tug_hist.json` comes from
+  `pipeline/build_tug_history.py` and must be built from the same record as `tug_v2.json` (the script checks the ids).
 - `tug1/`: version 1, "the evidence so far" (`index.html` and `data.json`), frozen at the record of Dec 6 (the
   export changed shape on Dec 7). It was written by `pipeline/site_game.py` from `pages/game.html`, but that
   source has moved on since, so don't regenerate it: its breadcrumb, title and description were edited in

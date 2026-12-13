@@ -160,7 +160,7 @@ sections:
                 label: self-contained arguments, which together carry 55% of the proof's lines
             videos:
               - file: /projects/riemann/videos/riemann-knowtree2.mp4
-                date: Dec 12, 2026
+                date: Dec 13, 2026
                 note: "is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
             source:
               - repo: leanprover-community/riemann-hypothesis

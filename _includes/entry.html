@@ -25,6 +25,11 @@
     <video class="player player-file{% if it.video_square %} player-square{% endif %}" src="{{ vfile }}"{% if poster %} poster="{{ poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }} (video)"></video>
     {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}
+    {%- if it.youtube or vfile %}{% unless it.share == false or it.videos.first.share == false %}
+    {%- comment -%} Share row (web style 20261213a): the item's own page, or its #anchor when it has no page; share: false leaves it out {%- endcomment %}
+    {%- if ihref == include.section.page %}{% assign sanchor = it.id %}{% else %}{% assign sanchor = nil %}{% endif %}
+    {% include share.html url=ihref anchor=sanchor id=it.id title=it.title text=it.blurb %}
+    {%- endunless %}{% endif %}
   </div>
   {%- endunless %}
   <div class="entry-body">

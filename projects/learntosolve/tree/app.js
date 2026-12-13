@@ -75,7 +75,8 @@
   const cv = $('cv'), ctx = cv.getContext('2d', { alpha: false });
   let W = 0, H = 0, dpr = 1;
   let view = null, atHome = true;
-  let mode = location.hash === '#rh' ? 'rh' : 'all';
+  const RH_VIEWS = new Set(['rh', 'hub-rh', 'hub-grh', 'one-step', 'walk-5']);   // views that open in the RH view
+  let mode = initialMode();
   const mkLayer = () => { const c = document.createElement('canvas'); return { cv: c, ctx: c.getContext('2d', { alpha: false }), ok: false, v: null, W: 0, H: 0, dpr: 1, mode: null }; };
   const cur = mkLayer(), homes = { all: mkLayer(), rh: mkLayer() };
   const renderMs = [];
@@ -163,12 +164,14 @@
     hudText(); aboutText();
     resize(true);
     window.addEventListener('resize', () => resize(false));
-    window.addEventListener('hashchange', () => { const m = location.hash === '#rh' ? 'rh' : 'all'; if (m !== mode) setMode(m); });
+    window.addEventListener('hashchange', () => goTo(parseHash()));
     bindControls();
     for (const b of document.querySelectorAll('.vz-btn, #newto')) b.disabled = false;
     $('loading').hidden = true;
     ready = true;
-    window.LTSVIZ = { D, get view() { return view; }, get mode() { return mode; }, renderMs, pick, hubScreen, nodeScreen, showHit, walk, setMode, resetView, problemNode, get sel() { return sel; }, get flying() { return !!fly || !!flyTimer; } };
+    window.LTSVIZ = { D, get view() { return view; }, get mode() { return mode; }, renderMs, pick, hubScreen, nodeScreen, showHit, walk, setMode, resetView, problemNode, get sel() { return sel; }, get flying() { return !!fly || !!flyTimer; },
+      goTo, parseHash, hashFor, resolveView, viewNames, worldAt: (px, py) => worldAt(view, px, py), homeS };
+    if (location.hash) goTo(parseHash());
   }
 
   // ================================================================ view math ====
@@ -773,18 +776,19 @@
       ${glossHTML(['step', 'claim', 'reduction', 'proved', ...(h ? ['shared'] : []), ...(isRH ? ['rh', 'grh'] : [])])}`;
   }
 
-  function showPop(html) {
+  function showPop(html, noLink) {
     const pop = $('pop');
-    $('popbody').innerHTML = html;
+    $('popbody').innerHTML = html + (noLink ? '' : '<p class="linkrow"><button type="button" class="linkish" data-act="copy">Copy link to this view</button></p>');
     pop.hidden = false; pop.scrollTop = 0;
   }
   function hidePop() {
-    $('pop').hidden = true; sel = null; walkAt = -1; requestFrame();
+    $('pop').hidden = true; sel = null; walkAt = -1; viewName = ''; syncHash(); requestFrame();
   }
   function showHit(hit) {
     walkAt = -1;
     selectHit(hit);
     if (!sel) { hidePop(); return; }
+    viewName = nameForSel(); syncHash();
     showPop(popHTML());
     keepVisible();
     requestFrame();
@@ -798,6 +802,8 @@
     flyTo({ ...view, cx: view.cx + (r.x0 + r.x1) / 2 - x, cy: view.cy + (r.y0 + r.y1) / 2 - y }, 500);
   }
   $('pop').addEventListener('click', e => {
+    const a = e.target.closest('a.vlink');
+    if (a) { const h = a.getAttribute('href'); if (h === location.hash || (h === '#view=whole' && !location.hash)) { e.preventDefault(); goTo(parseHash(h)); } return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
     if (act === 'fly') flyTo(fitBox(selBox(), freeRect(true), 0.08));
@@ -805,6 +811,7 @@
     else if (act === 'hub' && sel && HUBOF[sel.node] >= 0) showHit({ kind: 'hub', hub: D.hubs[HUBOF[sel.node]] });
     else if (act === 'walk') walk(+b.dataset.k);
     else if (act === 'close') hidePop();
+    else if (act === 'copy') copyLink(b);
   });
   $('popx').addEventListener('click', hidePop);
 
@@ -903,6 +910,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     walkAt = k;
     clearTimeout(flyTimer); flyTimer = 0;
     if (mode !== st.mode) setMode(st.mode, true);
+    viewName = 'walk-' + (k + 1); syncHash();
     sel = st.sel();
     const nav = `<p class="acts">${k > 0 ? `<button type="button" class="vz-act" data-act="walk" data-k="${k - 1}">◀ Back</button>` : ''}${k < WALK.length - 1
       ? `<button type="button" class="vz-act" data-act="walk" data-k="${k + 1}">Next: ${esc(WALK[k + 1].title)} ▶</button>`
@@ -918,10 +926,181 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     requestFrame();
   }
 
+  // ============================================================== view links ====
+  // Every view has an address, so a video, caption or post can link straight to it (Saga #59, #62):
+  //   #view=<name>[&mode=rh|all][&at=<x>,<y>,<zoom>]
+  // <name>: whole · rh (plain #rh works too; /lts/#rh and the explainer use it) · one-step · deepest ·
+  //   family-<mathoverflow|papers|wikipedia|erdos|classic|oeis> · hub-<slug> (HUB_SLUG for the named
+  //   hubs; any other hub is hub-c<8 hex digits of its Lean text>) · problem-<id> · problem-<id>/<k>/<k>…
+  //   (a reduction or step: its position among its siblings at each level below the problem, from 1) ·
+  //   walk-<1…5> (a step of the guided walk).
+  // mode overrides the view's own mode. at is the world point at the centre of the screen and the zoom
+  // relative to the whole tree, so a link opens on the same spot on any screen.
+  // The address bar follows what is open (replaceState, no camera); "Copy link" adds the camera.
+  const HUB_SLUG = {
+    RH: 'rh', GRH: 'grh',
+    "Schanuel's conjecture (3 numbers)": 'schanuel-3', "Schanuel's conjecture (4 numbers)": 'schanuel-4',
+    'Legendre, checked up to n = 500': 'legendre-500', "Legendre's conjecture": 'legendre',
+    'Three-square theorem': 'three-square', 'A Bombieri–Vinogradov bound': 'bombieri-vinogradov',
+    'Prime number theorem, pₙ ~ n log n': 'pnt', 'abc conjecture': 'abc', 'π is irrational': 'pi-irrational',
+  };
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+  const hubKey = h => h.k !== 'plain' ? HUB_SLUG[h.k] : HUB_SLUG[h.n] || (h.n ? slug(h.n) : 'c' + fnv(h.tx));
+  const famKey = f => slug(f.name).split('-')[0];
+  const enc = v => encodeURIComponent(v).replace(/%2F/gi, '/');
+  let viewName = '', SIB = null, DEEP = -1;
+
+  function parseHash(h = location.hash) {
+    h = h.replace(/^#/, '');
+    if (h === 'rh') return { view: 'rh', mode: '', at: '' };
+    const q = new URLSearchParams(h);
+    return { view: q.get('view') || '', mode: q.get('mode') || '', at: q.get('at') || '' };
+  }
+  function initialMode() {
+    const p = parseHash();
+    return p.mode === 'rh' || p.mode === 'all' ? p.mode : RH_VIEWS.has(p.view) ? 'rh' : 'all';
+  }
+  // a reduction or step: its problem, then its 1-based position among its siblings at each level
+  function sib() {
+    if (!SIB) { SIB = new Int32Array(n); const c = new Int32Array(n); for (let j = 1; j < n; j++) SIB[j] = c[NP[j]]++; }
+    return SIB;
+  }
+  function nodeKey(j) {
+    const p = PR[j], s = sib(), path = [];
+    for (let k = j; k !== p; k = NP[k]) path.unshift(s[k] + 1);
+    return 'problem-' + D.problems.id[PK[p]] + path.map(k => '/' + k).join('');
+  }
+  function nodeByKey(key) {
+    const [id, ...path] = key.split('/'), s = sib();
+    let j = problemNode(id);
+    for (const k of path) {
+      if (j < 0) return -1;
+      const want = +k - 1; let next = -1;
+      for (let i = j + 1; i < n; i++) if (NP[i] === j && s[i] === want) { next = i; break; }
+      j = next;
+    }
+    return j;
+  }
+  function deepestNode() {
+    if (DEEP < 0) { DEEP = 0; for (let j = 1; j < n; j++) if (ND[j] > ND[DEEP]) DEEP = j; }
+    return DEEP;
+  }
+  // what a name opens: { mode, hit } for something the popover already knows, { mode, box, html } for
+  // a view of its own, { walk } for a walk step, or null when the name doesn't match anything
+  function resolveView(name) {
+    let m;
+    if (!name || name === 'whole') return { mode: 'all' };
+    if (name === 'rh') return { mode: 'rh' };
+    if ((m = /^walk-(\d+)$/.exec(name))) { WALK = WALK || walkSteps(); const k = +m[1] - 1; return k >= 0 && k < WALK.length ? { walk: k, mode: WALK[k].mode } : null; }
+    if (name === 'one-step') return { mode: 'rh', box: oneStepBox, html: oneStepHTML };
+    if (name === 'deepest') return { mode: 'all', hit: { kind: 'node', node: deepestNode() } };
+    if ((m = /^family-(.+)$/.exec(name))) { const f = D.families.find(f => famKey(f) === m[1]); return f ? { mode: 'all', hit: { kind: 'node', node: f.i } } : null; }
+    if ((m = /^hub-(.+)$/.exec(name))) { const h = D.hubs.find(h => hubKey(h) === m[1]); return h ? { mode: RH_VIEWS.has(name) ? 'rh' : 'all', hit: { kind: 'hub', hub: h } } : null; }
+    if ((m = /^problem-(.+)$/.exec(name))) { const j = nodeByKey(m[1]); return j > 0 ? { mode: 'all', hit: { kind: 'node', node: j } } : null; }
+    return null;
+  }
+  function nameForSel() {
+    if (!sel) return '';
+    if (sel.kind === 'hub') return 'hub-' + hubKey(sel.hub);
+    if (sel.kind === 'family') return 'family-' + famKey(sel.fam);
+    if (sel.kind === 'node') return sel.node === deepestNode() ? 'deepest' : nodeKey(sel.node);
+    return '';
+  }
+  // open a view by its address
+  function goTo(p) {
+    if (!ready) return;
+    const r = resolveView(p.view);
+    if (!r) return;
+    if (r.walk != null) { walk(r.walk); return; }
+    const m = p.mode === 'rh' || p.mode === 'all' ? p.mode : r.mode;
+    clearTimeout(flyTimer); flyTimer = 0; walkAt = -1;
+    if (m !== mode) setMode(m, true);
+    let box = null;
+    if (r.hit) { selectHit(r.hit); showPop(popHTML()); box = selBox(); }
+    else if (r.html) { sel = null; showPop(r.html()); box = r.box(); }
+    else { sel = null; $('pop').hidden = true; }
+    viewName = p.view === 'whole' || p.view === 'rh' ? '' : p.view;
+    const at = parseAt(p.at);
+    flyTo(at ? atView(at) : box ? fitBox(box, freeRect(true), 0.08) : { ...homeView }, 1000);
+    requestFrame();
+  }
+  function parseAt(s) {
+    const a = String(s || '').split(',').map(Number);
+    return a.length === 3 && a.every(Number.isFinite) && a[2] > 0 ? a : null;
+  }
+  function atView([wx, wy, z]) {
+    const s = clamp(z, 0.4, 3000) * homeS();
+    return { s, cx: W / 2 - wx * s * KX, cy: H / 2 - wy * s };
+  }
+  function atString() {
+    const [wx, wy] = worldAt(view, W / 2, H / 2), dig = clamp(Math.ceil(Math.log10(view.s * 10)), 4, 9);
+    return `${wx.toFixed(dig)},${wy.toFixed(dig)},${+(view.s / homeS()).toPrecision(4)}`;
+  }
+  function hashFor(withCamera) {
+    const v = viewName, def = !v ? 'all' : RH_VIEWS.has(v) ? 'rh' : 'all';
+    const cam = withCamera && !atHome && !/^walk-/.test(v);
+    if (!v && !cam) return mode === 'rh' ? '#rh' : '';
+    const q = [];
+    if (v) q.push('view=' + enc(v));
+    if (mode !== def) q.push('mode=' + mode);
+    if (cam) q.push('at=' + atString());
+    return '#' + q.join('&');
+  }
+  const viewHash = (name, m) => name === 'rh' ? '#rh' : '#view=' + enc(name) + (m ? '&mode=' + m : '');
+  function syncHash() {
+    if (!ready) return;
+    const h = hashFor(false);
+    if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h);
+  }
+  function copyLink(btn) {
+    const url = location.origin + location.pathname + location.search + hashFor(true);
+    const done = ok => {
+      if (ok) { const t = btn.textContent; btn.textContent = 'Link copied ✓'; setTimeout(() => { btn.textContent = t; }, 1600); return; }
+      const box = document.createElement('input');
+      box.className = 'vz-linkbox'; box.readOnly = true; box.value = url; box.setAttribute('aria-label', 'Link to this view');
+      btn.replaceWith(box); box.focus(); box.select();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(() => done(true), () => done(false));
+    else done(false);
+  }
+
+  function oneStepBox() {
+    if (!oneStep.length) return WORLD;
+    const b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (const j of oneStep) { b.x0 = Math.min(b.x0, X[j]); b.x1 = Math.max(b.x1, X[j]); b.y0 = Math.min(b.y0, Y[j]); b.y1 = Math.max(b.y1, Y[j]); }
+    b.y0 -= 0.06; b.y1 += 0.03;   // room for the names
+    return b;
+  }
+  const oneStepHTML = () => `<p class="kind">The RH view · one step from closing</p>
+    <h2 class="ttl">${plural(oneStep.length, 'problem is', 'problems are')} one step from closing</h2>
+    <p class="what">One of each one’s reductions has every step proved except one, and that step is RH or GRH. Their names are in yellow.</p>
+    <ul class="vlinks">${oneStep.map(j => `<li><a class="vlink" href="${viewHash(nodeKey(j), 'rh')}">${esc(probName(j))}</a></li>`).join('')}</ul>`;
+  // the list behind the Views button
+  function viewNames() {
+    WALK = WALK || walkSteps();
+    const named = D.hubs.filter(h => h.k === 'plain' && h.n).sort((a, b) => b.tr - a.tr || b.c - a.c);
+    const coll = problemNode(WALK_PROBLEM), trees = n => plural(n, 'tree', 'trees');
+    return [
+      ['The whole site', [['whole', 'The whole tree'], ['walk-1', 'The trunk and six families'], ...D.families.map(f => ['family-' + famKey(f), esc(f.name)])]],
+      ['Trees', [[nodeKey(biggest), 'The biggest tree: ' + esc(probName(biggest))], ['deepest', 'The deepest chain: ' + esc(probName(PR[deepestNode()]))],
+        ...(coll > 0 ? [[nodeKey(coll), esc(probName(coll))]] : [])]],
+      ['Shared claims', named.map(h => ['hub-' + hubKey(h), `${esc(h.n)} <span class="n">${trees(h.tr)}</span>`])],
+      ['The Riemann Hypothesis', [['rh', 'The RH view'], ...(hubRH ? [['hub-rh', `RH <span class="n">${trees(hubRH.tr)}</span>`]] : []),
+        ...(hubGRH ? [['hub-grh', `GRH <span class="n">${trees(hubGRH.tr)}</span>`]] : []),
+        ['one-step', `One step from closing <span class="n">${plural(oneStep.length, 'problem', 'problems')}</span>`]]],
+      ['How to read this tree', WALK.map((s, k) => ['walk-' + (k + 1), `${k + 1}. ${esc(s.title)}`])],
+    ];
+  }
+  const viewsHTML = () => `<p class="kind">Views · each one has its own link</p><h2 class="ttl">Views</h2>
+    <p class="what">Open any of these. Whatever you open or tap, the address bar holds its link; <b>Copy link</b> keeps your zoom too.</p>
+    <p class="acts"><button type="button" class="vz-act" data-act="copy">Copy link to this view</button></p>
+    ${viewNames().map(([g, items]) => `<h3 class="vh${/Riemann/.test(g) ? ' rh' : ''}">${g}</h3><ul class="vlinks">${items.map(([v, label]) => `<li><a class="vlink" href="${viewHash(v)}">${label}</a></li>`).join('')}</ul>`).join('')}`;
+
   // ================================================================ HUD, mode ====
   function setMode(m, fromWalk) {
     mode = m;
-    history.replaceState(null, '', m === 'rh' ? '#rh' : location.pathname + location.search);
+    if (!fromWalk) syncHash();
     hudText();
     if (!fromWalk && walkAt >= 0) hidePop();
     // the whole-tree layer first (flights and pans fall back on it), then the current view
@@ -1049,6 +1228,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     $('b-all').addEventListener('click', () => { if (mode !== 'all') setMode('all'); });
     $('b-rh').addEventListener('click', () => { if (mode !== 'rh') setMode('rh'); });
     $('b-walk').addEventListener('click', () => walk(0));
+    $('b-views').addEventListener('click', () => { walkAt = -1; showPop(viewsHTML(), true); });
     $('newto').addEventListener('click', () => walk(0));
     $('b-reset').addEventListener('click', () => { hidePop(); resetView(); });
     $('numtoggle').addEventListener('click', () => {

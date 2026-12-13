@@ -25,12 +25,9 @@ that AI agents prove in Lean) as one radial tree: root → six source families
 turn up in two or more problems' trees are violet hubs wired to every copy.
 `#rh` opens the RH view.
 
-Words follow the series rules in Saga `series/lts/SERIES.md`: a problem or
-step is **closed** when the checker accepted a proof of it or every step of
-one of its reductions is closed (the data field is still `proved`; only the
-words changed, Saga #89). **Proved** is kept for a Lean proof of that very
-claim. Don't call the site's problems "unsolved": say "maths problems" or
-"posted as open". Paragraphs stay under 90 words.
+Words follow the series word rules in Saga `series/lts/SERIES.md` (closed
+versus proved, no "unsolved"; Saga #89). Read them there; don't copy them
+here. The data field is still called `proved`: only the page's words changed.
 
 - `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
   HUD, legend, About, control bar. Links the shared kit
@@ -100,7 +97,7 @@ Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
   Erdős 1052) and its Schanuel sentence (only while the most shared plain
   claim is a Schanuel claim);
 - the Projects article in `_data/home.yml` (its numbers are from the
-  Dec 12 snapshot).
+  Dec 13 snapshot, commit `31c15170c`).
 
 The card thumbnail `/images/home/learntosolve.jpg` (also the page's
 `og:image`) is this page's own render: 1280x860 at DPR 2 with the panels

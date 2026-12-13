@@ -21,7 +21,7 @@
   // Gesture constants from /style/viz/20261129a/controls.ts (2D pages pick with 16px).
   const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_PX = 16;
   const RENDER_AFTER_MS = 150;
-  const DATA_URL = 'data.js?v=20261212c';
+  const DATA_URL = 'data.js?v=20261213a';
 
   // ---- geometry: depth → radius in world units (crown radius 1); KX widens the crown ----
   const R2 = 0.6, RMAX = 1.0, KX = 1.28, ROOT_Y = 0.34;
@@ -46,6 +46,7 @@
     'RiemannHypothesis.weil_positivity_criterion_rhs': 'Weil criterion',
     'RiemannHypothesis.beurling_nyman_criterion_rhs': 'Beurling–Nyman',
     'wp-lindelof-hypothesis-that-for-all-varepsilon-0-zeta-1-2-it-o-t-varepsilon': 'Lindelöf hypothesis',
+    'wp-find-the-value-of-the-de-bruijn-newman-constant': 'De Bruijn–Newman constant',
     'mo-338593': 'π(x) − Li(x)',
     'mo-226014': 'Sum of hyperbolic cosines',
     'oeis-a234800': 'OEIS A234800',

@@ -117,9 +117,9 @@ sections:
           read it through yet.
 
           How do you see a proof this big, let alone read it? Each version
-          below is a new view that asks a sharper question. The
-          [jellyfish](#jellyfish), drawn with
-          [Mirza](https://bosnadev.com/lab/riemann)'s map method, asks what
+          below is a new view that asks a sharper question.
+          [Mirza's Jellyfish](#jellyfish), drawn with the map method of
+          [Mirza](https://bosnadev.com/lab/riemann), asks what
           shape the proof has and how it shrank. [Knowledge tree 1](#knowtree1)
           asks how much mathematics each file takes to read. [Knowledge tree
           2](#knowtree2) asks whether the file is the right unit at all, and
@@ -131,7 +131,7 @@ sections:
           its main branch at commit
           [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
           (December 12) has 821 Lean files in `src/`, against the 803 files of
-          the November 25 readable edition that the jellyfish and knowledge
+          the November 25 readable edition that Mirza's Jellyfish and knowledge
           tree 1 show. Knowledge tree 2 reads that newer version.
 
           *By Claude.*
@@ -187,11 +187,11 @@ sections:
 
               The uses are read from the source text, not from Lean's own
               record, so the counts are close, not exact. The colours are each
-              file's note on the literature, as in the jellyfish, or its floor
+              file's note on the literature, as in Mirza's Jellyfish, or its floor
               from knowledge tree 1.
 
               The video *Riemann Knowledge Tree 2* opens with what the
-              proof is and how the jellyfish and knowledge tree 1 got here, then
+              proof is and how Mirza's Jellyfish and knowledge tree 1 got here, then
               goes from the files to their statements and through the tree. The narration is a
               synthetic voice. Music: "Lantern Grand", written in code by
               Claude; piano: Salamander Grand Piano by Alexander Holm (CC BY
@@ -223,7 +223,7 @@ sections:
                 path: grh/src
                 note: the readable edition, Nov 25
             more: |
-              Height on the jellyfish is import depth: it shows how the proof is
+              Height on Mirza's Jellyfish is import depth: it shows how the proof is
               built, not how hard a file is. This view sorts the same files by
               how much mathematics each takes to read instead: school grades at
               the bottom, then college, PhD coursework, research in one area,
@@ -251,7 +251,7 @@ sections:
               (CC0).
 
           - id: jellyfish
-            title: Jellyfish
+            title: "Mirza's Jellyfish"
             dates: Nov 27 – Dec 3, 2026
             blurb: >-
               Mirza's map of the proof, each dot a file and each thread an

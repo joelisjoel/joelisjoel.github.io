@@ -9,7 +9,7 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
 |---|---|---|---|
 | Knowledge tree 2 · statements (`knowtree2`) | `/projects/riemann/knowtree2/` | `index.html`, `tree.js` (2D canvas) | Dec 12– |
 | Knowledge tree 1 · files (`knowtree1`) | `/projects/riemann/knowtree1/` | `index.html`, `stack.js` (imports `../jellyfish/viz.js`) | Dec 4–12 |
-| Jellyfish (`jellyfish`) | `/projects/riemann/jellyfish/` | `index.html`, `app.js`, `viz.js` (WebGL2) | Nov 27–Dec 3 |
+| Mirza's Jellyfish (`jellyfish`; Joel's name for it, Dec 13) | `/projects/riemann/jellyfish/` | `index.html`, `app.js`, `viz.js` (WebGL2) | Nov 27–Dec 3 |
 
 - **Data**: the jellyfish and knowtree1 share `/riemann/data/` (the Nov 25
   readable edition and the earlier stages), loaded by absolute path

@@ -334,8 +334,8 @@ sections:
         more: |
           P vs NP asks whether every problem whose answer is easy to check is
           also easy to solve. [OpenGoat](https://opengoat.com/pnp) (formerly
-          pequalnp.com), a project by Amichai and Lior built in Brilliant, is
-          attacking it in public with a fleet of AI agents, and the Lean proof
+          pequalnp.com), a project by Ami and Lior built in Brilliant, is
+          attacking it in public with a fleet of AI agents. The Lean proof
           checker is the only judge of what counts.
 
           Each version below is a new way to read that record. [Tug 1](#tug1)
@@ -376,10 +376,12 @@ sections:
               play tug of war. Open lemmas stand on each team's half of the
               field and pull on the question, brighter the stronger we judge
               them. Strength is our own score: how far along each is, how much
-              it would settle, how fresh it is and how often it has failed. Proved lemmas that open work
-              still rests on hold the end zones; proved lemmas nothing open
-              needs any more retire to the stands behind; refuted ones are
-              marked ×. Truth's library fills the stands below.
+              it would settle, how fresh it is and how often it has failed.
+
+              Proved lemmas that open work still rests on hold the end zones.
+              Proved lemmas that nothing open needs any more retire to the
+              stands behind, and refuted ones are marked ×. Truth's library
+              fills the stands below.
 
               On December 12 Not equal pulls harder. Its strongest lemmas are
               bridges that would tie P vs NP to other famous questions; Equal's
@@ -390,7 +392,7 @@ sections:
 
           - id: tug1
             title: "Tug 1 · the evidence so far"
-            dates: Nov 26 – Dec 8, 2026
+            dates: Nov 26 – Dec 6, 2026
             blurb: >-
               The record sorted by the answer each result supports, with a
               daily clip of what changed.
@@ -432,14 +434,16 @@ sections:
               The first view sorts the record by the answer each result
               supports. Proved lemmas sit at each end, each in front of what it
               rests on; open conjectures wait between, placed by our guess at
-              how likely each is true. Attempts toward P = NP, candidate
-              algorithms and searches for a way past a lower bound, start on
-              the P = NP side; when one is refuted it flips across to the
-              result that refuted it, leaving a faint ×. Meta-complexity's tens
-              of thousands of small circuit facts sit in a band of their own:
-              they would count toward P ≠ NP only if a bridge lemma's condition
-              is met. A timeline sets our toy odds that P = NP, the surprising
-              answer, beside the prediction markets. Mirza's
+              how likely each is true. Attempts toward P = NP start on the
+              P = NP side: candidate algorithms, and searches for a way past a
+              lower bound. When one is refuted, it flips across to the result
+              that refuted it, leaving a faint ×.
+
+              Meta-complexity's tens of thousands of small circuit facts sit in
+              a band of their own: they would count toward P ≠ NP only if a
+              bridge lemma's condition is met. A timeline sets our toy odds
+              that P = NP, the surprising answer, beside the prediction
+              markets. Mirza's
               [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
               of the Riemann Hypothesis hangs every file below one finished
               theorem; this shows the other kind of picture, a question still

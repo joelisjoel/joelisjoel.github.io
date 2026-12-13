@@ -45,6 +45,8 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .sw{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;vertical-align:baseline}
 .how{color:var(--muted);font-size:15px;max-width:70ch}
 .how b{color:var(--fg);font-weight:600}
+.how ul{padding-left:1.2em;margin:.4em 0}
+.how li{margin:.3em 0}
 .tops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .tops ol{margin:0;padding-left:1.4em}
 .tops li{margin:0 0 8px;font-size:15px}
@@ -69,7 +71,14 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   </div>
   <div class="how">
     <h2 style="color:var(--fg)">How the pull is scored</h2>
-    <p>An open proposition's <b>strength</b> runs from 0 to 1: how <b>ready</b> it is (the share of what it rests on that is already proved), its <b>reach</b> (1 if its statement names P vs NP; otherwise up to 0.7, more the more open propositions build on it), its <b>momentum</b> (being worked now, and how recently it changed) and its <b>grit</b> (fewer failed attempts). A side's <b>pull</b> is the sum of its strength; the knot leans toward the stronger pull.</p>
+    <p>An open proposition's <b>strength</b> runs from 0 to 1. It combines four things:</p>
+    <ul>
+      <li><b>Ready:</b> the share of what it rests on that is already proved.</li>
+      <li><b>Reach:</b> 1 if its statement names P vs NP. Otherwise up to 0.7, more the more open propositions build on it.</li>
+      <li><b>Momentum:</b> being worked now, and how recently it changed.</li>
+      <li><b>Grit:</b> fewer failed attempts.</li>
+    </ul>
+    <p>A side's <b>pull</b> is the sum of its strength. The knot leans toward the stronger pull.</p>
     <p>A proved lemma's <b>service</b> is the best strength it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands. Blocked propositions are parked at the back of the field and pull at a sixth of their strength.</p>
     <p>These are our own fuzzy scores, not odds and not evidence: a way to see where effort and promise sit.</p>
   </div>

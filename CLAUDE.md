@@ -125,9 +125,14 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. Standalone pages (the Riemann views in `projects/riemann/jellyfish/`,
-  `knowtree1/` and `knowtree2/`, the P vs NP views in `projects/pnp/tug/` and `tug1/`, `linkme/`, and the redirect stubs)
-  don't have it.
+  more. The six full-screen visualizations (the Riemann views in
+  `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Left to
+  Solve tree in `projects/learntosolve/tree/`, and the P vs NP views in
+  `projects/pnp/tug/` and `tug1/`) load it too (added Dec 13 for launch
+  measurement, Saga #20 and #37): the same two script tags before `</head>`,
+  and the same Google hosts added to their own CSP's `img-src`, `script-src`
+  and `connect-src`. Give every new full-screen view both. `linkme/` and the
+  redirect stubs don't have it.
 - Style versions under `style/` are never edited in place: copy the current
   version to a new dated folder, change the copy, and update
   `style/README.md` and `style/index.json`.

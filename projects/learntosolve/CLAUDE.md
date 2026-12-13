@@ -29,7 +29,9 @@ Words follow the series word rules in Saga `series/lts/SERIES.md` (closed
 versus proved, no "unsolved"; Saga #89). Read them there; don't copy them
 here. The data field is still called `proved`: only the page's words changed.
 
-- `index.html`: the frame, CSP (`script-src 'self'`: no inline scripts),
+- `index.html`: the frame, CSP (`script-src 'self'` plus Tag Manager's
+  host: no inline scripts; Tag Manager since Dec 13, see Analytics in the root
+  `CLAUDE.md`),
   HUD, legend, About, control bar. Links the shared kit
   `/style/viz/20261129a/viz-kit.css` by its pinned path and sets the palette
   on top.

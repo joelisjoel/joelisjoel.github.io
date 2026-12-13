@@ -20,7 +20,5 @@ Style: the pinned versions and the known differences, kept on purpose, are liste
 "Style" (repo `joelisjoel/joelisjoel`); don't copy them here. The house style's one home is now `style/` in
 `joelisjoel/Saga` (Saga PR #45).
 
-- Music: Joel chose **Seven Eighths** for the P vs NP series on Dec 12 (Joel: "use 78 for the pnp scores
-  for now"), starting with the tug-of-war explainer; clips already published keep their music. This is the one
-  record of that choice until the studio series profile (Saga #28) holds it; then replace this line with a link.
-  The cue is the music department's, in `joelisjoel/Saga` (`talent/music/cues/pnp_tug.py`).
+- Voice, music and visual pins for the series: the `pnp` row of `studio/series.json` in `joelisjoel/Saga`, the one
+  copy; don't restate them here. Clips already published keep their music.

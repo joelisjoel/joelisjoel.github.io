@@ -1049,13 +1049,21 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     return '#' + q.join('&');
   }
   const viewHash = (name, m) => name === 'rh' ? '#rh' : '#view=' + enc(name) + (m ? '&mode=' + m : '');
+  // The address minus ?source= (the tag on an incoming post link), so a rewritten address
+  // or a copied link isn't counted as that post's traffic again; other parameters are kept.
+  function cleanSearch() {
+    const q = new URLSearchParams(location.search);
+    q.delete('source');
+    const s = q.toString();
+    return s ? '?' + s : '';
+  }
   function syncHash() {
     if (!ready) return;
-    const h = hashFor(false);
-    if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h);
+    const h = hashFor(false), s = cleanSearch();
+    if (h !== location.hash || s !== location.search) history.replaceState(null, '', location.pathname + s + h);
   }
   function copyLink(btn) {
-    const url = location.origin + location.pathname + location.search + hashFor(true);
+    const url = location.origin + location.pathname + cleanSearch() + hashFor(true);
     const done = ok => {
       if (ok) { const t = btn.textContent; btn.textContent = 'Link copied ✓'; setTimeout(() => { btn.textContent = t; }, 1600); return; }
       const box = document.createElement('input');

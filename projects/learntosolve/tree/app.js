@@ -1049,21 +1049,27 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     return '#' + q.join('&');
   }
   const viewHash = (name, m) => name === 'rh' ? '#rh' : '#view=' + enc(name) + (m ? '&mode=' + m : '');
-  // The address minus ?source= (the tag on an incoming post link), so a rewritten address
-  // or a copied link isn't counted as that post's traffic again; other parameters are kept.
-  function cleanSearch() {
-    const q = new URLSearchParams(location.search);
-    q.delete('source');
-    const s = q.toString();
-    return s ? '?' + s : '';
-  }
   function syncHash() {
     if (!ready) return;
-    const h = hashFor(false), s = cleanSearch();
-    if (h !== location.hash || s !== location.search) history.replaceState(null, '', location.pathname + s + h);
+    const h = hashFor(false);
+    if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h);
+  }
+  // The link "Copy link" hands on: this view, without the tags the reader arrived with
+  // (?source=, utm_*), tagged ?source=copy as the share row does (web style 20261213a), so a
+  // link passed on isn't counted as the first reader's channel (Saga #59, #119). The address
+  // bar keeps its tags: analytics reads them when the page loads. Matches Riemann's knowtree2.
+  function shareURL() {
+    const q = new URLSearchParams(location.search);
+    for (const k of [...q.keys()]) if (k === 'source' || k.startsWith('utm_')) q.delete(k);
+    q.set('source', 'copy');
+    return location.origin + location.pathname + '?' + q + hashFor(true);
+  }
+  function countCopy() {               // GA4's "share" event, if Tag Manager is on the page
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy_link', content_type: 'view', item_id: 'learntosolve-tree' });
   }
   function copyLink(btn) {
-    const url = location.origin + location.pathname + cleanSearch() + hashFor(true);
+    const url = shareURL();
+    countCopy();
     const done = ok => {
       if (ok) { const t = btn.textContent; btn.textContent = 'Link copied ✓'; setTimeout(() => { btn.textContent = t; }, 1600); return; }
       const box = document.createElement('input');

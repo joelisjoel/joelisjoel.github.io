@@ -421,8 +421,12 @@ function shareURL() {
   q.set('source', 'copy');
   return `${location.origin}${location.pathname}?${q}${viewHash()}`;
 }
-function countCopy() {                   // GA4's "share" event, if Tag Manager is on the page
-  if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy_link', content_type: 'view', item_id: 'knowtree2' });
+// GA4's "share" event, if Tag Manager is on the page, named as the viz kit's
+// count() names it: item_id is <piece>#<view>, the view as viz 20261213a names it.
+function countCopy() {
+  if (!Array.isArray(window.dataLayer)) return;
+  const view = walkAt >= 0 ? `walk-${walkAt + 1}` : 'whole';
+  window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: `riemann-knowtree2#${view}` });
 }
 function syncHash() {                    // during the walk the address keeps #walk
   if (!T || walkAt >= 0) return;

@@ -4,7 +4,7 @@
 // each bar as wide as the Lean it carries. Data: data/tree.json (the latest community commit,
 // with its comparison to the Nov 25 edition), built by video/riemann/data-tools/lemmatree.py
 // in dendroslabs.github.io.
-const V = '20261213e';
+const V = '20261214a';
 const DATA = '/projects/riemann/knowtree2/data/';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -410,6 +410,20 @@ function viewHash() {                    // the hash that reopens what is shown 
   else if (lit) parts.push(`file=${encodeURIComponent(T.files[lit.file])}`);
   return parts.length ? `#${parts.join('&')}` : '';
 }
+// The link "Copy link to this view" hands on: this view, without the tags the
+// reader arrived with (?source=, utm_*), tagged ?source=copy as the share row
+// does (web style 20261213a), so a link passed on isn't counted as the first
+// reader's channel (Saga #59). The address bar keeps its tags: analytics reads
+// them when the page loads.
+function shareURL() {
+  const q = new URLSearchParams(location.search);
+  for (const k of [...q.keys()]) if (k === 'source' || k.startsWith('utm_')) q.delete(k);
+  q.set('source', 'copy');
+  return `${location.origin}${location.pathname}?${q}${viewHash()}`;
+}
+function countCopy() {                   // GA4's "share" event, if Tag Manager is on the page
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy_link', content_type: 'view', item_id: 'knowtree2' });
+}
 function syncHash() {                    // during the walk the address keeps #walk
   if (!T || walkAt >= 0) return;
   const h = viewHash();
@@ -568,8 +582,8 @@ document.addEventListener('click', (e) => {
   else if (act === 'copylink') {
     const was = t.textContent, small = t.classList.contains('link');
     const done = (ok) => { t.textContent = ok ? (small ? 'Copied' : 'Link copied') : (small ? 'Use the address bar' : 'Copy the address bar'); setTimeout(() => { t.textContent = was; }, 1800); };
-    const url = location.origin + location.pathname + location.search + viewHash();
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+    const url = shareURL();
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { done(true); countCopy(); }, () => done(false)); else done(false);
   }
   else if (act === 'light') { setLit(t.dataset.set); focus = 0; go(target(0)); renderTrail(); }
   else if (act === 'next') showStep(Math.min(walkAt + 1, steps.length - 1));

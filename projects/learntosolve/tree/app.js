@@ -1064,8 +1064,9 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
     q.set('source', 'copy');
     return location.origin + location.pathname + '?' + q + hashFor(true);
   }
-  function countCopy() {               // GA4's "share" event, if Tag Manager is on the page
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy_link', content_type: 'view', item_id: 'learntosolve-tree' });
+  function countCopy() {               // GA4's "share" event, if Tag Manager is on the page; same fields as the share row
+    const view = viewName || (mode === 'rh' ? 'rh' : 'whole');
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: 'learntosolve-tree#' + view });
   }
   function copyLink(btn) {
     const url = shareURL();

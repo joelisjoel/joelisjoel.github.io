@@ -101,7 +101,7 @@ sections:
 
           ### 2. Riemann: understanding
 
-          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been machine-checked in Lean, and no mathematician has read all of it yet.
+          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been [machine-checked in Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), and no mathematician has read all of it yet.
 
           This is a perfect example of AI expanding the sphere of knowledge into the heavens, where we cannot reach. The proof started as more than 175,000 Lean files, and in five days of cleanup it was simplified to about 800.
 

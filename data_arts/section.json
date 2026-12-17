@@ -5,12 +5,5 @@
   "intro": "<p>Issues about visualization as a craft and an art form: the work worth seeing, the talks worth watching and the tools worth trying.</p>",
   "site": "https://joelisjoel.org",
   "author": "Joel",
-  "video": {
-    "title": "The pitch",
-    "page": "../projects/dawg/",
-    "poster": "videos/dawg_pitch_poster.jpg",
-    "alt": "Data Arts Working Group: the pitch video and essay",
-    "date": "2026-12-16",
-    "dek": "The Data Arts Working Group has its own project page now: the 8-minute pitch video and the essay behind it. Spark joy with data."
-  }
+  "redirect": "../projects/data_arts/"
 }

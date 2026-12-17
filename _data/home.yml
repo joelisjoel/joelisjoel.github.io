@@ -55,7 +55,7 @@ sections:
       - id: data_arts
         title: Data Arts Working Group
         meta: Manifesto · video and essay · 2026
-        blurb: Spark joy with data.
+        blurb: Spark joy with data
         byline: by Joel
         image: /images/home/dawg.jpg
         poster: /projects/data_arts/videos/dawg_pitch-poster.jpg

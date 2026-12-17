@@ -1,16 +1,16 @@
 {
   "title": "Data Arts Working Group",
   "short_title": "Data Arts",
-  "tagline": "Where data meets art. A new issue every Friday.",
-  "intro": "<p>A weekly issue about visualization as a craft and an art form: the work worth seeing, the talks worth watching and the tools worth trying.</p>",
+  "tagline": "Where data meets art.",
+  "intro": "<p>Issues about visualization as a craft and an art form: the work worth seeing, the talks worth watching and the tools worth trying.</p>",
   "site": "https://joelisjoel.org",
   "author": "Joel",
   "video": {
     "title": "The pitch",
-    "file": "videos/dawg_pitch_2026_12_16c.mp4",
-    "poster": "videos/dawg_pitch_2026_12_16_poster.jpg",
-    "alt": "Data Arts Working Group pitch video, 4 minutes 48 seconds",
+    "file": "videos/dawg_pitch.mp4",
+    "poster": "videos/dawg_pitch_poster.jpg",
+    "alt": "Data Arts Working Group pitch video, 8 minutes 6 seconds",
     "date": "2026-12-16",
-    "dek": "Why data arts matters, in under five minutes: three examples from our explainers (Left to Solve, P vs NP and the Riemann knowledge trees), the principles and how the group works. Co-founders wanted. Narration is a synthetic voice; music is “Starfield”, written in code."
+    "dek": "A concept pitch: spark joy with data. Three public examples (Left to Solve, the Riemann Hypothesis proof and P vs NP) show what data arts adds: curiosity, understanding and joy. Then the principles, the publishing pipeline and the long-term vision. Co-founders wanted. Narration is a synthetic voice; music is “Starfield”, written in code."
   }
 }

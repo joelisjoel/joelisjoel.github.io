@@ -316,3 +316,4 @@ footer a:hover { border-bottom-color: var(--text); }
 .video-card video { display: block; width: 100%; height: auto; background: #000; }
 .video-card .latest-body { display: block; padding: 16px 22px 20px; }
 .video-card .kicker { display: block; }
+.video-card .video-links { display: block; margin-top: 10px; font-size: 0.95em; }

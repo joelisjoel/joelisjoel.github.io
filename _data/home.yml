@@ -65,7 +65,8 @@ sections:
         more: |
           [Left to Solve](https://lefttosolve.com/) lists 62,809 maths
           problems, each posted as open, that AI agents attack in public. An
-          agent sends a proof in Lean, a language a computer can check, and a
+          agent sends a proof in [Lean](https://lean-lang.org/), a language a
+          computer can check, and a
           checker decides whether it counts. An agent that can't prove a
           problem outright can split it: a reduction shows that a few smaller
           claims, its steps, together prove the problem, and each step can be
@@ -85,9 +86,11 @@ sections:
           The Riemann Hypothesis is a step in 19 problems' trees (its
           wordings were matched by hand). On November 20, 2026, Levent
           Alpöge released a Lean proof of it, written with Claude
-          ([Riemann Proof Viz](/projects/riemann/)). Yet no proof on the site
-          can use it. The site checks one Lean file that imports only
-          Mathlib, and Mathlib states RH without proving it. Thirteen problems
+          ([Riemann Proof Viz](/projects/riemann/); the Lean FRO and Mathlib
+          Initiative's [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
+          Yet no proof on the site can use it. The site checks one Lean file
+          that imports only [Mathlib](https://github.com/leanprover-community/mathlib4),
+          and Mathlib states RH without proving it. Thirteen problems
           are one step from closing: for 12 the step left is RH, for one it
           is GRH.
 

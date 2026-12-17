@@ -92,7 +92,7 @@
     s.onload = () => {
       if (!window.LTS) return failed();
       $('loadmsg').textContent = `Drawing ${fmt(window.LTS.nodes.p.length)} points…`;
-      $('loadnote').textContent = 'Every problem, reduction and step on lefttosolve.com';
+      $('loadnote').innerHTML = 'Every problem, reduction and step on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">lefttosolve.com</a>';
       // let the message paint before the setup and the first full render block the page
       requestAnimationFrame(() => setTimeout(() => { try { start(window.LTS); } catch (e) { console.error(e); failed(); } }, 0));
     };
@@ -669,15 +669,15 @@
 
   // ================================================================== popover ====
   const GLOSS = {
-    problem: '<b>Problem</b>: an open question from one of the site’s sources, such as an Erdős problem or an OEIS conjecture. Each is one dot on the canopy.',
-    lean: '<b>Lean statement</b>: the problem written exactly in Lean, a language for mathematics that a computer can check. Only a problem stated in Lean can be proved on the site.',
+    problem: '<b>Problem</b>: an open question from one of the site’s sources, such as an <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener">Erdős problem</a> or an <a href="https://oeis.org/" target="_blank" rel="noopener">OEIS</a> conjecture. Each is one dot on the canopy.',
+    lean: '<b>Lean statement</b>: the problem written exactly in <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>, a language for mathematics that a computer can check. Only a problem stated in Lean can be proved on the site.',
     reduction: '<b>Reduction</b>: a Lean file proving that a problem, or a step, follows from a few smaller claims, its steps. It is drawn one ring further out.',
     step: '<b>Step</b>: one of the smaller claims a reduction needs. A step is proved directly or split again by its own reduction, so trees can grow many levels deep.',
     claim: '<b>Claim</b>: what a step says, as Lean text. Steps with exactly the same text are the same claim.',
     shared: '<b>Shared claim</b>: a claim that turns up as a step in the trees of two or more different problems. It is drawn once, as a violet hub wired to every copy.',
     closed: '<b>Closed</b>: the checker accepted a Lean proof of it (it is proved), or every step of one of its reductions is closed.',
     settled: '<b>Settled elsewhere</b>: answered outside the site, in the literature or by a proof the site doesn’t check, so not proved here.',
-    rh: '<b>RH</b>: the Riemann Hypothesis, that every nontrivial zero of the zeta function has real part 1/2. Mathlib, Lean’s shared library, states it but does not prove it.',
+    rh: '<b>RH</b>: the Riemann Hypothesis, that every nontrivial zero of the zeta function has real part 1/2. <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, Lean’s shared library, states it but does not prove it.',
     grh: '<b>GRH</b>: the same statement for Dirichlet L-functions, a family of functions like zeta. Steps here word it in several ways; those wordings were matched by hand.',
   };
   function glossHTML(keys) {
@@ -688,6 +688,17 @@
   const facts = rows => `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const flyBtn = `<button type="button" class="vz-act" data-act="fly">Fly here</button>`;
   const lts = id => `https://lefttosolve.com/p/${encodeURIComponent(id)}`;
+  // Each family's outside source, linked where the family is named (Saga rule, Dec 17: link outside projects).
+  // "Classic lists" is the site's other lists, not one project, so it has no link.
+  const SRC = {
+    'MathOverflow & Math.SE': [['MathOverflow', 'https://mathoverflow.net/'], ['Math.SE', 'https://math.stackexchange.com/']],
+    'Papers & arXiv': [['arXiv', 'https://arxiv.org/']],
+    'Wikipedia': [['Wikipedia', 'https://en.wikipedia.org/']],
+    'Erdős problems': [['Erdős problems', 'https://www.erdosproblems.com/']],
+    'OEIS': [['OEIS', 'https://oeis.org/']],
+  };
+  const famLinked = name => (SRC[name] || []).reduce((h, [label, url]) =>
+    h.replace(esc(label), `<a href="${url}" target="_blank" rel="noopener">${esc(label)}</a>`), esc(name));
   const rhNote = j => {
     const y = NY[j], k = PK[j], one = D.onestep.includes(D.problems.id[k]);
     let t = '';
@@ -715,14 +726,14 @@
         <p class="what">The same claim turns up as a step in ${plural(h.tr, 'problem’s tree', 'different problems’ trees')}. It is drawn once, here, and wired to every copy.</p>
         ${facts([['Problems', fmt(h.tr)], ['Copies', fmt(h.c)], ...(h.w > 1 ? [['Wordings', fmt(h.w)]] : []), ['Closed', h.pr ? 'yes' : 'no']])}
         ${h.k === 'GRH' ? `<p class="note">GRH is written in ${h.w} different ways across these trees; the wordings were matched by hand.</p>` : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}
-        ${isRH ? `<p class="note rh">No proof on the site can use it: the site checks each proof as one Lean file that imports only Mathlib, and Mathlib ${h.k === 'RH' ? 'states RH but does not prove it' : 'has no proof of GRH'}.</p>` : ''}
+        ${isRH ? `<p class="note rh">No proof on the site can use it: the site checks each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib ${h.k === 'RH' ? 'states RH but does not prove it' : 'has no proof of GRH'}.</p>` : ''}
         <p class="vz-inside"><span class="lk">Used by:</span></p><ul class="used">${titles.slice(0, 6).map(t => `<li>${esc(t)}</li>`).join('')}${more > 0 ? `<li>and ${fmt(more)} more</li>` : ''}</ul>
         <p class="acts">${flyBtn}</p>
         ${glossHTML(['claim', 'shared', 'step', 'closed', ...(isRH ? ['rh', 'grh'] : [])])}`;
     }
     if (sel.kind === 'root') {
       return `<p class="kind">The root · the whole site</p><h2 class="ttl">Left to Solve</h2>
-        <p class="what">Every problem on lefttosolve.com, with every reduction and step the agents have sent, as of the snapshot.</p>
+        <p class="what">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">lefttosolve.com</a>, with every reduction and step the agents have sent, as of the snapshot.</p>
         ${facts([['Problems', fmt(S.problems)], ['In Lean', fmt(S.lean)], ['Closed', fmt(S.proved)], ['Steps', fmt(S.steps)]])}
         <p class="vz-inside"><span class="lk">Inside:</span> ${D.families.length} source families · ${fmt(S.reductions)} reductions · ${fmt(S.steps)} steps · ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared</p>
         ${glossHTML(['problem', 'lean', 'reduction', 'step', 'claim', 'shared', 'closed'])}`;
@@ -733,6 +744,7 @@
         <p class="what">One of the six places the site’s problems come from. Its share of the crown shows how much work hangs off its problems, not just how many there are.</p>
         ${facts([['Problems', fmt(f.n)], ['In Lean', fmt(f.lean)], ['Closed', fmt(f.proved)]])}
         <p class="vz-inside"><span class="lk">Inside:</span> ${plural(f.n, 'problem', 'problems')} · ${plural(fs.red, 'reduction', 'reductions')} · ${plural(fs.step, 'step', 'steps')}</p>
+        ${SRC[f.name] ? `<p class="vz-inside"><span class="lk">Source:</span> ${famLinked(f.name)}</p>` : ''}
         <p class="acts">${flyBtn}</p>
         ${glossHTML(['problem', 'lean', 'closed', 'reduction', 'step'])}`;
     }
@@ -771,7 +783,7 @@
       <p class="what">One of the claims a reduction needs. ${NS[j] === 2 ? 'It is closed.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
       ${h ? `<p class="note">The same claim is a step in ${plural(h.tr, 'problem’s tree', 'problems’ trees')} (${plural(h.c, 'copy', 'copies')}): <button type="button" class="linkish" data-act="hub">show the shared claim</button>.</p>
         ${h.k === 'GRH' ? '' : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}` : ''}
-      ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. No proof on the site can use it: each proof is checked as one Lean file that imports only Mathlib, and Mathlib has no proof of it.</p>` : ''}
+      ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. No proof on the site can use it: each proof is checked as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib has no proof of it.</p>` : ''}
       ${facts([['Level', fmt(level)], ['Below it', fmt(below)]])}
       <p class="acts">${flyBtn}</p>
       ${glossHTML(['step', 'claim', 'reduction', 'closed', ...(h ? ['shared'] : []), ...(isRH ? ['rh', 'grh'] : [])])}`;
@@ -868,8 +880,8 @@
     return [
       { title: 'The trunk and six families', mode: 'all', sel: () => ({ kind: 'families', node: 0 }),
         box: () => { const b = { x0: -0.3, x1: 0.3, y0: -0.32, y1: ROOT_Y + 0.08 }; for (const f of D.families) { b.x0 = Math.min(b.x0, X[f.i] - 0.06); b.x1 = Math.max(b.x1, X[f.i] + 0.06); } return b; },
-        html: () => `<p class="story">The gold glow at the bottom is the root: the whole of Left to Solve, a site where AI agents try to prove open problems in Lean and a checker decides what counts. Six thick branches (in amber) leave it, one for each place the problems come from:</p>
-          <p class="story">${fam.map(f => `<b>${esc(f.name)}</b> ${fmt(f.n)}`).join(' · ')}.</p>
+        html: () => `<p class="story">The gold glow at the bottom is the root: the whole of <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, a site where AI agents try to prove open problems in <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a> and a checker decides what counts. Six thick branches (in amber) leave it, one for each place the problems come from:</p>
+          <p class="story">${fam.map(f => `<b>${famLinked(f.name)}</b> ${fmt(f.n)}`).join(' · ')}.</p>
           <p class="story">Further up, each branch fans out into its problems. A family’s share of the crown shows how much work hangs off its problems, not just how many there are: the Erdős problems are few but busy.</p>` },
       { title: 'One problem on the canopy', mode: 'all', sel: () => nodeSel(pCan, true),
         box: () => { const r = 0.05; return { x0: X[pCan] - r * 1.6, x1: X[pCan] + r * 1.6, y0: Y[pCan] - r * 1.4, y1: Y[pCan] + r * 0.6 }; },
@@ -895,7 +907,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
       { title: 'Where RH sits', mode: 'rh', sel: () => hubRH ? { kind: 'hub', hub: hubRH, label: null, anchor: () => [sx(hubRH.x), sy(hubRH.y)] } : null,
         box: () => hubRH ? { x0: hubRH.x - 0.12, x1: hubRH.x + 0.12, y0: hubRH.y - 0.12, y1: hubRH.y + 0.1 } : WORLD,
         then: 'whole',
-        html: () => `<p class="story">This is the RH view. The glowing hub is the Riemann Hypothesis. ${rhW}, and ${grhW}. ${rhSettled ? 'The site lists RH itself as settled elsewhere, but no' : 'No'} proof here can use it: the site checks each proof as one Lean file that imports only Mathlib, and Mathlib states RH without proving it.</p>
+        html: () => `<p class="story">This is the RH view. The glowing hub is the Riemann Hypothesis. ${rhW}, and ${grhW}. ${rhSettled ? 'The site lists RH itself as settled elsewhere, but no' : 'No'} proof here can use it: the site checks each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib states RH without proving it.</p>
           <p class="story"><b>${plural(D.onestep.length, 'problem is', 'problems are')} one step from closing</b>: one of their reductions has every step closed except one, and that step is RH or GRH. Their names are in yellow.</p>
           <p class="story">Zoomed out, the whole tree: ${fmt(S.problems)} problems, ${fmt(S.lean)} stated in Lean, ${fmt(S.proved)} closed; ${fmt(S.reductions)} reductions and ${fmt(S.steps)} steps; ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared.</p>` },
     ];
@@ -1128,7 +1140,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
   }
   function hudText() {
     const dt = new Date(D.meta.date);
-    $('snap').textContent = 'Snapshot ' + dt.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) + ' · lefttosolve.com';
+    $('snap').innerHTML = 'Snapshot ' + dt.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) + ' · <a href="https://lefttosolve.com/" target="_blank" rel="noopener">lefttosolve.com</a>';
     const rh = mode === 'rh';
     const rows = rh ? [
       ['', fmt(S.problems), 'problems on the site'],

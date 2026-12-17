@@ -193,6 +193,22 @@ ${issue.body}
 
 export function renderHome(section, issues) {
   const latest = issues[issues.length - 1];
+  // Optional featured video (section.json "video": {title, file, poster, alt, date, dek})
+  const v = section.video;
+  const videoBlock = v
+    ? `    <h2 class="section">${esc(v.title)}</h2>
+    <figure class="card video-card">
+      <video controls playsinline preload="metadata" poster="${esc(v.poster)}" aria-label="${esc(v.alt)}">
+        <source src="${esc(v.file)}" type="video/mp4">
+      </video>
+      <figcaption class="latest-body">
+        <span class="kicker">${prettyDate(v.date)}</span>
+        <span class="latest-dek">${esc(v.dek)}</span>
+      </figcaption>
+    </figure>
+
+`
+    : '';
   const latestBlock = latest
     ? `    <h2 class="section">Latest issue</h2>
     <a class="card latest" href="issues/${latest.slug}/">
@@ -243,7 +259,7 @@ ${[...issues].reverse().map((it) => `      <li>
       </div>
     </header>
 
-${latestBlock}${archive}
+${videoBlock}${latestBlock}${archive}
     <footer>
       New issues every Friday. Follow along with <a href="feed.xml">RSS</a>, or head back to <a href="../">Joel's projects</a>.
     </footer>

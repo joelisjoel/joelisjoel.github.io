@@ -4,5 +4,13 @@
   "tagline": "Where data meets art. A new issue every Friday.",
   "intro": "<p>A weekly issue about visualization as a craft and an art form: the work worth seeing, the talks worth watching and the tools worth trying.</p>",
   "site": "https://joelisjoel.org",
-  "author": "Joel"
+  "author": "Joel",
+  "video": {
+    "title": "The pitch",
+    "file": "videos/dawg_pitch_2026_12_16.mp4",
+    "poster": "videos/dawg_pitch_2026_12_16_poster.jpg",
+    "alt": "Data Arts Working Group pitch video, 4 minutes 34 seconds",
+    "date": "2026-12-16",
+    "dek": "Why data arts matters, in four and a half minutes: three examples from our explainers (Left to Solve, P vs NP and the Riemann knowledge trees), the principles and how the group works. Co-founders wanted. Narration is a synthetic voice."
+  }
 }

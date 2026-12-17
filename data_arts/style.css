@@ -310,3 +310,12 @@ footer a:hover { border-bottom-color: var(--text); }
   .card { transition: none; }
   .card:hover, .card:focus-visible { transform: none; }
 }
+
+/* Featured video on the section home (section.json "video") */
+.video-card { overflow: hidden; margin: 0; }
+.video-card video { display: block; width: 100%; height: auto; background: #000; }
+.video-card .latest-body { display: block; padding: 16px 22px 20px; }
+.video-card .kicker { display: block; }
+.video-card .video-links { display: block; margin-top: 10px; font-size: 0.95em; }
+.video-card img { display: block; width: 100%; height: auto; }
+a.video-card { text-decoration: none; color: inherit; }

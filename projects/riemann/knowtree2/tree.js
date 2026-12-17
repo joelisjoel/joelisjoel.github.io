@@ -4,7 +4,7 @@
 // each bar as wide as the Lean it carries. Data: data/tree.json (the latest community commit,
 // with its comparison to the Nov 25 edition), built by video/riemann/data-tools/lemmatree.py
 // in dendroslabs.github.io.
-const V = '20261213c';
+const V = '20261213e';
 const DATA = '/projects/riemann/knowtree2/data/';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -350,7 +350,8 @@ function nodeHTML(i) {
   h += `<a class="gh" href="${esc(gh(i))}" rel="noopener" target="_blank">See it on GitHub ›</a>`;
   h += '<div class="acts">';
   if (size[i] > 1 && focus !== i) h += '<button type="button" class="act" data-act="zoom">Zoom in</button>';
-  h += `<button type="button" class="act" data-act="lite">${litFile() === f ? 'Stop lighting its file' : 'Light up its file'}</button></div>`;
+  h += `<button type="button" class="act" data-act="lite">${litFile() === f ? 'Stop lighting its file' : 'Light up its file'}</button>`;
+  h += '<button type="button" class="act" data-act="copylink">Copy link to this view</button></div>';
   h += `<details><summary>What do these words mean?</summary>
     <p><b>${KINDS[k][0]}</b>: ${KIND_SAY[k]}</p>
     <p><b>Statement</b>: one named piece of Lean, which Lean calls a declaration: a theorem, definition, type or instance. Lean checks the proof one statement at a time.</p>
@@ -402,13 +403,16 @@ function toggleSet(set) {
 // ------------------------------------------------------------------- url ----
 // The view can be linked: #sel=<statement> opens its popup, #lit=args or #lit=tools lights a set,
 // #file=<path or name> lights a file, #walk starts the walk. Parts join with &.
-function syncHash() {
-  if (!T || walkAt >= 0) return;
+function viewHash() {                    // the hash that reopens what is shown now, walk or not
   const parts = [];
   if (sel > 0) parts.push(`sel=${encodeURIComponent(T.n[sel])}`);
   if (lit && lit.set) parts.push(`lit=${lit.set}`);
   else if (lit) parts.push(`file=${encodeURIComponent(T.files[lit.file])}`);
-  const h = parts.length ? `#${parts.join('&')}` : '';
+  return parts.length ? `#${parts.join('&')}` : '';
+}
+function syncHash() {                    // during the walk the address keeps #walk
+  if (!T || walkAt >= 0) return;
+  const h = viewHash();
   if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
 }
 function findFile(q) {
@@ -561,6 +565,12 @@ document.addEventListener('click', (e) => {
   const act = t.dataset.act;
   if (act === 'zoom' && sel >= 0) { focusOn(sel); openPop(nodeHTML(sel)); }
   else if (act === 'lite' && sel > 0) setLit(litFile() === T.f[sel] ? -1 : T.f[sel]);
+  else if (act === 'copylink') {
+    const was = t.textContent, small = t.classList.contains('link');
+    const done = (ok) => { t.textContent = ok ? (small ? 'Copied' : 'Link copied') : (small ? 'Use the address bar' : 'Copy the address bar'); setTimeout(() => { t.textContent = was; }, 1800); };
+    const url = location.origin + location.pathname + location.search + viewHash();
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+  }
   else if (act === 'light') { setLit(t.dataset.set); focus = 0; go(target(0)); renderTrail(); }
   else if (act === 'next') showStep(Math.min(walkAt + 1, steps.length - 1));
   else if (act === 'back') showStep(Math.max(walkAt - 1, 0));
@@ -604,7 +614,14 @@ function fillText() {
   $('l-args').textContent = fmt(T.args.length);
   $('l-tools').textContent = fmt(onTrunk.length);
   $('answer').innerHTML = `<b>Is the file the right atom?</b> Not for reading the argument. A file uses a median 1 in ${Math.round(1 / st.importShareMedian)} of the statements in each file it imports, and the median file falls into ${st.piecesMedian} separate pieces of this tree. Self-contained arguments fit better.`;
-  $('ab-atom').innerHTML = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} statements. When a file imports another, it uses a median ${pct}% of that file’s statements by name: ${fmt(st.importsOne)} of the ${fmt(st.imports)} imports use just one, and ${fmt(st.importsNone)} use none by name. ${pctOf(st.usedOutside, st.decls)}% of all statements (${fmt(st.usedOutside)}) are used outside their own file. Only ${pctOf(st.parentSameFile, st.cone)}% of statements hang under a statement of their own file. Of the ${fmt(st.pieceFiles)} files with at least three statements in the proof, ${fmt(st.onePiece)} hang together as one piece of the tree; the median file falls into ${st.piecesMedian} pieces (one in ten into ${st.piecesP90} or more), and its largest piece holds a median ${Math.round(st.largestPieceMedian * 100)}% of its statements. The tree suggests a better unit for reading: the <b>self-contained argument</b>, a bar of at most ${fmt(st.argCap)} lines that nothing outside uses. ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, carry ${argPct}% of the proof’s lines. The rest is the trunk and the shared tools, which hang high because many results use them.`;
+  $('ab-atom').textContent = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} statements, and:`;
+  $('ab-atom-list').innerHTML = [
+    `When a file imports another, it uses a median ${pct}% of that file’s statements by name. ${fmt(st.importsOne)} of the ${fmt(st.imports)} imports use just one, and ${fmt(st.importsNone)} use none by name.`,
+    `${pctOf(st.usedOutside, st.decls)}% of all statements (${fmt(st.usedOutside)}) are used outside their own file.`,
+    `Only ${pctOf(st.parentSameFile, st.cone)}% of statements hang under a statement of their own file.`,
+    `Of the ${fmt(st.pieceFiles)} files with at least three statements in the proof, ${fmt(st.onePiece)} hang together as one piece of the tree. The median file falls into ${st.piecesMedian} pieces (one in ten into ${st.piecesP90} or more), and its largest piece holds a median ${Math.round(st.largestPieceMedian * 100)}% of its statements.`,
+  ].map((t) => `<li>${t}</li>`).join('');
+  $('ab-unit').innerHTML = `The tree suggests a better unit for reading: the <b>self-contained argument</b>, a bar of at most ${fmt(st.argCap)} lines that nothing outside uses. There are ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, and they carry ${argPct}% of the proof’s lines. The rest is the trunk and the shared tools, which hang high because many results use them.`;
   $('ab-method').textContent = T.method;
   const repoName = T.repo.replace('https://github.com/', ''), short = T.commit.slice(0, 7);
   const commitLink = `<a href="${esc(T.repo)}/commit/${esc(T.commit)}" rel="noopener">${esc(short)}</a>`;
@@ -619,9 +636,17 @@ function fillText() {
     $('ab-since-p').hidden = false;
     $('since').innerHTML = `<b>Since ${od}</b>, the edition the earlier views show: ${fmt(cs.cone[1])} statements reached (was ${fmt(cs.cone[0])}), a trunk of ${was('trunk')}, ${fmt(cs.args[1])} self-contained arguments (was ${fmt(cs.args[0])}); the median file ${cs.piecesMedian[0] === cs.piecesMedian[1] ? `still falls into ${cs.piecesMedian[1]} pieces` : `falls into ${cs.piecesMedian[1]} pieces (was ${cs.piecesMedian[0]})`}.`;
     const added = C.trunkAdded.map((n) => `<code>${esc(n.split('.').pop())}</code>`), dropped = C.trunkDropped.map((n) => `<code>${esc(n.split('.').pop())}</code>`);
-    $('ab-since').innerHTML = `Mirza’s Jellyfish and knowledge tree 1 show the readable edition of ${day(C.old.date)} (<a href="${esc(C.old.repo)}/tree/${esc(C.old.commit)}/${esc(C.old.path)}" rel="noopener">${esc(C.old.commit.slice(0, 7))}</a>). Both versions measured with the same code: files ${fmt(cs.files[0])} → ${fmt(cs.files[1])} (${fmt(C.filesNew)} new, ${fmt(C.filesGone)} gone); statements ${fmt(cs.decls[0])} → ${fmt(cs.decls[1])}: matched by name, ${fmt(C.declsNew)} are new or renamed and ${fmt(C.declsGone)} are gone or renamed, and about ${fmt(Math.round((cs.decls[0] - C.declsKept - C.declsGone + cs.decls[1] - C.declsKept - C.declsNew) / 200) * 100)} a version can’t be matched (mostly unnamed instances that share a name). Counting only the statements reached from the theorem, ${fmt(cs.cone[0])} → ${fmt(cs.cone[1])} (the numbers the video’s table uses): ${fmt(C.coneKept)} have the same name in both, ${fmt(C.coneNew)} are new or renamed, ${fmt(C.coneGone)} are gone or renamed, and ${fmt(cs.cone[0] - C.coneKept - C.coneGone)} of the old and ${fmt(cs.cone[1] - C.coneKept - C.coneNew)} of the new can’t be matched. Imports between files ${fmt(cs.imports[0])} → ${fmt(cs.imports[1])}: the files now use Lean’s module system, where an import is passed on to other files only when marked public, so each file lists more of the files it uses. The trunk has ${fmt(cs.trunk[0])} → ${fmt(cs.trunk[1])} results${added.length ? `: new in it ${added.join(', ')}` : ''}${dropped.length ? `; no longer in it ${dropped.join(', ')}` : ''}. Self-contained arguments ${fmt(cs.args[0])} → ${fmt(cs.args[1])}, carrying ${Math.round(cs.argShare[0] * 100)}% → ${Math.round(cs.argShare[1] * 100)}% of the lines; pieces per file (median) ${cs.piecesMedian[0]} → ${cs.piecesMedian[1]}; files in one piece ${fmt(cs.onePiece[0])} → ${fmt(cs.onePiece[1])}.`;
+    $('ab-since-intro').innerHTML = `Mirza’s Jellyfish and knowledge tree 1 show the readable edition of ${day(C.old.date)} (<a href="${esc(C.old.repo)}/tree/${esc(C.old.commit)}/${esc(C.old.path)}" rel="noopener">${esc(C.old.commit.slice(0, 7))}</a>). Both versions are measured with the same code.`;
+    $('ab-since').innerHTML = [
+      `Files: ${fmt(cs.files[0])} → ${fmt(cs.files[1])} (${fmt(C.filesNew)} new, ${fmt(C.filesGone)} gone).`,
+      `Statements: ${fmt(cs.decls[0])} → ${fmt(cs.decls[1])}. Matched by name, ${fmt(C.declsNew)} are new or renamed and ${fmt(C.declsGone)} are gone or renamed. ${fmt(cs.decls[0] - C.declsKept - C.declsGone)} of the old and ${fmt(cs.decls[1] - C.declsKept - C.declsNew)} of the new can’t be matched (mostly unnamed instances that share a name), so ${fmt(C.declsKept)} have the same name in both.`,
+      `Reached from the theorem: ${fmt(cs.cone[0])} → ${fmt(cs.cone[1])}, the numbers the video’s table uses. ${fmt(C.coneKept)} have the same name in both, ${fmt(C.coneNew)} are new or renamed, ${fmt(C.coneGone)} are gone or renamed, and ${fmt(cs.cone[0] - C.coneKept - C.coneGone)} of the old and ${fmt(cs.cone[1] - C.coneKept - C.coneNew)} of the new can’t be matched.`,
+      `Imports between files: ${fmt(cs.imports[0])} → ${fmt(cs.imports[1])}. The files now use Lean’s module system, where an import is passed on to other files only when marked public, so each file lists more of the files it uses.`,
+      `The trunk: ${fmt(cs.trunk[0])} → ${fmt(cs.trunk[1])} results${added.length ? `. New in it: ${added.join(', ')}` : ''}${dropped.length ? `. No longer in it: ${dropped.join(', ')}` : ''}.`,
+      `Self-contained arguments: ${fmt(cs.args[0])} → ${fmt(cs.args[1])}, carrying ${Math.round(cs.argShare[0] * 100)}% → ${Math.round(cs.argShare[1] * 100)}% of the lines. Pieces per file (median): ${cs.piecesMedian[0]} → ${cs.piecesMedian[1]}. Files in one piece: ${fmt(cs.onePiece[0])} → ${fmt(cs.onePiece[1])}.`,
+    ].map((t) => `<li>${t}</li>`).join('');
   }
-  $('ab-limits').innerHTML = `${fmt(st.decls - st.cone)} of the ${fmt(st.decls)} statements are not reached from the theorem: unused, or used in ways the text does not show${st.files > st.coneFiles ? ` (${fmt(st.files - st.coneFiles)} of the ${fmt(st.files)} files have none in the tree${st.unimported ? `, ${fmt(st.unimported)} of them because no chain of imports from <code>Main.lean</code> reaches them yet` : ''})` : ''}. ${fmt(st.cone - st.named)} are reached only through inferred instance or simp uses. Lean records exactly what each proof uses; checking these counts against that record needs a full build of the proof and is still to do.`;
+  $('ab-limits').innerHTML = `Of the proof’s ${fmt(st.decls)} statements, ${fmt(st.decls - st.cone)} aren’t reached from the theorem: they’re unused, or used in ways the text doesn’t show.${st.files > st.coneFiles ? ` ${fmt(st.files - st.coneFiles)} of its ${fmt(st.files)} files have none in the tree${st.unimported ? `, ${fmt(st.unimported)} of them because no chain of imports from <code>Main.lean</code> reaches them yet` : ''}.` : ''} ${fmt(st.cone - st.named)} statements are reached only through inferred instance or simp uses. Lean records exactly what each proof uses. Checking these counts against that record needs a full build of the proof, which is still to do.`;
   cv.setAttribute('aria-label', `Icicle chart of the proof's ${fmt(st.cone)} statements: each bar hangs under the result it exists to prove, as wide as the Lean it carries`);
 }
 

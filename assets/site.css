@@ -654,6 +654,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
 
+.entry-list .entry-byline { order: 3; }
+
 /* Gallery section page (page_style: gallery): equal cards, thumbnail on top,
    tagline under the title, no article. The whole card opens the item's page. */
 .gallery {
@@ -854,6 +856,14 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   font-size: 1.05rem;
 }
 
+/* An essay's byline, under its tagline (item `byline:`) */
+.entry-byline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
 .article { margin-top: 16px; }
 
 .article p { margin: 0 0 14px; }
@@ -885,6 +895,11 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 }
 
 .article em { font-style: italic; }
+
+/* Figures in an article (key frames with captions, e.g. the DAWG essay) */
+.article figure { margin: 22px 0 20px; }
+.article figure img { max-width: 100%; margin: 0; }
+.article figcaption { margin-top: 6px; font-size: 0.9em; line-height: 1.45; color: var(--muted, #9aa4ad); }
 
 .entry-cta {
   display: inline-block;

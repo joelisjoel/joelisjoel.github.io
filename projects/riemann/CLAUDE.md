@@ -26,8 +26,11 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Viz / <version>` (no Projects level, so it fits one line on a phone), an
   eyebrow to `/projects/riemann/`, and
   links to the neighbouring versions (the jellyfish's Examples menu, the
-  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone: their
-  own CSP, no GTM.
+  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone, with
+  their own CSP, but they load Tag Manager like the rest of the site (since
+  Dec 13): the two GTM script tags before `</head>` and the Google hosts in
+  their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
+  needs both, or its visits aren't counted.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
@@ -134,7 +137,8 @@ a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
 for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
 e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
 `#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
-the page keeps the hash in step with what is open.
+the page keeps the hash in step with what is open. "Copy link to this view" (in each popup, and "Link" in
+the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from
 them) and `tree-docs.json` (first sentence of each docstring,

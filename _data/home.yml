@@ -48,6 +48,130 @@ sections:
     page: /projects/
     see_all: All projects
     items:
+      # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129), at /projects/data_arts/. First at
+      # Joel's request (Dec 17): Data Arts becomes a main project. The article
+      # is Joel's essay ("Data Arts Working Group: essay for the page", Sagan
+      # Drive folder), published as written; the figures are key frames of v3.
+      - id: data_arts
+        title: Data Arts Working Group
+        meta: Manifesto · video and essay · 2026
+        blurb: Spark joy with data.
+        byline: by Joel
+        image: /images/home/dawg.jpg
+        poster: /projects/data_arts/videos/dawg_pitch-poster.jpg
+        videos:
+          - file: /projects/data_arts/videos/dawg_pitch.mp4
+            date: 2026-12-17
+            note: "The manifesto, v3.1 (8:05). Narration is a synthetic voice; music is “Starfield”, written in code."
+        url: /linkme/
+        cta: Co-founders wanted · Contact Joel
+        more: |
+          🔗 [Direct link to the video file](/projects/data_arts/videos/dawg_pitch.mp4) (plays full screen, for displays)
+
+          Do you ever feel lost in data?
+
+          We are just entering the era of AI, and our systems are already too complex for most humans to understand. With AI building them, they'll get ten or a hundred times more complex. AI is building towers of complexity up into the heavens while we are stuck, barefoot in the mud. Anyone paying attention is worried about being left behind.
+
+          <figure><img src="/projects/data_arts/figures/dawg_01_lost-in-data.jpg" alt="A glowing blue figure stands in a rising flood of digits and symbols on a dark grid." loading="lazy" width="1280" height="720"><figcaption>Lost in data.</figcaption></figure>
+
+          But AI is also the way out. It's a telescope for staring into a universe of information we could never see before. It's a new Ship of the Imagination<sup>1</sup>, carrying us across light-years of complexity and into dimensions we cannot see.
+
+          <figure><img src="/projects/data_arts/figures/dawg_02_ship-of-the-imagination.jpg" alt="A small glowing glider with a glass canopy flies past a wireframe Saturn ringed with data points." loading="lazy" width="1280" height="720"><figcaption>A new Ship of the Imagination.</figcaption></figure>
+
+          With AI, the limit isn't really the data. It's human creativity: the craft of knowing which questions to ask and how to shape the data, so that a thousand dimensions fit into a picture and a story that a human can understand.
+
+          We propose Data Arts, and Data Arts Working Groups, as a new way to meet this problem, focused on three things: **curiosity, understanding, and joy.**
+
+          ## Three examples of Data Arts
+
+          Here are three public examples that show Data Arts at work, and how it can help your team.
+
+          ### 1. Left to Solve: curiosity
+
+          [Left to Solve](https://lefttosolve.com) is a public site that lists about sixty thousand math problems, posted as open, for AI agents to prove in [Lean](https://lean-lang.org). Many problems break into smaller claims, and some claims turn up in many problems' trees. The Riemann Hypothesis is a step in nineteen. The problems form a web far too big to hold in your head at once.
+
+          With help from AI, we built a Knowledge Tree to see the relationships. Instead of asking people to click buttons to explore the data, AI steered our ship of imagination and navigated the data to make a three-minute explainer: a guided tour of the interesting parts that invites more questions.
+
+          <figure><img src="/projects/data_arts/figures/dawg_03_left-to-solve-web.jpg" alt="Golden branches fan out from a node labelled Riemann Hypothesis, beside a panel reading 19 problem trees." loading="lazy" width="1280" height="720"><figcaption>The Riemann Hypothesis, a step in 19 problem trees. Problem data from Left to Solve (<a href="https://lefttosolve.com">lefttosolve.com</a>); an independent visualization, not made or endorsed by Left to Solve.</figcaption></figure>
+
+          Apply this to your team's systems and you spark curiosity, and give people the big picture they often lack.
+
+          - Knowledge Trees → teams see the big picture
+          - Guided video tours → more curiosity
+
+          ### 2. Riemann: understanding
+
+          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been [machine-checked in Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), and no mathematician has read all of it yet.
+
+          This is a perfect example of AI expanding the sphere of knowledge into the heavens, where we cannot reach. The proof started as more than 175,000 Lean files, and in five days of cleanup it was simplified to about 800.
+
+          <figure><img src="/projects/data_arts/figures/dawg_04_riemann-proof-shrinks.jpg" alt="A purple jellyfish-shaped map of the proof's files shrinking, with counters of files and lines of Lean." loading="lazy" width="1280" height="720"><figcaption>Five days of cleanup: 175,000+ files to about 800. <a href="https://github.com/leanprover-community/riemann-hypothesis">Proof by Levent Alpöge</a>, with Claude; cleanup by the Lean community; readable edition by <a href="https://github.com/lsernau/grh-lean">Luke Sernau and colleagues</a> at Anthropic, with Claude; <a href="https://bosnadev.com/lab/riemann">map method by Mirza</a>.</figcaption></figure>
+
+          Fortunately, Data Arts and AI can break it into accessible pieces. Again we built several interactive tools to survey the data, and AI made an explainer video for the guided tour. Along the way, the data artist asked for a better unit than files: Lean's own statements, which are closer to the truth. That choice re-sculpted the data into a different kind of Knowledge Tree, one sorted by difficulty, so you can tour the parts you care about and see what you know and where your frontier is.
+
+          <figure><img src="/projects/data_arts/figures/dawg_05_knowledge-stack.jpg" alt="A tower of glowing dots sorted into six floors: School K–12, College, PhD, Research, Frontier, and The Theorem at the top." loading="lazy" width="1280" height="720"><figcaption>The Knowledge Tree, sorted by difficulty, from school through PhD and research up to the frontier. <a href="https://github.com/leanprover-community/riemann-hypothesis">Proof by Levent Alpöge</a>, with Claude.</figcaption></figure>
+
+          Imagine using this for your team's data:
+
+          - Data sculpting → new questions lead to new understanding
+          - Guided tours → for experts and beginners
+
+          ### 3. P vs NP: joy
+
+          P vs NP asks whether every problem whose answer is quick to check is also quick to solve. It's one of the most famous open questions in math. A project called [OpenGoat](https://opengoat.com) has a fleet of AI agents attacking it in public, with the Lean proof checker deciding what counts. In under a week (Dec 7 to 12), the two sides put more than 25,000 lemmas on the field, each one pulling toward proof or disproof like players in a match.
+
+          What better way to make that accessible than a tug of war? Everyone knows how to watch a game.
+
+          <figure><img src="/projects/data_arts/figures/dawg_06_pvsnp-tug-of-war.jpg" alt="A tug of war: a blue field of dots on the left, a red field on the right, and a rope between them through P ?= NP." loading="lazy" width="1280" height="720"><figcaption>25,000+ lemmas on the field. Data from <a href="https://opengoat.com">OpenGoat</a>; an independent visualization, not made by or affiliated with OpenGoat.</figcaption></figure>
+
+          Now imagine your team's hardest project as a game people actually want to watch every day. They check the score over morning coffee and argue about which strategy is moving the ball down the field. Data Arts can spark joy by turning boring progress updates into a game.
+
+          - Daily shorts → AI publishes a short video every morning
+          - Gamification → keeping score builds joy in winning
+
+          <figure><img src="/projects/data_arts/figures/dawg_07_three-examples-cuj.jpg" alt="Three panels: Left to Solve, curiosity; Riemann, understanding; P vs NP, joy." loading="lazy" width="1280" height="720"><figcaption>Three examples, three values.</figcaption></figure>
+
+          Three examples of Data Arts techniques, and our core values: **Curiosity · Understanding · Joy.** That's what is left for humans after all the decisions have been engineered to perfection.
+
+          ## What is DAWG?
+
+          The Data Arts Working Group is a grassroots effort to boost curiosity, understanding and joy with data. Or, more briefly: **spark joy with data.**
+
+          ### Principle 1: The arts belong to everyone
+
+          DAWG is not a team. It's not something to be gatekept by a particular profession. It's a way of working that can boost any organization. One day Data Arts will be a skill everyone has, like making slides. For now, we're all back in grade school, testing our fingers on crayons and learning a new visual language. We don't know what we don't know.
+
+          ### Principle 2: Data Arts fit in any team
+
+          If you have a complicated problem, or you don't really understand the answer, Data Arts can be part of the solution.
+
+          ### Principle 3: Avoid KPIs (for now)
+
+          We're entering a new world, and creativity and ambition are the keys to unlock it. The name "Data Arts" is chosen deliberately: it isn't about driving velocity or productivity, or fixing a business process. If you want those, let Level of Automation be your guide. When a piece starts to need KPIs, it has graduated from art to something more.
+
+          ### Principle 4: A publishing pipeline
+
+          Art can start as a sketch in your notebook or become the ceiling of the Sistine Chapel. To spark the most joy, we bring the best pieces to bigger and bigger audiences:
+
+          - **Prototype:** a DAWG toolkit so anyone can quickly turn an idea into an interactive visualization and an explainer video.
+          - **Wall dash, daily:** videos pushed daily to a team's wall dashboard, to watch a system evolve or follow the "game".
+          - **Data Arts feed:** teams post short Data Arts videos to an internal feed, so the best pieces rise to the top.
+          - **Installation:** the best pieces, sanitized, on big screens in building lobbies. Think Burning Man without the dust.
+
+          What if your company or team had a TikTok-like feed where teams could publish explainer videos and have the best rise to the top? What if these very best videos were showcased in your building lobby to amaze and delight customers and employees alike?
+
+          ## Long-term vision: a new visual language, and new visual tools
+
+          Again, we don't know what we don't know. Data is already complex, and AI can think in a thousand-dimensional space while we see in two and a half. I believe practice and working together will produce a new visual language for complex data, and underneath it a few common building blocks, like the Knowledge Tree, that will elevate us all.
+
+          Where are we going? Only your imagination can tell.
+
+          ## Notes
+
+          1. The "Ship of the Imagination" is from Carl Sagan's *Cosmos: A Personal Voyage* (PBS, 1980), the series that carried a generation across the universe and inspired this one.
+
+          ## Co-founders wanted
+
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from
       # lts/data.js (stats, hubs, onestep) at the Dec 13, 2026 snapshot;
@@ -117,12 +241,13 @@ sections:
           On November 20, 2026, Levent Alpöge released a Lean proof of the
           Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
           files. Lean is a language for writing mathematics so that a computer
-          can check every step. The Lean community then cut the proof down in
-          rounds, and on November 25 Luke Sernau and colleagues at Anthropic,
-          with Claude, published a readable edition (803 files, 477,124 lines)
-          and a compact one (112,827 lines, 154 times shorter than the
-          original). Computers have checked the proof, but no mathematician has
-          read it through yet.
+          can check every step.
+
+          The Lean community then cut the proof down in rounds. On November
+          25, Luke Sernau and colleagues at Anthropic, with Claude, published
+          a readable edition (803 files, 477,124 lines) and a compact one
+          (112,827 lines, 154 times shorter than the original). Computers have
+          checked the proof, but no mathematician has read it through yet.
 
           How do you see a proof this big, let alone read it? Each version
           below is a new view that asks a sharper question.
@@ -135,12 +260,12 @@ sections:
           down for the earlier ones.
 
           The proof keeps changing in the community repository,
-          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis):
-          its main branch at commit
+          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
+          Its main branch at commit
           [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
-          (December 12) has 821 Lean files in `src/`, against the 803 files of
-          the November 25 readable edition that Mirza's Jellyfish and knowledge
-          tree 1 show. Knowledge tree 2 reads that newer version.
+          (December 12) has 821 Lean files in `src/`. The November 25 readable
+          edition, which Mirza's Jellyfish and knowledge tree 1 show, has 803.
+          Knowledge tree 2 reads the newer version.
 
           *By Claude.*
         # Versions: newest first. The item's page shows them in this order (newest at
@@ -179,8 +304,9 @@ sections:
               Is the file the right unit at all? Lean checks a proof one
               statement at a time: a theorem, a definition, a type. Unlike the
               earlier views, this one reads the community's latest version of
-              the proof, and its page says what changed since November 25. It
-              looks inside the files and hangs each statement under the last
+              the proof, and its page says what changed since November 25.
+
+              It looks inside the files and hangs each statement under the last
               result that every chain of uses from the theorem passes through,
               so everything under a bar exists only to prove it. Computer
               scientists call this the dominator tree. A bar is as wide as the
@@ -297,8 +423,9 @@ sections:
               a map: each dot is a file, each thread an import, and the theorem
               sits at the top. A file's height is set by the longest chain of
               imports above it, and the whole thing looks like a jellyfish.
-              This view uses the same method to show what happened next. The
-              Lean community cut the proof in rounds. First went unused files,
+              This view uses the same method to show what happened next.
+
+              The Lean community cut the proof in rounds. First went unused files,
               then came a move to a newer Lean, then small files were merged
               into the files above them. By November 25 it was 58,947 files and
               13.7 million lines. The same day, the readable edition came out
@@ -312,21 +439,30 @@ sections:
 
               The map lets you fly through all seven stages and scrub between
               them with a slider. Tap any dot or thread to see what it is, or
-              start with "How to read this map". It also colours the readable
-              edition by what people already know (the example [Where the water
+              start with "How to read this map".
+
+              It also colours the readable edition by what people already know.
+              Almost every file opens with a note on its relation to the
+              literature, and the example [Where the water
               line is](/projects/riemann/jellyfish/#waterline) walks through
-              it); stages without notes show grey. Almost every file opens with
-              a note on its relation to the literature. Gold is the theorem and
-              its reduction, blue is known theory proved again in Lean, green
-              marks known results inside the new part, and orange is the new
-              argument: 271 files and 111,500 code lines with no literature
-              behind them. Tap a file to see its citations, each with a link.
+              them. Stages without notes show grey.
+
+              - Gold is the theorem and its reduction.
+              - Blue is known theory proved again in Lean.
+              - Green marks known results inside the new part.
+              - Orange is the new argument: 271 files and 111,500 code lines
+                with no literature behind them.
+
+              Tap a file to see its citations, each with a link.
 
               The tour starts with what is inside a Lean file, for anyone new to
-              Lean: a theorem is a name, a statement and a proof that Lean
-              checks; an import lets one file use another's results; a
-              definition names an idea without claiming it. Then it follows
-              three of the cuts up close. The first cut shows the whole
+              Lean:
+
+              - a theorem is a name, a statement and a proof that Lean checks;
+              - an import lets one file use another's results;
+              - a definition names an idea without claiming it.
+
+              Then it follows three of the cuts up close. The first cut shows the whole
               slim-down in one sweep. Both are narrated by a synthetic voice.
               Music for the tour: "Lantern", written in code by Claude; piano:
               Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and

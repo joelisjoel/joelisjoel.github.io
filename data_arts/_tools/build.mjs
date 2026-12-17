@@ -195,7 +195,17 @@ export function renderHome(section, issues) {
   const latest = issues[issues.length - 1];
   // Optional featured video (section.json "video": {title, file, poster, alt, date, dek})
   const v = section.video;
-  const videoBlock = v
+  // v.page: the pitch moved to its own project page (Saga #129); show a card pointing there
+  const pageBlock = v && v.page ? `    <h2 class="section">${esc(v.title)}</h2>
+    <a class="card video-card" href="${esc(v.page)}">
+      <img src="${esc(v.poster)}" alt="${esc(v.alt)}" loading="lazy">
+      <span class="latest-body">
+        <span class="kicker">${prettyDate(v.date)}</span>
+        <span class="latest-dek">${esc(v.dek)}</span>
+        <span class="video-links">Watch the video and read the essay &rarr;</span>
+      </span>
+    </a>\n\n` : '';
+  const videoBlock = v && v.page ? pageBlock : v
     ? `    <h2 class="section">${esc(v.title)}</h2>
     <figure class="card video-card">
       <video controls playsinline preload="metadata" poster="${esc(v.poster)}" aria-label="${esc(v.alt)}">

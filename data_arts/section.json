@@ -7,10 +7,10 @@
   "author": "Joel",
   "video": {
     "title": "The pitch",
-    "file": "videos/dawg_pitch.mp4",
+    "page": "../projects/dawg/",
     "poster": "videos/dawg_pitch_poster.jpg",
-    "alt": "Data Arts Working Group pitch video, 8 minutes 6 seconds",
+    "alt": "Data Arts Working Group: the pitch video and essay",
     "date": "2026-12-16",
-    "dek": "A concept pitch: spark joy with data. Three public examples (Left to Solve, the Riemann Hypothesis proof and P vs NP) show what data arts adds: curiosity, understanding and joy. Then the principles, the publishing pipeline and the long-term vision. Co-founders wanted. Narration is a synthetic voice; music is “Starfield”, written in code."
+    "dek": "The Data Arts Working Group has its own project page now: the 8-minute pitch video and the essay behind it. Spark joy with data."
   }
 }

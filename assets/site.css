@@ -886,6 +886,11 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .article em { font-style: italic; }
 
+/* Figures in an article (key frames with captions, e.g. the DAWG essay) */
+.article figure { margin: 22px 0 20px; }
+.article figure img { max-width: 100%; margin: 0; }
+.article figcaption { margin-top: 6px; font-size: 0.9em; line-height: 1.45; color: var(--muted, #9aa4ad); }
+
 .entry-cta {
   display: inline-block;
   margin-top: 6px;

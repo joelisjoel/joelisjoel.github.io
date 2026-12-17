@@ -48,6 +48,123 @@ sections:
     page: /projects/
     see_all: All projects
     items:
+      # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129). First at
+      # Joel's request (Dec 17): Data Arts becomes a main project. The article
+      # is Joel's essay ("Data Arts Working Group: essay for the page", Sagan
+      # Drive folder), published as written; the figures are key frames of v3.
+      - id: dawg
+        title: Data Arts Working Group
+        meta: Pitch · video and essay · 2026
+        blurb: Spark joy with data.
+        image: /images/home/dawg.jpg
+        poster: /projects/dawg/videos/dawg_pitch-poster.jpg
+        videos:
+          - file: /projects/dawg/videos/dawg_pitch.mp4
+            date: 2026-12-16
+            note: "The pitch, v3 (8:06). Narration is a synthetic voice; music is “Starfield”, written in code."
+        url: /linkme/
+        cta: Co-founders wanted · Contact Joel
+        more: |
+          🔗 [Direct link to the video file](/projects/dawg/videos/dawg_pitch.mp4) (plays full screen, for displays)
+
+          Do you ever feel lost in data?
+
+          We are just entering the era of AI, and our systems are already too complex for most humans to understand. With AI building them, they'll get ten or a hundred times more complex. It is as if AI is building towers of complexity up into the heavens while we are stuck, barefoot, on the ground. Anyone paying attention is worried about being left behind.
+
+          <figure><img src="/projects/dawg/figures/dawg_01_lost-in-data.jpg" alt="A glowing blue figure stands in a rising flood of digits and symbols on a dark grid." loading="lazy" width="1280" height="720"><figcaption>Lost in data.</figcaption></figure>
+
+          But AI is also the way out. It's a telescope for staring into a universe of information we could never see before. It's a new Ship of the Imagination, carrying us across light-years of complexity.
+
+          <figure><img src="/projects/dawg/figures/dawg_02_ship-of-the-imagination.jpg" alt="A small glowing glider with a glass canopy flies past a wireframe Saturn ringed with data points." loading="lazy" width="1280" height="720"><figcaption>A new Ship of the Imagination. (The phrase is from Carl Sagan's Cosmos, 1980.)</figcaption></figure>
+
+          The limit isn't really the data anymore. It's human creativity: the craft of knowing which questions to ask and how to shape the data, so that a thousand dimensions fit into a picture and a story that a human can understand.
+
+          We propose Data Arts, and Data Arts Working Groups, as a new way to meet this problem, focused on three things: **curiosity, understanding, and joy.**
+
+          ## Three examples
+
+          Here are three public examples that show Data Arts at work, and how it can help your team.
+
+          ### 1. Left to Solve: curiosity
+
+          Left to Solve is a public site that lists about sixty thousand math problems, posted as open, for AI agents to prove in Lean. Many problems break into smaller claims, and some claims turn up in many problems' trees. The Riemann Hypothesis is a step in nineteen. The problems form a web far too big to hold in your head at once.
+
+          With help from AI, we built a Knowledge Tree to see the relationships. Instead of asking people to click buttons to explore the data, AI took the wheel and navigated it to make a three-minute explainer: a guided tour of the interesting parts that invites more questions.
+
+          <figure><img src="/projects/dawg/figures/dawg_03_left-to-solve-web.jpg" alt="Golden branches fan out from a node labelled Riemann Hypothesis, beside a panel reading 19 problem trees." loading="lazy" width="1280" height="720"><figcaption>The Riemann Hypothesis, a step in 19 problem trees. Problem data from Left to Solve (lefttosolve.com); an independent visualization, not made or endorsed by Left to Solve.</figcaption></figure>
+
+          Apply this to your team's systems and you spark curiosity, and give people the big picture they often lack.
+
+          - Knowledge Trees → teams see the big picture
+          - Guided video tours → more curiosity
+
+          ### 2. Riemann: understanding
+
+          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now a proof by Levent Alpöge, with Claude, has been machine-checked in Lean, and no mathematician has read all of it yet.
+
+          This is a perfect example of AI expanding the sphere of knowledge into the heavens, where we cannot reach. The proof started as more than 175,000 Lean files, and in five days of cleanup it was simplified to about 800.
+
+          <figure><img src="/projects/dawg/figures/dawg_04_riemann-proof-shrinks.jpg" alt="A purple jellyfish-shaped map of the proof's files shrinking, with counters of files and lines of Lean." loading="lazy" width="1280" height="720"><figcaption>Five days of cleanup: 175,000+ files to about 800. Proof by Levent Alpöge, with Claude; cleanup by the Lean community; readable edition by Luke Sernau and colleagues at Anthropic, with Claude; map method by Mirza.</figcaption></figure>
+
+          Fortunately, Data Arts and AI can break it into accessible pieces. Again we built several interactive tools to survey the data, and AI made an explainer video for the guided tour. Along the way, the data artist asked for a better unit than files: Lean's own statements, which are closer to the truth. That choice re-sculpted the data into a different kind of Knowledge Tree, one sorted by difficulty, so you can tour the parts you care about and see what you know and where your frontier is.
+
+          <figure><img src="/projects/dawg/figures/dawg_05_knowledge-stack.jpg" alt="A tower of glowing dots sorted into floors labelled School, College and PhD." loading="lazy" width="1280" height="720"><figcaption>The Knowledge Tree, sorted by difficulty, from school to PhD. Proof by Levent Alpöge, with Claude.</figcaption></figure>
+
+          Imagine using this for your team's data:
+
+          - Data sculpting → new questions lead to new understanding
+          - Guided tours → for experts and beginners
+
+          ### 3. P vs NP: joy
+
+          P vs NP asks whether every problem whose answer is quick to check is also quick to solve. It's one of the most famous open questions in math. A project called OpenGoat has a fleet of AI agents attacking it in public, with the Lean proof checker deciding what counts. In under a week (Dec 7 to 12), the two sides put more than 25,000 lemmas on the field, each one pulling toward proof or disproof like players in a match.
+
+          What better way to make that accessible than a tug of war? Everyone knows how to watch a game.
+
+          <figure><img src="/projects/dawg/figures/dawg_06_pvsnp-tug-of-war.jpg" alt="A tug of war: a blue field of dots on the left, a red field on the right, and a rope between them through P ?= NP." loading="lazy" width="1280" height="720"><figcaption>25,000+ lemmas on the field. Data from OpenGoat; an independent visualization, not made by or affiliated with OpenGoat.</figcaption></figure>
+
+          Now imagine your team's hardest project as a game people actually want to watch every day. They check the score over morning coffee and argue about which strategy is moving the ball down the field. Data Arts can bring the joy of sports.
+
+          - Daily shorts → AI publishes a short video every morning
+          - Gamification → keeping score builds joy in winning
+
+          <figure><img src="/projects/dawg/figures/dawg_07_three-examples-cuj.jpg" alt="Three panels: Left to Solve, curiosity; Riemann, understanding; P vs NP, joy." loading="lazy" width="1280" height="720"><figcaption>Three examples, three values.</figcaption></figure>
+
+          Three examples of Data Arts techniques, and our core values: **Curiosity · Understanding · Joy.** That's what's left after all the decisions have been automated away.
+
+          ## What is DAWG?
+
+          The Data Arts Working Group is a grassroots effort to boost curiosity, understanding and joy with data. Or, more briefly: **spark joy with data.**
+
+          ### Principle 1: The arts belong to everyone
+
+          DAWG is not a team. It's not something to be gatekept by a particular profession. It's a way of working that can boost any organization. One day Data Arts will be a skill everyone has, like making slides. For now, we're all back in grade school, testing our fingers on crayons and learning a new visual language. We don't know what we don't know.
+
+          ### Principle 2: Data Arts fit in any team
+
+          If you have a complicated problem, or you don't really understand the answer, Data Arts can be part of the solution.
+
+          ### Principle 3: Avoid KPIs (for now)
+
+          We're entering a new world, and creativity and ambition are the keys to unlock it. The name "Data Arts" is chosen deliberately: it isn't about driving velocity or productivity, or fixing a business process. If you want those, let Level of Automation be your guide. When a piece starts to need KPIs, it has graduated from art to something more.
+
+          ### Principle 4: A publishing pipeline
+
+          Art can start as a sketch in your notebook or become the ceiling of the Sistine Chapel. To spark the most joy, we bring the best pieces to bigger and bigger audiences:
+
+          - **Prototype:** a DAWG toolkit so anyone can quickly turn an idea into an interactive visualization and an explainer video.
+          - **Wall dash, daily:** videos pushed daily to a team's wall dashboard, to watch a system evolve or follow the "game".
+          - **Data Arts feed:** teams post short Data Arts videos to an internal feed, so the best pieces rise to the top.
+          - **Installation:** the best pieces, sanitized, on big screens in building lobbies. Think Burning Man without the dust.
+
+          ## Long-term vision: a new visual language, and new visual tools
+
+          Again, we don't know what we don't know. Data is already complex, and AI can think in a thousand-dimensional space while we see in two and a half. I believe practice and working together will produce a new visual language for complex data, and underneath it a few common building blocks, like the Knowledge Tree, that will elevate us all.
+
+          Where are we going? Only your imagination can tell.
+
+          ## Co-founders wanted
+
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from
       # lts/data.js (stats, hubs, onestep) at the Dec 13, 2026 snapshot;

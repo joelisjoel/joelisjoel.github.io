@@ -54,14 +54,15 @@ sections:
       # Drive folder), published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
-        meta: Pitch · video and essay · 2026
+        meta: Manifesto · video and essay · 2026
         blurb: Spark joy with data.
+        byline: by Joel
         image: /images/home/dawg.jpg
         poster: /projects/data_arts/videos/dawg_pitch-poster.jpg
         videos:
           - file: /projects/data_arts/videos/dawg_pitch.mp4
-            date: 2026-12-16
-            note: "The pitch, v3 (8:06). Narration is a synthetic voice; music is “Starfield”, written in code."
+            date: 2026-12-17
+            note: "The manifesto, v3.1 (8:05). Narration is a synthetic voice; music is “Starfield”, written in code."
         url: /linkme/
         cta: Co-founders wanted · Contact Joel
         more: |
@@ -69,29 +70,29 @@ sections:
 
           Do you ever feel lost in data?
 
-          We are just entering the era of AI, and our systems are already too complex for most humans to understand. With AI building them, they'll get ten or a hundred times more complex. It is as if AI is building towers of complexity up into the heavens while we are stuck, barefoot, on the ground. Anyone paying attention is worried about being left behind.
+          We are just entering the era of AI, and our systems are already too complex for most humans to understand. With AI building them, they'll get ten or a hundred times more complex. AI is building towers of complexity up into the heavens while we are stuck, barefoot in the mud. Anyone paying attention is worried about being left behind.
 
           <figure><img src="/projects/data_arts/figures/dawg_01_lost-in-data.jpg" alt="A glowing blue figure stands in a rising flood of digits and symbols on a dark grid." loading="lazy" width="1280" height="720"><figcaption>Lost in data.</figcaption></figure>
 
-          But AI is also the way out. It's a telescope for staring into a universe of information we could never see before. It's a new Ship of the Imagination, carrying us across light-years of complexity.
+          But AI is also the way out. It's a telescope for staring into a universe of information we could never see before. It's a new Ship of the Imagination<sup>1</sup>, carrying us across light-years of complexity and into dimensions we cannot see.
 
-          <figure><img src="/projects/data_arts/figures/dawg_02_ship-of-the-imagination.jpg" alt="A small glowing glider with a glass canopy flies past a wireframe Saturn ringed with data points." loading="lazy" width="1280" height="720"><figcaption>A new Ship of the Imagination. (The phrase is from Carl Sagan's Cosmos, 1980.)</figcaption></figure>
+          <figure><img src="/projects/data_arts/figures/dawg_02_ship-of-the-imagination.jpg" alt="A small glowing glider with a glass canopy flies past a wireframe Saturn ringed with data points." loading="lazy" width="1280" height="720"><figcaption>A new Ship of the Imagination.</figcaption></figure>
 
-          The limit isn't really the data anymore. It's human creativity: the craft of knowing which questions to ask and how to shape the data, so that a thousand dimensions fit into a picture and a story that a human can understand.
+          With AI, the limit isn't really the data. It's human creativity: the craft of knowing which questions to ask and how to shape the data, so that a thousand dimensions fit into a picture and a story that a human can understand.
 
           We propose Data Arts, and Data Arts Working Groups, as a new way to meet this problem, focused on three things: **curiosity, understanding, and joy.**
 
-          ## Three examples
+          ## Three examples of Data Arts
 
           Here are three public examples that show Data Arts at work, and how it can help your team.
 
           ### 1. Left to Solve: curiosity
 
-          Left to Solve is a public site that lists about sixty thousand math problems, posted as open, for AI agents to prove in Lean. Many problems break into smaller claims, and some claims turn up in many problems' trees. The Riemann Hypothesis is a step in nineteen. The problems form a web far too big to hold in your head at once.
+          [Left to Solve](https://lefttosolve.com) is a public site that lists about sixty thousand math problems, posted as open, for AI agents to prove in [Lean](https://lean-lang.org). Many problems break into smaller claims, and some claims turn up in many problems' trees. The Riemann Hypothesis is a step in nineteen. The problems form a web far too big to hold in your head at once.
 
-          With help from AI, we built a Knowledge Tree to see the relationships. Instead of asking people to click buttons to explore the data, AI took the wheel and navigated it to make a three-minute explainer: a guided tour of the interesting parts that invites more questions.
+          With help from AI, we built a Knowledge Tree to see the relationships. Instead of asking people to click buttons to explore the data, AI steered our ship of imagination and navigated the data to make a three-minute explainer: a guided tour of the interesting parts that invites more questions.
 
-          <figure><img src="/projects/data_arts/figures/dawg_03_left-to-solve-web.jpg" alt="Golden branches fan out from a node labelled Riemann Hypothesis, beside a panel reading 19 problem trees." loading="lazy" width="1280" height="720"><figcaption>The Riemann Hypothesis, a step in 19 problem trees. Problem data from Left to Solve (lefttosolve.com); an independent visualization, not made or endorsed by Left to Solve.</figcaption></figure>
+          <figure><img src="/projects/data_arts/figures/dawg_03_left-to-solve-web.jpg" alt="Golden branches fan out from a node labelled Riemann Hypothesis, beside a panel reading 19 problem trees." loading="lazy" width="1280" height="720"><figcaption>The Riemann Hypothesis, a step in 19 problem trees. Problem data from Left to Solve (<a href="https://lefttosolve.com">lefttosolve.com</a>); an independent visualization, not made or endorsed by Left to Solve.</figcaption></figure>
 
           Apply this to your team's systems and you spark curiosity, and give people the big picture they often lack.
 
@@ -100,15 +101,15 @@ sections:
 
           ### 2. Riemann: understanding
 
-          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now a proof by Levent Alpöge, with Claude, has been machine-checked in Lean, and no mathematician has read all of it yet.
+          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been machine-checked in Lean, and no mathematician has read all of it yet.
 
           This is a perfect example of AI expanding the sphere of knowledge into the heavens, where we cannot reach. The proof started as more than 175,000 Lean files, and in five days of cleanup it was simplified to about 800.
 
-          <figure><img src="/projects/data_arts/figures/dawg_04_riemann-proof-shrinks.jpg" alt="A purple jellyfish-shaped map of the proof's files shrinking, with counters of files and lines of Lean." loading="lazy" width="1280" height="720"><figcaption>Five days of cleanup: 175,000+ files to about 800. Proof by Levent Alpöge, with Claude; cleanup by the Lean community; readable edition by Luke Sernau and colleagues at Anthropic, with Claude; map method by Mirza.</figcaption></figure>
+          <figure><img src="/projects/data_arts/figures/dawg_04_riemann-proof-shrinks.jpg" alt="A purple jellyfish-shaped map of the proof's files shrinking, with counters of files and lines of Lean." loading="lazy" width="1280" height="720"><figcaption>Five days of cleanup: 175,000+ files to about 800. <a href="https://github.com/leanprover-community/riemann-hypothesis">Proof by Levent Alpöge</a>, with Claude; cleanup by the Lean community; readable edition by <a href="https://github.com/lsernau/grh-lean">Luke Sernau and colleagues</a> at Anthropic, with Claude; <a href="https://bosnadev.com/lab/riemann">map method by Mirza</a>.</figcaption></figure>
 
           Fortunately, Data Arts and AI can break it into accessible pieces. Again we built several interactive tools to survey the data, and AI made an explainer video for the guided tour. Along the way, the data artist asked for a better unit than files: Lean's own statements, which are closer to the truth. That choice re-sculpted the data into a different kind of Knowledge Tree, one sorted by difficulty, so you can tour the parts you care about and see what you know and where your frontier is.
 
-          <figure><img src="/projects/data_arts/figures/dawg_05_knowledge-stack.jpg" alt="A tower of glowing dots sorted into floors labelled School, College and PhD." loading="lazy" width="1280" height="720"><figcaption>The Knowledge Tree, sorted by difficulty, from school to PhD. Proof by Levent Alpöge, with Claude.</figcaption></figure>
+          <figure><img src="/projects/data_arts/figures/dawg_05_knowledge-stack.jpg" alt="A tower of glowing dots sorted into six floors: School K–12, College, PhD, Research, Frontier, and The Theorem at the top." loading="lazy" width="1280" height="720"><figcaption>The Knowledge Tree, sorted by difficulty, from school through PhD and research up to the frontier. <a href="https://github.com/leanprover-community/riemann-hypothesis">Proof by Levent Alpöge</a>, with Claude.</figcaption></figure>
 
           Imagine using this for your team's data:
 
@@ -117,20 +118,20 @@ sections:
 
           ### 3. P vs NP: joy
 
-          P vs NP asks whether every problem whose answer is quick to check is also quick to solve. It's one of the most famous open questions in math. A project called OpenGoat has a fleet of AI agents attacking it in public, with the Lean proof checker deciding what counts. In under a week (Dec 7 to 12), the two sides put more than 25,000 lemmas on the field, each one pulling toward proof or disproof like players in a match.
+          P vs NP asks whether every problem whose answer is quick to check is also quick to solve. It's one of the most famous open questions in math. A project called [OpenGoat](https://opengoat.com) has a fleet of AI agents attacking it in public, with the Lean proof checker deciding what counts. In under a week (Dec 7 to 12), the two sides put more than 25,000 lemmas on the field, each one pulling toward proof or disproof like players in a match.
 
           What better way to make that accessible than a tug of war? Everyone knows how to watch a game.
 
-          <figure><img src="/projects/data_arts/figures/dawg_06_pvsnp-tug-of-war.jpg" alt="A tug of war: a blue field of dots on the left, a red field on the right, and a rope between them through P ?= NP." loading="lazy" width="1280" height="720"><figcaption>25,000+ lemmas on the field. Data from OpenGoat; an independent visualization, not made by or affiliated with OpenGoat.</figcaption></figure>
+          <figure><img src="/projects/data_arts/figures/dawg_06_pvsnp-tug-of-war.jpg" alt="A tug of war: a blue field of dots on the left, a red field on the right, and a rope between them through P ?= NP." loading="lazy" width="1280" height="720"><figcaption>25,000+ lemmas on the field. Data from <a href="https://opengoat.com">OpenGoat</a>; an independent visualization, not made by or affiliated with OpenGoat.</figcaption></figure>
 
-          Now imagine your team's hardest project as a game people actually want to watch every day. They check the score over morning coffee and argue about which strategy is moving the ball down the field. Data Arts can bring the joy of sports.
+          Now imagine your team's hardest project as a game people actually want to watch every day. They check the score over morning coffee and argue about which strategy is moving the ball down the field. Data Arts can spark joy by turning boring progress updates into a game.
 
           - Daily shorts → AI publishes a short video every morning
           - Gamification → keeping score builds joy in winning
 
           <figure><img src="/projects/data_arts/figures/dawg_07_three-examples-cuj.jpg" alt="Three panels: Left to Solve, curiosity; Riemann, understanding; P vs NP, joy." loading="lazy" width="1280" height="720"><figcaption>Three examples, three values.</figcaption></figure>
 
-          Three examples of Data Arts techniques, and our core values: **Curiosity · Understanding · Joy.** That's what's left after all the decisions have been automated away.
+          Three examples of Data Arts techniques, and our core values: **Curiosity · Understanding · Joy.** That's what is left for humans after all the decisions have been engineered to perfection.
 
           ## What is DAWG?
 
@@ -157,11 +158,17 @@ sections:
           - **Data Arts feed:** teams post short Data Arts videos to an internal feed, so the best pieces rise to the top.
           - **Installation:** the best pieces, sanitized, on big screens in building lobbies. Think Burning Man without the dust.
 
+          What if your company or team had a TikTok-like feed where teams could publish explainer videos and have the best rise to the top? What if these very best videos were showcased in your building lobby to amaze and delight customers and employees alike?
+
           ## Long-term vision: a new visual language, and new visual tools
 
           Again, we don't know what we don't know. Data is already complex, and AI can think in a thousand-dimensional space while we see in two and a half. I believe practice and working together will produce a new visual language for complex data, and underneath it a few common building blocks, like the Knowledge Tree, that will elevate us all.
 
           Where are we going? Only your imagination can tell.
+
+          ## Notes
+
+          1. The "Ship of the Imagination" is from Carl Sagan's *Cosmos: A Personal Voyage* (PBS, 1980), the series that carried a generation across the universe and inspired this one.
 
           ## Co-founders wanted
 

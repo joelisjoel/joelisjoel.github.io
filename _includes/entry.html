@@ -44,6 +44,9 @@
     <h2 class="entry-title"><a href="{{ ihref }}">{{ it.title }}</a></h2>
     {%- endif %}
     <p class="entry-tagline">{{ it.blurb }}</p>
+    {%- if it.byline %}
+    <p class="entry-byline">{{ it.byline }}</p>
+    {%- endif %}
     {%- if include.single and it.url and it.youtube == nil %}
     {%- comment -%} On an item's own page the main action sits up top, before the video and article {%- endcomment %}
     <a class="entry-cta entry-cta-primary" href="{{ it.url }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ cta_label }} <span aria-hidden="true">{% if ext %}↗{% else %}→{% endif %}</span></a>

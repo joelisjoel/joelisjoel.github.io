@@ -19,7 +19,7 @@ Pushing to `main` publishes within about a minute.
 | `_includes/versions.html` | An item's versions on its own page: an index, then one section per version (see Versions below) |
 | `_includes/icons/*.svg` | Brand icons (Simple Icons, CC0) |
 | `assets/site.css` | All styles; dark by default (a light palette is kept for a future switch) |
-| `style/` | **House style, versioned** (`web/ viz/ video/ audio/ voice/`, each in dated folders like `20261128a`): conventions, prompts and shared code. Start new visualizations, videos and sound from the current version listed in `style/README.md` |
+| (house style) | **Not in this repo.** The versioned house style (`web/ viz/ video/ audio/ voice/`, dated folders like `20261128a`) lives in `style/` of `joelisjoel/Saga` (private), moved there 2026-12-12. Start new visualizations, videos and sound from the current version in its `style/README.md`. A page that needs the shared code carries a pinned copy next to itself (e.g. `projects/learntosolve/tree/viz-kit.css`) |
 | `images/home/` | Card thumbnails, 640x360 JPEG |
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
@@ -54,7 +54,7 @@ Pushing to `main` publishes within about a minute.
   Keep an agent's notes in `projects/<project>/CLAUDE.md` and add that path to
   `exclude:` in `_config.yml`, or the notes are published. Riemann
   (`projects/riemann/`) is the worked example. The media pipeline
-  (`joelisjoel/sagan`, private) publishes to these paths.
+  (`joelisjoel/Saga`, private) publishes to these paths.
 - **Add a section**: add a block under `sections:` and create
   `<id>/index.html` with `layout: section` and `section: <id>` (copy
   `projects/index.html`).
@@ -134,9 +134,11 @@ Pushing to `main` publishes within about a minute.
   and the same Google hosts added to their own CSP's `img-src`, `script-src`
   and `connect-src`. Give every new full-screen view both. `linkme/` and the
   redirect stubs don't have it.
-- Style versions under `style/` are never edited in place: copy the current
-  version to a new dated folder, change the copy, and update
-  `style/README.md` and `style/index.json`.
+- The house style lives in `joelisjoel/Saga` `style/`, not here: don't add
+  a `style/` folder back. Versions there are never edited in place. A page
+  that uses shared style code copies the file next to itself, pinned, with
+  its origin in the first line (`/* copy of style/viz/20261129a/viz-kit.css in
+  joelisjoel/Saga ... */`), because the private repo can't serve it.
 - Privacy: everything we make is public (Joel, Dec 18: "all of our work in
   this context is public"). Before anything goes on the site, check that it's
   already public or ours to share. No one's personal details (Joel's last

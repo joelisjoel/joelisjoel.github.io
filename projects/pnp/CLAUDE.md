@@ -16,7 +16,9 @@ full-screen view of its own:
   source has moved on since, so don't regenerate it: its breadcrumb, title and description were edited in
   place on Dec 12. On Dec 17 its one inline script was moved by hand to `tug1.js` (linked with `?v=` and the first 10
   hex digits of its SHA-256), and `'unsafe-inline'` dropped from `script-src` (Saga #120). If you edit `tug1.js`,
-  update that `?v=`.
+  update that `?v=`. On Dec 18 the outside contributors' handles came out of `data.json` (players read "An outside
+  prover"; a story's `o` is 1, not a handle) and `tug1.js` stopped printing them, under the studio privacy rule
+  (the same change is in `build_game_data.py` and `pages/game.html`, joelisjoel 814fc96).
 
 Old addresses are redirect stubs (`assets/redirect.js` keeps the #hash): `/pnp/` → `tug1/`, `/pnp/tug/` → `tug/`,
 `/projects/pequalsnp/` → this page. Published clips and posts use them: never delete a stub. The daily clips are

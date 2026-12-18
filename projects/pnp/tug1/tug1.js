@@ -606,7 +606,7 @@
       const box = $(fid); for (const co of COACHES[s]) box.append(el('span', { class: 'face', title: co.name }, el('span', { text: co.ini })));
       const ul = $(pid), list = D.players?.[s] || [];
       if (!list.length) ul.append(el('li', { class: 'none', text: 'No contributors yet.' }));
-      for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, p.name, el('small', { text: p.kind === 'fleet' ? 'fleet' : 'outside' })), el('span', { class: 'stat', text: n(p.checked) })));
+      for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, ...(p.kind === 'fleet' ? [p.name, el('small', { text: 'fleet' })] : ['An outside prover'])), el('span', { class: 'stat', text: n(p.checked) })));
       if (s === '-1' && list.length) ul.append(el('li', { class: 'none', text: 'None of its proved lemmas supports P = NP.' }));
     }
   }
@@ -909,7 +909,7 @@
     if (D.plain?.[id]) storyBody.append(el('p', { class: 'st-plain', text: D.plain[id].length >= 399 ? `${D.plain[id].trimEnd()}…` : D.plain[id] }));
     // timeline
     const tl = el('ul', {}), born = s?.p ?? appear[i];
-    const who = s ? (s.o ? `, by an outside contributor, ${s.o}` : s.by ? `, by the fleet's ${s.by}` : '') : r[9] ? ', by an outside contributor' : ', by the fleet';
+    const who = s ? (s.o ? ', by an outside contributor' : s.by ? `, by the fleet's ${s.by}` : '') : r[9] ? ', by an outside contributor' : ', by the fleet';
     tl.append(li(`Proposed ${at(born)}${who}.`));
     if (s?.a?.length) tl.append(li(`${s.a.length === 1 ? 'One attempt' : `${s.a.length} attempts`}:`,
       el('ul', {}, ...s.a.map(([a, b, by, oc]) => li(`${a != null ? at(a) : 'at an unrecorded time'}${by ? `, ${by}` : ''}: ${OUTCOME[oc] || oc || 'no outcome recorded'}${a != null && b != null ? (b - a < 1 ? ', in under a minute' : `, after ${dur(b - a)}`) : ''}.`)))));

@@ -15,7 +15,9 @@ export const STAGES = [
   { id: 'submission', date: 'Nov 20', title: 'The submission', who: 'Levent Alpöge, with Claude', tick: '20' },
   { id: 'prune1', date: 'Nov 21', title: 'Unused files cut', who: 'Lean community · PR #45', tick: '21' },
   { id: 'port', date: 'Nov 22', title: 'Moved to Lean 4.36', who: 'Lean community · PR #66', tick: '22' },
-  { id: 'clump', date: 'Nov 23', title: 'Small files merged up', who: 'Lean community · PRs #221, #324', tick: '23' },
+  { id: 'clump', date: 'Nov 23', title: 'Small files merged up', who: 'Lean community · PRs #221, #324', tick: '23',
+    // Lines rise by 2M while code falls 1.8%: the added lines are imports from outside the proof (data/linekinds.jsonl in the data tools; Saga, Quality, Dec 18)
+    note: 'More lines, but slightly less code: most of the added lines are imports from outside the proof, such as Mathlib.' },
   { id: 'batches', date: 'Nov 25', title: 'Dozens more rounds', who: 'Lean community · 88 more merged PRs', tick: '25' },
   { id: 'readable', date: 'Nov 25', title: 'Readable edition', who: 'Luke Sernau & colleagues at Anthropic, with Claude', tick: 'R' },
   { id: 'compact', date: 'Nov 25', title: 'Compact edition', who: 'Luke Sernau & colleagues at Anthropic, with Claude', tick: 'C' },

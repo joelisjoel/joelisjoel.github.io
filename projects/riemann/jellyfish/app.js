@@ -5,7 +5,7 @@
 // it, a guided walk for readers new to Lean, three verified examples, and "what
 // people know": the readable edition coloured by each file's own note on the
 // literature, with its citations.
-import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261212a';
+import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261218a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -209,6 +209,7 @@ function counters(v) {
 function hud() {
   const v = view.v, i = Math.min(Math.round(v), STAGES.length - 1), I = STAGES[i];
   $('stage').textContent = `${I.date} · ${I.title}`; $('who').textContent = I.who;
+  const sn = $('stagenote'), nt = I.note || ''; if (sn.textContent !== nt) { sn.textContent = nt; sn.hidden = !nt; }
   const c = counters(v);
   for (const k of ['files', 'lines', 'code', 'imports', 'chain']) $('c-' + k).textContent = fmt(c[k]);
   const r = D.st[0].lines / c.lines;

@@ -203,9 +203,14 @@ sections:
           claim turns up in several problems' trees, it is drawn once, as a
           hub wired to every copy; 344 claims are shared like that.
 
-          The most shared are famous open conjectures (Schanuel's, Legendre's
-          and abc) and long-proven workhorses: the three-square theorem, the
-          prime number theorem and the irrationality of π.
+          The most shared are famous conjectures (Schanuel's, Legendre's and
+          abc) and long-proven workhorses: the three-square theorem, the
+          prime number theorem and the irrationality of π. In December 2026,
+          proofs were claimed for abc, by Levent Alpöge on December 7 in a
+          post on X ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)), and for abc and
+          Schanuel's, by OpenAI on December 12, with Lean code
+          ([repository](https://github.com/openai/math)). Mathematicians are still
+          checking them. On the site, all three are still open steps.
 
           The Riemann Hypothesis is a step in 19 problems' trees (its
           wordings were matched by hand). On November 20, 2026, Levent

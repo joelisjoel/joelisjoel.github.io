@@ -53,7 +53,7 @@
   const GAPTXT = { gct: 'gap: algebraic, no direct path', proof_complexity: 'gap: needs every proof system', circuit_lower_bounds: 'gap: needs superpolynomial size' };
   const GAPSHORT = { gct: 'gap: algebraic only', proof_complexity: 'gap: all proof systems', circuit_lower_bounds: 'gap: superpolynomial' };
 
-  // ===== Viz controls · 20261128a: /style/viz/20261128a/controls.ts ported to plain JS, pinned to that version (this page also
+  // ===== Viz controls · 20261128a: style/viz/20261128a/controls.ts (joelisjoel/sagan) ported to plain JS, pinned to that version (this page also
   // runs as a private artifact, which can't load site paths). Same thresholds and wiring; in 2D there is no orbit, so a one-finger
   // drag pans, and the pick radius is the README's 16px for 2D. =====
   const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_RADIUS_PX = 16;

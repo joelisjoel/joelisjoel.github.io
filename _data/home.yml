@@ -208,7 +208,7 @@ sections:
           prime number theorem and the irrationality of π. In December 2026,
           proofs were claimed for abc, by Levent Alpöge on December 7 in a
           post on X ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)), and for abc and
-          Schanuel's, by OpenAI on December 12, with Lean code
+          Schanuel's, by OpenAI on December 12
           ([repository](https://github.com/openai/math)). Mathematicians are still
           checking them. On the site, all three are still open steps.
 

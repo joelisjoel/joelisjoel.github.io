@@ -6,7 +6,7 @@
    Drawing: the full scene goes into an offscreen layer. While a finger, the wheel or a camera flight
    moves the view, the page only shows that bitmap transformed (with a whole-tree layer behind it, so
    nothing is ever blank) and draws the full scene again ~150 ms after the motion ends. Labels and the
-   selection are cheap and drawn live on top. Gestures follow /style/viz/20261129a/controls.ts
+   selection are cheap and drawn live on top. Gestures follow style/viz/20261129a/controls.ts (joelisjoel/sagan)
    (2D: a one-finger drag pans). Data: data.js (window.LTS), built by export_layout.py (see CLAUDE.md). */
 (() => {
   'use strict';
@@ -18,7 +18,7 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Gesture constants from /style/viz/20261129a/controls.ts (2D pages pick with 16px).
+  // Gesture constants from style/viz/20261129a/controls.ts in joelisjoel/sagan (2D pages pick with 16px).
   const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_PX = 16;
   const RENDER_AFTER_MS = 150;
   const DATA_URL = 'data.js?v=20261213a';

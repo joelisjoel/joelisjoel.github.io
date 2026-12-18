@@ -654,6 +654,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
 
+.entry-list .entry-byline { order: 3; }
+
 /* Gallery section page (page_style: gallery): equal cards, thumbnail on top,
    tagline under the title, no article. The whole card opens the item's page. */
 .gallery {
@@ -852,6 +854,14 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 1.05rem;
+}
+
+/* An essay's byline, under its tagline (item `byline:`) */
+.entry-byline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 .article { margin-top: 16px; }

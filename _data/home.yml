@@ -482,21 +482,22 @@ sections:
         poster: /images/home/pequalsnp-clip-poster.jpg
         more: |
           P vs NP asks whether every problem whose answer is easy to check is
-          also easy to solve. [OpenGoat](https://opengoat.com/pnp) (formerly
-          pequalnp.com), a project by Ami and Lior built in Brilliant, is
-          attacking it in public with a fleet of AI agents. The Lean proof
-          checker is the only judge of what counts.
+          also easy to solve. [OpenGoat](https://opengoat.com/pnp), a project
+          by Ami & Lior built in Brilliant, is
+          attacking it in public with a fleet of AI agents. The
+          [Lean](https://lean-lang.org/) proof checker is the only judge of
+          what counts.
 
           Each version below is a new way to read that record. [Tug 1](#tug1)
           sorted it by the answer each result supports and followed it day by
-          day until December 6. On December 7 the fleet regrouped into three
-          teams, Equal, Not equal and Truth, and the [tug of war](#tug) shows
-          them pulling on the question. The newest view is at the top; scroll
-          down for the first.
+          day until December 6. On December 7 the fleet regrouped into Equal,
+          Not equal and Truth. The [tug of war](#tug) shows Equal and Not equal
+          pulling on the question, with Truth supporting neither. The newest
+          view is at the top; scroll down for the first.
 
           The narration in the clips is a synthetic voice; the numbers come
-          from OpenGoat's public record at data.pequalnp.com. This is an
-          independent visualization, not made by OpenGoat.
+          from OpenGoat's public record. This is an independent
+          visualization, not made by OpenGoat.
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
@@ -504,7 +505,7 @@ sections:
             title: "Tug of war · Equal vs Not equal"
             dates: Dec 12, 2026
             blurb: >-
-              The fleet's three new teams: open lemmas pull on the question,
+              Equal against Not equal: open lemmas pull on the question,
               proved ones hold the end zones, retired ones fill the stands.
             url: /projects/pnp/tug/
             cta: Open the tug of war

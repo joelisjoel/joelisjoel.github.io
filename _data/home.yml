@@ -54,17 +54,17 @@ sections:
       # Drive folder), published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
-        meta: Manifesto · video and essay · 2026
-        blurb: Spark joy with data.
+        meta: Pitch · video and essay · 2026
+        blurb: Spark joy with data
         byline: by Joel
         image: /images/home/dawg.jpg
-        poster: /projects/data_arts/videos/dawg_pitch-poster.jpg
+        poster: /projects/data_arts/videos/dawg_pitch-poster.jpg?v=3.2.1
         videos:
-          - file: /projects/data_arts/videos/dawg_pitch.mp4
+          - file: /projects/data_arts/videos/dawg_pitch.mp4?v=3.2.1
             date: 2026-12-17
-            note: "The manifesto, v3.1 (8:05). Narration is a synthetic voice; music is “Starfield”, written in code."
+            note: "The pitch, v3.2 (8:11). Narration is a synthetic voice; music is “Starfield”, written in code."
         url: /linkme/
-        cta: Co-founders wanted · Contact Joel
+        cta: Collaborators wanted · Contact Joel
         more: |
           🔗 [Direct link to the video file](/projects/data_arts/videos/dawg_pitch.mp4) (plays full screen, for displays)
 
@@ -170,7 +170,7 @@ sections:
 
           1. The "Ship of the Imagination" is from Carl Sagan's *Cosmos: A Personal Voyage* (PBS, 1980), the series that carried a generation across the universe and inspired this one.
 
-          ## Co-founders wanted
+          ## Collaborators wanted
 
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from

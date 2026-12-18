@@ -606,7 +606,7 @@
       const box = $(fid); for (const co of COACHES[s]) box.append(el('span', { class: 'face', title: co.name }, el('span', { text: co.ini })));
       const ul = $(pid), list = D.players?.[s] || [];
       if (!list.length) ul.append(el('li', { class: 'none', text: 'No contributors yet.' }));
-      for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, ...(p.kind === 'fleet' ? [p.name, el('small', { text: 'fleet' })] : ['An outside prover'])), el('span', { class: 'stat', text: n(p.checked) })));
+      for (const p of list.slice(0, 4)) ul.append(el('li', {}, el('span', { class: 'who' }, p.name, el('small', { text: p.kind === 'fleet' ? 'fleet' : 'outside' })), el('span', { class: 'stat', text: n(p.checked) })));
       if (s === '-1' && list.length) ul.append(el('li', { class: 'none', text: 'None of its proved lemmas supports P = NP.' }));
     }
   }

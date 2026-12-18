@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Knowledge Tree 1 · Riemann Proof Viz · Joel is Joel</title>
 <meta name="description" content="The Lean proof of the Riemann Hypothesis as a knowledge stack: every file on the floor of mathematics it takes to read, from school grades to frontier research, with the new argument coloured against known theory.">
 <meta name="theme-color" content="#000103">
@@ -127,6 +127,8 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
   .lbl { font-size: 10px; padding: 2px 5px; } .lbl span { display: none; }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="map" aria-label="3D view of the proof's files stacked by how much mathematics each takes to read"></canvas>
@@ -155,10 +157,10 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
 </section>
 
 <div class="side">
-  <div style="display:flex;gap:8px"><a class="back" href="/projects/riemann/jellyfish/">‹ Jellyfish</a><a class="back" href="/projects/riemann/knowtree2/">Knowledge tree 2 ›</a></div>
+  <div style="display:flex;gap:8px"><a class="back" href="/projects/riemann/jellyfish/">‹ Mirza's Jellyfish</a><a class="back" href="/projects/riemann/knowtree2/">Knowledge tree 2 ›</a></div>
   <details class="menu" id="about">
     <summary>About</summary>
-    <p>The <a href="/projects/riemann/jellyfish/">map</a> (the jellyfish) puts each file of the proof at the depth of its longest chain of imports below the theorem. That says how the proof is built, not how hard it is. This view lifts every file of the readable edition onto a floor by how much mathematics it takes to read:</p>
+    <p>The <a href="/projects/riemann/jellyfish/">map</a> (Mirza's Jellyfish) puts each file of the proof at the depth of its longest chain of imports below the theorem. That says how the proof is built, not how hard it is. This view lifts every file of the readable edition onto a floor by how much mathematics it takes to read:</p>
     <ol>
       <li><b>School</b>, by US grade, kindergarten to grade 12</li>
       <li><b>College</b>: undergraduate courses</li>
@@ -170,7 +172,7 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
     <p><b>Every import.</b> Like the map, this view draws one thread per file, to the file above it on its longest chain, so it looks like a tree. The proof is really a web (a directed acyclic graph): about half the files are used by more than one other file. “Every import” adds the missing threads in pale gold, like the aerial roots of a banyan, which drop from its branches and grow into new trunks.</p>
     <p><b>How the floors were chosen.</b> Claude rated each of the 803 files against a written rubric, from the file’s own summary and overview and its note on the literature, taking what it imports as given. A rating says what it takes to read the file, not whether it is new: the colours (gold, orange, green, blue, grey) come from the files’ own notes, as on the map. These are estimates by one reader, not a survey of mathematicians; each popup gives the reason and how sure Claude was.</p>
     <p><b>Mathlib topics.</b> The school and college mathematics the proof uses mostly lives in Mathlib, the library people wrote and reviewed, so it has no file of its own here. The pale dots are topics such as fractions, polynomials and integrals, placed at the grade where people usually first meet them. A file uses a topic if its code contains Lean names for it (ℚ, Polynomial, ∫…). That is a text match, not Lean’s own check. Tap a dot to light up the files that use it.</p>
-    <p>Rubric, ratings and code: <a href="https://github.com/dendroslabs/dendroslabs.github.io/tree/claude/riemann-proof-animation-k36esm/video/riemann/data-tools" rel="noopener">data-tools</a> (stack.py, STACK-RUBRIC.md). Source: the readable edition by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>). Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/#knowtree1">Watch the video</a>.</p>
+    <p>The proof is Levent Alpöge’s, with Claude. Source: the readable edition of it by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>). Machine-checked; not yet read through by a mathematician. <a href="/projects/riemann/#knowtree1">Watch the video</a>.</p>
   </details>
 </div>
 

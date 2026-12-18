@@ -654,6 +654,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
 
+.entry-list .entry-byline { order: 3; }
+
 /* Gallery section page (page_style: gallery): equal cards, thumbnail on top,
    tagline under the title, no article. The whole card opens the item's page. */
 .gallery {
@@ -833,8 +835,6 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .vsource { margin: 4px 0 18px; font-size: 0.9rem; color: var(--muted); max-width: 68ch; }
 .vsource-title { margin: 0 0 4px; font: 600 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .vsource ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.vsource a { color: var(--accent); text-decoration: none; }
-.vsource a:hover { text-decoration: underline; }
 .vsource code { font: 0.85rem var(--mono); }
 .version .older { margin-top: 8px; }
 
@@ -856,11 +856,34 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   font-size: 1.05rem;
 }
 
+/* An essay's byline, under its tagline (item `byline:`) */
+.entry-byline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
 .article { margin-top: 16px; }
 
 .article p { margin: 0 0 14px; }
 
-.article a { color: var(--accent); }
+/* Links inside running text (articles, "Built from" lists) are underlined, so
+   they don't rely on colour alone (WCAG 1.4.1; web style 20261213b). A fine
+   underline at rest, full strength on hover. */
+.article a,
+.vsource a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.article a:hover,
+.vsource a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+}
 
 .article img {
   width: 100%;
@@ -872,6 +895,11 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 }
 
 .article em { font-style: italic; }
+
+/* Figures in an article (key frames with captions, e.g. the DAWG essay) */
+.article figure { margin: 22px 0 20px; }
+.article figure img { max-width: 100%; margin: 0; }
+.article figcaption { margin-top: 6px; font-size: 0.9em; line-height: 1.45; color: var(--muted, #9aa4ad); }
 
 .entry-cta {
   display: inline-block;
@@ -1031,3 +1059,95 @@ main > pre { overflow-x: auto; }
 .issue-links { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
 
 .issue-links a { color: var(--accent); text-decoration: none; }
+
+/* Share row under each video: copy of style/web/20261213a/share/share.css in
+   joelisjoel/sagan, pinned to that version. Unchanged below this comment. */
+/* Share row under a video (web style 20261213a, share/). Uses the site's
+   tokens (tokens.css here, assets/site.css on the site). Flat like every site
+   control: a row of pills in the "Link me" shape, teal only on hover, focus
+   and the moment after a copy. */
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.9rem/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-btn svg { width: 16px; height: 16px; flex: none; }
+.share-btn:hover { border-color: var(--accent); }
+.share-btn:hover svg { color: var(--accent); }
+.share-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.share-btn[hidden] { display: none; }
+
+/* Just copied: the one moment the row lights up */
+.share-btn.is-done { border-color: var(--accent); color: var(--accent); }
+
+/* X is known by its mark; the words are for screen readers */
+.share-btn.share-icon-only { padding: 0; width: 36px; justify-content: center; }
+
+/* With a share sheet (phones), Email is one of its choices: no second button */
+.share.has-native [data-method="email"] { display: none; }
+
+/* Spoken by screen readers. On screen only for an error: after a copy the
+   button itself says "Copied" */
+.share-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.share-status.is-error {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font: 600 12px/1.3 var(--mono);
+  color: var(--muted);
+}
+
+/* Fingers, not pointers: 44px targets (web prompt) */
+@media (pointer: coarse) {
+  .share-btn { min-height: 44px; }
+  .share-btn.share-icon-only { width: 44px; }
+}
+
+/* Smallest phones: tighter pills so the row stays on one line */
+@media (max-width: 380px) {
+  .share { gap: 6px; }
+  .share-btn { padding: 0 11px; font-size: 0.85rem; }
+}
+
+/* The fallback copy's scratch textarea, never seen */
+.share-scratch { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+
+/* Screen-reader-only words */
+.share-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

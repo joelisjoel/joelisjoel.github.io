@@ -9,7 +9,7 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
 |---|---|---|---|
 | Knowledge tree 2 · statements (`knowtree2`) | `/projects/riemann/knowtree2/` | `index.html`, `tree.js` (2D canvas) | Dec 12– |
 | Knowledge tree 1 · files (`knowtree1`) | `/projects/riemann/knowtree1/` | `index.html`, `stack.js` (imports `../jellyfish/viz.js`) | Dec 4–12 |
-| Jellyfish (`jellyfish`) | `/projects/riemann/jellyfish/` | `index.html`, `app.js`, `viz.js` (WebGL2) | Nov 27–Dec 3 |
+| Mirza's Jellyfish (`jellyfish`; Joel's name for it, Dec 13) | `/projects/riemann/jellyfish/` | `index.html`, `app.js`, `viz.js` (WebGL2) | Nov 27–Dec 3 |
 
 - **Data**: the jellyfish and knowtree1 share `/riemann/data/` (the Nov 25
   readable edition and the earlier stages), loaded by absolute path
@@ -26,13 +26,17 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Viz / <version>` (no Projects level, so it fits one line on a phone), an
   eyebrow to `/projects/riemann/`, and
   links to the neighbouring versions (the jellyfish's Examples menu, the
-  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone: their
-  own CSP, no GTM.
+  stack's ‹ › buttons, knowtree2's ‹ button). The views are standalone, with
+  their own CSP, but they load Tag Manager like the rest of the site (since
+  Dec 13): the two GTM script tags before `</head>` and the Google hosts in
+  their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
+  needs both, or its visits aren't counted.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
   `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
-  `riemann-knowtree2` (knowtree2). They moved there from `/videos/` on Dec 12;
+  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (2:19,
+no end hold; not listed on the page; Saga #56). They moved there from `/videos/` on Dec 12;
   mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
   no longer work. Riemann music from now on: Lantern Grand (Joel's pick,
   Dec 12); the knowtree2 video uses it, the older videos keep Lantern.
@@ -47,13 +51,13 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
 
 ## The jellyfish (`jellyfish/`)
 
-Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/sagan`). This page is where that
+Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/Saga`). This page is where that
 version (and `20261128a` before it) came from, so it already matches it:
 plain-language popovers with a glossary, and the guided walk "How to read
 this map" as example 0.
 
 - Known difference: the controls live in `app.js`, not the shared
-  `style/viz/20261129a/controls.ts` and `viz-kit.css` (in `joelisjoel/sagan`; a page carries a pinned copy). That works; switch to
+  `style/viz/20261129a/controls.ts` and `viz-kit.css` (in `joelisjoel/Saga`; a page carries a pinned copy). That works; switch to
   the shared kit only during the next substantial change, and keep the
   behavior identical when you do.
 - Palette is its own (violet structure, cyan, amber emphasis), as the viz
@@ -126,6 +130,15 @@ say where it hangs and why, give the file, its pieces and a GitHub link, and
 carry the glossary; the walk "How to read this tree" is six steps (trunk, a
 self-contained argument, a shared tool, one file in many pieces, the answer).
 "Light up its file" shows a file's declarations scattered across the tree.
+"Light up" in the HUD (and a button in walk steps 3 and 4) lights two sets
+the video shows: every self-contained argument (`argRoot >= 0`, 626, drawn at
+true width) and the shared tools on the trunk (single statements right under
+a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
+for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
+e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
+`#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
+the page keeps the hash in step with what is open. "Copy link to this view" (in each popup, and "Link" in
+the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from
 them) and `tree-docs.json` (first sentence of each docstring,

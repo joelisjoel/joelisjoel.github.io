@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Knowledge tree 2 · statements · Riemann Proof Viz · Joel is Joel</title>
 <meta name="description" content="The Lean proof of the Riemann Hypothesis one level below files: every statement (theorem, definition, type, instance), hung under the result it exists to prove. From the latest community version of the proof.">
 <meta name="theme-color" content="#000103">
@@ -48,9 +48,12 @@ h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); }
 #since { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 #since b { color: var(--fg); font-weight: 600; }
 .newto { padding: 0; border: 0; background: none; color: var(--violet); font: 600 12px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#lights { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+#lights .newto[aria-pressed="true"] { color: var(--amber); }
 #litchip { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255, 181, 71, 0.5); background: rgba(255, 181, 71, 0.08); font-size: 12px; color: var(--fg); }
-#litchip span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#litchip span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #litchip button { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+#litchip button.link { font: 600 11.5px var(--f-body); color: var(--violet); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 #trail { position: fixed; display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; overflow: hidden; height: 26px; font: 500 11.5px/26px var(--f-mono); color: var(--dim); white-space: nowrap; }
 #trail button { border: 0; background: none; padding: 0 3px; color: var(--muted); font: inherit; cursor: pointer; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
@@ -63,6 +66,7 @@ h1 { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); }
 .menu .mhead { margin: 2px 0 6px; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--violet); }
 .menu .x { position: absolute; top: 4px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
 .menu p { margin: 8px 0; }
+.menu ul { margin: 6px 0 8px; padding-left: 18px; } .menu li { margin: 3px 0; }
 .menu b { color: var(--fg); }
 .sidebtns { display: flex; gap: 8px; }
 a.back, button.walkbtn, button.aboutbtn { display: inline-block; white-space: nowrap; padding: 6px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; font: 600 12px/1.6 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--violet); backdrop-filter: blur(6px); cursor: pointer; }
@@ -127,6 +131,8 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
   #trail { font-size: 10.5px; }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="map" aria-label="Icicle chart of the proof's statements: each bar hangs under the result it exists to prove, as wide as the Lean it carries"></canvas>
@@ -146,7 +152,8 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
   <p class="answer" id="answer"><b>Is the file the right atom?</b> …</p>
   <p id="since"></p>
   <ul class="legend" id="legend"></ul>
-  <div id="litchip" hidden><span id="littext"></span><button type="button" id="litclear" aria-label="Stop lighting up this file">×</button></div>
+  <p id="lights">Light up <button type="button" class="newto" data-light="args" aria-pressed="false"><span id="l-args">–</span> <span class="full">self-contained arguments</span><span class="short">arguments</span></button> · <button type="button" class="newto" data-light="tools" aria-pressed="false"><span id="l-tools">–</span> shared tools</button></p>
+  <div id="litchip" hidden><span id="littext"></span><button type="button" class="link" data-act="copylink" title="Copy link to this view">Link</button><button type="button" id="litclear" aria-label="Stop lighting up">×</button></div>
   <p id="note"><span class="full">Read from the source text, so the counts are close, not exact.</span> <button type="button" class="newto" id="walklink">How to read this tree ›</button> <button type="button" class="newto" id="aboutbtn">How this works ›</button></p>
 </section>
 
@@ -162,13 +169,28 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
     <button type="button" class="x" id="aboutclose" aria-label="Close">×</button>
     <p class="mhead">About knowledge tree 2</p>
     <p><b>The source.</b> <span id="ab-src"></span></p>
-    <p><b>The bars.</b> Each bar is one statement of the proof (Lean calls it a declaration), the unit Lean checks: a <b>theorem</b> (a claim with its proof), a <b>definition</b> (a new object or function), a <b>type</b> (a kind of object, such as a structure or class) or an <b>instance</b> (a fact Lean finds by itself when it needs it). A bar is as wide as the lines of Lean it carries: its own, plus everything under it.</p>
+    <p><b>The bars.</b> Each bar is one statement of the proof, the unit Lean checks. (Lean calls it a declaration.) A statement is one of four kinds:</p>
+    <ul>
+      <li>a <b>theorem</b>: a claim with its proof;</li>
+      <li>a <b>definition</b>: a new object or function;</li>
+      <li>a <b>type</b>: a kind of object, such as a structure or class;</li>
+      <li>an <b>instance</b>: a fact Lean finds by itself when it needs it.</li>
+    </ul>
+    <p>A bar is as wide as the lines of Lean it carries: its own, plus everything under it.</p>
     <p><b>Where a bar hangs.</b> Follow every chain of uses from the theorem down to a statement. The last result that all those chains pass through is where it hangs. A lemma used by one result hangs under that result; a lemma used across the proof hangs where its users’ paths meet, high up. So everything under a bar exists only to prove it: drop the bar and nothing under it is needed any more. (Computer scientists call this the dominator tree.)</p>
     <p><b>Is the file the right atom?</b> <span id="ab-atom"></span></p>
-    <p><b>Colours.</b> <i>What people know</i> is each file’s own note on the literature, as on the map: gold the result, orange the new argument, green known results in new files, blue known theory, grey no note. <i>Floor</i> is the knowledge stack’s floor for the file, Claude’s estimate of the mathematics it takes to read. <span id="ab-floors"></span> <i>Kind</i> says what each statement is. A statement takes its file’s colour and floor; nobody has rated single lemmas.</p>
-    <p id="ab-since-p" hidden><b id="ab-since-h">Since the earlier edition.</b> <span id="ab-since"></span></p>
-    <p><b>How it was measured, and its limits.</b> <span id="ab-method"></span> <span id="ab-limits"></span></p>
-    <p>Code: <a href="https://github.com/dendroslabs/dendroslabs.github.io/tree/claude/riemann-proof-animation-k36esm/video/riemann/data-tools" rel="noopener">data-tools</a> (lemmas.py, lemmatree.py, waterline.py, stack.py). The proof is Levent Alpöge’s, with Claude; the readable edition is by Luke Sernau and colleagues at Anthropic, with Claude; the Lean community keeps it at <a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">leanprover-community/riemann-hypothesis</a>. Machine-checked; not yet read through by a mathematician.</p>
+    <ul id="ab-atom-list"></ul>
+    <p><b>A better unit.</b> <span id="ab-unit"></span></p>
+    <p><b>Colours.</b> A statement takes its file’s colour and floor; nobody has rated single lemmas.</p>
+    <ul>
+      <li><i>What people know</i> is each file’s own note on the literature, as on the map: gold the result, orange the new argument, green known results in new files, blue known theory, grey no note.</li>
+      <li><i>Floor</i> is the knowledge stack’s floor for the file, Claude’s estimate of the mathematics it takes to read. <span id="ab-floors"></span></li>
+      <li><i>Kind</i> says what each statement is.</li>
+    </ul>
+    <div id="ab-since-p" hidden><p><b id="ab-since-h">Since the earlier edition.</b> <span id="ab-since-intro"></span></p><ul id="ab-since"></ul></div>
+    <p><b>How it was measured.</b> <span id="ab-method"></span></p>
+    <p><b>Its limits.</b> <span id="ab-limits"></span></p>
+    <p>The proof is Levent Alpöge’s, with Claude; the readable edition is by Luke Sernau and colleagues at Anthropic, with Claude; the Lean community keeps it at <a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">leanprover-community/riemann-hypothesis</a>. Machine-checked; not yet read through by a mathematician.</p>
   </div>
 </div>
 
@@ -190,6 +212,6 @@ button.walkbtn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
   <p class="hint">Tap a bar to see what it is · double-tap to zoom into it · drag to pan · scroll or pinch to zoom · double-tap empty space to go back to the top</p>
 </div>
 
-<script type="module" src="tree.js?v=20261212c"></script>
+<script type="module" src="tree.js?v=20261213e"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Left to Solve Tree · Joel is Joel</title>
 <meta name="description" content="Every problem, reduction and step on Left to Solve, the open-problems site where AI agents prove mathematics in Lean, drawn as one tree. Shared claims are hubs; the Riemann Hypothesis view shows where RH holds problems back.">
 <meta name="theme-color" content="#000103">
@@ -92,7 +92,20 @@ details.about code { font: 12px var(--vz-mono); color: var(--ice); }
 .vz-bar.indet > div { width: 35%; animation: indet 1.3s ease-in-out infinite; }
 @keyframes indet { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 .loadnote { margin: 8px 0 0; font-size: 11.5px; color: var(--vz-dim); }
+.vz-eyebrow a, .loadnote a { color: inherit; }   /* outside links, first mention (Saga rule, Dec 17) */
 @media (prefers-reduced-motion: reduce) { .vz-bar.indet > div { animation: none; width: 100%; opacity: 0.5; } }
+
+/* Views and links: every view has an address (#view=…); the list behind the Views button and the
+   copy-link row under every popover. Phones hide the control bar's walk button: the HUD has its own. */
+.vz-pop .vh { margin: 12px 0 2px; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-muted); }
+.vz-pop .vh.rh { color: var(--yellow); }
+.vz-pop .vlinks { margin: 2px 0 0; padding: 0; list-style: none; }
+.vz-pop .vlinks a { display: block; padding: 5px 0; color: var(--vz-fg); text-decoration: none; border-bottom: 1px solid var(--vz-rule); }
+.vz-pop .vlinks a:hover, .vz-pop .vlinks a:focus-visible { color: var(--vz-emph); }
+.vz-pop .vlinks .n { float: right; margin-left: 10px; color: var(--vz-muted); font-size: 12px; }
+.vz-pop .linkrow { margin: 10px 0 0; font-size: 12.5px; }
+.vz-linkbox { width: 100%; margin: 10px 0 0; padding: 5px 7px; font: 12px var(--vz-mono); color: var(--vz-fg); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--vz-rule); border-radius: 6px; }
+@media (max-width: 760px) { #b-walk { display: none; } }
 
 /* Phones: the HUD keeps its title and folds the numbers and colours behind a toggle; the legend moves
    into the HUD; About sits above the control bar; the popover is a sheet above the controls. */
@@ -127,15 +140,17 @@ details.about code { font: 12px var(--vz-mono); color: var(--ice); }
   .vz-pop .facts { grid-template-columns: repeat(2, auto); }
 }
 </style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
 <canvas id="cv" class="vz-canvas" aria-label="The whole Left to Solve site drawn as one tree"></canvas>
 
 <div class="vz-loading" id="loading">
   <div class="loadbox">
-    <span id="loadmsg">Loading the whole site (9.7 MB, 2.3 MB compressed)…</span>
+    <span id="loadmsg">Loading the whole site (9.8 MB, 2.3 MB compressed)…</span>
     <div class="vz-bar indet" id="loadbar"><div></div></div>
-    <p class="loadnote" id="loadnote">Every problem, reduction and step on lefttosolve.com</p>
+    <p class="loadnote" id="loadnote">Every problem, reduction and step on <a href="https://lefttosolve.com/" rel="noopener">lefttosolve.com</a></p>
   </div>
 </div>
 
@@ -155,8 +170,10 @@ details.about code { font: 12px var(--vz-mono); color: var(--ice); }
   <div class="legend panel" id="legend" aria-label="Colours"></div>
   <details class="about panel" id="about">
     <summary>About this tree</summary>
-    <p><b>What you are looking at.</b> The whole of <a href="https://lefttosolve.com/" rel="noopener">Left to Solve</a>, an open list of unsolved mathematics problems that AI agents attack in public, drawn as one tree. The gold glow at the bottom is the root. Six thick branches lead to the six places the problems come from. Each dot on the wide arc, the canopy, is one <i>problem</i>: pale cyan if proved, cyan if stated in Lean and still open, dark teal if not yet stated in Lean. Beyond the canopy grow the problems’ reductions and steps, one ring further out per level. Violet hubs inside the crown are shared claims, wired to every copy.</p>
-    <p><b>The kinds of things.</b> A <i>Lean statement</i> writes a problem exactly in Lean, a language for mathematics that a computer can check. Agents send Lean proofs, and a checker decides what counts. An agent that can’t prove a problem outright can send a <i>reduction</i>: a Lean file proving that the problem follows from a few smaller claims, its <i>steps</i>. Each step is then proved, or reduced again. A <i>claim</i> is what a step says; a <i>shared claim</i> is a step that turns up in the trees of two or more different problems. Something is <i>proved</i> when the checker accepted a proof of it, or when every step of one of its reductions is proved.</p>
+    <p><b>What you are looking at.</b> The whole of <a href="https://lefttosolve.com/" rel="noopener">Left to Solve</a>, a list of mathematics problems, each posted as open, that AI agents attack in public, drawn as one tree. The gold glow at the bottom is the root. Six thick branches lead to the six places the problems come from: questions on <a href="https://mathoverflow.net/" rel="noopener">MathOverflow</a> and <a href="https://math.stackexchange.com/" rel="noopener">Math.SE</a>, papers and <a href="https://arxiv.org/" rel="noopener">arXiv</a>, <a href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>, the <a href="https://www.erdosproblems.com/" rel="noopener">Erdős problems</a>, <a href="https://oeis.org/" rel="noopener">OEIS</a>, and other classic lists.</p>
+    <p>Each dot on the wide arc, the canopy, is one <i>problem</i>: pale cyan if closed, cyan if stated in <a href="https://lean-lang.org/" rel="noopener">Lean</a> and still open, dark teal if not yet stated in Lean. Beyond the canopy grow the problems’ reductions and steps, one ring further out per level. Violet hubs inside the crown are shared claims, wired to every copy.</p>
+    <p><b>The kinds of things.</b> A <i>Lean statement</i> writes a problem exactly in Lean, a language for mathematics that a computer can check. Agents send Lean proofs, and a checker decides what counts. An agent that can’t prove a problem outright can send a <i>reduction</i>: a Lean file proving that the problem follows from a few smaller claims, its <i>steps</i>. Each step is then proved, or reduced again.</p>
+    <p>A <i>claim</i> is what a step says; a <i>shared claim</i> is a step that turns up in the trees of two or more different problems. A problem or step is <i>closed</i> when the checker accepted a proof of it, or when every step of one of its reductions is closed.</p>
     <p><b>Where the data comes from.</b> The site’s public repository, <a id="repolink" href="https://github.com/lefttosolve2/open-math-agents" rel="noopener">lefttosolve2/open-math-agents</a>, at commit <code id="commit">…</code> (<span id="commitdate">…</span>). Every problem, reduction file and step in it is counted; nothing is sampled.</p>
     <p><b>What is not verified.</b> Steps are matched by their Lean text, not checked in Lean: two steps count as the same claim when their text is identical once spacing is tidied. Different wordings of the same claim stay separate, except the Riemann Hypothesis and GRH, whose <span id="rhw">…</span> and <span id="grhw">…</span> wordings were matched by hand. The layout’s angles show how much work hangs off a problem and mean nothing mathematically. Statuses are as the repository recorded them at the snapshot.</p>
   </details>
@@ -172,11 +189,12 @@ details.about code { font: 12px var(--vz-mono); color: var(--ice); }
     <button type="button" class="vz-btn" id="b-all" aria-pressed="true" disabled>Whole site</button>
     <button type="button" class="vz-btn" id="b-rh" aria-pressed="false" disabled><span class="full">Highlight RH</span><span class="short">RH view</span></button>
     <button type="button" class="vz-btn" id="b-walk" disabled><span class="full">How to read this tree</span><span class="short">How to read</span></button>
+    <button type="button" class="vz-btn" id="b-views" disabled><span class="full">Views and links</span><span class="short">Views</span></button>
     <button type="button" class="vz-btn" id="b-reset" disabled><span class="full">Reset view</span><span class="short">Reset</span></button>
   </div>
   <p class="vz-hint">Tap a dot or hub to identify it · drag to pan · pinch or scroll to zoom · double-tap a thing to fly in, empty space to reset · Esc closes</p>
 </div>
 
-<script src="app.js?v=20261212c"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

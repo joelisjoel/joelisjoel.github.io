@@ -4,7 +4,7 @@
 // each bar as wide as the Lean it carries. Data: data/tree.json (the latest community commit,
 // with its comparison to the Nov 25 edition), built by video/riemann/data-tools/lemmatree.py
 // in dendroslabs.github.io.
-const V = '20261212c';
+const V = '20261213e';
 const DATA = '/projects/riemann/knowtree2/data/';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -35,9 +35,10 @@ const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${M
 const dayShort = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}`; };
 
 let T = null, N = 0, docs = null, docsP = null;
-let depth, size, wsum, md, X0, X1, kids, SHORT, trunkSet, branch, argRoot, fileNodes, hasLit;
+let depth, size, wsum, md, X0, X1, kids, SHORT, trunkSet, branch, argRoot, fileNodes, onTrunk, isLit, hasLit;
 let PAL = [], CI = null, mode = 'know';
-let sel = -1, hov = -1, focus = 0, lit = -1, walkAt = -1, steps = [];
+// lit: what is lit up: null, { file: f }, { set: 'args' } (every self-contained argument) or { set: 'tools' } (the shared tools on the trunk)
+let sel = -1, hov = -1, focus = 0, lit = null, walkAt = -1, steps = [];
 const cv = $('map'), ctx = cv.getContext('2d');
 let W = 0, H = 0, CW = 6.6;
 const box = { l: 0, r: 0, t: 0, b: 0 };
@@ -90,8 +91,11 @@ function prep() {
     if (!fileNodes.has(T.f[i])) fileNodes.set(T.f[i], []);
     fileNodes.get(T.f[i]).push(i);
   }
-  hasLit = new Uint8Array(N);
+  onTrunk = [];                          // shared tools: single statements hanging right under a trunk result
+  for (const t of T.trunk) for (const k of kids[t]) if (size[k] === 1) onTrunk.push(k);
+  isLit = new Uint8Array(N); hasLit = new Uint8Array(N);
 }
+const litFile = () => (lit && lit.file !== undefined ? lit.file : -2);
 
 const piecesOf = (f) => (fileNodes.get(f) || []).filter((i) => T.p[i] <= 0 || T.f[T.p[i]] !== f).length;
 function filesUnder(i) {
@@ -219,19 +223,26 @@ function draw() {
   const { a, b, d0, rh } = view, L = box.l, R = box.r, top = box.t, bot = box.b, sc = (R - L) / (b - a);
   ctx.save();
   ctx.beginPath(); ctx.rect(L - 3, top - 1, R - L + 6, bot - top + 1); ctx.clip();
-  const lab = [], litOn = lit >= 0, h = rh - 1.5;
+  const lab = [], litOn = !!lit, h = rh - 1.5;
+  const whole = litOn && lit.set === 'args', keepTrunk = litOn && lit.set === 'tools';
+  const dimmed = (k) => litOn && !isLit[k] && !(keepTrunk && trunkSet.has(k));
   let i = 0;
   while (i < N) {
     const y = top + (depth[i] - d0) * rh;
     const x0 = L + (X0[i] - a) * sc, x1 = L + (X1[i] - a) * sc;
-    if (y > bot || x1 < L - 2 || x0 > R + 2 || (x1 - x0 < 0.15 && !(litOn && hasLit[i]))) { i += size[i]; continue; }
+    if (y > bot || x1 < L - 2 || x0 > R + 2 || (x1 - x0 < 0.15 && !(litOn && !whole && hasLit[i]))) { i += size[i]; continue; }
     if (y + rh > top) {
       const cx0 = Math.max(x0, L - 2), cx1 = Math.min(x1, R + 2), w = cx1 - cx0, P = PAL[CI[i]];
-      if (litOn && T.f[i] === lit) {
+      if (whole && isLit[i]) {                // whole arguments: amber bars at their true width
+        if (w >= 3) {
+          ctx.fillStyle = 'rgba(255,181,71,0.5)'; ctx.fillRect(cx0 + 0.5, y + 0.5, w - 1, h);
+          ctx.fillStyle = '#ffb547'; ctx.fillRect(cx0 + 0.5, y + 0.5, w - 1, 1.25);
+        } else { ctx.fillStyle = 'rgba(255,181,71,0.9)'; ctx.fillRect(cx0, y + 0.5, Math.max(w, 0.5), h); }
+      } else if (litOn && isLit[i]) {         // a file, or the shared tools: marks at least 3 px wide
         const ww = Math.max(w, 3), xx = cx0 - (ww - w) / 2;
         ctx.fillStyle = '#ffb547'; ctx.fillRect(xx, y + 0.5, ww, h);
         if (w > 6) { ctx.fillStyle = P.solid; ctx.fillRect(xx + 2, y + 3, ww - 4, h - 5); }
-      } else if (litOn) {
+      } else if (litOn && dimmed(i)) {
         ctx.fillStyle = P.dim; ctx.fillRect(cx0, y + 0.5, Math.max(w, 0.5), h);
       } else if (w >= 3) {
         ctx.fillStyle = P.fill; ctx.fillRect(cx0 + 0.5, y + 0.5, w - 1, h);
@@ -251,7 +262,7 @@ function draw() {
     if (n < 3) continue;
     let s = SHORT[k];
     if (s.length > n) s = s.slice(0, n - 1) + '…';
-    ctx.fillStyle = litOn && T.f[k] !== lit ? 'rgba(238,240,255,0.28)' : trunkSet.has(k) ? '#ffe2b0' : '#eef0ff';
+    ctx.fillStyle = dimmed(k) ? 'rgba(238,240,255,0.28)' : trunkSet.has(k) ? '#ffe2b0' : '#eef0ff';
     ctx.fillText(s, x, lab[j + 3] + rh / 2 + 0.5);
   }
   for (const [j, col, lw] of [[hov, 'rgba(255,255,255,0.75)', 1], [sel, '#ffb547', 2]]) {
@@ -304,6 +315,7 @@ function closePop() {
   $('pop').hidden = true;
   document.body.classList.remove('popopen');
   sel = -1; walkAt = -1; dirty = true;
+  syncHash();
 }
 const goLink = (j) => (j === 0 ? '<a class="go" data-go="0">the theorem</a>' : `<a class="go" data-go="${j}"><code>${esc(SHORT[j])}</code></a>`);
 
@@ -338,7 +350,8 @@ function nodeHTML(i) {
   h += `<a class="gh" href="${esc(gh(i))}" rel="noopener" target="_blank">See it on GitHub ›</a>`;
   h += '<div class="acts">';
   if (size[i] > 1 && focus !== i) h += '<button type="button" class="act" data-act="zoom">Zoom in</button>';
-  h += `<button type="button" class="act" data-act="lite">${lit === f ? 'Stop lighting its file' : 'Light up its file'}</button></div>`;
+  h += `<button type="button" class="act" data-act="lite">${litFile() === f ? 'Stop lighting its file' : 'Light up its file'}</button>`;
+  h += '<button type="button" class="act" data-act="copylink">Copy link to this view</button></div>';
   h += `<details><summary>What do these words mean?</summary>
     <p><b>${KINDS[k][0]}</b>: ${KIND_SAY[k]}</p>
     <p><b>Statement</b>: one named piece of Lean, which Lean calls a declaration: a theorem, definition, type or instance. Lean checks the proof one statement at a time.</p>
@@ -353,21 +366,78 @@ function select(i) {
   walkAt = -1; sel = i;
   if (!docs) loadDocs();
   openPop(nodeHTML(i));
+  syncHash();
 }
 
+// Light up a file (f >= 0), a whole set ('args' or 'tools'), or nothing (-1 or null).
 function setLit(f) {
-  lit = f;
-  hasLit.fill(0);
-  if (f >= 0) {
-    for (const i of fileNodes.get(f) || []) hasLit[i] = 1;
-    for (let i = N - 1; i > 0; i--) if (hasLit[i]) hasLit[T.p[i]] = 1;
-    const n = (fileNodes.get(f) || []).length;
-    const pc = piecesOf(f);
-    $('littext').textContent = `${fileName(f)}: ${plural(n, 'statement')}, ${pc === 1 ? 'one piece' : `${fmt(pc)} pieces`}`;
+  lit = typeof f === 'string' ? { set: f } : f >= 0 ? { file: f } : null;
+  isLit.fill(0); hasLit.fill(0);
+  let text = '';
+  if (lit && lit.set === 'args') {
+    for (let i = 1; i < N; i++) if (argRoot[i] >= 0) isLit[i] = 1;
+    text = `${plural(T.args.length, 'self-contained argument')}: ${Math.round(T.stats.argShare * 100)}% of the proof’s lines`;
+  } else if (lit && lit.set === 'tools') {
+    for (const i of onTrunk) isLit[i] = 1;
+    text = `${fmt(onTrunk.length)} shared tools: single statements right on the trunk`;
+  } else if (lit) {
+    for (const i of fileNodes.get(f) || []) isLit[i] = 1;
+    const n = (fileNodes.get(f) || []).length, pc = piecesOf(f);
+    text = `${fileName(f)}: ${plural(n, 'statement')}, ${pc === 1 ? 'one piece' : `${fmt(pc)} pieces`}`;
   }
-  $('litchip').hidden = f < 0;
+  hasLit.set(isLit);
+  for (let i = N - 1; i > 0; i--) if (hasLit[i]) hasLit[T.p[i]] = 1;
+  $('littext').textContent = text;
+  $('litchip').hidden = !lit;
+  for (const b of document.querySelectorAll('[data-light]')) b.setAttribute('aria-pressed', String(!!lit && lit.set === b.dataset.light));
   dirty = true;
   if (sel > 0 && walkAt < 0 && !$('pop').hidden) openPop(nodeHTML(sel));
+  syncHash();
+}
+function toggleSet(set) {
+  if (lit && lit.set === set) { setLit(-1); return; }
+  setLit(set);
+  focus = 0; go(target(0)); renderTrail();
+}
+
+// ------------------------------------------------------------------- url ----
+// The view can be linked: #sel=<statement> opens its popup, #lit=args or #lit=tools lights a set,
+// #file=<path or name> lights a file, #walk starts the walk. Parts join with &.
+function viewHash() {                    // the hash that reopens what is shown now, walk or not
+  const parts = [];
+  if (sel > 0) parts.push(`sel=${encodeURIComponent(T.n[sel])}`);
+  if (lit && lit.set) parts.push(`lit=${lit.set}`);
+  else if (lit) parts.push(`file=${encodeURIComponent(T.files[lit.file])}`);
+  return parts.length ? `#${parts.join('&')}` : '';
+}
+function syncHash() {                    // during the walk the address keeps #walk
+  if (!T || walkAt >= 0) return;
+  const h = viewHash();
+  if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
+}
+function findFile(q) {
+  q = q.replace(/\.lean$/, '');
+  let f = T.files.indexOf(q);
+  if (f < 0) { const m = T.files.map((p, k) => [p, k]).filter(([p]) => p.split('/').pop() === q); if (m.length === 1) f = m[0][1]; }
+  return f >= 0 && fileNodes.has(f) ? f : -1;
+}
+function findStatement(q) {
+  let i = T.n.indexOf(q);
+  if (i < 0) { const m = []; for (let k = 1; k < N && m.length < 2; k++) if (SHORT[k] === q) m.push(k); if (m.length === 1) i = m[0]; }
+  return i;
+}
+function readHash() {
+  const h = location.hash.slice(1);
+  if (!h) return;
+  if (h === 'walk') { showStep(0); return; }
+  const q = new URLSearchParams(h.replace(/\+/g, '%2B'));
+  const set = q.get('lit'), file = q.get('file'), name = q.get('sel');
+  if (set === 'args' || set === 'tools') { setLit(set); focus = 0; go(target(0), 0); renderTrail(); }
+  else if (file) { const f = findFile(file); if (f >= 0) setLit(f); }
+  if (name) {
+    const i = findStatement(name);
+    if (i > 0) { focus = T.p[i]; go(size[i] > 1 || X1[i] - X0[i] > (X1[focus] - X0[focus]) * 0.02 ? target(focus) : around(i), 0); renderTrail(); select(i); }
+  }
 }
 
 // ------------------------------------------------------------------ walk ----
@@ -394,10 +464,10 @@ function makeSteps() {
       text: `The bar at the top is the theorem: the statements in <code>Main.lean</code>. Every bar under it is one statement of the proof, ${fmt(st.cone)} in all: a theorem, a definition, a type or an instance. A bar is as wide as the Lean it carries, its own lines plus everything under it.` },
     { title: 'The trunk', act() { setLit(-1); focus = 0; go(target(0)); renderTrail(); sel = star; },
       text: `A bar hangs under the last result that every chain of uses from the theorem down to it passes through. ${st.trunk.length} results form a trunk, with amber edges. Under <code>${esc(SHORT[star])}</code> alone hang ${fmt(size[star] - 1)} statements, ${fmt(wsum[star])} lines of Lean: all of it exists only to prove that one inequality.` },
-    { title: 'An argument you can read on its own', act() { setLit(-1); focusOn(big); sel = big; },
+    { title: 'An argument you can read on its own', light: 'args', act() { setLit(-1); focusOn(big); sel = big; },
       text: `Everything under <code>${esc(SHORT[big])}</code> exists only for it: ${fmt(size[big])} statements, ${fmt(wsum[big])} lines of Lean, from ${plural(filesUnder(big), 'file')}. Nothing outside this bar uses anything inside it, so it can be read on its own. The tree has ${fmt(st.args)} such self-contained arguments of at most ${fmt(st.argCap)} lines.` },
-    { title: 'Shared tools hang high', act() { setLit(-1); focus = T.p[tool]; go(around(tool)); renderTrail(); sel = tool; },
-      text: `<code>${esc(SHORT[tool])}</code> is used by ${fmt(T.u[tool])} statements all over the proof, so it hangs where their chains meet: right on the trunk, under <code>${esc(SHORT[T.p[tool]])}</code>. The thin bars around it are shared tools too. Self-contained arguments carry ${argPct}% of the proof’s lines; the trunk and the shared tools carry the rest.` },
+    { title: 'Shared tools hang high', light: 'tools', act() { setLit(-1); focus = T.p[tool]; go(around(tool)); renderTrail(); sel = tool; },
+      text: `<code>${esc(SHORT[tool])}</code> is used by ${fmt(T.u[tool])} statements all over the proof, so it hangs where their chains meet: right on the trunk, under <code>${esc(SHORT[T.p[tool]])}</code>.${T.x[tool] ? ' None of them names it: Lean applies it by itself through simp, so these uses are inferred from the text.' : ''} The thin bars around it are shared tools too: ${fmt(onTrunk.length)} single statements hang right on the trunk. Self-contained arguments carry ${argPct}% of the proof’s lines; the trunk and the shared tools carry the rest.` },
     { title: 'One file, many pieces', act() { setLit(file); focus = 0; go(target(0)); renderTrail(); sel = -1; },
       text: `The file <code>${esc(fileName(file))}</code>, part of the new argument, holds ${fmt(fileNodes.get(file).length)} statements of the proof, lit up in amber. They fall into ${fmt(fb)} separate pieces, in ${fmt(fr)} different large branches of the tree. The median file falls into ${st.piecesMedian}; only ${fmt(st.onePiece)} of ${fmt(st.pieceFiles)} files hang together as one piece. A file is a shelf of related lemmas, not one argument: when a file imports another, it uses a median 1 in ${oneIn} of that file’s statements by name.` },
     { title: 'Is the file the right atom?', act() { setLit(-1); focus = 0; go(target(0)); renderTrail(); sel = -1; },
@@ -409,8 +479,9 @@ function showStep(k) {
   const s = steps[k];
   s.act();
   const n = steps.length;
+  const light = s.light ? `<button type="button" class="act" data-act="light" data-set="${s.light}">Light up all ${fmt(s.light === 'args' ? T.args.length : onTrunk.length)}</button>` : '';
   openPop(`<p class="kind">How to read this tree · ${k + 1} / ${n}</p><p class="ttl">${s.title}</p><p>${s.text}</p>
-    <div class="acts">${k > 0 ? '<button type="button" class="act" data-act="back">‹ Back</button>' : ''}${k < n - 1 ? '<button type="button" class="act" data-act="next">Next ›</button>' : '<button type="button" class="act" data-act="done">Done</button>'}</div>`);
+    <div class="acts">${light}${k > 0 ? '<button type="button" class="act" data-act="back">‹ Back</button>' : ''}${k < n - 1 ? '<button type="button" class="act" data-act="next">Next ›</button>' : '<button type="button" class="act" data-act="done">Done</button>'}</div>`);
   walkAt = k;
 }
 
@@ -493,7 +564,14 @@ document.addEventListener('click', (e) => {
   }
   const act = t.dataset.act;
   if (act === 'zoom' && sel >= 0) { focusOn(sel); openPop(nodeHTML(sel)); }
-  else if (act === 'lite' && sel > 0) setLit(lit === T.f[sel] ? -1 : T.f[sel]);
+  else if (act === 'lite' && sel > 0) setLit(litFile() === T.f[sel] ? -1 : T.f[sel]);
+  else if (act === 'copylink') {
+    const was = t.textContent, small = t.classList.contains('link');
+    const done = (ok) => { t.textContent = ok ? (small ? 'Copied' : 'Link copied') : (small ? 'Use the address bar' : 'Copy the address bar'); setTimeout(() => { t.textContent = was; }, 1800); };
+    const url = location.origin + location.pathname + location.search + viewHash();
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+  }
+  else if (act === 'light') { setLit(t.dataset.set); focus = 0; go(target(0)); renderTrail(); }
   else if (act === 'next') showStep(Math.min(walkAt + 1, steps.length - 1));
   else if (act === 'back') showStep(Math.max(walkAt - 1, 0));
   else if (act === 'done') closePop();
@@ -510,6 +588,8 @@ $('popclose').addEventListener('click', closePop);
 $('up').addEventListener('click', () => { if (focus > 0) focusOn(T.p[focus]); });
 $('reset').addEventListener('click', () => { closePop(); setLit(-1); focusOn(0); });
 $('litclear').addEventListener('click', () => setLit(-1));
+for (const b of document.querySelectorAll('[data-light]')) b.addEventListener('click', () => { if (T) toggleSet(b.dataset.light); });
+addEventListener('hashchange', () => { if (T) readHash(); });
 $('walkbtn').addEventListener('click', () => { if (T) { about(false); showStep(0); } });
 function about(show) { $('about').hidden = !show; if (show) { closePop(); $('about').scrollTop = 0; } }
 for (const id of ['aboutbtn', 'aboutbtn2']) $(id).addEventListener('click', () => about($('about').hidden));
@@ -531,8 +611,17 @@ function fillText() {
   $('n-decl').firstChild.textContent = fmt(st.cone);
   $('n-trunk').firstChild.textContent = fmt(st.trunk.length);
   $('n-args').firstChild.textContent = fmt(st.args);
+  $('l-args').textContent = fmt(T.args.length);
+  $('l-tools').textContent = fmt(onTrunk.length);
   $('answer').innerHTML = `<b>Is the file the right atom?</b> Not for reading the argument. A file uses a median 1 in ${Math.round(1 / st.importShareMedian)} of the statements in each file it imports, and the median file falls into ${st.piecesMedian} separate pieces of this tree. Self-contained arguments fit better.`;
-  $('ab-atom').innerHTML = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} statements. When a file imports another, it uses a median ${pct}% of that file’s statements by name: ${fmt(st.importsOne)} of the ${fmt(st.imports)} imports use just one, and ${fmt(st.importsNone)} use none by name. ${pctOf(st.usedOutside, st.decls)}% of all statements (${fmt(st.usedOutside)}) are used outside their own file. Only ${pctOf(st.parentSameFile, st.cone)}% of statements hang under a statement of their own file. Of the ${fmt(st.pieceFiles)} files with at least three statements in the proof, ${fmt(st.onePiece)} hang together as one piece of the tree; the median file falls into ${st.piecesMedian} pieces (one in ten into ${st.piecesP90} or more), and its largest piece holds a median ${Math.round(st.largestPieceMedian * 100)}% of its statements. The tree suggests a better unit for reading: the <b>self-contained argument</b>, a bar of at most ${fmt(st.argCap)} lines that nothing outside uses. ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, carry ${argPct}% of the proof’s lines. The rest is the trunk and the shared tools, which hang high because many results use them.`;
+  $('ab-atom').textContent = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} statements, and:`;
+  $('ab-atom-list').innerHTML = [
+    `When a file imports another, it uses a median ${pct}% of that file’s statements by name. ${fmt(st.importsOne)} of the ${fmt(st.imports)} imports use just one, and ${fmt(st.importsNone)} use none by name.`,
+    `${pctOf(st.usedOutside, st.decls)}% of all statements (${fmt(st.usedOutside)}) are used outside their own file.`,
+    `Only ${pctOf(st.parentSameFile, st.cone)}% of statements hang under a statement of their own file.`,
+    `Of the ${fmt(st.pieceFiles)} files with at least three statements in the proof, ${fmt(st.onePiece)} hang together as one piece of the tree. The median file falls into ${st.piecesMedian} pieces (one in ten into ${st.piecesP90} or more), and its largest piece holds a median ${Math.round(st.largestPieceMedian * 100)}% of its statements.`,
+  ].map((t) => `<li>${t}</li>`).join('');
+  $('ab-unit').innerHTML = `The tree suggests a better unit for reading: the <b>self-contained argument</b>, a bar of at most ${fmt(st.argCap)} lines that nothing outside uses. There are ${fmt(st.args)} of them, a median ${fmt(st.argLinesMedian)} lines drawn from ${st.argFilesMedian} files, and they carry ${argPct}% of the proof’s lines. The rest is the trunk and the shared tools, which hang high because many results use them.`;
   $('ab-method').textContent = T.method;
   const repoName = T.repo.replace('https://github.com/', ''), short = T.commit.slice(0, 7);
   const commitLink = `<a href="${esc(T.repo)}/commit/${esc(T.commit)}" rel="noopener">${esc(short)}</a>`;
@@ -547,9 +636,17 @@ function fillText() {
     $('ab-since-p').hidden = false;
     $('since').innerHTML = `<b>Since ${od}</b>, the edition the earlier views show: ${fmt(cs.cone[1])} statements reached (was ${fmt(cs.cone[0])}), a trunk of ${was('trunk')}, ${fmt(cs.args[1])} self-contained arguments (was ${fmt(cs.args[0])}); the median file ${cs.piecesMedian[0] === cs.piecesMedian[1] ? `still falls into ${cs.piecesMedian[1]} pieces` : `falls into ${cs.piecesMedian[1]} pieces (was ${cs.piecesMedian[0]})`}.`;
     const added = C.trunkAdded.map((n) => `<code>${esc(n.split('.').pop())}</code>`), dropped = C.trunkDropped.map((n) => `<code>${esc(n.split('.').pop())}</code>`);
-    $('ab-since').innerHTML = `The jellyfish and knowledge tree 1 show the readable edition of ${day(C.old.date)} (<a href="${esc(C.old.repo)}/tree/${esc(C.old.commit)}/${esc(C.old.path)}" rel="noopener">${esc(C.old.commit.slice(0, 7))}</a>). Both versions measured with the same code: files ${fmt(cs.files[0])} → ${fmt(cs.files[1])} (${fmt(C.filesNew)} new, ${fmt(C.filesGone)} gone); statements ${fmt(cs.decls[0])} → ${fmt(cs.decls[1])}: matched by name, ${fmt(C.declsNew)} are new or renamed and ${fmt(C.declsGone)} are gone or renamed. Reached from the theorem ${fmt(cs.cone[0])} → ${fmt(cs.cone[1])}, and ${fmt(C.coneKept)} of the reached statements were in the old tree under the same name. Imports between files ${fmt(cs.imports[0])} → ${fmt(cs.imports[1])}: the files now use Lean’s module system, where an import is passed on to other files only when marked public, so each file lists more of the files it uses. The trunk has ${fmt(cs.trunk[0])} → ${fmt(cs.trunk[1])} results${added.length ? `: new in it ${added.join(', ')}` : ''}${dropped.length ? `; no longer in it ${dropped.join(', ')}` : ''}. Self-contained arguments ${fmt(cs.args[0])} → ${fmt(cs.args[1])}, carrying ${Math.round(cs.argShare[0] * 100)}% → ${Math.round(cs.argShare[1] * 100)}% of the lines; pieces per file (median) ${cs.piecesMedian[0]} → ${cs.piecesMedian[1]}; files in one piece ${fmt(cs.onePiece[0])} → ${fmt(cs.onePiece[1])}.`;
+    $('ab-since-intro').innerHTML = `Mirza’s Jellyfish and knowledge tree 1 show the readable edition of ${day(C.old.date)} (<a href="${esc(C.old.repo)}/tree/${esc(C.old.commit)}/${esc(C.old.path)}" rel="noopener">${esc(C.old.commit.slice(0, 7))}</a>). Both versions are measured with the same code.`;
+    $('ab-since').innerHTML = [
+      `Files: ${fmt(cs.files[0])} → ${fmt(cs.files[1])} (${fmt(C.filesNew)} new, ${fmt(C.filesGone)} gone).`,
+      `Statements: ${fmt(cs.decls[0])} → ${fmt(cs.decls[1])}. Matched by name, ${fmt(C.declsNew)} are new or renamed and ${fmt(C.declsGone)} are gone or renamed. ${fmt(cs.decls[0] - C.declsKept - C.declsGone)} of the old and ${fmt(cs.decls[1] - C.declsKept - C.declsNew)} of the new can’t be matched (mostly unnamed instances that share a name), so ${fmt(C.declsKept)} have the same name in both.`,
+      `Reached from the theorem: ${fmt(cs.cone[0])} → ${fmt(cs.cone[1])}, the numbers the video’s table uses. ${fmt(C.coneKept)} have the same name in both, ${fmt(C.coneNew)} are new or renamed, ${fmt(C.coneGone)} are gone or renamed, and ${fmt(cs.cone[0] - C.coneKept - C.coneGone)} of the old and ${fmt(cs.cone[1] - C.coneKept - C.coneNew)} of the new can’t be matched.`,
+      `Imports between files: ${fmt(cs.imports[0])} → ${fmt(cs.imports[1])}. The files now use Lean’s module system, where an import is passed on to other files only when marked public, so each file lists more of the files it uses.`,
+      `The trunk: ${fmt(cs.trunk[0])} → ${fmt(cs.trunk[1])} results${added.length ? `. New in it: ${added.join(', ')}` : ''}${dropped.length ? `. No longer in it: ${dropped.join(', ')}` : ''}.`,
+      `Self-contained arguments: ${fmt(cs.args[0])} → ${fmt(cs.args[1])}, carrying ${Math.round(cs.argShare[0] * 100)}% → ${Math.round(cs.argShare[1] * 100)}% of the lines. Pieces per file (median): ${cs.piecesMedian[0]} → ${cs.piecesMedian[1]}. Files in one piece: ${fmt(cs.onePiece[0])} → ${fmt(cs.onePiece[1])}.`,
+    ].map((t) => `<li>${t}</li>`).join('');
   }
-  $('ab-limits').innerHTML = `${fmt(st.decls - st.cone)} of the ${fmt(st.decls)} statements are not reached from the theorem: unused, or used in ways the text does not show${st.files > st.coneFiles ? ` (${fmt(st.files - st.coneFiles)} of the ${fmt(st.files)} files have none in the tree${st.unimported ? `, ${fmt(st.unimported)} of them because no chain of imports from <code>Main.lean</code> reaches them yet` : ''})` : ''}. ${fmt(st.cone - st.named)} are reached only through inferred instance or simp uses. Lean records exactly what each proof uses; checking these counts against that record needs a full build of the proof and is still to do.`;
+  $('ab-limits').innerHTML = `Of the proof’s ${fmt(st.decls)} statements, ${fmt(st.decls - st.cone)} aren’t reached from the theorem: they’re unused, or used in ways the text doesn’t show.${st.files > st.coneFiles ? ` ${fmt(st.files - st.coneFiles)} of its ${fmt(st.files)} files have none in the tree${st.unimported ? `, ${fmt(st.unimported)} of them because no chain of imports from <code>Main.lean</code> reaches them yet` : ''}.` : ''} ${fmt(st.cone - st.named)} statements are reached only through inferred instance or simp uses. Lean records exactly what each proof uses. Checking these counts against that record needs a full build of the proof, which is still to do.`;
   cv.setAttribute('aria-label', `Icicle chart of the proof's ${fmt(st.cone)} statements: each bar hangs under the result it exists to prove, as wide as the Lean it carries`);
 }
 
@@ -568,7 +665,7 @@ function fillText() {
   layout();
   focus = 0; view = target(0); renderTrail();
   $('loading').hidden = true;
-  if (location.hash === '#walk') showStep(0);
+  readHash();
   requestAnimationFrame(frame);
 })();
 layout();

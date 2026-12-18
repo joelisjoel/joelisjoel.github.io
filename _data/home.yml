@@ -400,7 +400,9 @@ sections:
               - n: "196×"
                 label: smaller from Nov 20 to the compact edition, counting only lines of code
             videos:
-              - file: /projects/riemann/videos/riemann-tour.mp4
+              - file: /projects/riemann/videos/riemann-tour.mp4?v=20261213
+                # The version tag makes browsers fetch the re-cut, not a cached old cut; so the poster is named here
+                poster: /projects/riemann/videos/riemann-tour-poster.jpg
                 date: Nov 29, 2026 (re-cut Dec 13)
                 note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
               - file: /projects/riemann/videos/riemann-proof-viz.mp4

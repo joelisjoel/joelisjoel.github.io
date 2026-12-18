@@ -58,9 +58,9 @@ sections:
         blurb: Spark joy with data
         byline: by Joel
         image: /images/home/dawg.jpg
-        poster: /projects/data_arts/videos/dawg_pitch-poster.jpg?v=3.2
+        poster: /projects/data_arts/videos/dawg_pitch-poster.jpg?v=3.2.1
         videos:
-          - file: /projects/data_arts/videos/dawg_pitch.mp4?v=3.2
+          - file: /projects/data_arts/videos/dawg_pitch.mp4?v=3.2.1
             date: 2026-12-17
             note: "The pitch, v3.2 (8:11). Narration is a synthetic voice; music is “Starfield”, written in code."
         url: /linkme/

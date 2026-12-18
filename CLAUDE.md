@@ -137,7 +137,13 @@ Pushing to `main` publishes within about a minute.
 - Style versions under `style/` are never edited in place: copy the current
   version to a new dated folder, change the copy, and update
   `style/README.md` and `style/index.json`.
-- Don't publish Joel's last name, email, phone or address unless he asks.
+- Privacy: everything here is public (Joel, Dec 18). Don't publish Joel's last
+  name, email, phone, address or family members' names unless he asks, and no
+  one else's personal details either. Check what screenshots and screen
+  recordings catch (tabs, notifications, inboxes, file names and paths),
+  strip file metadata (EXIF, PDF properties), and never use confidential or
+  employer data. The full rule is in the Saga CLAUDE.md and the studio's
+  operating rules.
 - `snake/spec.md`, `snake3/spec.md` and similar files are human-authored
   specs: don't edit them. The snake games aren't listed on the homepage;
   Joel wants them linked only from the Skywyrm article.

@@ -21,5 +21,6 @@ any kind; built on Joel's own time and accounts. Keep everything at country,
 language and day level. Adult content is hidden by default with a switch
 (Joel, Dec 23, 2026); the one list is `data-tools/adult.py`.
 
-To refresh: pull the new days, rebuild into `globe/data/`, and update the
+To refresh: pull the new days, rebuild into `globe/data/`, run
+`data-tools/scrub.py` (slurs never go on the globe, Dec 23), and update the
 numbers in the item's article in `_data/home.yml` if they changed.

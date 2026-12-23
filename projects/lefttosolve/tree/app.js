@@ -577,8 +577,10 @@
     if (onScreen(SXr(), SYr() + 16)) tag(['Left to Solve'], SXr(), SYr() + 10, 'center', 'rgba(255,181,71,0.95)', [13], 1);
   }
   const SXr = () => sx(0), SYr = () => sy(ROOT_Y);
-  // drop TeX dollars and Markdown emphasis on a word (Left to Solve titles say *abc*; C^* and weak-* stay)
-  const tidy = t => String(t).replace(/\$\$?([^$]*)\$\$?/g, '$1').replace(/\*([A-Za-z][A-Za-z'’-]*)\*/g, '$1');
+  // drop TeX dollars and Markdown emphasis (*abc* conjecture, **enriched**): only between a space or start and a
+  // space or punctuation, so OEIS formulas (k*n*2^n+1, exp(-2*Pi*k)), C^* and weak-* keep their asterisks (Quality)
+  const tidy = t => String(t).replace(/\$\$?([^$]*)\$\$?/g, '$1')
+    .replace(/(^|[\s"“(\[])\*{1,2}([A-Za-z](?:[^*]*?[^\s*])?)\*{1,2}(?=$|[\s.,;:?!"”)\]])/g, '$1$2');
   const probName = p => { const k = PK[p], t = tidy(D.problems.ti[k]), sh = SHORT[D.problems.id[k]]; return sh && !/\s/.test(t) ? `${sh} (${t})` : t; };
   const shortTitle = t => { t = tidy(t).replace(/\$/g, '').replace(/\\/g, '').split(/\s[—:]\s|: /)[0]; return t.length > 30 ? t.slice(0, 28) + '…' : t; };
 
@@ -660,7 +662,7 @@
   function stepName(j) {
     const { path, red } = stepPath(j);
     if (NT[j] === 4) return `Step ${path}`;
-    return `Reduction${red ? ' ' + red : ''}${path ? ` of step ${path}` : ''}`;
+    return red || path ? `Reduction${red ? ' ' + red : ''}${path ? ` of step ${path}` : ''}` : 'The reduction';
   }
   // a step's place in words: "Step 1 of reduction b (one of 3) of step 2"
   function stepWhere(j) {

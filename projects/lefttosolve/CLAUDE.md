@@ -14,6 +14,9 @@ Until Dec 23 the project lived at `/projects/learntosolve/`; stubs there send th
 and `tree/` (with any `#view=` link) to the new address. The card thumbnail keeps its old
 file name, `/images/home/learntosolve.jpg`, because an image can't redirect and shared
 cards point at it.
+Analytics changed name with the move: the tree's copy-link event was `learntosolve-tree#<view>`
+before Dec 23 and is `lefttosolve-tree#<view>` after, and the card's ids changed the same
+way, so a report across the date needs both names.
 
 
 Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/Saga`). Built Dec 12, 2026, from an

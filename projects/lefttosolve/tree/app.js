@@ -1,4 +1,4 @@
-/* Left to Solve tree (joelisjoel.org/projects/learntosolve/tree/; /lts/ redirects here). Style: viz/20261129a.
+/* Left to Solve tree (joelisjoel.org/projects/lefttosolve/tree/; /lts/ and /projects/learntosolve/tree/ redirect here). Style: viz/20261129a.
    The whole of lefttosolve.com as one radial tree: root → six source families → problems (the canopy)
    → reductions → steps → reductions … Claims shared by several problems' trees are violet hubs wired
    to every copy. The RH view colours everything that touches the Riemann Hypothesis yellow.
@@ -532,7 +532,8 @@
       const [x, y] = sel.anchor();
       if (onScreen(x, y)) {
         const left = x > W * 0.62;
-        tag([sel.label], x + (left ? -14 : 14), y - 9, left ? 'right' : 'left', '#ffcf7a', [phone ? 12 : 13], 8);
+        const lines = [].concat(sel.label);   // a named shared claim adds its step name as a second line
+        tag(lines, x + (left ? -14 : 14), y - 9, left ? 'right' : 'left', '#ffcf7a', lines.length > 1 ? [phone ? 12 : 13, phone ? 10.5 : 11.5] : [phone ? 12 : 13], 8);
       }
     }
     const hubTag = (h, big) => {
@@ -576,9 +577,10 @@
     if (onScreen(SXr(), SYr() + 16)) tag(['Left to Solve'], SXr(), SYr() + 10, 'center', 'rgba(255,181,71,0.95)', [13], 1);
   }
   const SXr = () => sx(0), SYr = () => sy(ROOT_Y);
-  const tidy = t => String(t).replace(/\$\$?([^$]*)\$\$?/g, '$1');
+  // drop TeX dollars and Markdown emphasis on a word (Left to Solve titles say *abc*; C^* and weak-* stay)
+  const tidy = t => String(t).replace(/\$\$?([^$]*)\$\$?/g, '$1').replace(/\*([A-Za-z][A-Za-z'’-]*)\*/g, '$1');
   const probName = p => { const k = PK[p], t = tidy(D.problems.ti[k]), sh = SHORT[D.problems.id[k]]; return sh && !/\s/.test(t) ? `${sh} (${t})` : t; };
-  const shortTitle = t => { t = String(t).replace(/\$/g, '').replace(/\\/g, '').split(/\s[—:]\s|: /)[0]; return t.length > 30 ? t.slice(0, 28) + '…' : t; };
+  const shortTitle = t => { t = tidy(t).replace(/\$/g, '').replace(/\\/g, '').split(/\s[—:]\s|: /)[0]; return t.length > 30 ? t.slice(0, 28) + '…' : t; };
 
   // ==================================================================== picking ====
   // A uniform grid over the world box holding every node, for the nearest dot within the pick radius.
@@ -635,8 +637,36 @@
     if (NT[j] === 1) return D.families[famOfNode.get(j)].name;
     const t = D.problems.ti[PK[PR[j]]];
     if (NT[j] === 2) return SHORT[D.problems.id[PK[j]]] || shortTitle(t);
-    const h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null;
-    return h && h.n ? h.n : (NT[j] === 3 ? 'A reduction' : 'A step') + ` in ${SHORT[D.problems.id[PK[PR[j]]]] || shortTitle(t)}`;
+    const h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null, name = `${stepName(j)} for ${SHORT[D.problems.id[PK[PR[j]]]] || shortTitle(t)}`;
+    return h && h.n ? [h.n, name] : name;
+  }
+  // Step and reduction names (Joel, Dec 23: "step N for <problem>"). Steps are numbered within their
+  // reduction, from 1, and a dot goes one level down: step 2.1 is step 1 of the reduction of step 2.
+  // Where a problem or step has more than one reduction they get letters, a, b, c…, and a step of
+  // reduction b or later carries the letter: step b2 is step 2 of reduction b, and step 2 is step 2 of
+  // the first reduction (a), which needs no letter. Numbers are positions among
+  // siblings, the same as in view links (nodeKey), so they follow Left to Solve's own R1/H1 order.
+  const letter = k => { let out = ''; for (k++; k > 0; k = Math.floor((k - 1) / 26)) out = String.fromCharCode(97 + (k - 1) % 26) + out; return out; };
+  function stepPath(j) {   // j: a reduction or a step. -> { path: the step's number (for a reduction, the step above it; '' for the problem), red: the reduction's letter ('' if it has no siblings) }
+    const p = PR[j], s = sib(), chain = [];
+    for (let k = j; k !== p; k = NP[k]) chain.unshift(k);
+    let path = '', red = '';
+    for (const k of chain) {
+      if (NT[k] === 3) red = NCH[NP[k]] > 1 ? letter(s[k]) : '';
+      else { path += (path ? '.' : '') + (red === 'a' ? '' : red) + (s[k] + 1); red = ''; }
+    }
+    return { path, red };
+  }
+  function stepName(j) {
+    const { path, red } = stepPath(j);
+    if (NT[j] === 4) return `Step ${path}`;
+    return `Reduction${red ? ' ' + red : ''}${path ? ` of step ${path}` : ''}`;
+  }
+  // a step's place in words: "Step 1 of reduction b (one of 3) of step 2"
+  function stepWhere(j) {
+    const r = NP[j], q = NP[r], n = NCH[q], s = sib();
+    const red = n > 1 ? `reduction ${letter(s[r])} (one of ${n})` : 'the reduction';
+    return `Step ${s[j] + 1} of ${red} of ${NT[q] === 2 ? 'the problem' : stepName(q).toLowerCase()}`;
   }
   function selectHit(hit) {
     if (!hit) { sel = null; return; }
@@ -672,7 +702,7 @@
     problem: '<b>Problem</b>: an open question from one of the site’s sources, such as an <a href="https://www.erdosproblems.com/" target="_blank" rel="noopener">Erdős problem</a> or an <a href="https://oeis.org/" target="_blank" rel="noopener">OEIS</a> conjecture. Each is one dot on the canopy.',
     lean: '<b>Lean statement</b>: the problem written exactly in <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>, a language for mathematics that a computer can check. Only a problem stated in Lean can be proved on the site.',
     reduction: '<b>Reduction</b>: a Lean file proving that a problem, or a step, follows from a few smaller claims, its steps. It is drawn one ring further out.',
-    step: '<b>Step</b>: one of the smaller claims a reduction needs. A step is proved directly or split again by its own reduction, so trees can grow many levels deep.',
+    step: '<b>Step</b>: one of the smaller claims a reduction needs. A step is proved directly or split again by its own reduction, so trees can grow many levels deep. Steps are numbered within their reduction, and a dot goes one level down: step 2.1 is step 1 of the reduction of step 2. Where a problem or step has more than one reduction, the reductions get letters, a, b, c, and a step of reduction b or later carries its letter: step b2 is step 2 of reduction b, while step 2 belongs to the first reduction, a.',
     claim: '<b>Claim</b>: what a step says, as Lean text. Steps with exactly the same text are the same claim.',
     shared: '<b>Shared claim</b>: a claim that turns up as a step in the trees of two or more different problems. It is drawn once, as a violet hub wired to every copy.',
     closed: '<b>Closed</b>: the checker accepted a Lean proof of it (it is proved), or every step of one of its reductions is closed.',
@@ -766,21 +796,22 @@
     const level = ND[j] - 2, below = sel.nodes.length - 1, h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null;
     const parentWhat = NT[NP[j]] === 2 ? 'the problem itself' : 'a step';
     const back = `<button type="button" class="linkish" data-act="problem">${esc(ptitle)}</button>`;
+    const forP = `${stepName(j)} for ${esc(SHORT[pid] || shortTitle(D.problems.ti[pk]))}`;
     if (t === 3) {
       const kids = NCH[j], kidsP = sel.nodes.filter(k => NP[k] === j && NS[k] === 2).length;
       return `<p class="kind">A reduction · ${NS[j] === 2 ? 'closed' : 'open'}</p>
-        <h2 class="ttl">Reduction ${level === 1 ? 'of the problem' : `${fmt(level)} levels down`}</h2>
+        <h2 class="ttl">${forP}</h2>
         <p class="sub">In the tree of ${back}</p>
         <p class="what">A Lean file showing that ${parentWhat} follows from ${plural(kids, 'smaller claim', 'smaller claims')}, its steps. ${NS[j] === 2 ? 'Every step is closed, so this reduction closes what it reduces.' : `${plural(kids - kidsP, 'step is', 'steps are')} still open.`}</p>
         ${facts([['Level', fmt(level)], ['Steps', fmt(kids)], ['Closed', fmt(kidsP)], ['Below it', fmt(below)]])}
         <p class="acts">${below ? flyBtn : ''}</p>
         ${glossHTML(['reduction', 'step', 'closed'])}`;
     }
-    const isRH = NY[j] === 4;
+    const isRH = NY[j] === 4, named = h && h.n ? esc(h.n) : isRH ? 'GRH, in one of its wordings' : '';
     return `<p class="kind">A step · ${NS[j] === 2 ? 'closed' : 'open'}</p>
-      <h2 class="ttl">${h && h.n ? esc(h.n) : isRH ? 'GRH, in one of its wordings' : `A step ${fmt(level)} levels down`}</h2>
-      <p class="sub">In the tree of ${back}</p>
-      <p class="what">One of the claims a reduction needs. ${NS[j] === 2 ? 'It is closed.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
+      <h2 class="ttl">${named || forP}</h2>
+      <p class="sub">${named ? stepName(j) + ' for' : 'In the tree of'} ${back}</p>
+      <p class="what">${stepWhere(j)}: one of the claims that reduction needs. ${NS[j] === 2 ? 'It is closed.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
       ${h ? `<p class="note">The same claim is a step in ${plural(h.tr, 'problem’s tree', 'problems’ trees')} (${plural(h.c, 'copy', 'copies')}): <button type="button" class="linkish" data-act="hub">show the shared claim</button>.</p>
         ${h.k === 'GRH' ? '' : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}` : ''}
       ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. No proof on the site can use it: each proof is checked as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib has no proof of it.</p>` : ''}
@@ -1078,7 +1109,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
   }
   function countCopy() {               // GA4's "share" event, if Tag Manager is on the page; same fields as the share row
     const view = viewName || (mode === 'rh' ? 'rh' : 'whole');
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: 'learntosolve-tree#' + view });
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: 'lefttosolve-tree#' + view });
   }
   function copyLink(btn) {
     const url = shareURL();

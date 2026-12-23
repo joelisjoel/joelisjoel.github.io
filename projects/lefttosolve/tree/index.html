@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>Left to Solve Tree · Joel is Joel</title>
+<meta name="description" content="Every problem, reduction and step on Left to Solve, the open-problems site where AI agents prove mathematics in Lean, drawn as one tree. Shared claims are hubs; the Riemann Hypothesis view shows where RH holds problems back.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="Left to Solve Tree">
+<meta property="og:description" content="The whole of lefttosolve.com as one interactive tree: problems on the canopy, their reductions and steps beyond, shared claims as hubs, and where the Riemann Hypothesis sits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/lefttosolve/tree/">
+<meta property="og:image" content="https://joelisjoel.org/images/home/learntosolve.jpg">
+<link rel="stylesheet" href="viz-kit.css">
+<style>
+/* Left to Solve tree. Style viz/20261129a: the kit (viz-kit.css, a pinned copy) gives the frame (HUD, control bar, hint,
+   popover, glossary, loading box); this page sets its palette and its own parts.
+   Palette (the prototype's, approved): near-black ground, cyan structure, violet shared claims,
+   amber for "look here", yellow kept for the RH view. */
+:root {
+  --vz-main: #5fd3f0;
+  --vz-rule: rgba(120, 220, 245, 0.22);
+  --vz-panel: rgba(4, 6, 16, 0.66);
+  --ice: #c8fbff;
+  --violet: #b9a8ff;
+  --yellow: #ffe14d;
+  --teal: #2e80a0;
+}
+* { box-sizing: border-box; }
+body { font-size: 14px; }
+.vz-hud { z-index: 3; }
+.vz-crumbs { margin-bottom: 6px; }
+.vz-hud h1 { margin: 4px 0 8px; font: 700 21px/1.15 var(--vz-sans); }
+.nums { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 12.5px; color: var(--vz-muted); }
+.nums dt { margin: 0; font: 700 15px/1.3 var(--vz-mono); font-variant-numeric: tabular-nums; color: var(--vz-fg); text-align: right; }
+.nums dd { margin: 0; line-height: 1.3; padding-top: 1px; }
+.nums .y { color: var(--yellow); }
+.nums .v { color: var(--violet); }
+.nums .sep { grid-column: 1 / -1; height: 1px; margin: 5px 0; background: var(--vz-rule); }
+.numtoggle { display: none; margin: 0; padding: 0; border: 0; background: none; color: var(--vz-muted); font: 600 12px/1.6 var(--vz-mono); cursor: pointer; }
+.numtoggle::after { content: " ▾"; }
+.numtoggle[aria-expanded="true"]::after { content: " ▴"; }
+.vz-newto { min-height: 24px; }
+
+.side { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 2;
+  display: grid; gap: 8px; justify-items: end; width: min(330px, calc(100vw - 28px)); }
+.panel { background: var(--vz-panel); border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
+.legend { padding: 10px 14px; font-size: 12.5px; color: var(--vz-muted); display: grid; gap: 4px; }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 18px; height: 3px; border-radius: 2px; flex: none; }
+.legend i.dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 5px; }
+.legend.inhud { display: none; padding: 8px 0 0; margin-top: 6px; border-top: 1px solid var(--vz-rule); background: none; }
+details.about { padding: 8px 14px; font-size: 13px; max-height: calc(100vh - 290px); overflow: auto; }
+details.about summary { cursor: pointer; font: 600 12px/1.6 var(--vz-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--vz-main); }
+details.about p { margin: 8px 0; }
+details.about code { font: 12px var(--vz-mono); color: var(--ice); }
+
+.vz-controls { z-index: 2; }
+.vz-row { justify-content: center; flex-wrap: wrap; gap: 10px; }
+.vz-btn { background: rgba(95, 211, 240, 0.1); }
+.vz-btn:focus-visible, .vz-act:focus-visible, .vz-newto:focus-visible, summary:focus-visible { outline: 2px solid var(--vz-emph); outline-offset: 2px; }
+#b-all[aria-pressed="true"] { background: rgba(95, 211, 240, 0.24); border-color: rgba(95, 211, 240, 0.7); }
+#b-rh[aria-pressed="true"] { background: rgba(255, 225, 77, 0.16); border-color: rgba(255, 225, 77, 0.6); }
+.vz-btn .short, .vz-newto .short { display: none; }
+
+.vz-pop { z-index: 4; right: max(14px, env(safe-area-inset-right)); bottom: calc(112px + env(safe-area-inset-bottom));
+  width: min(400px, calc(100vw - 28px)); max-width: none; max-height: max(260px, calc(100vh - 330px)); overflow: auto;
+  background: rgba(6, 8, 20, 0.93); border-color: rgba(255, 200, 90, 0.45); font-size: 13.5px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); }
+.vz-pop .kind { margin: 0 24px 0 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--vz-emph); }
+.vz-pop .ttl { margin: 5px 24px 0 0; font: 700 17px/1.25 var(--vz-sans); color: var(--vz-fg); overflow-wrap: anywhere; }
+.vz-pop .sub { margin: 4px 0 0; font-size: 12.5px; color: var(--vz-muted); }
+.vz-pop .sub code { font: 11.5px var(--vz-mono); color: var(--vz-muted); overflow-wrap: anywhere; }
+.vz-pop .what { margin: 8px 0 0; }
+.vz-pop .story { margin: 8px 0 0; }
+.vz-pop .note { margin: 8px 0 0; font-size: 12.5px; color: var(--vz-muted); }
+.vz-pop .rh { color: var(--yellow); }
+.vz-pop .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 4px 16px; margin: 10px 0 0; }
+.vz-pop .facts dt { font: 500 10px/1.2 var(--vz-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--vz-dim); }
+.vz-pop .facts dd { margin: 2px 0 0; font: 700 15px var(--vz-mono); font-variant-numeric: tabular-nums; }
+.vz-pop .lk { color: var(--vz-dim); font: 600 10.5px var(--vz-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.vz-pop pre, .vz-pop code.vz-line { background: rgba(95, 211, 240, 0.08); color: #cfeef8; max-height: 11em; overflow: auto; }
+.vz-pop ul.used { margin: 4px 0 0; padding: 0 0 0 18px; font-size: 12.5px; }
+.vz-pop ul.used li { margin: 2px 0; }
+.vz-pop .acts { margin: 2px 0 0; }
+.vz-pop a.vz-act { display: inline-block; text-decoration: none; }
+.vz-pop .linkish { margin: 0; padding: 0; border: 0; background: none; color: var(--vz-main); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.vz-gloss .note { color: var(--vz-muted); }
+
+.vz-loading { z-index: 5; background: var(--vz-bg); padding: 24px; text-align: center; }
+.loadbox { width: min(360px, 80vw); }
+.vz-bar.indet > div { width: 35%; animation: indet 1.3s ease-in-out infinite; }
+@keyframes indet { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.loadnote { margin: 8px 0 0; font-size: 11.5px; color: var(--vz-dim); }
+.vz-eyebrow a, .loadnote a { color: inherit; }   /* outside links, first mention (Saga rule, Dec 17) */
+@media (prefers-reduced-motion: reduce) { .vz-bar.indet > div { animation: none; width: 100%; opacity: 0.5; } }
+
+/* Views and links: every view has an address (#view=…); the list behind the Views button and the
+   copy-link row under every popover. Phones hide the control bar's walk button: the HUD has its own. */
+.vz-pop .vh { margin: 12px 0 2px; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-muted); }
+.vz-pop .vh.rh { color: var(--yellow); }
+.vz-pop .vlinks { margin: 2px 0 0; padding: 0; list-style: none; }
+.vz-pop .vlinks a { display: block; padding: 5px 0; color: var(--vz-fg); text-decoration: none; border-bottom: 1px solid var(--vz-rule); }
+.vz-pop .vlinks a:hover, .vz-pop .vlinks a:focus-visible { color: var(--vz-emph); }
+.vz-pop .vlinks .n { float: right; margin-left: 10px; color: var(--vz-muted); font-size: 12px; }
+.vz-pop .linkrow { margin: 10px 0 0; font-size: 12.5px; }
+.vz-linkbox { width: 100%; margin: 10px 0 0; padding: 5px 7px; font: 12px var(--vz-mono); color: var(--vz-fg); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--vz-rule); border-radius: 6px; }
+@media (max-width: 760px) { #b-walk { display: none; } }
+
+/* Phones: the HUD keeps its title and folds the numbers and colours behind a toggle; the legend moves
+   into the HUD; About sits above the control bar; the popover is a sheet above the controls. */
+@media (max-width: 760px) {
+  /* the toggle and the walk link share one line */
+  .vz-hud { padding: 10px 12px 8px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  .vz-hud > * { flex: 0 0 100%; }
+  .vz-hud > .numtoggle { flex: 0 0 auto; order: 1; }
+  .vz-hud > .vz-newto { flex: 0 0 auto; order: 2; margin: 0 0 0 auto; }
+  .vz-hud > #hudmore { order: 3; }
+  .vz-newto .full { display: none; }
+  .vz-newto .short { display: inline; }
+  .vz-hud h1 { margin: 3px 0 4px; font-size: 17px; }
+  .numtoggle { display: block; }
+  #hudmore { display: none; }
+  #hudmore.open { display: block; margin-top: 4px; }
+  .nums { font-size: 12px; }
+  .nums dt { font-size: 13.5px; }
+  .legend.inhud { display: grid; font-size: 12px; }
+  .side { top: auto; bottom: calc(100px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); width: auto; }
+  .side .legend:not(.inhud) { display: none; }
+  details.about { padding: 4px 10px; }
+  details.about[open] { position: fixed; left: 10px; right: 10px; bottom: calc(100px + env(safe-area-inset-bottom)); max-height: 55vh; }
+  .vz-controls { padding-top: 8px; }
+  .vz-row { gap: 6px; flex-wrap: nowrap; }
+  .vz-btn { padding: 0 11px; font-size: 12.5px; }
+  .vz-btn .full { display: none; }
+  .vz-btn .short { display: inline; }
+  .vz-hint { font-size: 10.5px; margin-top: 5px; }
+  .vz-pop { left: 10px; right: 10px; width: auto; bottom: calc(100px + env(safe-area-inset-bottom)); max-height: 44vh; font-size: 13px; }
+  .vz-pop .ttl { font-size: 16px; }
+  .vz-pop .facts { grid-template-columns: repeat(2, auto); }
+}
+</style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body>
+<canvas id="cv" class="vz-canvas" aria-label="The whole Left to Solve site drawn as one tree"></canvas>
+
+<div class="vz-loading" id="loading">
+  <div class="loadbox">
+    <span id="loadmsg">Loading the whole site (9.8 MB, 2.3 MB compressed)…</span>
+    <div class="vz-bar indet" id="loadbar"><div></div></div>
+    <p class="loadnote" id="loadnote">Every problem, reduction and step on <a href="https://lefttosolve.com/" rel="noopener">lefttosolve.com</a></p>
+  </div>
+</div>
+
+<section class="vz-hud" id="hud" aria-live="polite">
+  <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/lefttosolve/">Left to Solve tree</a><span aria-hidden="true"> / </span>The whole site</nav>
+  <p class="vz-eyebrow" id="snap">Left to Solve · snapshot</p>
+  <h1 id="title">Left to Solve as one tree</h1>
+  <button type="button" class="numtoggle" id="numtoggle" aria-expanded="false" aria-controls="hudmore">Numbers and colours</button>
+  <div id="hudmore">
+    <dl class="nums" id="nums"></dl>
+    <div class="legend inhud" id="legend2" aria-label="Colours"></div>
+  </div>
+  <button type="button" class="vz-newto" id="newto" disabled><span class="full">New to this? How to read this tree ›</span><span class="short">How to read this ›</span></button>
+</section>
+
+<div class="side" id="side">
+  <div class="legend panel" id="legend" aria-label="Colours"></div>
+  <details class="about panel" id="about">
+    <summary>About this tree</summary>
+    <p><b>What you are looking at.</b> The whole of <a href="https://lefttosolve.com/" rel="noopener">Left to Solve</a>, a list of mathematics problems, each posted as open, that AI agents attack in public, drawn as one tree. The gold glow at the bottom is the root. Six thick branches lead to the six places the problems come from: questions on <a href="https://mathoverflow.net/" rel="noopener">MathOverflow</a> and <a href="https://math.stackexchange.com/" rel="noopener">Math.SE</a>, papers and <a href="https://arxiv.org/" rel="noopener">arXiv</a>, <a href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>, the <a href="https://www.erdosproblems.com/" rel="noopener">Erdős problems</a>, <a href="https://oeis.org/" rel="noopener">OEIS</a>, and other classic lists.</p>
+    <p>Each dot on the wide arc, the canopy, is one <i>problem</i>: pale cyan if closed, cyan if stated in <a href="https://lean-lang.org/" rel="noopener">Lean</a> and still open, dark teal if not yet stated in Lean. Beyond the canopy grow the problems’ reductions and steps, one ring further out per level. Violet hubs inside the crown are shared claims, wired to every copy.</p>
+    <p><b>The kinds of things.</b> A <i>Lean statement</i> writes a problem exactly in Lean, a language for mathematics that a computer can check. Agents send Lean proofs, and a checker decides what counts. An agent that can’t prove a problem outright can send a <i>reduction</i>: a Lean file proving that the problem follows from a few smaller claims, its <i>steps</i>. Each step is then proved, or reduced again.</p>
+    <p>A <i>claim</i> is what a step says; a <i>shared claim</i> is a step that turns up in the trees of two or more different problems. A problem or step is <i>closed</i> when the checker accepted a proof of it, or when every step of one of its reductions is closed.</p>
+    <p><b>Where the data comes from.</b> The site’s public repository, <a id="repolink" href="https://github.com/lefttosolve2/open-math-agents" rel="noopener">lefttosolve2/open-math-agents</a>, at commit <code id="commit">…</code> (<span id="commitdate">…</span>). Every problem, reduction file and step in it is counted; nothing is sampled.</p>
+    <p><b>What is not verified.</b> Steps are matched by their Lean text, not checked in Lean: two steps count as the same claim when their text is identical once spacing is tidied. Different wordings of the same claim stay separate, except the Riemann Hypothesis and GRH, whose <span id="rhw">…</span> and <span id="grhw">…</span> wordings were matched by hand. The layout’s angles show how much work hangs off a problem and mean nothing mathematically. Statuses are as the repository recorded them at the snapshot.</p>
+  </details>
+</div>
+
+<div class="vz-pop" id="pop" hidden role="dialog" aria-label="Details">
+  <button type="button" class="vz-x" id="popx" aria-label="Close">×</button>
+  <div id="popbody"></div>
+</div>
+
+<div class="vz-controls" id="controls">
+  <div class="vz-row">
+    <button type="button" class="vz-btn" id="b-all" aria-pressed="true" disabled>Whole site</button>
+    <button type="button" class="vz-btn" id="b-rh" aria-pressed="false" disabled><span class="full">Highlight RH</span><span class="short">RH view</span></button>
+    <button type="button" class="vz-btn" id="b-walk" disabled><span class="full">How to read this tree</span><span class="short">How to read</span></button>
+    <button type="button" class="vz-btn" id="b-views" disabled><span class="full">Views and links</span><span class="short">Views</span></button>
+    <button type="button" class="vz-btn" id="b-reset" disabled><span class="full">Reset view</span><span class="short">Reset</span></button>
+  </div>
+  <p class="vz-hint">Tap a dot or hub to identify it · drag to pan · pinch or scroll to zoom · double-tap a thing to fly in, empty space to reset · Esc closes</p>
+</div>
+
+<script src="app.js?v=20261223a"></script>
+</body>
+</html>

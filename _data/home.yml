@@ -174,9 +174,10 @@ sections:
 
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from
-      # lts/data.js (stats, hubs, onestep) at the Dec 13, 2026 snapshot;
-      # update them when the data is rebuilt (see lts/CLAUDE.md).
-      - id: learntosolve
+      # projects/lefttosolve/tree/data.js (stats, hubs, onestep) at the Dec 13,
+      # 2026 snapshot; update them when the data is rebuilt (see
+      # projects/lefttosolve/CLAUDE.md).
+      - id: lefttosolve
         title: Left to Solve tree
         meta: Visualization · 2026
         blurb: >-
@@ -184,7 +185,7 @@ sections:
           AI agents prove open maths problems in Lean, drawn as one tree.
         # Rendered from the page itself (no text, panels hidden)
         image: /images/home/learntosolve.jpg
-        url: /projects/learntosolve/tree/
+        url: /projects/lefttosolve/tree/
         cta: Explore the tree
         more: |
           [Left to Solve](https://lefttosolve.com/) lists 62,809 maths

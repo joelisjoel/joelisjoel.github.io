@@ -3,12 +3,17 @@
 ## Where things are
 
 Joel's project layout (see `projects/riemann/CLAUDE.md`): the item page is
-`/projects/learntosolve/` (item `learntosolve` in `_data/home.yml`), the full-screen tree
-is `/projects/learntosolve/tree/` (`index.html`, `app.js`, `data.js`), and the project's
-videos go in `projects/learntosolve/videos/` with a `<name>-poster.jpg` beside each.
+`/projects/lefttosolve/` (item `lefttosolve` in `_data/home.yml`), the full-screen tree
+is `/projects/lefttosolve/tree/` (`index.html`, `app.js`, `data.js`), and the project's
+videos go in `projects/lefttosolve/videos/` with a `<name>-poster.jpg` beside each.
+The name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23).
 Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#hash`):
 `/lts/` → the tree (`/lts/#rh` opens the RH view; the explainer video says
 "joelisjoel dot org slash L T S", so keep it) and `/projects/left-to-solve/` → the item page.
+Until Dec 23 the project lived at `/projects/learntosolve/`; stubs there send the item page
+and `tree/` (with any `#view=` link) to the new address. The card thumbnail keeps its old
+file name, `/images/home/learntosolve.jpg`, because an image can't redirect and shared
+cards point at it.
 
 
 Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/Saga`). Built Dec 12, 2026, from an
@@ -88,6 +93,23 @@ popover, and in Views) adds `at`. The Views button lists the named views
 (`viewNames()`). If a rebuild renames a named hub, add its new name to `HUB_SLUG`
 so old links keep working. An unknown name leaves the page on the whole tree.
 
+## Step names
+
+Joel, Dec 23: a node should say "step N for <problem>", not just "a step in …".
+So a step's panel title and its label on the canvas read **Step 2.1 for abc
+conjecture** (`stepName()`, `stepPath()` in `app.js`), and a reduction's read
+**Reduction b of step 2 for …**. Steps are numbered within their reduction,
+from 1, and a dot goes one level down: step 2.1 is step 1 of the reduction of
+step 2. Where a problem or step has more than one reduction, the reductions
+get letters (a, b, c, …, then aa) and a step of reduction b or later carries
+its letter: step b2 is step 2 of reduction b; the first reduction's steps carry
+none. A step that is a named shared claim keeps the claim's name as its title,
+with its step name under it (and as a second line on the canvas). The numbers
+are positions among siblings, the same as in view links, so they follow Left
+to Solve's own R1/H1 order except where its R numbers skip one (744 parents on
+Dec 18), and like view links they hold for one snapshot only. Shared claims
+still read "a step in N problems' trees" (the series word rule).
+
 ## Numbers
 
 Every count on the page comes from `data.js` (`stats`, `hubs`, `onestep`,
@@ -124,7 +146,7 @@ python3 -I build_db.py oma lts.db          # also writes grh_candidates.json nex
 # RH restated in other words (no zeros of zeta with 1/2 < Re s < 1) is matched by
 # hand too, in rh_confirmed.json: search the claims for riemannZeta zero-free forms.
 python3 -I export_layout.py lts.db data.js
-cp data.js <this repo>/projects/learntosolve/tree/data.js
+cp data.js <this repo>/projects/lefttosolve/tree/data.js
 ```
 
 Then bump the `?v=` on `data.js` (`DATA_URL` in `app.js`) and on `app.js`
@@ -145,5 +167,5 @@ Statuses are as the repository recorded them at the snapshot.
 (`renderMs`), `pick`, `hubScreen`, `nodeScreen`, `problemNode`, `showHit`,
 `walk`, `setMode`, `resetView`, `goTo`, `parseHash`, `hashFor`, `resolveView` and
 `viewNames` for Playwright. Serve the repo root
-statically (`python3 -m http.server`) and open `/projects/learntosolve/tree/`; Jekyll isn't needed
+statically (`python3 -m http.server`) and open `/projects/lefttosolve/tree/`; Jekyll isn't needed
 for this page.

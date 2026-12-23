@@ -188,6 +188,13 @@ sections:
         image: /images/home/thought-balloons.jpg
         url: /projects/thought-balloons/globe/
         cta: Explore the globe
+        # The explainer: Saga bundle thought-balloons-explainer (the 1920x1080
+        # master is its Release asset; this is the 1280x720 site copy)
+        poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
+        videos:
+          - file: /projects/thought-balloons/videos/thought-balloons-explainer.mp4
+            date: 2026-12-23
+            note: "How to read the globe (1:16). Narration is a synthetic voice; music is “Starfield”, made in-house."
         more: |
           What is the world thinking about today? Thought Balloons is a cartoon
           answer, drawn from what people read on [Wikipedia](https://www.wikipedia.org/).
@@ -204,8 +211,8 @@ sections:
 
           The globe holds 362 days, from December 23, 2025 to December 22,
           2026, with about 270 balloons a day from about 150 countries. The
-          biggest balloon of the year was Hayden Panettiere on August 17, 2026,
-          read 12.4 million times. The most widely read was Ali Khamenei on
+          biggest balloon of the year was the actress Hayden Panettiere on
+          August 17, 2026, the day her death was reported: 12.4 million views. The most widely read was Ali Khamenei on
           March 1, read in 175 countries.
 
           You can play the year, switch from topics to the words in their

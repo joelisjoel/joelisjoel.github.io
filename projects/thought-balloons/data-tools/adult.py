@@ -54,8 +54,17 @@ def _clean(title):
     return title.replace("_", " ").strip()
 
 
+# Hand-reviewed topics never hidden although a rule below would match them:
+# what the world reads about them is not adult content.
+NOT_ADULT = {
+    "Q970830": "Luka Magnotta: a murder case; his description also says 'pornographic actor' (checked Dec 23)",
+}
+
+
 def topic_is_adult(qid, titles, desc):
     """titles: {lang: Wikipedia title}; desc: Wikidata description in English ('' if none)."""
+    if qid in NOT_ADULT:
+        return False
     if qid in QIDS:
         return True
     if any(SITES.match(_clean(t)) for t in titles.values()):

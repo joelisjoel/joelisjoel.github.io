@@ -11,7 +11,10 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
   `data-tools/build.py`. Loads Tag Manager like the other full-screen views.
 - `data-tools/`: the scripts that pull and reduce the data (public; see
   `data-tools/README.md`). The cache they write is not committed.
-- `videos/`: the explainer and its poster.
+- `videos/`: the explainer (the 1280x720 site copy) and its poster. Made in
+  `joelisjoel/Saga`, bundle `series/thought-balloons/episodes/thought-balloons-explainer/`
+  (sources, captions, the 1920x1080 master as a Release asset). A re-cut is a
+  new bundle and a new file name here; don't replace this one in place.
 
 Ground rules (Joel's brief): public, external data only; no employer data of
 any kind; built on Joel's own time and accounts. Keep everything at country,

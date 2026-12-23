@@ -25,5 +25,7 @@ python3 -I build.py  --cache $CACHE --countries world-countries.json --out ../gl
   countries, skips days that are empty or partial upstream, keeps a rolling
   365 days, and writes the page's data files.
 - `adult.py` is the list of what counts as adult content (hidden on the page
-  unless the reader shows it).
+  unless the reader shows it): hand-reviewed topics, a few rules on Wikidata
+  descriptions, and a short never-hide list for pages the rules catch by
+  mistake (a murder case whose subject was once in porn), each with a reason.
 - `labels.py` and `hourly.py` are slow on purpose: both APIs rate-limit hard.

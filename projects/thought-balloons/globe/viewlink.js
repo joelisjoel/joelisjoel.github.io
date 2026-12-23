@@ -1,0 +1,414 @@
+// copy of style/viz/20261213a/viewlink.js (joelisjoel/Saga), pinned
+// Viz view links · 20261213a (style/viz/20261213a/viewlink.js)
+//
+// Gives every view of a visualization an address (#view=…&at=…&sel=…), keeps
+// the address bar on the view as the reader moves, and wires the Views menu
+// and the Share panel in the control bar. The rules are in README.md,
+// "Addresses", "Views menu" and "Share".
+//
+// A plain ES module with no build step: copy it next to the page and say
+// where it came from in its first line. The page owns its camera and data;
+// it hands this module a spec of what an address may hold and two callbacks.
+//
+// Safety: everything read from the address is checked against the piece's
+// own lists and ranges, and whatever fails a check is dropped. Text goes into
+// the page with textContent only, never innerHTML. No third-party code, no
+// network requests: it works under a CSP of default-src 'self'.
+
+const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;   // view names: walk-2, first-gap
+const KEY = /^[a-z][a-z0-9]{0,11}$/;         // the piece's own keys: mode, layer
+const RESERVED = new Set(['view', 'at', 'sel', 'source']);
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
+const short = (v) => String(+v.toFixed(3));   // 12.5, not 12.500000001
+
+/**
+ * What an address may hold, from the piece's own data.
+ * @typedef {object} ViewSpec
+ * @property {string[]} views  Named views. The first is home ("whole").
+ * @property {Record<string, string>} [aliases]  Old name → current name.
+ * @property {[number, number][]} [at]  Camera bounds, one [min, max] per
+ *   number: x, y, zoom; 3D adds yaw, pitch.
+ * @property {(id: string) => boolean} [sel]  True if id is a selectable thing.
+ * @property {Record<string, string[] | {min: number, max: number}>} [keys]
+ *   The piece's own keys: a list of allowed values, or a numeric range.
+ */
+
+/**
+ * @typedef {object} ViewState
+ * @property {string} view
+ * @property {number[]} [at]
+ * @property {string} [sel]
+ * @property {Record<string, string | number>} [keys]
+ */
+
+/**
+ * Reads an address. Each part is checked on its own and dropped if it fails;
+ * an unknown view opens home. Old bare hashes (#walk, #waterline) count as
+ * view names, so links made before this rule keep working.
+ * @param {string} hash  location.hash, with or without the #
+ * @param {ViewSpec} spec
+ * @returns {ViewState}
+ */
+export function readView(hash, spec) {
+  const raw = String(hash || '').replace(/^#/, '');
+  const p = new URLSearchParams(raw);
+  let view = p.get('view');
+  if (view === null && NAME.test(raw)) view = raw;
+  if (view !== null && spec.aliases && own(spec.aliases, view)) view = spec.aliases[view];
+  /** @type {ViewState} */
+  const out = { view: view !== null && spec.views.includes(view) ? view : spec.views[0] };
+
+  const at = p.get('at');
+  if (at !== null && spec.at) {
+    const n = at.split(',').map((s) => (s.trim() === '' ? NaN : Number(s)));
+    if (n.length === spec.at.length && n.every(Number.isFinite)) {
+      out.at = n.map((v, i) => clamp(v, spec.at[i]));
+    }
+  }
+
+  const sel = p.get('sel');
+  if (sel !== null && sel.length <= 200 && spec.sel && spec.sel(sel)) out.sel = sel;
+
+  if (spec.keys) {
+    for (const [k, rule] of Object.entries(spec.keys)) {
+      const v = p.get(k);
+      if (v === null || RESERVED.has(k) || !KEY.test(k)) continue;
+      if (Array.isArray(rule)) {
+        if (rule.includes(v)) (out.keys ||= {})[k] = v;
+      } else if (rule && typeof rule.min === 'number' && typeof rule.max === 'number' &&
+                 v.trim() !== '' && Number.isFinite(Number(v))) {
+        (out.keys ||= {})[k] = clamp(Number(v), [rule.min, rule.max]);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Writes an address: "#view=walk-2&at=12.5,-3,2.4&sel=lemma-42".
+ * @param {ViewState} s
+ * @returns {string}
+ */
+export function formatView(s) {
+  const parts = ['view=' + encodeURIComponent(s.view)];
+  if (s.at) parts.push('at=' + s.at.map(short).join(','));
+  if (s.sel) parts.push('sel=' + encodeURIComponent(s.sel));
+  if (s.keys) {
+    for (const [k, v] of Object.entries(s.keys)) {
+      if (RESERVED.has(k) || !KEY.test(k)) continue;
+      parts.push(k + '=' + encodeURIComponent(typeof v === 'number' ? short(v) : String(v)));
+    }
+  }
+  return '#' + parts.join('&');
+}
+
+/**
+ * The full link to a view, tagged with where it is being shared.
+ * ?source= goes in the query, before the #, as on site pages.
+ * @param {ViewState} s
+ * @param {string} [source]  copy, share, x or email
+ */
+export function viewUrl(s, source) {
+  const u = new URL(location.href);
+  u.searchParams.delete('source');
+  if (source) u.searchParams.set('source', source);
+  u.hash = formatView(s);
+  return u.toString();
+}
+
+/**
+ * Keeps the address bar on the view. Call the returned function whenever the
+ * view changes (a walk step, a selection, the camera); it writes the address
+ * once things have been still for `wait` ms. It replaces the address and
+ * never adds a history entry, so Back still leaves the page. It drops
+ * ?source=, which has done its job once the page is open, so a copied
+ * address bar doesn't repeat the first share's tag.
+ * @param {() => ViewState} getState
+ * @param {{wait?: number}} [opts]
+ * @returns {() => void}
+ */
+export function keepAddress(getState, { wait = 300 } = {}) {
+  let timer = 0;
+  const write = () => {
+    timer = 0;
+    const next = viewUrl(getState());
+    if (next === location.href) return;
+    history.replaceState(history.state, '', next);
+  };
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(write, wait);
+  };
+}
+
+/**
+ * Follows #view= links inside the page (the Views menu, a sentence in the
+ * About panel) and Back/Forward between them, without a reload.
+ * replaceState doesn't fire hashchange, so keepAddress never loops back here.
+ * @param {ViewSpec} spec
+ * @param {(s: ViewState) => void} go  The page moves to the view.
+ * @returns {() => void}  Stops following.
+ */
+export function followAddress(spec, go) {
+  const on = () => go(readView(location.hash, spec));
+  window.addEventListener('hashchange', on);
+  return () => window.removeEventListener('hashchange', on);
+}
+
+// ---------------------------------------------------------------------------
+// Sheets: the small panels the Views and Share buttons open above the bar.
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+
+let sheetCount = 0;
+const openSheets = new Set();
+
+/**
+ * One panel that opens from a button in the control bar: aria-expanded on
+ * the button, Esc or a tap outside closes it, focus goes in on open and
+ * back to the button when closed from the keyboard.
+ */
+function sheet(button, cls, label, onOpen) {
+  const box = el('div', 'vz-sheet ' + cls);
+  box.id = 'vz-sheet-' + ++sheetCount;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', label);
+  box.hidden = true;
+  const head = el('div', 'vz-sheet-head');
+  head.append(el('p', 'vz-eyebrow', label));
+  const x = el('button', 'vz-x', '×');
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Close');
+  head.append(x);
+  const body = el('div', 'vz-sheet-body');
+  box.append(head, body);
+  (button.closest('.vz-controls') || document.body).append(box);
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', box.id);
+
+  const close = (refocus) => {
+    if (box.hidden) return;
+    box.hidden = true;
+    openSheets.delete(close);
+    button.setAttribute('aria-expanded', 'false');
+    if (refocus) button.focus();
+  };
+  const open = () => {
+    openSheets.forEach((c) => c(false));   // one sheet at a time
+    onOpen(body);
+    box.hidden = false;
+    openSheets.add(close);
+    button.setAttribute('aria-expanded', 'true');
+    const first = body.querySelector('[aria-current="true"]') || body.querySelector('a, button');
+    if (first) first.focus({ preventScroll: true });
+  };
+  button.addEventListener('click', () => (box.hidden ? open() : close(false)));
+  x.addEventListener('click', () => close(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !box.hidden) close(true);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!box.hidden && !box.contains(e.target) && !button.contains(e.target)) close(false);
+  });
+  return { box, body, close };
+}
+
+/**
+ * The Views menu: every named view as a real link, current one marked.
+ * @param {HTMLButtonElement} button  "Views" in the control bar
+ * @param {object} o
+ * @param {{label: string, views: {name: string, title: string, line?: string}[]}[]} o.groups
+ *   e.g. [{label: 'How to read this map', views: [...walk steps]},
+ *         {label: 'Guided examples', views: [...]}]
+ * @param {() => ViewState} o.getState
+ */
+export function viewsMenu(button, { groups, getState }) {
+  const s = sheet(button, 'vz-views', 'Views', (body) => {
+    body.replaceChildren();
+    const now = getState().view;
+    for (const g of groups) {
+      body.append(el('p', 'vz-views-group', g.label));
+      const list = el('ul');
+      for (const v of g.views) {
+        if (!NAME.test(v.name)) continue;
+        const a = el('a', null);
+        a.href = '#view=' + v.name;
+        a.append(el('span', 'vz-views-title', v.title));
+        if (v.line) a.append(el('span', 'vz-views-line', v.line));
+        if (v.name === now) a.setAttribute('aria-current', 'true');
+        const li = el('li');
+        li.append(a);
+        list.append(li);
+      }
+      body.append(list);
+    }
+  });
+  // Following a link closes the menu; followAddress moves the view
+  s.box.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.closest('a[href^="#view="]')) s.close(false);
+  });
+  return s;
+}
+
+const ICON = {
+  share: 'M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
+  copy: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  email: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6',
+  x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+};
+const SVG = 'http://www.w3.org/2000/svg';
+const icon = (name) => {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(SVG, 'path');
+  path.setAttribute('d', ICON[name]);
+  if (name === 'x') svg.setAttribute('fill', 'currentColor');
+  else {
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+  }
+  svg.append(path);
+  return svg;
+};
+
+/** Copies text: the clipboard API, or the old copy command where it's missing. */
+export async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = el('textarea', 'vz-scratch');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  document.body.append(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  if (!ok) throw new Error('copy failed');
+}
+
+/** Counts a share as GA4's "share" event, if Tag Manager is on the page. */
+function count(piece, s, method) {
+  if (!Array.isArray(window.dataLayer)) return;
+  window.dataLayer.push({ event: 'share', method, content_type: 'viz_view', item_id: piece + '#' + s.view });
+}
+
+/**
+ * The Share panel: what will be shared in plain words, then the phone's
+ * share sheet (where there is one), Copy link, X and Email, each with its
+ * ?source= tag. Matches the share row under videos (web 20261213a, share/).
+ * @param {HTMLButtonElement} button  "Share" in the control bar
+ * @param {object} o
+ * @param {string} o.piece  short id for the share count, e.g. "riemann-knowtree2"
+ * @param {string} o.title  the piece's title, for X and the email subject
+ * @param {string} [o.text]  one line, for the email and the share sheet
+ * @param {() => ViewState} o.getState
+ * @param {(s: ViewState) => string} o.describe  "Walk step 2 · Lemma 42 selected"
+ */
+export function sharePanel(button, { piece, title, text = '', getState, describe }) {
+  const native = typeof navigator.share === 'function';
+  let state = getState();
+  let timer = 0;
+
+  const s = sheet(button, 'vz-share', 'Share this view', (body) => {
+    state = getState();
+    what.textContent = describe(state);
+    xLink.href = 'https://x.com/intent/post?' +
+      new URLSearchParams({ text: title, url: viewUrl(state, 'x') }).toString();
+    mail.href = 'mailto:?subject=' + encodeURIComponent(title) +
+      '&body=' + encodeURIComponent((text ? text + '\n\n' : '') + viewUrl(state, 'email'));
+    if (!body.firstChild) body.append(what, row, status);
+  });
+
+  const what = el('p', 'vz-share-what');
+  const row = el('div', 'vz-share-row');
+  if (native) s.box.classList.add('has-native');
+  const status = el('span', 'vz-share-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  const say = (msg, isError = false) => {
+    status.textContent = msg;
+    status.classList.toggle('is-error', isError);
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = ''; }, 2500);
+  };
+
+  const btn = (method, label, iconOnly) => {
+    const b = el(method === 'x' || method === 'email' ? 'a' : 'button', 'vz-share-btn');
+    if (b.tagName === 'BUTTON') b.type = 'button';
+    b.dataset.method = method;
+    b.append(icon(method === 'share' ? 'share' : method));
+    const l = el('span', iconOnly ? 'vz-sr' : 'vz-share-label', label);
+    b.append(l);
+    if (iconOnly) b.classList.add('vz-icon-only');
+    row.append(b);
+    return b;
+  };
+
+  if (native) {
+    btn('share', 'Share').addEventListener('click', async () => {
+      try {
+        await navigator.share({ title, text, url: viewUrl(state, 'share') });
+        count(piece, state, 'share');
+      } catch (e) {
+        // Closing the sheet without sharing is not an error worth showing
+      }
+    });
+  }
+
+  const copy = btn('copy', 'Copy link');
+  const copyLabel = copy.querySelector('.vz-share-label');
+  copy.addEventListener('click', async () => {
+    try {
+      await copyText(viewUrl(state, 'copy'));
+      count(piece, state, 'copy');
+      copyLabel.textContent = 'Copied';
+      copy.classList.add('is-done');
+      say('Link copied');
+      setTimeout(() => { copyLabel.textContent = 'Copy link'; copy.classList.remove('is-done'); }, 2500);
+    } catch (e) {
+      say('Couldn’t copy here. Copy the address bar instead.', true);
+    }
+  });
+
+  const xLink = btn('x', 'Post on X (opens x.com)', true);
+  xLink.target = '_blank';
+  xLink.rel = 'noopener';
+  const mail = btn('email', 'Email');
+  for (const a of [xLink, mail]) a.addEventListener('click', () => count(piece, state, a.dataset.method));
+
+  return s;
+}
+
+/**
+ * "Link to this" in a popover: copies the link to a view (usually the
+ * current one with the thing selected) and says so on the button.
+ * @param {HTMLButtonElement} button  a .vz-act in the popover
+ * @param {() => ViewState} getState
+ * @param {string} piece
+ */
+export function linkButton(button, getState, piece) {
+  const idle = button.textContent;
+  button.addEventListener('click', async () => {
+    const s = getState();
+    try {
+      await copyText(viewUrl(s, 'copy'));
+      count(piece, s, 'copy');
+      button.textContent = 'Link copied';
+    } catch (e) {
+      button.textContent = 'Copy the address bar';
+    }
+    setTimeout(() => { button.textContent = idle; }, 2500);
+  });
+}

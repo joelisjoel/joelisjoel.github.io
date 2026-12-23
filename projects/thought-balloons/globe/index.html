@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>Thought Balloons · Joel is Joel</title>
+<meta name="claude:search" content="An interactive 3D globe of glowing balloons, one for each topic or word the world read about on Wikipedia each day of the past year. Balloon size is page views and position is the average location of the readers; you can play the year, split by language, or watch each language edition swell hour by hour with the night side. Tron-style cyan on black, like a data globe or world-attention map.">
+<meta name="description" content="A globe of balloons, one for each topic the world read about on Wikipedia, sized by how many people read it and floating over where they are.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="Thought Balloons">
+<meta property="og:description" content="What the world read about on Wikipedia each day of the past year, as balloons over a globe: size is readers, position is where they are.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/thought-balloons/globe/">
+<meta property="og:image" content="https://joelisjoel.org/images/home/thought-balloons.jpg">
+<link rel="stylesheet" href="viz-kit.css">
+<link rel="stylesheet" href="balloons.css">
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body>
+<canvas class="vz-canvas" id="globe" aria-label="Globe of thought balloons, loading"></canvas>
+<canvas id="labels" aria-hidden="true"></canvas>
+
+<div class="vz-hud" id="hud">
+  <p class="vz-crumbs"><a href="/">joelisjoel</a> / <a href="/projects/">Projects</a> / <a href="/projects/thought-balloons/">Thought Balloons</a></p>
+  <p class="vz-eyebrow" id="eyebrow">Topics · all languages</p>
+  <p class="tb-date" id="date">…</p>
+  <p class="vz-num" id="num">…</p>
+  <p class="tb-sub" id="sub"></p>
+  <details class="tb-opts" id="opts" open>
+  <summary id="optsum">Topics · All languages · Day by day</summary>
+  <div class="tb-seg" role="group" aria-label="What a balloon is">
+    <button type="button" data-k="mode" data-v="topics" aria-pressed="true">Topics</button>
+    <button type="button" data-k="mode" data-v="words" aria-pressed="false">Words</button>
+  </div>
+  <div class="tb-seg" role="group" aria-label="Languages">
+    <button type="button" data-k="lang" data-v="merged" aria-pressed="true">All languages</button>
+    <button type="button" data-k="lang" data-v="split" aria-pressed="false">By language</button>
+  </div>
+  <div class="tb-seg" role="group" aria-label="Time">
+    <button type="button" data-k="time" data-v="days" aria-pressed="true">Day by day</button>
+    <button type="button" data-k="time" data-v="year" aria-pressed="false">Year in a minute</button>
+    <button type="button" data-k="time" data-v="loop" aria-pressed="false">Hour by hour</button>
+  </div>
+  <div class="tb-seg" role="group" aria-label="Adult content">
+    <button type="button" data-k="adult" data-v="hidden" aria-pressed="true">Adult content hidden</button>
+    <button type="button" data-k="adult" data-v="shown" aria-pressed="false">Show it</button>
+  </div>
+  </details>
+  <button type="button" class="vz-newto" id="newto">New here? How to read this map ›</button>
+  <details class="tb-about">
+    <summary>About</summary>
+    <p>Each balloon is something people read about on Wikipedia that day: a topic (one article, in every language it's written in) or a word from the titles of the articles read. Its <b>size</b> is how many times it was read. It floats over the <b>average location of its readers</b>, found by averaging the countries they read from, weighted by their views. A balloon read in one country hangs low over it. One read all over the world floats high, and its string comes down where the average lands, which can be the middle of an ocean. Balloons read almost only in one country are spread a little around its point, so they don't stack on top of each other.</p>
+    <p><b>Data:</b> the <a href="https://www.wikimedia.org/">Wikimedia Foundation</a>'s <a href="https://analytics.wikimedia.org/published/datasets/country_project_page/">daily page views by country, project and page</a>, released with differential privacy (a little random noise, and rows under 90 views left out). It's public, under CC0. Main pages are left out. Countries are single points (from the <a href="https://github.com/mledoze/countries">world-countries</a> dataset); borders are <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Hour by hour uses <a href="https://wikimedia.org/api/rest_v1/">Wikimedia's hourly totals</a> for each language edition (the last seven days of data). Drawn with <a href="https://threejs.org/">three.js</a>.</p>
+    <p><b>Missing places:</b> to protect readers, Wikimedia leaves some countries out of this release. China, Iran, Vietnam, Syria, Myanmar, Cuba, North Korea, Turkmenistan and Eritrea are missing all year; Russia, Saudi Arabia, Belarus, Venezuela and Afghanistan after Jan 25, 2026; Türkiye until October 2026. Small countries appear only on days their counts pass the release threshold. So a quiet spot is not a quiet country, and a language read mostly in a missing country, like Persian, floats over where its other readers are.</p>
+    <p><b>Missing days:</b> Wikimedia's file for Nov 8, 2026 is empty and the one for Dec 20 holds less than half a normal day, so both are left out and the globe goes straight past them. Dec 21 wasn't posted yet when this was built.</p>
+    <p><b>Adult content:</b> porn sites, porn performers and explicit pages often rank near the top. They're hidden unless you choose "Show it" under the options. The list is in the project's code, in <a href="/projects/thought-balloons/data-tools/adult.py">data-tools/adult.py</a>.</p>
+    <p><b>Not yet checked:</b> this is a first cartoon, not a model. Some spikes may be automated traffic that Wikimedia's filters missed. English Wikipedia is read everywhere, so English balloons dominate; nothing is adjusted for that yet. Words are split on spaces, so titles in Chinese and Japanese stay whole.</p>
+  </details>
+</div>
+
+<div class="vz-loading" id="loading">
+  <div><span id="loadmsg">Loading a year of page views (7.7 MB)…</span><div class="vz-bar"><div id="loadbar"></div></div></div>
+</div>
+
+<div class="vz-pop" id="pop" hidden role="dialog" aria-label="About this balloon">
+  <button type="button" class="vz-x" id="popx" aria-label="Close">×</button>
+  <p class="vz-eyebrow" id="popkind"></p>
+  <p class="tb-poptitle" id="poptitle"></p>
+  <p class="tb-popnative" id="popnative"></p>
+  <p class="tb-popdesc" id="popdesc"></p>
+  <p class="tb-popnums" id="popnums"></p>
+  <p class="vz-inside" id="popwho"></p>
+  <p class="vz-inside" id="popwhere"></p>
+  <div>
+    <button type="button" class="vz-act" id="popfollow">Follow it ▶</button>
+    <button type="button" class="vz-act" id="popfly">Fly here</button>
+    <button type="button" class="vz-act" id="poplink">Link to this</button>
+  </div>
+  <details class="vz-gloss">
+    <summary>What do these words mean?</summary>
+    <p><b>Views:</b> how many times the page was opened that day, from that country, with a little privacy noise added.</p>
+    <p><b>Topic:</b> one Wikipedia article and its versions in other languages, which <a href="https://www.wikidata.org/">Wikidata</a> links as the same subject.</p>
+    <p><b>Height:</b> how spread out the readers are. Low means one place; high means all over the world.</p>
+    <p><b>String:</b> drops to the average location of the readers.</p>
+  </details>
+</div>
+
+<div class="tb-walk" id="walk" hidden role="dialog" aria-label="How to read this map">
+  <p class="vz-eyebrow" id="walkstep"></p>
+  <p class="tb-walktitle" id="walktitle"></p>
+  <p class="tb-walktext" id="walktext"></p>
+  <div class="tb-walknav">
+    <button type="button" class="vz-act" id="walkback">‹ Back</button>
+    <button type="button" class="vz-act" id="walknext">Next ›</button>
+    <button type="button" class="vz-act" id="walkclose">Close</button>
+  </div>
+</div>
+
+<div class="vz-controls">
+  <div class="vz-row">
+    <button class="vz-btn round" type="button" id="play" aria-label="Play" disabled>▶</button>
+    <div class="tb-scrubwrap">
+      <input class="vz-scrub" id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Day" disabled>
+      <div class="tb-ticks" id="ticks" aria-hidden="true"></div>
+    </div>
+    <button class="vz-btn" type="button" id="views" disabled>Views</button>
+    <button class="vz-btn" type="button" id="share" disabled>Share</button>
+    <button class="vz-btn" type="button" id="reset" disabled>Reset view</button>
+  </div>
+  <p class="vz-hint">Tap a balloon to see what it is · drag to turn the globe · pinch or scroll to zoom · double-tap a balloon to fly to it · double-tap space to reset</p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

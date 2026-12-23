@@ -96,7 +96,9 @@ function refViews(v) {
   return maxes.length ? maxes[Math.floor(maxes.length * 0.85)] : 1;   // the 85th-percentile day's biggest balloon
 }
 
-// Adult content (Joel, Dec 23: hidden by default, with a switch). The flags come
+// Adult content (Joel, Dec 23: hidden by default, with a switch). Each visitor
+// chooses: the switch is never in a view link, so a shared link opens hidden
+// (Quality, site #17), and the guided examples never land on an adult topic. The flags come
 // from data-tools/adult.py: column 6 of the topic table, and a list per words view.
 function isAdult(v, key) {
   if (v.words) { if (!v.adultSet) v.adultSet = new Set(v.adult || []); return v.adultSet.has(key); }
@@ -568,11 +570,11 @@ $('newto').addEventListener('click', () => { location.hash = '#view=walk-1'; });
 const EXAMPLES = {};
 function buildExamples() {
   const v = D.views.topics; let best = null;
-  v.days.forEach((flat, d) => { for (let i = 0; i < flat.length; i += v.stride) if (!best || flat[i + 2] > best.views) best = { d, key: flat[i], views: flat[i + 2] }; });
+  v.days.forEach((flat, d) => { for (let i = 0; i < flat.length; i += v.stride) if (!isAdult(v, flat[i]) && (!best || flat[i + 2] > best.views)) best = { d, key: flat[i], views: flat[i + 2] }; });
   EXAMPLES['biggest-day'] = { title: 'The biggest balloon of the year', line: `${D.table[best.key][1]}, ${dayName(D.meta.dates[best.d], false)}: ${big(best.views)} views`,
     run: () => { setTime('days'); S.mode = 'topics'; S.lang = 'merged'; S.t = best.d; selectWhenReady(D.table[best.key][0], homeDist * 0.95); } };
   // The biggest balloon of the last 30 days, followed from a few days before its peak.
-  let pk = null; for (let d = Math.max(0, nDays() - 30); d < nDays(); d++) { const flat = v.days[d]; for (let i = 0; i < flat.length; i += v.stride) if (!pk || flat[i + 2] > pk.views) pk = { d, key: flat[i], views: flat[i + 2] }; }
+  let pk = null; for (let d = Math.max(0, nDays() - 30); d < nDays(); d++) { const flat = v.days[d]; for (let i = 0; i < flat.length; i += v.stride) if (!isAdult(v, flat[i]) && (!pk || flat[i + 2] > pk.views)) pk = { d, key: flat[i], views: flat[i + 2] }; }
   EXAMPLES['follow-biggest'] = { title: 'Follow a balloon', line: `${D.table[pk.key][1]} rising and drifting, from ${dayName(D.meta.dates[Math.max(0, pk.d - 4)], false)}`,
     run: () => { setTime('days'); S.mode = 'topics'; S.lang = 'merged'; S.t = Math.max(0, pk.d - 4); S.follow = D.table[pk.key][0]; setPlay(true); } };
   EXAMPLES['many-languages'] = { title: 'One topic, many languages', line: 'The topic read in the most languages in one day, each language its own color',
@@ -581,7 +583,7 @@ function buildExamples() {
       let win = null;
       for (let d = Math.max(0, nDays() - 30); d < nDays(); d++) {
         const cnt = new Map(); const flat = tv.days[d];
-        for (let i = 0; i < flat.length; i += tv.stride) cnt.set(flat[i], (cnt.get(flat[i]) || 0) + 1);
+        for (let i = 0; i < flat.length; i += tv.stride) if (!isAdult(tv, flat[i])) cnt.set(flat[i], (cnt.get(flat[i]) || 0) + 1);
         for (const [k, c] of cnt) if (!win || c > win.c) win = { d, k, c };
       }
       S.t = win.d; const q = D.table[win.k][0]; const m = dayMap(tv, win.d);
@@ -679,13 +681,12 @@ const SPEC = {
   views: VIEW_NAMES,
   at: [[-90, 90], [-180, 180], [0.2, 4]],
   sel: (id) => /^(Q\d{1,11}|w:[^\s.]{1,60}|L:[a-z-]{2,12})(\.[a-z-]{2,12})?$/.test(id),
-  keys: { mode: ['topics', 'words'], lang: ['merged', 'split'], time: ['days', 'year', 'loop'], adult: ['hidden', 'shown'], d: { min: 20000101, max: 20991231 }, h: { min: 0, max: 9999 } },
+  keys: { mode: ['topics', 'words'], lang: ['merged', 'split'], time: ['days', 'year', 'loop'], d: { min: 20000101, max: 20991231 }, h: { min: 0, max: 9999 } },
 };
 function getState() {
   const [la, lo] = latLon(camera.position);
   const s = { view: S.view, at: [+la.toFixed(1), +lo.toFixed(1), +(homeDist / camera.position.length()).toFixed(2)], keys: { mode: S.mode, lang: S.lang, time: S.time } };
   if (S.time === 'loop') s.keys.h = Math.round(S.t); else s.keys.d = +D.meta.dates[Math.round(S.t)].replace(/-/g, '');
-  if (S.adult === 'shown') s.keys.adult = 'shown';
   if (S.sel) s.sel = S.sel;
   return s;
 }
@@ -698,7 +699,6 @@ async function go(st) {
   const k = { ...(st.keys || {}) };
   if (st.view === 'whole' && !Object.keys(k).length) { S.mode = 'topics'; S.lang = 'merged'; k.time = 'days'; S.t = nDays() - 1; }
   if (k.mode) S.mode = k.mode; if (k.lang) S.lang = k.lang;
-  S.adult = k.adult === 'shown' ? 'shown' : 'hidden';
   if (k.time) await setTime(k.time); else await ensureView();
   if (S.time === 'loop' && Number.isFinite(k.h)) S.t = clamp(k.h, 0, tMax());
   if (S.time !== 'loop' && Number.isFinite(k.d)) {
@@ -740,9 +740,11 @@ const SPEED = { days: 0.75, year: 365 / 60, loop: 3 };
 let offY = 0;
 function render(force) {
   if (!S.ready) return;
-  const wantOff = W < 560 && (!$('walk').hidden || !pop.hidden) ? 0.17 * H : 0;
+  // On a phone the globe moves up while a card is open, and otherwise sits a little
+  // low, so the panel doesn't cover the tallest balloons (Quality, site #17).
+  const wantOff = W < 560 ? (!$('walk').hidden || !pop.hidden ? 0.17 * H : -0.08 * H) : 0;
   if (Math.abs(wantOff - offY) > 0.5) { offY += (wantOff - offY) * 0.18; needs = true; } else offY = wantOff;
-  if (offY > 0.5) camera.setViewOffset(W, H, 0, offY, W, H); else camera.clearViewOffset();
+  if (Math.abs(offY) > 0.5) camera.setViewOffset(W, H, 0, offY, W, H); else camera.clearViewOffset();
   updateBalloons();
   renderer.render(scene, camera);
   drawLabels();

@@ -15,3 +15,4 @@ exclude:
   - projects/pnp/CLAUDE.md
   - projects/learntosolve/CLAUDE.md
   - projects/thought-balloons/CLAUDE.md
+  - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served

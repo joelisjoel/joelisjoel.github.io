@@ -217,8 +217,12 @@ sections:
             cta: Explore the globe
             # Shown until the version has a video (rendered from the page, panels hidden)
             image: /images/versions/thought-balloons-globe.jpg
-            # TODO: the new explainer (Saga bundle thought-balloons-explainer-b) goes
-            # here as videos: once it's made; until then the picture above shows.
+            # The explainer: Saga bundle thought-balloons-explainer-b (the 1920x1080
+            # master isn't hosted; this 1280x720 site copy is the file of record)
+            videos:
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
+                date: 2026-12-25
+                note: "The new globe, explained (1:30). Narration is a synthetic voice; music is “Starfield”, made in-house."
             # From globe/data via data-tools/findings.py (season.json "sky" and
             # topics.json "unusual"). Update them when the data is rebuilt.
             stats:

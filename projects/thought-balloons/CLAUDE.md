@@ -29,6 +29,7 @@ language and day level. Adult content is hidden by default with a switch
 (Joel, Dec 23, 2026); the one list is `data-tools/adult.py`.
 
 To refresh: pull the new days, rebuild into `globe/data/`, run
-`data-tools/scrub.py` (slurs and vandal titles never go on the globe, Dec 23;
-new vandalism goes in `offensive.py`'s VANDAL_TITLES, then `vandal.py`), and update the
+`data-tools/scrub.py --cache <cache>` (slurs and vandal titles never go on the
+globe, Dec 23; new vandalism goes in `offensive.py`'s VANDAL_TITLES; never commit
+the vandal titles' words, even hashed), and update the
 numbers in the item's article in `_data/home.yml` if they changed.

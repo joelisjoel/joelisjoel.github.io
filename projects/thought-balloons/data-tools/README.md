@@ -16,8 +16,8 @@ python3 -I pull.py   --cache $CACHE --start 2025-12-23 --end 2026-12-22 --worker
 python3 -I hourly.py --out $CACHE/hourly.json --start 2026121100 --end 2026121723
 python3 -I labels.py --cache $CACHE --minutes 30 --by-views   # optional; resumable
 python3 -I build.py  --cache $CACHE --countries world-countries.json --out ../globe/data
-python3 -I vandal.py --cache $CACHE          # only when offensive.py's VANDAL_TITLES changes
-python3 -I scrub.py  --data ../globe/data   # always, after every build
+python3 -I vandal.py --cache $CACHE         # optional: checks the vandal titles, prints counts
+python3 -I scrub.py  --data ../globe/data --cache $CACHE   # always, after every build
 ```
 
 - `pull.py` downloads each day's file, keeps Wikipedia only (main pages left
@@ -34,8 +34,9 @@ python3 -I scrub.py  --data ../globe/data   # always, after every build
   in `offensive.py`. A word balloon shows a word with no context, and in August
   and September 2026 a vandal's page moves put a racial slur, Nazi messages and
   calls to harass named private people among the day's most-read words. Every
-  word of those titles is dropped on its day (`vandal.py` writes the list,
-  `vandal_words.json`, as hashes). These aren't hidden behind the adult switch:
+  word of those titles is dropped on its day (`vandal.py` reads the words from
+  the cache each run; no list of them is kept, since even hashes of single
+  words can be matched against a list of names). These aren't hidden behind the adult switch:
   they're removed. `scrub.py` also rebuilds the adult word lists from `adult.py`.
 - `labels.py` and `hourly.py` are slow on purpose: both APIs rate-limit hard.
 

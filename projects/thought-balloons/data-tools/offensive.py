@@ -14,8 +14,9 @@ everyone. Three kinds of thing are taken out (by scrub.py, after every build):
    spell out an obscene or Nazi message, and on their days their words were
    45 to 100% vandal views (most over 90%). The titles are listed by date,
    Wikidata item, language and the SHA-256 of the title as that day's data
-   names it, so they aren't repeated here. vandal.py turns them into
-   vandal_words.json (hashes of the words to drop, by day).
+   names it, so they aren't repeated here. vandal.py reads each title from
+   the cache, checks its hash and gives scrub.py the words to drop, by day;
+   no list of those words is kept.
 3. Topic balloons whose shown name matches rule 1. A topic whose name is fine
    (Tim Curry, whose article a vandal moved) stays, with its views: topics are
    named from Wikidata, never from the moved title.

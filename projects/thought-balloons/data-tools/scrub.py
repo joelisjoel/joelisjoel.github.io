@@ -12,8 +12,8 @@ are in offensive.py, written so the slur isn't spelled out.
   name is blanked in the table. A topic whose name is fine stays, with its
   views (the Tim Curry article is shown as "Tim Curry", its Wikidata name).
 - Vandal titles: on the day of each title in offensive.VANDAL_TITLES, every
-  word of the title is dropped from both Words views (vandal_words.json, made
-  by vandal.py from the cache). A word that no day uses any more is blanked
+  word of the title is dropped from both Words views (vandal.py reads the
+  words from the cache; no list of them is kept). A word that no day uses any more is blanked
   in the list, so the private names in those titles leave the file.
 - Adult words: the lists of word balloons hidden behind the switch are rebuilt
   from adult.py, so a word added there is hidden without a rebuild.
@@ -21,7 +21,7 @@ are in offensive.py, written so the slur isn't spelled out.
 The adult switch can't bring any of the removed things back: they aren't
 hidden, they're gone. Running it twice changes nothing.
 
-    python3 -I scrub.py --data ../globe/data
+    python3 -I scrub.py --data ../globe/data --cache /path/to/tb-cache
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from adult import word_is_adult  # noqa: E402
 from offensive import name_is_offensive, word_is_offensive  # noqa: E402
-from vandal import word_hash  # noqa: E402
+from vandal import vandal_words  # noqa: E402
 
 
 def load(path):
@@ -66,10 +66,11 @@ def drop_rows(view, bad, days=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
-    data = ap.parse_args().data
+    ap.add_argument("--cache", required=True, help="the pull's cache, for the vandal titles")
+    a = ap.parse_args()
+    data = a.data
     dates = load(os.path.join(data, "meta.json"))["dates"]
-    with open(os.path.join(HERE, "vandal_words.json"), encoding="utf-8") as f:
-        vandal = {dates.index(d): set(h) for d, h in json.load(f).items() if d in dates}
+    vandal = {dates.index(d): w for d, w in vandal_words(a.cache).items() if d in dates}
 
     table_path = os.path.join(data, "topics-table.json")
     table = load(table_path)
@@ -96,8 +97,8 @@ def main():
         for i in bad:
             view["words"][i] = ""
         nv = 0
-        for d, hashes in vandal.items():
-            ids = {i for i, w in enumerate(view["words"]) if w and word_hash(w) in hashes}
+        for d, words in vandal.items():
+            ids = {i for i, w in enumerate(view["words"]) if w and w in words}
             nv += drop_rows(view, ids, {d})
         # A word no day uses any more (a vandal title's own words) is blanked too,
         # so the file doesn't carry the private names in those titles.

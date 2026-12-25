@@ -45,6 +45,9 @@ WORDS = {
     "eporner", "hentai", "nhentai", "sex", "sexy", "sexual", "nude", "naked", "nudity",
     "penis", "vagina", "ejaculation", "creampie", "erotic", "erotica", "milf", "anal",
     "orgasm", "masturbation", "blowjob", "fetish", "bdsm",
+    # Dec 23, from Quality's review (real articles, read most around Aug 17):
+    "ejaculate", "erect", "erection", "bukkake", "fisting", "bondage", "poon",
+    "motherfucker", "penisgrootte",
     "sexo", "sesso", "sexe", "seks", "секс", "порно", "pornografía", "pornografia",
 }
 

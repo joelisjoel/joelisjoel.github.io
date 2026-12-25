@@ -50,6 +50,16 @@ QIDS = {
     "Q25396610": "XXX (video game) (93%)",
     "Q608": "Human sexual behavior",
     "Q123322": "Porno (a novel's page, but a balloon named Porno read all over the world is adult traffic)",
+    # Dec 25, Quality's review of the published globe: adult pages the rules
+    # missed, most of them with no English description to match.
+    "Q18620088": "Cinderella Xxx: An Axel Braun Parody (a porn film)",
+    "Q325800": "Mike Horner (a porn actor)",
+    "Q30949145": "A Midsummer Night's Lewd Dream (a Japanese gay porn film)",
+    "Q4047253": "Pornolab.net (a porn site)",
+    "Q55806948": "Studio Biederer (a French erotic photography studio)",
+    "Q11653745": "Rin Hasegawa (a Japanese stripper)",
+    "Q16012725": "Melrose Foxxx (an American pornographic actress, per Wikidata)",
+    "Q93707727": "Erotic Family (a 1980 erotic film by Mario Siciliano)",
 }
 
 SITES = re.compile(
@@ -58,7 +68,8 @@ SITES = re.compile(
     r"pornografía|pornografia|pornographie|pornografie|порнография)$", re.I)
 
 DESC = re.compile(
-    r"pornograph|\bAV (idol|actress)|adult (film|video|website|entertainment|model)|"
+    r"pornograph|\bporn\b|stripper|erotic photograph|"  # \b keeps Thai names like Arachaporn
+    r"\bAV (idol|actress)|adult (film|video|website|entertainment|model)|"
     r"erotic (actress|actor|model|film)|sex (act|position|toy)|sexual (act|practice|slang)", re.I)
 
 # Words view: a word balloon is hidden if it is one of these.

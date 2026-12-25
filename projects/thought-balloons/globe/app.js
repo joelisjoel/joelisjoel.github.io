@@ -998,7 +998,8 @@ function updatePicks() {
     const why = document.createElement('span'); why.className = 'tb-pw';
     why.innerHTML = `<span class="tb-long">${whyText(b.why, false)}</span><span class="tb-short">${whyText(b.why, true)}</span>`;
     btn.append(n, nm, vw, why);
-    btn.setAttribute('aria-label', `${b.pick + 1}: ${nameOf(b)}, ${full(b.views)} views, ${b.why ? whyText(b.why, false) + ' views' : 'not a balloon in the four weeks before'}`);
+    // No aria-label (Quality, Dec 25: WCAG 2.5.3): the name read out is the visible
+    // text (name, views, why); the list is an <ol>, so its place is read too.
     if (b.kind >= 0) n.style.background = KIND_HEX[b.kind];
     btn.addEventListener('click', () => {
       if (TOUR.on) endTour(false);

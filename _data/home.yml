@@ -220,6 +220,11 @@ sections:
             # The explainer: Saga bundle thought-balloons-explainer-b (the 1920x1080
             # master isn't hosted; this 1280x720 site copy is the file of record)
             videos:
+              # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
+              # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-25.mp4
+                date: 2026-12-25
+                note: "Daily · The noosphere: how knowledge built out into space in November and December (1:08). Narration is a synthetic voice; music is “Starfield”, made in-house."
               - file: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
                 date: 2026-12-25
                 note: "The new globe, explained (1:30). Narration is a synthetic voice; music is “Starfield”, made in-house."

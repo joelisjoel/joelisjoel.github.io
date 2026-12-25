@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Thought Balloons · Joel is Joel</title>
-<meta name="claude:search" content="An interactive 3D globe of glowing balloons, one for each topic or word the world read about on Wikipedia each day of the past year. Balloon size is page views and position is the average location of the readers; you can play the year, split by language, or watch each language edition swell hour by hour with the night side. Tron-style cyan on black, like a data globe or world-attention map.">
-<meta name="description" content="A globe of balloons, one for each topic the world read about on Wikipedia, sized by how many times it was read that day and floating over the average location of its readers.">
+<meta name="claude:search" content="An interactive 3D globe of glowing balloons, one for each topic the world read about on Wikipedia each day of the past year, sized by views, floating over the average place of its readers and coloured by kind. Each day's top five jumps are numbered, automated-looking traffic is hidden behind a switch, and in the noosphere fading topics rise and every burst of the year becomes a star above where its readers were. Any balloon can draw its year's path, and a guided tour flies through the seasons, readers on the move, the weekly swing of the centre of reading, and the sky of the year. Tron-style light on black.">
+<meta name="description" content="A globe of balloons, one for each topic the world read about on Wikipedia, coloured by kind and floating over the average place of its readers. Each day's five biggest jumps are numbered, and every burst of the year becomes a star in the sky.">
 <meta name="theme-color" content="#000103">
 <meta property="og:title" content="Thought Balloons">
-<meta property="og:description" content="What the world read about on Wikipedia each day of the past year, as balloons over a globe: size is views, position is the average location of the readers.">
+<meta property="og:description" content="What the world read about on Wikipedia each day of the past year, as balloons over a globe: the day's top five jumps numbered, and every burst of attention a star in the sky.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelisjoel.org/projects/thought-balloons/globe/">
 <meta property="og:image" content="https://joelisjoel.org/images/home/thought-balloons.jpg">
@@ -28,6 +28,16 @@
   <p class="tb-date" id="date">…</p>
   <p class="vz-num" id="num">…</p>
   <p class="tb-sub" id="sub"></p>
+  <div class="tb-picks" id="picks" hidden>
+    <p class="tb-pickshead" id="pickshead"><span id="pickst">Top 5</span><span class="tb-long"> today · the biggest jumps, numbered on the globe</span></p>
+    <ol id="picklist" aria-label="The day's top five"></ol>
+  </div>
+  <div class="tb-key" id="key"></div>
+  <p class="tb-overlay" id="ovchip" hidden><span id="ovtext"></span> <button type="button" id="ovx" aria-label="Hide this path">×</button></p>
+  <div class="tb-start">
+    <button type="button" class="tb-tourbtn" id="tourbtn" disabled>▶ Take the tour</button>
+    <button type="button" class="vz-newto" id="newto">How to read it<span class="tb-long">, step by step</span> ›</button>
+  </div>
   <details class="tb-opts" id="opts" open>
   <summary id="optsum">Topics · All languages · Day by day</summary>
   <div class="tb-seg" role="group" aria-label="What a balloon is">
@@ -43,20 +53,44 @@
     <button type="button" data-k="time" data-v="year" aria-pressed="false">Year in a minute</button>
     <button type="button" data-k="time" data-v="loop" aria-pressed="false">Hour by hour</button>
   </div>
+  <div class="tb-seg" role="group" aria-label="What height means">
+    <button type="button" data-k="height" data-v="spread" aria-pressed="true">Height: how widely read</button>
+    <button type="button" data-k="height" data-v="fade" aria-pressed="false">Noosphere</button>
+  </div>
+  <div class="tb-seg" role="group" aria-label="Labels">
+    <button type="button" data-k="labels" data-v="picks" aria-pressed="true">Labels: top 5</button>
+    <button type="button" data-k="labels" data-v="all" aria-pressed="false">All labels</button>
+  </div>
   <div class="tb-seg" role="group" aria-label="Adult content">
     <button type="button" data-k="adult" data-v="hidden" aria-pressed="true">Adult content hidden</button>
     <button type="button" data-k="adult" data-v="shown" aria-pressed="false">Show it</button>
   </div>
+  <div class="tb-seg" role="group" aria-label="Unusual traffic">
+    <button type="button" data-k="unusual" data-v="hidden" aria-pressed="true">Unusual traffic hidden</button>
+    <button type="button" data-k="unusual" data-v="shown" aria-pressed="false">Show it</button>
+  </div>
   </details>
-  <button type="button" class="vz-newto" id="newto">New here? How to read this map ›</button>
   <details class="tb-about">
     <summary>About</summary>
-    <p>Each balloon is something people read about on Wikipedia that day: a topic (one article, in every language it's written in) or a word from the titles of the articles read. Its <b>size</b> is how many times it was read. It floats over the <b>average location of its readers</b>, found by averaging the countries they read from, weighted by their views. A balloon read in one country hangs low over it. One read all over the world floats high, and its string comes down where the average lands, which can be the middle of an ocean. Balloons read almost only in one country are spread a little around its point, so they don't stack on top of each other.</p>
-    <p><b>Data:</b> the <a href="https://www.wikimedia.org/">Wikimedia Foundation</a>'s <a href="https://analytics.wikimedia.org/published/datasets/country_project_page/">daily page views by country, project and page</a>, released with differential privacy (a little random noise, and rows under 90 views left out). It's public, under CC0. Main pages are left out. Countries are single points (from the <a href="https://github.com/mledoze/countries">world-countries</a> dataset); borders are <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Hour by hour uses <a href="https://wikimedia.org/api/rest_v1/">Wikimedia's hourly totals</a> for each language edition (the last seven days of data). Drawn with <a href="https://threejs.org/">three.js</a>.</p>
+    <p>Each balloon is something people read about on Wikipedia that day: a topic (one article, in every language it's written in) or a word from the titles of the articles read. Its <b>size</b> is how many times it was read. It floats over the <b>average location of its readers</b>, found by averaging the countries they read from, weighted by their views.</p>
+    <p>A balloon read in one country hangs low over it. One read in many countries floats high, and its string comes down where the average lands, which can be the middle of an ocean. Balloons read almost only in one country are spread a little around its point, so they don't stack on top of each other.</p>
+    <p><b>Top 5 today:</b> the five balloons that jumped furthest above their own usual level, numbered on the globe and listed under the date. Usual is the middle of a balloon's views over the four weeks before; a day it wasn't a balloon counts as the day's middle balloon. The score is views times how many times it doubled, so a big jump in a big topic wins.</p>
+    <p>Pages that are big every day and never jump (search engines, chatbots, video sites) don't make the list. "New" means it wasn't a balloon at all in the four weeks before. On a day with fewer than five jumps of 2 times or more, jumps of 1.5 times fill the list. The other balloons stay as faint context; "All labels" under the options names them too.</p>
+    <p><b>Unusual traffic:</b> some views come from programs, not people, and get past Wikimedia's filters. "HTTP cookie" is the clearest case. On Jan 28, 2026, 511,285 of its 708,777 views came from Belize, on French Wikipedia: almost every view recorded from Belize that day (511,502). It was a balloon on 302 of the 362 days shown.</p>
+    <p>A page is marked as an unusual pattern of views, probably automated, when one country gives most of its views in a language that country hardly reads, or when it takes several times a country's whole usual day. It is also marked when an English page that big is read in one country only, or when a crawler sweeps through many pages from one country on one day.</p>
+    <p>In the 362 days shown, 119 pages (a topic in one language) and 65 words are marked. They are hidden unless you choose "Show it", and they are never in the top 5, the stars or the tour.</p>
+    <p><b>Colour</b> is its kind: film and TV, music, news and politics, tech and science, sport, or places, history and ideas. Kinds are sorted by rules from each topic's one-line Wikidata description (and its English title), the first job or thing it names: "American actress and singer" is film and TV.</p>
+    <p>When the description doesn't settle it, the same rules read what Wikidata says the topic is (its classes, occupations, genres, sport and positions held). A topic no rule could sort is grey. The strip under the globe stacks the kinds' share of each day's balloon views, over a 7-day window.</p>
+    <p><b>Noosphere</b> (height since its peak): height becomes how far a balloon has faded from its highest day in the three weeks before. At its peak it sits on the ground, tied by its string; each ring up, its readers have halved, and it lets go and drifts off into space. In this mode a balloon's size is its peak, so a big moment stays big as it fades; its label gives today's views and the peak.</p>
+    <p><b>The sky:</b> in the noosphere, every burst of the year is a star. A burst is a day a topic had 100,000 views or more, at least 8 times the middle of its 14 days before, and more than any day within 3 days of it. The star sits over the average place of its readers on that day, and its size and brightness grow with its views.</p>
+    <p>A star is a past day: it appears the day after its burst, rises into the sky, and stays. Tap one to go back to its day. Adult topics are never stars.</p>
+    <p><b>Its year:</b> tap a balloon, then "Its year", to draw where its readers were, on average, in each month it was a balloon on two days or more. Each month is labelled with the country that read it most, counting each day's top three countries. "Readers on the move" in Views are the topics whose monthly places moved furthest, among months when their readers were gathered rather than spread over the world.</p>
+    <p><b>Sources:</b> the Wikimedia Foundation's <a href="https://analytics.wikimedia.org/published/datasets/country_project_page/" rel="noopener">daily page views by country, project and page</a>, released with differential privacy (a little random noise, and rows under 90 views left out). It's public, under CC0. Main pages are left out.</p>
+    <p>Topic names, descriptions and classes come from <a href="https://www.wikidata.org/" rel="noopener">Wikidata</a> (CC0). Countries are single points from <a href="https://github.com/mledoze/countries" rel="noopener">world-countries</a> (ODbL); borders are <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (public domain). Hour by hour uses <a href="https://wikimedia.org/api/rest_v1/" rel="noopener">Wikimedia's hourly totals</a> for each language edition (the last seven days of data). Every number on this page is computed from these files by the <a href="https://github.com/joelisjoel/joelisjoel.github.io/tree/main/projects/thought-balloons/data-tools" rel="noopener">scripts in the project's code</a>. The globe is drawn with <a href="https://threejs.org/" rel="noopener">three.js</a>. The <a href="/projects/thought-balloons/globe1/">first version</a> is kept as it was.</p>
     <p><b>Missing places:</b> to protect readers, Wikimedia leaves some countries out of this release. China, Iran, Vietnam, Syria, Myanmar, Cuba, North Korea, Turkmenistan and Eritrea are missing all year; Russia, Saudi Arabia, Belarus, Venezuela and Afghanistan after Jan 25, 2026; Türkiye until October 2026. Small countries appear only on days their counts pass the release threshold. So a quiet spot is not a quiet country, and a language read mostly in a missing country, like Persian, floats over where its other readers are.</p>
     <p><b>Missing days:</b> Wikimedia's file for Nov 8, 2026 is empty and the one for Dec 20 holds less than half a normal day, so both are left out and the globe goes straight past them. Dec 21 wasn't posted yet when this was built.</p>
-    <p><b>Adult content:</b> porn sites, porn performers and explicit pages often rank near the top. They're hidden unless you choose "Show it" under the options. The list is in the project's code, in <a href="/projects/thought-balloons/data-tools/adult.py">data-tools/adult.py</a>.</p>
-    <p><b>Not yet checked:</b> this is a first cartoon, not a model. Some spikes may be automated traffic that Wikimedia's filters missed. English Wikipedia is read everywhere, so English balloons dominate; nothing is adjusted for that yet. Words are split on spaces, so titles in Chinese and Japanese stay whole.</p>
+    <p><b>Adult content:</b> porn sites, porn performers and explicit pages often rank near the top. They're hidden unless you choose "Show it" under the options. The list is in the project's code, in <a href="https://github.com/joelisjoel/joelisjoel.github.io/tree/main/projects/thought-balloons/data-tools/adult.py" rel="noopener">data-tools/adult.py</a>.</p>
+    <p><b>Not yet checked:</b> this is a first cartoon, not a model. The unusual-traffic rules catch the clearest cases, and some automated views surely remain. English Wikipedia is read everywhere, so English balloons dominate; nothing is adjusted for that yet. Words are split on spaces, so titles in Chinese and Japanese stay whole.</p>
   </details>
 </div>
 
@@ -71,9 +105,13 @@
   <p class="tb-popnative" id="popnative"></p>
   <p class="tb-popdesc" id="popdesc"></p>
   <p class="tb-popnums" id="popnums"></p>
+  <p class="tb-popnote" id="popnote" hidden></p>
+  <canvas class="tb-spark" id="popspark" aria-hidden="true"></canvas>
+  <p class="tb-sparkcap" id="popsparkcap"></p>
   <p class="vz-inside" id="popwho"></p>
   <p class="vz-inside" id="popwhere"></p>
   <div>
+    <button type="button" class="vz-act" id="popyear" aria-pressed="false">Its year</button>
     <button type="button" class="vz-act" id="popfollow">Follow it ▶</button>
     <button type="button" class="vz-act" id="popfly">Fly here</button>
     <button type="button" class="vz-act" id="poplink">Link to this</button>
@@ -81,9 +119,10 @@
   <details class="vz-gloss">
     <summary>What do these words mean?</summary>
     <p><b>Views:</b> how many times the page was opened that day, from that country, with a little privacy noise added.</p>
-    <p><b>Topic:</b> one Wikipedia article and its versions in other languages, which <a href="https://www.wikidata.org/">Wikidata</a> links as the same subject.</p>
-    <p><b>Height:</b> how spread out the readers are. Low means one place; high means all over the world.</p>
+    <p><b>Topic:</b> one Wikipedia article and its versions in other languages, which Wikidata links as the same subject.</p>
+    <p><b>Height:</b> how spread out the readers are. Low means one place; high means spread across many countries.</p>
     <p><b>String:</b> drops to the average location of the readers.</p>
+    <p><b>Path:</b> the line on the ground is where that average was on each of the 45 days before, brightest for the latest. "Its year" draws a line through the months instead.</p>
   </details>
 </div>
 
@@ -98,18 +137,45 @@
   </div>
 </div>
 
+<div class="tb-walk tb-welcome" id="welcome" hidden role="dialog" aria-label="Welcome">
+  <p class="vz-eyebrow">Thought Balloons · a year of Wikipedia</p>
+  <p class="tb-walktitle">What the world read, day by day</p>
+  <p class="tb-walktext">Each balloon is one topic people read about on Wikipedia that day. <b>Bigger</b>: more views. It floats over <b>the average place of its readers</b>: <b>low</b> if they are in one country, <b>high</b> if they are spread across many. <b>Colour</b> shows its kind. The <b>numbered</b> five are the day's biggest jumps.</p>
+  <div class="tb-walknav tb-welcomenav">
+    <button type="button" class="tb-tourbtn" id="welcometour">▶ Take the tour</button>
+    <button type="button" class="vz-act" id="welcomewalk">Step by step</button>
+    <button type="button" class="vz-act" id="welcomex">Explore</button>
+  </div>
+</div>
+
+<div class="tb-walk tb-tour" id="tour" hidden role="dialog" aria-label="Tour">
+  <p class="vz-eyebrow" id="tourstep"></p>
+  <p class="tb-walktitle" id="tourtitle"></p>
+  <p class="tb-walktext" id="tourtext" aria-live="polite"></p>
+  <div class="tb-tourbar" aria-hidden="true"><div id="tourbar"></div></div>
+  <div class="tb-walknav">
+    <button type="button" class="vz-act" id="tourpause">❚❚ Pause</button>
+    <button type="button" class="vz-act" id="tournext">Skip ›</button>
+    <button type="button" class="vz-act" id="tourend">End</button>
+  </div>
+</div>
+
 <div class="vz-controls">
+  <div class="tb-kinds" id="kinds" role="group" aria-label="Kinds of thing: tap one to light it up"></div>
   <div class="vz-row">
     <button class="vz-btn round" type="button" id="play" aria-label="Play" disabled>▶</button>
-    <div class="tb-scrubwrap">
-      <input class="vz-scrub" id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Day" disabled>
+    <div class="tb-scrubwrap" id="scrubwrap">
+      <div class="tb-peaks" id="peaks" aria-hidden="true"></div>
+      <canvas class="tb-strip" id="strip" aria-hidden="true"></canvas>
+      <input class="vz-scrub tb-scrub" id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Day" disabled>
       <div class="tb-ticks" id="ticks" aria-hidden="true"></div>
+      <div class="tb-tip" id="striptip" hidden></div>
     </div>
     <button class="vz-btn" type="button" id="views" disabled>Views</button>
     <button class="vz-btn" type="button" id="share" disabled>Share</button>
     <button class="vz-btn" type="button" id="reset" disabled>Reset view</button>
   </div>
-  <p class="vz-hint">Tap a balloon to see what it is · drag to turn the globe · pinch or scroll to zoom · double-tap a balloon to fly to it · double-tap space to reset</p>
+  <p class="vz-hint">Tap a balloon to see its year · tap a colour to light up that kind<span class="tb-long"> · drag to turn the globe · pinch or scroll to zoom · double-tap a balloon to fly to it · double-tap space to reset</span></p>
 </div>
 <script type="module" src="app.js"></script>
 </body>

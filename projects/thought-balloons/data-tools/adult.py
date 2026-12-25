@@ -9,7 +9,9 @@ A topic is adult if any of these hold:
   - one of its Wikipedia titles is an adult site's name (SITES);
   - its Wikidata description names porn or an adult performer (DESC).
 Keyword matching on titles alone was tried and dropped: it hid Jeffrey Epstein,
-the Vin Diesel film "XXX", a Kendrick Lamar song and a beer.
+the Vin Diesel film "XXX", a Kendrick Lamar song and a beer. (Since Dec 24, 2026
+the globe hides those last three after all, by id, because of where their
+readers are: see QIDS.)
 """
 import re
 
@@ -27,6 +29,27 @@ QIDS = {
     "Q133993": "Erect penis",
     "Q8124": "Human penis",
     "Q1361392": "Erotic photography",
+    # V3, Dec 24: grey balloons whose readers are plainly after adult content.
+    "Q2149": "XXX (a disambiguation page; 13.2M views over the year, like the word xxx)",
+    "Q8042634": "XXXX (a disambiguation page)",
+    # V3, Dec 24: pages named XXX in some form whose readers are 75% or more in
+    # India, Pakistan, Bangladesh and Nepal (of their top-country views over the
+    # year), whatever the page is about: an Australian beer 99%, a Kendrick
+    # Lamar song 97%. That fits readers after adult content landing on any page
+    # with the name, so they're hidden by default like the rest (the switch
+    # shows them). Reviewed by hand, not by keyword: XXXTentacion, the ZZ Top
+    # album and others named XXX whose readers don't fit stay shown.
+    "Q924355": "XXXX (the beer; 6.8M views, 99% South Asia)",
+    "Q29831618": "XXX (the Kendrick Lamar song; 97%)",
+    "Q25136249": "xXx (the film series; 94%)",
+    "Q283799": "xXx (the 2002 film; 87%)",
+    "Q22075020": "xXx: Return of Xander Cage (96%)",
+    "Q283696": "XXX: State of the Union (97%)",
+    "Q140794295": "XXXXX (the Arca album; 99%)",
+    "Q8042633": "XXXX Gold (75%)",
+    "Q25396610": "XXX (video game) (93%)",
+    "Q608": "Human sexual behavior",
+    "Q123322": "Porno (a novel's page, but a balloon named Porno read all over the world is adult traffic)",
 }
 
 SITES = re.compile(

@@ -174,27 +174,22 @@ sections:
 
       # Thought Balloons (Saga series thought-balloons), at Joel's request on
       # Dec 23, 2026 ("an interactive tool published on Joel is Joel"). Not in
-      # the deck yet: second, after Data Arts, as the newest project. The
-      # numbers come from projects/thought-balloons/globe/data (meta.json and
-      # topics.json, adult content left out); update them when the data is
-      # rebuilt (see projects/thought-balloons/CLAUDE.md).
+      # the deck yet: second, after Data Arts, as the newest project. Two
+      # versions since Dec 25 (Joel: "good enough to publish"): the new globe at
+      # globe/ and the first version, frozen, at globe1/. The numbers come from
+      # each version's data (projects/thought-balloons/globe/data, printed by
+      # data-tools/findings.py; globe1/data for the first version, adult content
+      # left out); update them when the data is rebuilt (see
+      # projects/thought-balloons/CLAUDE.md).
       - id: thought-balloons
         title: Thought Balloons
-        meta: Visualization · 2026
+        meta: Visualization · 2 versions · 2026
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
         # Rendered from the page itself (panels hidden)
         image: /images/home/thought-balloons.jpg
-        url: /projects/thought-balloons/globe/
-        cta: Explore the globe
-        # The explainer: Saga bundle thought-balloons-explainer (the 1920x1080
-        # master is its Release asset; this is the 1280x720 site copy)
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
-        videos:
-          - file: /projects/thought-balloons/videos/thought-balloons-explainer.mp4
-            date: 2026-12-23
-            note: "How to read the globe (1:16). Narration is a synthetic voice; music is “Starfield”, made in-house."
         more: |
           What is the world thinking about today? Thought Balloons is a cartoon
           answer, drawn from what people read on [Wikipedia](https://www.wikipedia.org/).
@@ -204,22 +199,114 @@ sections:
           little random noise added to protect readers
           ([the daily files](https://analytics.wikimedia.org/published/datasets/country_project_page/)).
           Each balloon is one topic: an article and its versions in every
-          language. Its size is how many times it was read that day. Its string
-          drops to the average location of its readers, and the more spread out
-          they are, the higher it floats, so local stories hang low and
-          worldwide ones float high.
+          language. Its size is how many times it was read that day, and it
+          floats over the average location of its readers.
 
-          The globe holds 362 days, from December 23, 2025 to December 22,
-          2026, with about 270 balloons a day from about 150 countries. The
-          biggest balloon of the year was the actress Hayden Panettiere on
-          August 17, 2026, when her death was reported: 12.4 million views. The most widely read was Ali Khamenei on
-          March 1, read in 175 countries.
+          The globe holds 362 days, from December 23, 2025 to December
+          22, 2026. Each version below is a new way to read the same year.
+        # Versions: newest first (see "Versions" in CLAUDE.md for the fields).
+        versions:
+          - id: globe
+            title: "The globe · top 5 a day and the noosphere sky"
+            dates: Dec 23–25, 2026
+            blurb: >-
+              Each day's five biggest jumps numbered, automated traffic
+              hidden, balloons coloured by kind, and every burst of the year
+              a star in the sky.
+            url: /projects/thought-balloons/globe/
+            cta: Explore the globe
+            # Shown until the version has a video (rendered from the page, panels hidden)
+            image: /images/versions/thought-balloons-globe.jpg
+            # TODO: the new explainer (Saga bundle thought-balloons-explainer-b) goes
+            # here as videos: once it's made; until then the picture above shows.
+            # From globe/data via data-tools/findings.py (season.json "sky" and
+            # topics.json "unusual"). Update them when the data is rebuilt.
+            stats:
+              - n: "2,921"
+                label: bursts of attention in the year, each a star in the sky
+              - n: "7 in 10"
+                label: of those bursts lost half their readers by the next day
+              - n: "119"
+                label: pages marked as unusual, probably automated, traffic and hidden behind a switch (and 65 words)
+            # The page itself was made in Saga (viz-next, commit d39994e); Saga is
+            # private, so the public source linked here is this repo's data-tools.
+            source:
+              - repo: joelisjoel/joelisjoel.github.io
+                commit: main
+                path: projects/thought-balloons/data-tools
+                note: the scripts that build its data from Wikimedia's daily files
+            more: |
+              The first version showed what was big. This one shows what is
+              new. Each day's **top 5** are the balloons that jumped furthest
+              above their own usual level, numbered on the globe and listed
+              under the date. On March 16, 2026 the 98th Academy Awards had 49.5
+              times its usual views; on January 28 the Indian politician Ajit
+              Pawar, not a balloon at all in the four weeks before, had 2.6
+              million.
 
-          You can play the year, switch from topics to the words in their
-          titles, split the balloons by language, or watch each language
-          edition swell and shrink hour by hour as night crosses the globe.
-          Some countries are missing from the data, and adult sites are hidden
-          unless you choose to show them; the page explains both.
+              Some views come from programs, not people. "HTTP cookie" was a
+              balloon on 302 of the 362 days: on January 28, 511,285 of its
+              708,777 views came from Belize, on French Wikipedia. Pages like it
+              are now marked as unusual traffic and hidden unless you choose to
+              see them.
+
+              **Colour** is a topic's kind: sport is 14.5% of a usual day's
+              balloon views, and 81.7% on July 6, in the World Cup; film and TV
+              is 68.0% after the Oscars; news and politics is 78.9% the day after
+              the US midterm elections.
+
+              In the **noosphere**, a fading topic rises into space, and every
+              burst of the year becomes a star over where its readers were. Tap
+              any balloon to draw its year: Leo XIV's readers moved from the
+              United States to Spain in June, France in September and Argentina
+              in November. At weekends the centre of all reading moves 290 km
+              east, toward Europe, in 46 of 49 full weeks. A guided tour of about two
+              and a half minutes flies through all of it.
+          - id: globe1
+            title: "First version · the balloon globe"
+            dates: Dec 18–23, 2026
+            blurb: >-
+              One balloon per topic or word, sized by views and floating over
+              its readers, played day by day, as a year in a minute or hour by
+              hour.
+            url: /projects/thought-balloons/globe1/
+            cta: Open the first version
+            # From globe1/data (meta.json and topics.json, adult content left out)
+            stats:
+              - n: "265"
+                label: balloons on a typical day (the median), from about 150 countries
+              - n: "12.4M"
+                label: views of the year's biggest balloon, Hayden Panettiere on August 17, 2026
+              - n: "175"
+                label: countries reading the most widely read, Ali Khamenei on March 1
+            # The explainer: Saga bundle thought-balloons-explainer (the 1920x1080
+            # master is its Release asset; this is the 1280x720 site copy)
+            videos:
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer.mp4
+                date: 2026-12-23
+                note: "How to read the globe (1:16). Narration is a synthetic voice; music is “Starfield”, made in-house."
+            source:
+              - repo: joelisjoel/joelisjoel.github.io
+                commit: 6dfbdf5429615ad87ab9a4a96c661eb5c419de26
+                path: projects/thought-balloons/data-tools
+                note: the scripts that built its data
+            more: |
+              Each balloon's string drops to the average location of its
+              readers, and the more spread out they are, the higher it floats,
+              so local stories hang low and worldwide ones float high.
+
+              The globe holds about 265 balloons a day from about 150 countries.
+              The biggest balloon of the year was the actress Hayden Panettiere
+              on August 17, 2026, when her death was reported: 12.4 million
+              views. The most widely read was Ali Khamenei on March 1, read in
+              175 countries.
+
+              You can play the year, switch from topics to the words in their
+              titles, split the balloons by language, or watch each language
+              edition swell and shrink hour by hour as night crosses the globe.
+              Some countries are missing from the data, and adult sites are
+              hidden unless you choose to show them; the page explains both.
+              This version is kept as it was on December 23, 2026.
 
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide. The numbers in the article come from

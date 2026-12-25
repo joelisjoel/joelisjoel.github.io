@@ -33,7 +33,7 @@
 hero:
   status: "Now building a P vs NP visualizer"
   status_url: /projects/pnp/
-  headline_start: "Learning to surf the wave of"
+  headline_start: "Surfing the wave of"
   headline_em: "superintelligence"
   # One line per line on the page
   intro: |-

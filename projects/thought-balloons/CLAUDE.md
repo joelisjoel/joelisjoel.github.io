@@ -11,7 +11,8 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
   `viewlink.js`, origin in their first line); three.js r170 vendored in
   `vendor/` (MIT). `globe1/`: the first version, frozen, its data built by
   `data-tools/build.py`. Loads Tag Manager like the other full-screen views.
-- `data-tools/`: the scripts that pull and reduce the data (public; see
+- `data-tools/`: the scripts that pull and reduce the data (public in the
+  repo, but not served: it's in `exclude:` in `_config.yml`; see
   `data-tools/README.md`). The cache they write is not committed.
 - `videos/`: the explainer (the 1280x720 site copy) and its poster. Made in
   `joelisjoel/Saga`, bundle `series/thought-balloons/episodes/thought-balloons-explainer/`

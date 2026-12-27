@@ -1,5 +1,5 @@
-// copy of style/viz/20261213a/viewlink.js in joelisjoel/Saga (main 108f5a4), pinned
-// Viz view links · 20261213a (style/viz/20261213a/viewlink.js)
+// copy of style/viz/20261226a/viewlink.js in joelisjoel/Saga (main 7521cb7), pinned
+// Viz view links · 20261226a (style/viz/20261226a/viewlink.js)
 //
 // Gives every view of a visualization an address (#view=…&at=…&sel=…), keeps
 // the address bar on the view as the reader moves, and wires the Views menu
@@ -11,27 +11,52 @@
 // it hands this module a spec of what an address may hold and two callbacks.
 //
 // Safety: everything read from the address is checked against the piece's
-// own lists and ranges, and whatever fails a check is dropped. Text goes into
-// the page with textContent only, never innerHTML. No third-party code, no
-// network requests: it works under a CSP of default-src 'self'.
+// own lists, tests and ranges, and whatever fails a check is dropped. Text
+// goes into the page with textContent only, never innerHTML. No third-party
+// code, no network requests: it works under a CSP of default-src 'self'.
+//
+// Privacy (20261226a): a shared link never carries the visit's own tags
+// (?source=, utm_*) or an ad click id (gclid, fbclid, twclid, …), and the
+// address bar drops them once Tag Manager has read them.
 
-const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;   // view names: walk-2, first-gap
+// View names are best as lowercase words and hyphens (walk-2, first-gap); a
+// piece with older or open-ended names checks them with a test (ViewSpec).
 const KEY = /^[a-z][a-z0-9]{0,11}$/;         // the piece's own keys: mode, layer
 const RESERVED = new Set(['view', 'at', 'sel', 'source']);
+const MAX = 200;                              // longest name or id read
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 const short = (v) => String(+v.toFixed(3));   // 12.5, not 12.500000001
+// A fragment may hold "/" unescaped, so problem-12/2/1 stays readable;
+// "&", "=", "+", "#" and spaces stay escaped so the address reads back the same.
+const enc = (v) => encodeURIComponent(v).replace(/%2F/gi, '/');
+
+// Query keys that say how a visit arrived. They belong to that one visit, so a
+// shared link drops them, and the address bar drops them once Tag Manager has
+// read them. Click ids are an ad network's id for one person's click; _gl is
+// Google's linker, which carries the visitor's analytics id; the email ones
+// identify one subscriber.
+const CLICK_IDS = ['gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'twclid', 'msclkid', 'ttclid', 'li_fat_id', 'igshid',
+  'yclid', 'rdt_cid', 'epik', 'ScCid', 'srsltid'];
+const PERSON_IDS = ['_gl', 'mc_eid', '_hsenc', '_hsmi', 'mkt_tok'];
+const isVisitTag = (k) => k === 'source' || k.startsWith('utm_') || CLICK_IDS.includes(k) || PERSON_IDS.includes(k);
 
 /**
  * What an address may hold, from the piece's own data.
  * @typedef {object} ViewSpec
- * @property {string[]} views  Named views. The first is home ("whole").
+ * @property {string[] | ((name: string) => boolean)} views  Named views: a
+ *   list, whose first entry is home ("whole"), or (20261226a) a test, for a
+ *   piece with open-ended names such as problem-<id>/2/1. With a test, give
+ *   `home` too.
+ * @property {string} [home]  The home view. Default: the first of `views`,
+ *   or "whole".
  * @property {Record<string, string>} [aliases]  Old name → current name.
  * @property {[number, number][]} [at]  Camera bounds, one [min, max] per
  *   number: x, y, zoom; 3D adds yaw, pitch.
  * @property {(id: string) => boolean} [sel]  True if id is a selectable thing.
- * @property {Record<string, string[] | {min: number, max: number}>} [keys]
- *   The piece's own keys: a list of allowed values, or a numeric range.
+ * @property {Record<string, string[] | {min: number, max: number} | ((v: string) => boolean)>} [keys]
+ *   The piece's own keys: a list of allowed values, a numeric range, or
+ *   (20261226a) a test, e.g. a file name in any of its spellings.
  */
 
 /**
@@ -44,20 +69,27 @@ const short = (v) => String(+v.toFixed(3));   // 12.5, not 12.500000001
 
 /**
  * Reads an address. Each part is checked on its own and dropped if it fails;
- * an unknown view opens home. Old bare hashes (#walk, #waterline) count as
- * view names, so links made before this rule keep working.
+ * an unknown view opens home. Old bare hashes (#walk, #waterline,
+ * #problem-12/2) count as view names, so links made before this rule keep
+ * working. A hand-typed "+" reads as "+", not as a space.
  * @param {string} hash  location.hash, with or without the #
  * @param {ViewSpec} spec
  * @returns {ViewState}
  */
 export function readView(hash, spec) {
-  const raw = String(hash || '').replace(/^#/, '');
+  const raw = String(hash || '').replace(/^#/, '').replace(/\+/g, '%2B');
   const p = new URLSearchParams(raw);
+  const isView = typeof spec.views === 'function'
+    ? (v) => v.length <= MAX && spec.views(v) === true
+    : (v) => spec.views.includes(v);
+  const home = spec.home ?? (Array.isArray(spec.views) ? spec.views[0] : 'whole');
   let view = p.get('view');
-  if (view === null && NAME.test(raw)) view = raw;
+  if (view === null && raw !== '' && !/[=&]/.test(raw)) {
+    try { view = decodeURIComponent(raw); } catch (e) { view = null; }
+  }
   if (view !== null && spec.aliases && own(spec.aliases, view)) view = spec.aliases[view];
   /** @type {ViewState} */
-  const out = { view: view !== null && spec.views.includes(view) ? view : spec.views[0] };
+  const out = { view: view !== null && isView(view) ? view : home };
 
   const at = p.get('at');
   if (at !== null && spec.at) {
@@ -68,7 +100,7 @@ export function readView(hash, spec) {
   }
 
   const sel = p.get('sel');
-  if (sel !== null && sel.length <= 200 && spec.sel && spec.sel(sel)) out.sel = sel;
+  if (sel !== null && sel.length <= MAX && spec.sel && spec.sel(sel) === true) out.sel = sel;
 
   if (spec.keys) {
     for (const [k, rule] of Object.entries(spec.keys)) {
@@ -76,6 +108,8 @@ export function readView(hash, spec) {
       if (v === null || RESERVED.has(k) || !KEY.test(k)) continue;
       if (Array.isArray(rule)) {
         if (rule.includes(v)) (out.keys ||= {})[k] = v;
+      } else if (typeof rule === 'function') {
+        if (v.length <= MAX && rule(v) === true) (out.keys ||= {})[k] = v;
       } else if (rule && typeof rule.min === 'number' && typeof rule.max === 'number' &&
                  v.trim() !== '' && Number.isFinite(Number(v))) {
         (out.keys ||= {})[k] = clamp(Number(v), [rule.min, rule.max]);
@@ -86,44 +120,71 @@ export function readView(hash, spec) {
 }
 
 /**
- * Writes an address: "#view=walk-2&at=12.5,-3,2.4&sel=lemma-42".
+ * Writes an address: "#view=walk-2&at=12.5,-3,2.4&sel=lemma-42". Slashes stay
+ * readable (#view=problem-12/2/1); everything else that needs it is escaped.
  * @param {ViewState} s
  * @returns {string}
  */
 export function formatView(s) {
-  const parts = ['view=' + encodeURIComponent(s.view)];
+  const parts = ['view=' + enc(s.view)];
   if (s.at) parts.push('at=' + s.at.map(short).join(','));
-  if (s.sel) parts.push('sel=' + encodeURIComponent(s.sel));
+  if (s.sel) parts.push('sel=' + enc(s.sel));
   if (s.keys) {
     for (const [k, v] of Object.entries(s.keys)) {
       if (RESERVED.has(k) || !KEY.test(k)) continue;
-      parts.push(k + '=' + encodeURIComponent(typeof v === 'number' ? short(v) : String(v)));
+      parts.push(k + '=' + enc(typeof v === 'number' ? short(v) : String(v)));
     }
   }
   return '#' + parts.join('&');
 }
 
 /**
- * The full link to a view, tagged with where it is being shared.
- * ?source= goes in the query, before the #, as on site pages.
+ * The query with the visit's tags taken out (?source=, utm_*, click ids),
+ * and, if given, the new ?source= tag added.
+ * @param {string} href
+ * @param {string} [source]
+ */
+function untagged(href, source) {
+  const u = new URL(href);
+  for (const k of [...u.searchParams.keys()]) if (isVisitTag(k)) u.searchParams.delete(k);
+  if (source) u.searchParams.set('source', source);
+  return u;
+}
+
+/**
+ * The full link to a view, tagged with where it is being shared. It never
+ * carries the visit's own tags: not the ?source= or utm_* it arrived with,
+ * and not an ad network's click id. ?source= goes in the query, before the
+ * #, as on site pages.
  * @param {ViewState} s
  * @param {string} [source]  copy, share, x or email
  */
 export function viewUrl(s, source) {
-  const u = new URL(location.href);
-  u.searchParams.delete('source');
-  if (source) u.searchParams.set('source', source);
+  const u = untagged(location.href, source);
   u.hash = formatView(s);
   return u.toString();
+}
+
+/**
+ * True once Tag Manager has read the page (its gtm.dom event is in the
+ * dataLayer), so the visit's tags have been counted and can leave the bar.
+ */
+function tagsRead() {
+  const dl = window.dataLayer;
+  return Array.isArray(dl) && dl.some((e) => e && e.event === 'gtm.dom');
 }
 
 /**
  * Keeps the address bar on the view. Call the returned function whenever the
  * view changes (a walk step, a selection, the camera); it writes the address
  * once things have been still for `wait` ms. It replaces the address and
- * never adds a history entry, so Back still leaves the page. It drops
- * ?source=, which has done its job once the page is open, so a copied
- * address bar doesn't repeat the first share's tag.
+ * never adds a history entry, so Back still leaves the page.
+ *
+ * The visit's tags (?source=, utm_*, click ids) stay in the bar until Tag
+ * Manager has read them (20261226a; 20261213a dropped them at once, which
+ * could beat Tag Manager on a quick page and lose the visit's source). Then
+ * they go, so a copied address bar doesn't repeat them. On a page where Tag
+ * Manager never loads, they stay.
  * @param {() => ViewState} getState
  * @param {{wait?: number}} [opts]
  * @returns {() => void}
@@ -132,7 +193,9 @@ export function keepAddress(getState, { wait = 300 } = {}) {
   let timer = 0;
   const write = () => {
     timer = 0;
-    const next = viewUrl(getState());
+    const u = tagsRead() ? untagged(location.href) : new URL(location.href);
+    u.hash = formatView(getState());
+    const next = u.toString();
     if (next === location.href) return;
     history.replaceState(history.state, '', next);
   };
@@ -236,9 +299,9 @@ export function viewsMenu(button, { groups, getState }) {
       body.append(el('p', 'vz-views-group', g.label));
       const list = el('ul');
       for (const v of g.views) {
-        if (!NAME.test(v.name)) continue;
+        if (typeof v.name !== 'string' || v.name === '' || v.name.length > MAX) continue;
         const a = el('a', null);
-        a.href = '#view=' + v.name;
+        a.href = '#view=' + enc(v.name);
         a.append(el('span', 'vz-views-title', v.title));
         if (v.line) a.append(el('span', 'vz-views-line', v.line));
         if (v.name === now) a.setAttribute('aria-current', 'true');

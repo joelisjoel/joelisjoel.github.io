@@ -401,7 +401,9 @@ sections:
 
               The wide videos are daily explainers, so "yesterday" in each means the
               day before. Which idea a field grows from is our choice, not Left to
-              Solve's.
+              Solve's. The triangle formula test in the first video is
+              [a short script](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py)
+              you can run.
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026

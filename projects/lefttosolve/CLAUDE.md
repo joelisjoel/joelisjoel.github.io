@@ -14,6 +14,9 @@ first cut's claim that the OEIS marks A400474 as proved: Joel opened that page o
 it. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
 (`video/lts-2026-12-26-short/`), which doesn't use that example.
 
+`triangle-check.py` is the test behind that video's "We tested it up to a thousand", a copy of the staging
+repo's `video/lts-2026-12-26/tools/check_a400474.py`; the page links to it on GitHub.
+
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).
 
@@ -22,7 +25,8 @@ main product).
 `to_site.py <this repo>/projects/lefttosolve/math <version stamp>`. Its README has the colour code
 (Joel, Dec 24: grey known math, gold open, green closed), the views and the counts. After a rebuild,
 update version `math` in `_data/home.yml` (stats, article, `source:` commit) and the picture
-`images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261213a`.
+`images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261226a`, with
+the two-corner credits; `to_site.py` sets the corner date from the version stamp.
 Its share and copy events are `lefttosolve-math#<view>`.
 
 The rest of this file is about the first tree, `tree/`.

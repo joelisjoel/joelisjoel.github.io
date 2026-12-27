@@ -79,7 +79,9 @@ Pushing to `main` publishes within about a minute.
   clip (1280x720 JPEG, metadata stripped), so give every new clip one.
   Name daily clips `<project>-<yyyy-mm-dd>.mp4` (Pacific date). Pages can't
   redirect a video file, so moving a clip breaks direct links to it: put it in
-  the right folder the first time. A version
+  the right folder the first time. If the clips after the first aren't older
+  ones (a vertical cut, say), set `videos_title: More videos` next to `videos:`
+  to change that heading. A version
   (see Versions) takes the same `videos:` list, and its section plays them
   the same way. Under each player is a share row (`_includes/share.html`,
   web style 20261213a: Share, Copy link, X, Email, each tagged `?source=`);

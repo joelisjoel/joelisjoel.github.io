@@ -1703,40 +1703,40 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-27T06:51:02.522Z",
+ "generated_at": "2026-12-27T19:16:18.841Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-27T05:46:24.611Z",
-  "seat": "lead-not-equal",
-  "headline": "Natural-proofs barrier and pseudorandom function engine opens for machine verification"
+  "at": "2026-12-27T19:10:09.029Z",
+  "seat": "lead-equal",
+  "headline": "Ternary matrix peeling pins order-four permanent rank ceiling at four"
  },
  "latest_news": [
   {
-   "id": "A-448",
-   "title": "We proved the four-by-four determinant cannot be built from six simple products",
-   "published_at": "2026-12-26T20:02:56.035Z"
+   "id": "A-451",
+   "title": "We proved two copies of an easy formula can't replace a hard one on 4-by-4 grids",
+   "published_at": "2026-12-27T16:05:26.467Z"
   },
   {
-   "id": "A-447",
-   "title": "Three easy grid sums rebuild a hard one for five-by-five grids hugging the diagonal",
-   "published_at": "2026-12-26T12:03:54.992Z"
+   "id": "A-450",
+   "title": "We machine-checked the 1960 rule used to cut logic formulas into sparse pieces",
+   "published_at": "2026-12-27T12:04:42.347Z"
   },
   {
-   "id": "A-446",
-   "title": "A hard pairing count needs a huge number of easy signed pieces if their weights stay small",
-   "published_at": "2026-12-26T08:05:42.367Z"
+   "id": "A-449",
+   "title": "A grid test for three-colouring five-point networks needs at least nine rows",
+   "published_at": "2026-12-27T08:07:15.805Z"
   }
  ],
  "record": {
-  "lemmas": 401031,
-  "checked": 295302,
-  "refuted": 44716
+  "lemmas": 405001,
+  "checked": 296908,
+  "refuted": 44790
  },
  "map": {
   "changed_at": "2026-12-13T15:16:06Z",
   "stale": true,
-  "credited_since": 104308,
-  "missing": 101550,
+  "credited_since": 105907,
+  "missing": 103148,
   "before": 46335,
   "before_missing": 0,
   "pull_at": "2026-12-13T15:16:06Z"

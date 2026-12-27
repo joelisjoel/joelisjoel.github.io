@@ -1,6 +1,6 @@
 /* Thought Balloons: page palette and the parts the viz kit doesn't have.
    Style: viz 20261213a (viz-kit.css, viewlink.js pinned next to this file).
-   Palette: the Tron look of the Sagan pieces, cyan light on a black void,
+   Palette: the Tron look of the site's other visualizations, cyan light on a black void,
    amber for "look here". */
 
 :root {
@@ -74,5 +74,129 @@
   .vz-num { font-size: 20px; }
   .tb-seg button { padding: 0 9px; font-size: 11.5px; }
   .tb-about { display: none; }
-  .tb-walk { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
+
+/* ---- V2: kinds, the seasons strip, the tour ---- */
+.tb-key { margin: 0 0 6px; font-size: 12px; line-height: 1.4; color: var(--vz-muted); }
+.tb-key b { color: var(--vz-fg); font-weight: 600; }
+.tb-start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 2px; }
+.tb-start .vz-newto { margin: 0; }
+.tb-tourbtn { min-height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid rgba(255, 200, 90, 0.7);
+  background: rgba(255, 181, 71, 0.18); color: var(--vz-fg); font: 700 13px var(--vz-sans); cursor: pointer; }
+.tb-tourbtn:disabled { opacity: 0.45; cursor: default; }
+.tb-tourbtn:focus-visible, .tb-kinds button:focus-visible { outline: 2px solid var(--vz-emph); outline-offset: 2px; }
+.tb-overlay { margin: 2px 0 6px; font-size: 12px; color: var(--vz-emph); }
+.tb-overlay button { min-width: 28px; min-height: 28px; margin-left: 2px; border: 1px solid var(--vz-rule); border-radius: 14px;
+  background: none; color: var(--vz-fg); cursor: pointer; }
+
+.tb-kinds { display: flex; gap: 6px; max-width: 980px; margin: 0 auto 6px; padding: 0 2px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tb-kinds::-webkit-scrollbar { display: none; }
+.tb-kinds button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px;
+  border: 1px solid var(--vz-rule); border-radius: 15px; background: rgba(0, 8, 14, 0.55); color: var(--vz-muted);
+  font: 600 12px/1 var(--vz-sans); cursor: pointer; white-space: nowrap; }
+.tb-kinds button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tb-kinds button b { font: 600 11px var(--vz-mono); color: var(--vz-fg); font-variant-numeric: tabular-nums; }
+.tb-kinds button[aria-pressed="true"] { color: var(--vz-fg); border-color: var(--vz-emph); background: rgba(255, 181, 71, 0.12); }
+.tb-kinds button.tb-dim { opacity: 0.45; }
+.tb-kinds button:disabled { opacity: 0.35; cursor: default; }
+.tb-kinds.tb-pulse button[aria-pressed="true"] { box-shadow: 0 0 12px rgba(255, 181, 71, 0.55); }
+
+.tb-scrubwrap { padding-top: 15px; }
+.tb-peaks { position: absolute; left: 0; right: 0; top: 0; height: 15px; pointer-events: none; }
+.tb-peaks span { position: absolute; bottom: 1px; transform: translateX(-50%); white-space: nowrap; padding-bottom: 2px;
+  font: 600 10.5px/12px var(--vz-sans); color: var(--vz-fg); border-bottom: 2px solid; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.tb-peaks span.tb-hot { color: var(--vz-emph); }
+.tb-strip { position: absolute; left: 0; right: 0; top: 15px; width: 100%; height: 34px; border-radius: 4px; pointer-events: none; }
+.tb-scrub { position: relative; display: block; height: 34px; -webkit-appearance: none; appearance: none; background: transparent; }
+.tb-scrub::-webkit-slider-runnable-track { height: 34px; background: transparent; border: 0; }
+.tb-scrub::-moz-range-track { height: 34px; background: transparent; border: 0; }
+.tb-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 40px; margin-top: -3px; border: 0; border-radius: 3px;
+  background: linear-gradient(90deg, transparent 5px, #ffb547 5px, #ffb547 9px, transparent 9px); box-shadow: 0 0 10px rgba(255, 181, 71, 0.7); cursor: grab; }
+.tb-scrub::-moz-range-thumb { width: 14px; height: 40px; border: 0; border-radius: 3px;
+  background: linear-gradient(90deg, transparent 5px, #ffb547 5px, #ffb547 9px, transparent 9px); cursor: grab; }
+.tb-scrub:focus-visible { outline: 2px solid var(--vz-emph); outline-offset: 2px; border-radius: 4px; }
+.tb-tip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 5px 8px; border-radius: 8px;
+  background: var(--vz-panel); border: 1px solid var(--vz-rule); font: 11.5px/1.4 var(--vz-mono); color: var(--vz-fg);
+  white-space: nowrap; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+.tb-spark { display: block; width: 100%; height: 46px; margin: 6px 0 0; }
+.tb-sparkcap { margin: 2px 0 0; font: 11px/1.35 var(--vz-mono); color: var(--vz-muted); }
+.tb-sparkcap:empty { display: none; }
+
+.tb-walk, .tb-tour { bottom: calc(var(--tb-ctl, 120px) + 8px); }
+.tb-tourbar { height: 3px; margin: 10px 0 0; background: var(--vz-rule); border-radius: 2px; overflow: hidden; }
+.tb-tourbar > div { height: 100%; width: 0; background: var(--vz-emph); }
+.tb-tour .tb-walktext { min-height: 3.1em; }
+
+@media (max-width: 559px) {
+  .tb-key { font-size: 11px; margin-bottom: 4px; }
+  .tb-kinds { gap: 5px; margin-bottom: 4px; }
+  .tb-kinds button { min-height: 28px; padding: 0 8px; font-size: 11px; }
+  .tb-peaks span { font-size: 9.5px; }
+  .tb-tourbtn { min-height: 32px; font-size: 12.5px; }
+}
+
+/* Phone: a shorter HUD and hint, and during the tour the HUD steps aside for the globe. */
+@media (max-width: 559px) {
+  .tb-long { display: none; }
+  .tb-kinds { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .tb-card .vz-hud, .tb-card .vz-hint, .tb-popping .vz-controls { display: none; }
+  .tb-tour { padding: 10px 14px; }
+  .tb-tour .tb-tourbar { margin-top: 8px; }
+}
+.tb-scrubwrap.tb-glow .tb-strip { box-shadow: 0 0 0 1px rgba(255, 181, 71, 0.6), 0 0 14px rgba(255, 181, 71, 0.35); }
+
+/* ---- V3: the picture legend and the welcome card ---- */
+.tb-key { display: grid; gap: 2px; margin: 2px 0 8px; }
+.tb-lg { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; line-height: 1.35; color: var(--vz-muted); }
+.tb-lg b { color: var(--vz-fg); font-weight: 600; }
+.tb-ic { flex: none; width: 34px; height: 22px; }
+.tb-welcome .tb-walktext b { color: var(--vz-fg); font-weight: 700; }
+.tb-welcomenav { flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 10px; }
+.tb-welcomenav .vz-act { margin: 0; }
+.vz-act[aria-pressed="true"] { color: var(--vz-emph); }
+@media (max-width: 559px) {
+  .tb-lg { font-size: 11px; gap: 6px; }
+  .tb-ic { width: 28px; height: 18px; }
+}
+.tb-lgshort { display: none; }
+@media (max-width: 559px) {
+  .tb-key { grid-template-columns: 1fr 1fr; gap: 3px 8px; margin-bottom: 4px; }
+  .tb-lglong { display: none; }
+  .tb-lgshort { display: inline; }
+  .tb-lg { gap: 5px; line-height: 1.2; }
+}
+
+/* ---- V4: Top 5 today (a list here, a row of chips on a phone) and Quality's fixes ---- */
+.tb-picks { margin: 2px 0 8px; }
+.tb-pickshead { margin: 0 0 3px; font: 700 11px/1.4 var(--vz-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--vz-emph); }
+.tb-pickshead .tb-long { font: 500 11.5px var(--vz-sans); letter-spacing: 0; text-transform: none; color: var(--vz-muted); }
+#picklist { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.tb-pick { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 7px; width: 100%;
+  min-height: 26px; padding: 2px 6px 2px 2px; border: 0; border-radius: 8px; background: none; color: var(--vz-fg);
+  font: 600 12.5px/1.2 var(--vz-sans); text-align: left; cursor: pointer; }
+.tb-pick:hover, .tb-pick.tb-on { background: rgba(39, 242, 255, 0.10); }
+.tb-pick:focus-visible { outline: 2px solid var(--vz-emph); outline-offset: 1px; }
+.tb-pick i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 9px; background: #9fdcff;
+  color: #00060a; font: 700 10.5px/1 var(--vz-mono); font-style: normal; }
+.tb-pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-pv { font: 500 11.5px var(--vz-mono); color: var(--vz-muted); }
+.tb-pw { font: 500 11px var(--vz-mono); color: var(--vz-emph); white-space: nowrap; }
+.tb-short { display: none; }
+.tb-start .vz-newto { display: inline-flex; align-items: center; min-height: 24px; }   /* a 24 px tap target */
+@media (max-width: 559px) {
+  .tb-short { display: inline; }
+  .tb-picks { display: flex; align-items: center; gap: 6px; margin: 3px 0 5px; }
+  .tb-pickshead { flex: none; margin: 0; font-size: 10px; white-space: nowrap; }
+  .tb-key { grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .tb-key > :nth-child(3) { grid-column: 1 / -1; }
+  #picklist { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  #picklist::-webkit-scrollbar { display: none; }
+  .tb-pick { display: flex; width: auto; min-height: 30px; padding: 0 10px 0 4px; gap: 5px; border: 1px solid var(--vz-rule);
+    border-radius: 15px; font-size: 12px; white-space: nowrap; }
+  .tb-pn { max-width: 11em; }
+  .tb-pv { display: none; }
+}
+.tb-popnote { margin: 3px 0 0; font-size: 13px; line-height: 1.35; color: var(--vz-emph); opacity: 0.9; }

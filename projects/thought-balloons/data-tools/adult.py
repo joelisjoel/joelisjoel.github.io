@@ -9,7 +9,9 @@ A topic is adult if any of these hold:
   - one of its Wikipedia titles is an adult site's name (SITES);
   - its Wikidata description names porn or an adult performer (DESC).
 Keyword matching on titles alone was tried and dropped: it hid Jeffrey Epstein,
-the Vin Diesel film "XXX", a Kendrick Lamar song and a beer.
+the Vin Diesel film "XXX", a Kendrick Lamar song and a beer. (Since Dec 24, 2026
+the globe hides those last three after all, by id, because of where their
+readers are: see QIDS.)
 """
 import re
 
@@ -27,6 +29,37 @@ QIDS = {
     "Q133993": "Erect penis",
     "Q8124": "Human penis",
     "Q1361392": "Erotic photography",
+    # V3, Dec 24: grey balloons whose readers are plainly after adult content.
+    "Q2149": "XXX (a disambiguation page; 13.2M views over the year, like the word xxx)",
+    "Q8042634": "XXXX (a disambiguation page)",
+    # V3, Dec 24: pages named XXX in some form whose readers are 75% or more in
+    # India, Pakistan, Bangladesh and Nepal (of their top-country views over the
+    # year), whatever the page is about: an Australian beer 99%, a Kendrick
+    # Lamar song 97%. That fits readers after adult content landing on any page
+    # with the name, so they're hidden by default like the rest (the switch
+    # shows them). Reviewed by hand, not by keyword: XXXTentacion, the ZZ Top
+    # album and others named XXX whose readers don't fit stay shown.
+    "Q924355": "XXXX (the beer; 6.8M views, 99% South Asia)",
+    "Q29831618": "XXX (the Kendrick Lamar song; 97%)",
+    "Q25136249": "xXx (the film series; 94%)",
+    "Q283799": "xXx (the 2002 film; 87%)",
+    "Q22075020": "xXx: Return of Xander Cage (96%)",
+    "Q283696": "XXX: State of the Union (97%)",
+    "Q140794295": "XXXXX (the Arca album; 99%)",
+    "Q8042633": "XXXX Gold (75%)",
+    "Q25396610": "XXX (video game) (93%)",
+    "Q608": "Human sexual behavior",
+    "Q123322": "Porno (a novel's page, but a balloon named Porno read all over the world is adult traffic)",
+    # Dec 25, Quality's review of the published globe: adult pages the rules
+    # missed, most of them with no English description to match.
+    "Q18620088": "Cinderella Xxx: An Axel Braun Parody (a porn film)",
+    "Q325800": "Mike Horner (a porn actor)",
+    "Q30949145": "A Midsummer Night's Lewd Dream (a Japanese gay porn film)",
+    "Q4047253": "Pornolab.net (a porn site)",
+    "Q55806948": "Studio Biederer (a French erotic photography studio)",
+    "Q11653745": "Rin Hasegawa (a Japanese stripper)",
+    "Q16012725": "Melrose Foxxx (an American pornographic actress, per Wikidata)",
+    "Q93707727": "Erotic Family (a 1980 erotic film by Mario Siciliano)",
 }
 
 SITES = re.compile(
@@ -35,7 +68,8 @@ SITES = re.compile(
     r"pornografía|pornografia|pornographie|pornografie|порнография)$", re.I)
 
 DESC = re.compile(
-    r"pornograph|\bAV (idol|actress)|adult (film|video|website|entertainment|model)|"
+    r"pornograph|\bporn\b|stripper|erotic photograph|"  # \b keeps Thai names like Arachaporn
+    r"\bAV (idol|actress)|adult (film|video|website|entertainment|model)|"
     r"erotic (actress|actor|model|film)|sex (act|position|toy)|sexual (act|practice|slang)", re.I)
 
 # Words view: a word balloon is hidden if it is one of these.
@@ -45,6 +79,9 @@ WORDS = {
     "eporner", "hentai", "nhentai", "sex", "sexy", "sexual", "nude", "naked", "nudity",
     "penis", "vagina", "ejaculation", "creampie", "erotic", "erotica", "milf", "anal",
     "orgasm", "masturbation", "blowjob", "fetish", "bdsm",
+    # Dec 23, from Quality's review (real articles, read most around Aug 17):
+    "ejaculate", "erect", "erection", "bukkake", "fisting", "bondage", "poon",
+    "motherfucker", "penisgrootte",
     "sexo", "sesso", "sexe", "seks", "секс", "порно", "pornografía", "pornografia",
 }
 

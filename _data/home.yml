@@ -365,7 +365,7 @@ sections:
                 label: ideas at the base, from counting to the zeta function
               - n: "68%"
                 label: of the open problems are in number theory
-              - n: "1 in 4"
+              - n: "1 in 3"
                 label: proofs reviewed so far, to check that the Lean statement says what the problem says
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # newest wide one plays first; the vertical cut, made for phones, sits under it.
@@ -376,7 +376,7 @@ sections:
                 note: "Day three: what does green mean? (3:37). Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical, for phones: a computer checked 51,620 proofs. Are the problems answered? (0:54). Narration is a synthetic voice; music is “Lantern”, made in-house."
+                note: "Vertical, for phones: a computer checked 51,620 proofs. Are the problems answered? (0:54). Correction coming: one in three reviewed, not one in four. Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
                 note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
@@ -388,22 +388,22 @@ sections:
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, the library the base is pinned to
             more: |
-              The base is 60 ideas, from counting to the zeta function, each pinned
-              to Mathlib, Lean's shared library. Above them hang 63,775 problems,
-              sorted by topic. Number theory holds 35% of the problems but 68% of
-              the open ones.
+              **Correction coming to both Dec 26 videos:** about one in three
+              proofs has been reviewed, not one in four.
+
+              The base is 60 ideas, each pinned to Mathlib, Lean's shared library.
+              Above them hang 63,775 problems. Number theory holds 35% of them but
+              68% of the open ones.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
-              reviews proofs for that. By December 26 it had reached 13,609 of
-              51,620: 3,945 confirmed, 4,905 already known, and 4,759 flagged
-              because the Lean statement says something else.
+              reviews proofs for that: 17,426 of 51,620 by December 26. Of those,
+              3,945 are confirmed, 6,747 were already known, and 6,734 are flagged:
+              the Lean statement says something else.
 
-              The wide videos are daily explainers, so "yesterday" in each means the
-              day before. Which idea a field grows from is our choice, not Left to
-              Solve's. The triangle formula test in the first video is
-              [a short script](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py)
-              you can run.
+              The wide videos are daily explainers: "yesterday" means the day before.
+              The first video's triangle test is
+              [a short script](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py) you can run.
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026

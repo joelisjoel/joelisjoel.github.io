@@ -24,7 +24,7 @@ Pushing to `main` publishes within about a minute.
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
-| `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
+| `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/lefttosolve/` | Left to Solve tree (LTS is "Left to Solve", lefttosolve.com): the item page plus one full-screen view per version, `math/` (the tree of math, exported from the staging repo) and `tree/` (the first tree) (notes: `projects/lefttosolve/CLAUDE.md`); `/lts/`, `/projects/left-to-solve/` and the old `/projects/learntosolve/` (and its `tree/`) are redirect stubs |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
@@ -126,10 +126,10 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. The seven full-screen visualizations (the Riemann views in
+  more. The eight full-screen visualizations (the Riemann views in
   `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Left to
   Solve trees in `projects/lefttosolve/math/` and `tree/`, and the P vs NP views in
-  `projects/pnp/tug/` and `tug1/`) load it too (added Dec 13 for launch
+  `projects/pnp/tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
   measurement, Saga #20 and #37): the same two script tags before `</head>`,
   and the same Google hosts added to their own CSP's `img-src`, `script-src`
   and `connect-src`. Give every new full-screen view both. `linkme/` and the

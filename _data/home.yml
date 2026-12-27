@@ -437,7 +437,8 @@ sections:
               ([repository](https://github.com/openai/math)); mathematicians are
               still checking them.
 
-              The Riemann Hypothesis is a step in 19 problems' trees. Levent Alpöge
+              The Riemann Hypothesis is a step in 19 problems' trees (its wordings
+              were matched by hand). Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
               ([Riemann Proof Viz](/projects/riemann/)). No proof on the site can use
               it yet: the checker imports only

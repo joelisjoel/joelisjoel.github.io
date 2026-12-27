@@ -729,9 +729,8 @@ sections:
           Episode 1. Each episode is about four minutes long.
 
           **These are drafts.** They will be corrected and remade as the series
-          grows. Three more episodes are planned: multiplicity and where the
-          one half comes from, the proof's main steps, and how people are
-          reading it.
+          grows. Two more episodes are planned: the proof's main steps, and
+          how people are reading it.
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
           community keeps it now. The
@@ -791,6 +790,28 @@ sections:
               [one write-up](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
               calls "a far better 'integer'". Claude, Codex and Gemini wrote it
               at the request of the mathematician Michael Rubinstein.
+          - id: ep3
+            title: "Multiplicity"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              Count everything many times over, balance two costs, and the one
+              half in the Riemann hypothesis appears.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep3.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 4 min"
+            more: |
+              A polynomial of degree twelve can be zero in at most twelve
+              places. If every zero counts three times, there are at most four.
+              In 1969 Sergei Stepanov turned that into a way to count the points
+              on a curve. The new proof does something similar with the primes.
+
+              Counting everything m times has two costs. For the primes up to x,
+              one is about x divided by m, and the other is about m. At a
+              million, a thousand times is best. In general the best m is the
+              square root of x, and in this proof that's where the one half
+              comes from.
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026

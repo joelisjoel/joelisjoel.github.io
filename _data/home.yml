@@ -395,8 +395,8 @@ sections:
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
-              reviews proofs for that, and had reached 13,609 of 51,620 by
-              December 26: 3,945 confirmed, 4,905 already known, and 4,759 flagged
+              reviews proofs for that. By December 26 it had reached 13,609 of
+              51,620: 3,945 confirmed, 4,905 already known, and 4,759 flagged
               because the Lean statement says something else.
 
               The wide videos are daily explainers, so "yesterday" in each means the

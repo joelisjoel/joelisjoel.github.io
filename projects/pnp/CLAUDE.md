@@ -11,7 +11,9 @@ full-screen view of its own:
   Each chapter's video is `videos/pnp-tour-<n>.mp4` (n = 0 to 6, with its `-poster.jpg`), made in `pnp/tourvid/` there;
   add or replace a video here first, then rebuild. The videos are the product (Joel, Dec 26): the page is one video per
   chapter with 100 to 300 words beside it, its download link and its line-by-line sources, and no interactions.
-  `site_tour.py` stops outside that range. In `_data/home.yml` only chapter 0's is listed.
+  `site_tour.py` stops outside that range. A follow-on that isn't a chapter (the review of Dec 27, `#review`) is named by
+  date, `videos/pnp-<yyyy-mm-dd>.mp4`, and its section in `pages/tour.html` names its own file. In `_data/home.yml` only
+  the newest follow-on and chapter 0 are listed.
 - `tug/`: version 2, the tug of war (`index.html`, `tug_v2.json`, and `tug_hist.json` for its replay, loaded on first
   play), written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json>` from `pages/tug_v2.html` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. `tug_hist.json` comes from

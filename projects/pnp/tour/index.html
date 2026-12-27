@@ -34,10 +34,10 @@ h1{margin:0;font:800 clamp(36px,5.4vw,56px)/1.03 var(--disp);letter-spacing:-.01
 .asof{margin:10px 0 0;font:13px/1.4 var(--mono);color:var(--muted)}
 .asof a{color:inherit}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--rule);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-nav ol{display:flex;gap:4px;margin:0 auto;max-width:1240px;padding:4px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ol{display:flex;gap:0;margin:0 auto;max-width:1240px;padding:4px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav li{flex:none}
 nav li:first-child a{padding-left:0}
-nav a{display:block;padding:12px 10px;border-radius:6px;font:600 14px/1.2 system-ui,sans-serif;color:var(--fg);text-decoration:none;white-space:nowrap}
+nav a{display:block;padding:12px 9px;border-radius:6px;font:600 14px/1.2 system-ui,sans-serif;color:var(--fg);text-decoration:none;white-space:nowrap}
 nav a:hover{background:var(--card)}
 nav b{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
 section.band{border-bottom:1px solid var(--rule)}
@@ -69,7 +69,7 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. Seven short videos, 23 minutes in all, show what each side would have to prove and which lines of argument look strongest.</p>
+  <p class="find">Nobody has proved either answer. Seven short videos, 23 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 26, 10:51 PM PT · a draft</p>
 </div></header>
 
@@ -81,6 +81,7 @@ footer a{color:inherit}
   <li><a href="#styles"><b>4</b>How the styles differ</a></li>
   <li><a href="#champs"><b>5</b>The champion lines</a></li>
   <li><a href="#watch"><b>6</b>What to watch</a></li>
+  <li><a href="#review"><b>+</b>Review</a></li>
 </ol></nav>
 
 <main>
@@ -202,6 +203,25 @@ footer a{color:inherit}
     <li>Two AI labs claimed VP ≠ VNP, the algebraic cousin of P ≠ NP, in November. Watch whether experts confirm it, and whether its method works for ordinary circuits. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
     <li>For Equal: a fast method for any NP-complete problem.</li>
     <li>In OpenGoat's record: anything checked in Lean about P vs NP itself. Its breakthrough flag was still empty on Dec 26.</li>
+  </ul>
+  </div>
+  </div>
+</div></section>
+
+<section class="band" id="review"><div class="wrap">
+  <p class="num">Review, Dec 27</p>
+  <h2>Is OpenGoat getting closer?</h2>
+  <div class="ch">
+  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-2026-12-27-poster.jpg?v=99c9ee5772" src="/projects/pnp/videos/pnp-2026-12-27.mp4?v=760603d224" aria-label="Video: Is OpenGoat getting closer?"></video>
+    <figcaption><p>3:31, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-2026-12-27.mp4?v=760603d224" download="pnp-2026-12-27.mp4" aria-label="Download the video: Is OpenGoat getting closer?">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/146361618d1f1000092fe14d0e8bd61b0ca1e73a/pnp/tourvid/v8/sources.md" aria-label="Sources, line by line: Is OpenGoat getting closer?">Sources, line by line</a></p></figcaption></figure>
+  <div class="txt">
+  <p class="lede">OpenGoat's record nearly doubled in three weeks. Four tests of whether that brings an answer closer.</p>
+  <ul class="pts">
+    <li><b>Is there a road?</b> Drawn, not built. One fast rule for three-colouring every graph would prove P = NP, but finding that rule is the whole question again. "We are not there, and we do not yet know it can be done." <span class="src">OpenGoat, Dec 19</span></li>
+    <li><b>Has it reached a milestone?</b> None that we found.</li>
+    <li><b>Is the gap closing?</b> Not shown. On Dec 8 it proved a limit on circuits with few NOT gates. Three hours later came the finding that easy problems share that kind of limit, so it can't tell easy from hard. OpenGoat closed the line itself.</li>
+    <li><b>Does it correct itself?</b> Mostly. It publishes what fails. One doubt from Dec 7 still shows no answer.</li>
+    <li>Our reading: steady at checking mathematics, with no sign yet that the question itself is closer. The next real step, OpenGoat says, is "a method that survives negation": one that still works when circuits may use NOT gates. <span class="src">OpenGoat, Dec 24</span></li>
   </ul>
   </div>
   </div>

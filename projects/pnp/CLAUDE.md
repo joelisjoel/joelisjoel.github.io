@@ -9,11 +9,16 @@ full-screen view of its own:
   `pipeline/build_tug_history.py` and must be built from the same record as `tug_v2.json` (the script checks the ids).
   Tag Manager was added to the page here on Dec 13 (two script tags before `</head>`, Google hosts in its CSP; see
   Analytics in the root `CLAUDE.md`). `site_tug.py` keeps them on a rebuild (it keeps whatever the page it replaces has;
-  `GTM=on` or `GTM=off` changes that; joelisjoel aa99658, Saga #47).
+  `GTM=on` or `GTM=off` changes that; joelisjoel aa99658, Saga #47). Its script is `tug.js?v=<hash>`, also written by
+  `site_tug.py`, so the CSP's `script-src` has no `'unsafe-inline'` (joelisjoel aea1990, Saga #120).
 - `tug1/`: version 1, "the evidence so far" (`index.html` and `data.json`), frozen at the record of Dec 6 (the
   export changed shape on Dec 7). It was written by `pipeline/site_game.py` from `pages/game.html`, but that
   source has moved on since, so don't regenerate it: its breadcrumb, title and description were edited in
-  place on Dec 12.
+  place on Dec 12. On Dec 17 its one inline script was moved by hand to `tug1.js` (linked with `?v=` and the first 10
+  hex digits of its SHA-256), and `'unsafe-inline'` dropped from `script-src` (Saga #120). If you edit `tug1.js`,
+  update that `?v=`. On Dec 18 the outside contributors' handles came out of `data.json` (players read "Outside prover 1",
+  "Outside prover 2"; a story's `o` is 1, not a handle) and `tug1.js` stopped printing them, under the studio privacy rule
+  (the same change is in `build_game_data.py` and `pages/game.html`, joelisjoel 814fc96).
 
 Old addresses are redirect stubs (`assets/redirect.js` keeps the #hash): `/pnp/` → `tug1/`, `/pnp/tug/` → `tug/`,
 `/projects/pequalsnp/` → this page. Published clips and posts use them: never delete a stub. The daily clips are

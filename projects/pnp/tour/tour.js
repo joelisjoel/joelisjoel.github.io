@@ -192,19 +192,24 @@ function lanes(T) {
       <div class="fl"><em class="eqc">${fmt(c.proved || 0)}</em> proved · ${fmt(c.open || 0)} open · <span class="${c.refuted ? 'neqc' : ''}">${fmt(c.refuted || 0)} shown false</span> · ${fmt(dropped)} parked or dropped${cut ? ` · bar cut: ${fmt(t)} steps` : ''}</div>
       ${l.why ? `<p class="why">${esc(l.why)}${src}</p>` : ''}</div>`;
   };
+  // six lines in view: every line that aims at all of NP, and the biggest of each other kind; the rest fold under their heading
+  const fold = (items, n, what) => items.slice(0, n).join('') + (items.length > n ? `<details class="cmore"><summary>${items.length - n} more ${what}${items.length - n === 1 ? '' : 's'}</summary>${items.slice(n).join('')}</details>` : '');
   $('#lanes').innerHTML = Object.keys(REACH).map(r => {
     const g = L.filter(l => (l.reach || 'walls') === r); if (!g.length) return '';
     const p = g.reduce((a, l) => a + (l.counts.proved || 0), 0);
-    return `<div class="grp r-${r}"><b>${REACH[r][0]}</b><span>${REACH[r][1]} · ${g.length} ${g.length === 1 ? 'line' : 'lines'} · ${fmt(p)} proved</span></div>` + g.map(lane).join('');
+    return `<div class="grp r-${r}"><b>${REACH[r][0]}</b><span>${REACH[r][1]} · ${g.length} ${g.length === 1 ? 'line' : 'lines'} · ${fmt(p)} proved</span></div>` + fold(g.map(lane), r === 'all' ? g.length : 1, 'line');
   }).join('');
   const all = L.filter(l => l.reach === 'all'), big = L.slice().sort((a, b) => tot(b) - tot(a))[0];
   const er = E.counts.refuted || 0, nr = N.counts.refuted || 0, br = (big && big.counts.refuted) || 0;
   let t = `The Equal side has ${E.lines_total} lines of argument. Of the ${L.length} with the most proved steps, ${all.length} aim at all of NP: they would settle the question if they worked on every input, and hold ${fmt(all.reduce((a, l) => a + (l.counts.proved || 0), 0))} proved steps between them. `;
   if (big && big.reach === 'short') t += `The biggest line, "${big.name}" (${fmt(big.counts.proved || 0)} proved), would stop short of P = NP even if it succeeded. `;
-  if (nr) t += `Equal's steps were shown false ${fmt(er)} times, Not equal's ${fmt(nr)}: ${(er / nr).toFixed(1)} times as often. Most are small checks inside larger lines; the gap fits the two styles and says nothing about which side is right.`;
-  $('#eqrec').textContent = t;
+  let t2 = '';
+  if (nr) t2 = `Equal's steps were shown false ${fmt(er)} times, Not equal's ${fmt(nr)}: ${(er / nr).toFixed(1)} times as often. Most are small checks inside larger lines; the gap fits the two styles and says nothing about which side is right.`;
+  $('#eqrec').textContent = t.trim(); $('#eqrec2').textContent = t2;
   $('#deadsay').textContent = big && er ? `Of Equal's ${fmt(er)} steps shown false, ${fmt(br)} (${Math.round(br / er * 100)}%) sit under its biggest line, "${big.name}".` : '';
-  $('#eqnews').innerHTML = ((T.news || {}).eq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+  const news = ((T.news || {}).eq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`);
+  $('#eqnews').innerHTML = news.slice(0, 2).join(''); $('#eqnews2').hidden = news.length < 3;
+  $('#eqnews2 summary').textContent = `${news.length - 2} older`; $('#eqnews2 ul').innerHTML = news.slice(2).join('');
 }
 // Chapter 3, the surprises: one map of problems (in P, unsettled, NP-complete behind a wall). One motion: Play runs
 // 1971 to 2026, a stop per surprise; problems that looked hard move into P (or near it) and none crosses the wall.
@@ -400,7 +405,7 @@ function champs(T) {
     if (!c.lines) { f.textContent = 'The fleet has no line of its own here.'; return; }
     let t = `The fleet: <b>${fmt(pr)}</b> proved, ${fmt(op)} open, on ${c.lines} ${c.lines === 1 ? 'line' : 'lines'}. Biggest: "${esc(c.top[0].name)}".`;
     const sp = T.sides[c.side] && T.sides[c.side].pull;
-    if (c.pull != null && sp) t += ` Its steps pull ${fmt(Math.round(c.pull))} of ${c.side === 'eq' ? 'Equal' : 'Not equal'}'s ${fmt(Math.round(sp))}${stale(T) ? `, on the map of ${mapDay(T)}` : ' today'}.`;
+    if (c.pull != null && sp) t += ` Its steps pull ${c.pull >= 1 ? fmt(Math.round(c.pull)) : c.pull > 0 ? 'less than 1' : 0} of ${c.side === 'eq' ? 'Equal' : 'Not equal'}'s ${fmt(Math.round(sp))}${stale(T) ? `, on the map of ${mapDay(T)}` : ' today'}.`;
     if (li.dataset.k === 'fastalg') t += ' Its version is one fast rule for three-colouring, which is as hard as SAT.';
     if (li.dataset.k === 'alg') (T.permanent_eq || []).forEach(L => { t += ` On the Equal side, "${esc(L.name)}" pushes the other way: ${fmt(L.proved)} proved, ${fmt(L.refuted)} shown false.`; });
     f.innerHTML = t;
@@ -429,10 +434,12 @@ function champs(T) {
   const twin = (T.permanent_eq || []).some(L => L.name === sE.lead.name);
   let say = `Pull is the strength of a side's open work${stale(T) ? `, here on the map of ${mapDay(T)}` : ' today'}. Solid: the share in that side's own lines above, ${pc(sN.champ_share)}% for Not equal and ${pc(sE.champ_share)}% for Equal.`;
   if (!sN.lead_champ) say += ` Not equal's biggest line, "${sN.lead.name}", is outside them.`;
-  if (!sE.lead_champ) say += twin ? ` Equal's biggest, "${sE.lead.name}", is the other side of a question two Not equal lines above ask: geometric complexity theory and algebraic circuits try to show no small determinant exists. If November's VP \u2260 VNP proofs hold, none does.`
-    : ` Equal's biggest line, "${sE.lead.name}", is outside them.`;
   say += ' Pull counts open work, not how close a line is to a proof.';
-  $('#pnsay').innerHTML = esc(say) + (twin && !sE.lead_champ ? ' <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span>' : '') + ' <a href="#strands">Chapter 0: what each rope is made of</a>';
+  let two = '';
+  if (!sE.lead_champ) two = twin ? `Equal's biggest line, "${sE.lead.name}", is the other side of a question two Not equal lines above ask: geometric complexity theory and algebraic circuits try to show no small determinant exists. If November's VP \u2260 VNP proofs hold, none does.`
+    : `Equal's biggest line, "${sE.lead.name}", is outside them.`;
+  $('#pnsay').textContent = say;
+  $('#pnsay2').innerHTML = esc(two) + (twin && !sE.lead_champ ? ' <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span>' : '') + ' <a href="#strands">Chapter 0: what each rope is made of</a>';
 }
 function orderChamps(by) {
   if (by === champOrder || !T) return; champOrder = by;
@@ -512,9 +519,8 @@ fetch('tour.json?v=ba0af3b74b').then(r => r.json()).then(d => {
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 
-// Phone: champion cards open folded; a link to a card opens it.
+// Champion cards start folded; a link to a card opens it.
 {
-  if (window.matchMedia('(max-width:560px)').matches) document.querySelectorAll('.cmore').forEach(d => { d.open = false; });
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#c-"]'); if (!a) return;
     const d = document.querySelector(a.getAttribute('href') + ' .cmore'); if (d) d.open = true; });
 }

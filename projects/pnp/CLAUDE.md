@@ -9,8 +9,9 @@ full-screen view of its own:
   numbers move with OpenGoat's record; keep numbers that would go stale out of its `stats:` in `_data/home.yml`. The
   picture is `images/versions/pnp-tour.jpg`. Every outside claim's source is in `pnp/tour/RESEARCH.md` there.
   Each chapter's video is `videos/pnp-tour-<n>.mp4` (n = 0 to 6, with its `-poster.jpg`), made in `pnp/tourvid/` there;
-  `site_tour.py` shows it under the chapter's opening lines when both files exist, so add or replace a video here first,
-  then rebuild. In `_data/home.yml` only chapter 0's is listed.
+  add or replace a video here first, then rebuild. The videos are the product (Joel, Dec 26): the page is one video per
+  chapter with 100 to 300 words beside it, its download link and its line-by-line sources, and no interactions.
+  `site_tour.py` stops outside that range. In `_data/home.yml` only chapter 0's is listed.
 - `tug/`: version 2, the tug of war (`index.html`, `tug_v2.json`, and `tug_hist.json` for its replay, loaded on first
   play), written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json>` from `pages/tug_v2.html` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. `tug_hist.json` comes from

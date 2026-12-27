@@ -822,7 +822,7 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026
-        updated: 2026-12-26
+        updated: 2026-12-27
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -854,7 +854,7 @@ sections:
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
             blurb: >-
-              Seven short chapters: what each answer would have to prove, the
+              Seven short videos: what each answer would have to prove, the
               case for equal and for not equal, and the leading lines of
               argument. A draft that grows most days.
             url: /projects/pnp/tour/
@@ -869,7 +869,7 @@ sections:
                 share: false
             stats:
               - n: "7"
-                label: chapters, from where it stands to what to watch
+                label: videos, 23 minutes in all
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -881,12 +881,10 @@ sections:
               every method there could ever be, and three known barriers rule
               out the usual ways of making one.
 
-              Each chapter pairs what experts have written, with a link to the
-              source, with what [OpenGoat](https://opengoat.com/pnp)'s fleet
-              has built toward it. You can turn a key that would open every
-              lock, climb the ladder of circuit classes, replay the tug of war
-              since it began, and compare the lines experts name with the ones
-              the fleet pulls on hardest.
+              Each video is about three minutes and pairs what experts have
+              written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
+              has built toward it. Beside each one are a few facts worth
+              keeping, a download link, and the source of every line.
 
               No number of lemmas proves either side. The counts show where
               the work is, not who is right.

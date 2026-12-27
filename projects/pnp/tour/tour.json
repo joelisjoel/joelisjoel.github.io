@@ -415,6 +415,10 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
+   "beyond_champions": {
+    "lines": 41,
+    "proved": 6613
+   },
    "rungs": {
     "ppoly": {
      "lines": 8,
@@ -1286,6 +1290,10 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
+   "beyond_champions": {
+    "lines": 67,
+    "proved": 12212
+   },
    "pull": 636.4,
    "zones": {
     "field": 2604,

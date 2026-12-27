@@ -43,7 +43,10 @@
       <video class="player player-file" src="{{ vfile }}"{% if vposter %} poster="{{ vposter }}"{% endif %} controls preload="none" playsinline title="{{ v.title }} (video)"></video>
       {%- comment -%} Share row (web style 20261213a), unless the video says share: false {%- endcomment %}
       {%- unless v.videos.first.share == false %}
-      {% include share.html url=page.url anchor=v.id id=v.id title=v.title text=v.blurb %}
+      {%- comment -%} An episode's title says little on its own, so its share text names the series {%- endcomment %}
+      {%- assign stitle = v.title %}{% assign sid = v.id %}
+      {%- if eps %}{% capture stitle %}{{ it.title }}, {{ forloop.index }}: {{ v.title }}{% endcapture %}{% capture sid %}{{ it.id }}-{{ v.id }}{% endcapture %}{% endif %}
+      {% include share.html url=page.url anchor=v.id id=sid title=stitle text=v.blurb %}
       {%- endunless %}
       {% include download.html file=vfile %}
       {%- elsif v.image and v.url %}

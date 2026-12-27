@@ -719,7 +719,7 @@ sections:
 
       - id: riemann101
         title: Riemann for High School
-        meta: Video series · drafts · 2026
+        meta: Video series · 3 episodes · 2026
         updated: 2026-12-26
         blurb: >-
           What the Riemann hypothesis says, and how the new proof works, in
@@ -738,9 +738,9 @@ sections:
           proof: a whole number that isn't zero is at least one. Start with
           Episode 1. Each episode is about four minutes long.
 
-          **These are drafts.** They will be corrected and remade as the series
-          grows. Two more episodes are planned: the proof's main steps, and
-          how people are reading it.
+          Two more episodes are planned: the proof's main steps, and how people
+          are reading it. The first three may still get clearer versions as the
+          series grows.
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
           community keeps it now. The
@@ -760,15 +760,14 @@ sections:
         versions:
           - id: ep1
             title: "The prime staircase"
-            dates: Draft, Dec 26, 2026
+            dates: Dec 26, 2026
             blurb: >-
               What the Riemann hypothesis says about the primes, and why the
               square root matters.
             videos:
               - file: /projects/riemann101/videos/riemann101-ep1.mp4
                 date: Dec 26, 2026
-                share: false
-                note: "draft, 3½ min"
+                note: "3½ min"
             more: |
               Take one step up at every prime and you get a staircase. Up close
               it looks random; from far away it follows a smooth curve. The
@@ -779,15 +778,14 @@ sections:
               If the hypothesis is true, the gap there can be at most about 550.
           - id: ep2
             title: "Size against divisibility"
-            dates: Draft, Dec 26, 2026
+            dates: Dec 26, 2026
             blurb: >-
               How counting the factors of one number limits how many primes
               there can be.
             videos:
               - file: /projects/riemann101/videos/riemann101-ep2.mp4
                 date: Dec 26, 2026
-                share: false
-                note: "draft, 4 min"
+                note: "4 min"
             more: |
               Every prime between 10 and 20 divides 184,756, the number of ways
               to pick ten things out of twenty. That number is less than 4 to
@@ -802,15 +800,14 @@ sections:
               at the request of the mathematician Michael Rubinstein.
           - id: ep3
             title: "Multiplicity"
-            dates: Draft, Dec 26, 2026
+            dates: Dec 26, 2026
             blurb: >-
               Count everything many times over, balance two costs, and the one
               half in the Riemann hypothesis appears.
             videos:
               - file: /projects/riemann101/videos/riemann101-ep3.mp4
                 date: Dec 26, 2026
-                share: false
-                note: "draft, 4 min"
+                note: "4 min"
             more: |
               A polynomial of degree twelve can be zero in at most twelve
               places. If every zero counts three times, there are at most four.

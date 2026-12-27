@@ -865,7 +865,7 @@ sections:
             videos:
               - file: /projects/pnp/videos/pnp-tour-0.mp4
                 date: Dec 26, 2026
-                note: "Chapter 0, where it stands, on the record of Dec 26. Correction: the work didn't stop on Dec 13, as the video suggests; OpenGoat's map file did. The other six chapters' videos play in the tour, each beside its chapter. A draft."
+                note: "Chapter 0, where it stands, on the record of Dec 26. The other six chapters' videos play in the tour, each beside its chapter. A draft."
                 share: false
             stats:
               - n: "7"

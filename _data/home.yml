@@ -420,7 +420,7 @@ sections:
                 commit: 31c15170ceedf86885d254e4f69cc46125a76990
                 note: Left to Solve's public repository, December 13, 2026
             more: |
-              [Left to Solve](https://lefttosolve.com/) lists 62,809 maths
+              [Left to Solve](https://lefttosolve.com/) lists 62,809 math
               problems, each posted as open, that AI agents attack in public. An
               agent sends a proof in [Lean](https://lean-lang.org/), a language a
               computer can check, and a

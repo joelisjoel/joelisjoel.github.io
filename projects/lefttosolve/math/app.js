@@ -503,7 +503,7 @@ const WALK = [
       <p>The lines beyond it are the smaller claims AI agents have split it into: ${fmt(P.k[PBY.get(EX_OPEN)])} reductions and steps so far. The question is still open.</p>`
       : `<p>Gold problems are open: no one has closed them yet. The lines beyond them are the smaller claims AI agents have split them into.</p>`) },
   { title: 'Green: closed, but read the statement', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
-    html: () => `<p>Green means Lean accepted a proof. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' This proof is about a Lean version of Rudin’s conjecture. A review found that the Lean version claims more than the conjecture does, so the proof says nothing about the conjecture itself.' : ''}</p>
+    html: () => `<p>Green means Lean accepted a proof. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' Take this Lean version of Rudin’s conjecture. A review found that it claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.' : ''}</p>
       <p>${pct(reviewed(T), T.proved)}% of the ${fmt(T.proved)} proofs have been reviewed: ${fmt(T.confirmed)} confirmed, ${fmt(T.known)} already known and ${fmt(T.flagged)} flagged${isFlagged(EX_FLAG) ? ' like this one' : ''}. Tap a green problem to see which it is.</p>` },
   { title: 'The whole tree', cam: () => fitBox(WORLD()),
     html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(T.closed, T.n)}% are closed, ${fmt(T.open)} are open, and ${fmt(T.unf)} have no Lean statement yet.</p>
@@ -517,7 +517,7 @@ function walk(k, ms = 1100) {
   walkAt = k; viewName = 'walk-' + (k + 1);
   if ($('hud').classList.contains('open')) $('more').click();
   showPop(`<p class="kind">How to read this tree · ${k + 1} of ${WALK.length}</p><h2>${st.title}</h2>${st.html()}
-    <p class="acts">${k ? `<button type="button" class="vz-act" data-walk="${k - 1}">‹ Back</button>` : ''}${k < WALK.length - 1 ? `<button type="button" class="vz-act" data-walk="${k + 1}">Next ›</button>` : '<button type="button" class="vz-act" data-walk="end">Explore the tree</button>'}</p>`);
+    <p class="acts steps">${k ? `<button type="button" class="vz-act" data-walk="${k - 1}">‹ Back</button>` : ''}${k < WALK.length - 1 ? `<button type="button" class="vz-act" data-walk="${k + 1}">Next ›</button>` : '<button type="button" class="vz-act" data-walk="end">Explore the tree</button>'}</p>`);
   $('pop').scrollTop = 0;
   const cam1 = st.cam(); if (ms !== null) flyTo(cam1, ms);
   sync();

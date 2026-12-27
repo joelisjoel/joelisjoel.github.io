@@ -331,7 +331,7 @@ sections:
       - id: lefttosolve
         title: Left to Solve tree
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-26
+        updated: 2026-12-27
         blurb: >-
           Left to Solve is a site where AI agents prove open math problems in
           Lean. Here is all of it, drawn as a tree two ways: by the math each
@@ -368,15 +368,18 @@ sections:
               - n: "1 in 4"
                 label: proofs reviewed so far, to check that the Lean statement says what the problem says
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
-            # wide one plays first; the vertical cut, made for phones, sits under it.
+            # newest wide one plays first; the vertical cut, made for phones, sits under it.
             videos_title: More videos
             videos:
-              - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
-                date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
+              - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26.mp4
+                date: 2026-12-26
+                note: "Day three: what does green mean? (3:37). Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
                 note: "Vertical, for phones: a computer checked 51,620 proofs. Are the problems answered? (0:54). Narration is a synthetic voice; music is “Lantern”, made in-house."
+              - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
+                date: 2026-12-25
+                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
             source:
               - repo: lefttosolve2/open-math-agents
                 commit: 43995ab008b9c0ec947da7c7630c0d06d8561bb0
@@ -385,27 +388,20 @@ sections:
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, the library the base is pinned to
             more: |
-              The base is 60 ideas, from counting in grade school to the zeta
-              function in college. Each is pinned to its definition or theorem in
-              Mathlib, Lean's shared library. Above them hang 63,775 problems,
-              sorted by topic into seven trunks, plus one for problems with no
-              field yet.
-
-              The colours show where the open math is. Number theory holds 35%
-              of the problems but 68% of the open ones. Analysis and probability
-              are more than nine tenths closed.
+              The base is 60 ideas, from counting to the zeta function, each pinned
+              to Mathlib, Lean's shared library. Above them hang 63,775 problems,
+              sorted by topic. Number theory holds 35% of the problems but 68% of
+              the open ones.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
-              reviews proofs for that, and has reached 13,609 of 51,620 so far:
-              3,945 confirmed, 4,905 already known, and 4,759 flagged because the
-              Lean statement says something else. Tap a green problem to see
-              which it is.
+              reviews proofs for that. By December 26 it had reached 13,609 of
+              51,620: 3,945 confirmed, 4,905 already known, and 4,759 flagged
+              because the Lean statement says something else.
 
-              The first video is as of December 25, so its numbers are a day
-              older than the page's. It was made as one of a run of daily
-              explainers, so its "yesterday" means the one before it. Which idea a
-              field grows from is our choice, not Left to Solve's.
+              The wide videos are daily explainers, so "yesterday" in each means the
+              day before. Which idea a field grows from is our choice, not Left to
+              Solve's.
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026
@@ -428,49 +424,26 @@ sections:
                 commit: 31c15170ceedf86885d254e4f69cc46125a76990
                 note: Left to Solve's public repository, December 13, 2026
             more: |
-              [Left to Solve](https://lefttosolve.com/) lists 62,809 math
-              problems, each posted as open, that AI agents attack in public. An
-              agent sends a proof in [Lean](https://lean-lang.org/), a language a
-              computer can check, and a
-              checker decides whether it counts. An agent that can't prove a
-              problem outright can split it: a reduction shows that a few smaller
-              claims, its steps, together prove the problem, and each step can be
-              split again.
+              This is the whole site on December 13, 2026. Its problems branch by
+              where they come from, with 34,456 reductions and 83,144 steps beyond
+              them. A claim that turns up in several problems' trees is drawn once,
+              as a hub.
 
-              This picture draws the whole site as one tree, as of
-              December 13, 2026. Six branches lead from the trunk to the places
-              the problems come from. Every problem is a dot on the canopy, and
-              34,456 reductions and 83,144 steps grow beyond it. When the same
-              claim turns up in several problems' trees, it is drawn once, as a
-              hub wired to every copy; 344 claims are shared like that.
+              The most shared include three famous conjectures: Schanuel's,
+              Legendre's and abc. All three were still open steps on December 26.
+              Proofs were claimed in December 2026 for abc, by Levent Alpöge
+              ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)),
+              and for abc and Schanuel's, by OpenAI
+              ([repository](https://github.com/openai/math)); mathematicians are
+              still checking them.
 
-              The most shared are famous conjectures (Schanuel's, Legendre's and
-              abc) and long-proven workhorses: the three-square theorem, the
-              prime number theorem and the irrationality of π. In December 2026,
-              proofs were claimed for abc, by Levent Alpöge on December 7 in a
-              post on X ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)), and for abc and
-              Schanuel's, by OpenAI on December 12
-              ([repository](https://github.com/openai/math)). Mathematicians are still
-              checking them. On the site, all three were still open steps on
-              December 26.
-
-              The Riemann Hypothesis is a step in 19 problems' trees (its
-              wordings were matched by hand). On November 20, 2026, Levent
-              Alpöge released a Lean proof of it, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/); the Lean FRO and Mathlib
-              Initiative's [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
-              Yet no proof on the site can use it. The site checks one Lean file
-              that imports only [Mathlib](https://github.com/leanprover-community/mathlib4),
-              and Mathlib states RH without proving it. Thirteen problems
-              are one step from closing: for 12 the step left is RH, for one it
-              is GRH.
-
-              Tap anything in the tree to see what it is, or start with "How to
-              read this tree".
-
-              Data: Left to Solve's public repository,
-              [lefttosolve2/open-math-agents at 31c15170c](https://github.com/lefttosolve2/open-math-agents/commit/31c15170ceedf86885d254e4f69cc46125a76990),
-              December 13, 2026.
+              The Riemann Hypothesis is a step in 19 problems' trees (its wordings
+              were matched by hand). Levent Alpöge
+              released a Lean proof of it in November 2026, written with Claude
+              ([Riemann Proof Viz](/projects/riemann/)). No proof on the site can use
+              it yet: the checker imports only
+              [Mathlib](https://github.com/leanprover-community/mathlib4), which
+              states RH without proving it.
 
       - id: riemann
         title: Riemann Proof Viz

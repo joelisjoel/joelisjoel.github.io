@@ -1,7 +1,9 @@
-/* copy of style/viz/20261213a/viz-kit.css in joelisjoel/Saga (main 108f5a4), pinned */
-/* Viz kit · 20261213a. Shared frame for full-screen visualizations:
-   HUD panel, breadcrumb, control bar, hint line, popover, loading box, and
-   (20261213a) the Views menu and Share panel that viewlink.js opens.
+/* copy of style/viz/20261226a/viz-kit.css in joelisjoel/Saga (main 7521cb7), pinned */
+/* Viz kit · 20261226a. Shared frame for full-screen visualizations:
+   HUD panel, breadcrumb, control bar, hint line, popover, loading box,
+   (20261213a) the Views menu and Share panel that viewlink.js opens, and
+   (20261226a) the quiet corner credits, as in the videos: two corners
+   (Joel's pick, Dec 27), with the four-corner and one-line layouts kept.
    Pages set their own palette by overriding the custom properties. */
 
 :root {
@@ -16,6 +18,8 @@
   --vz-rule: rgba(185, 168, 255, 0.22);
   --vz-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --vz-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --vz-corner: rgba(238, 240, 255, 0.55);
+  --vz-top: max(8px, env(safe-area-inset-top));
 }
 
 html, body { margin: 0; height: 100%; background: var(--vz-bg); color: var(--vz-fg);
@@ -49,6 +53,37 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
 .vz-btn:disabled { opacity: 0.45; cursor: default; }
 .vz-scrub { flex: 1; width: 100%; margin: 0; height: 28px; accent-color: var(--vz-main); cursor: pointer; }
 .vz-hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--vz-dim); text-align: center; }
+
+/* 20261226a: quiet corner credits, as in the videos (video 20261227a).
+   Small monospace at half strength: there to be found, never to compete with
+   the picture. Three layouts share these rules (README, Corners):
+     two  (the house layout; Joel, Dec 27: "let's try B for now")
+          .vz-stamp upper left: "#DataArtsWG · 2026-12-27";
+          .vz-credits lower right: "data by … · art by …", two lines on phones.
+     four .vz-tag, .vz-date, .vz-data, .vz-mark, one per corner.
+     line .vz-credits.vz-line: everything on one line under the hint.
+   What floats over the top lets every gesture through, and the HUD moves
+   down a line to make room. The lower credits share the line under the
+   control bar with the hint. */
+.vz-corner { margin: 0; font: 11px/1.3 var(--vz-mono); letter-spacing: 0.04em; color: var(--vz-corner);
+  white-space: nowrap; text-shadow: 0 0 3px var(--vz-bg), 0 0 8px var(--vz-bg); }
+.vz-corner a { color: inherit; text-decoration: underline; text-decoration-color: rgba(238, 240, 255, 0.3);
+  text-underline-offset: 2px; }
+.vz-corner a:hover { color: var(--vz-fg); }
+.vz-stamp, .vz-tag, .vz-date { position: fixed; top: var(--vz-top); pointer-events: none; }
+.vz-stamp, .vz-tag { left: max(16px, env(safe-area-inset-left)); }
+.vz-date { right: max(16px, env(safe-area-inset-right)); }
+.vz-stamp ~ .vz-hud, .vz-tag ~ .vz-hud, .vz-date ~ .vz-hud { top: calc(var(--vz-top) + 22px); }
+/* The line under the control bar: the hint in the middle, the credits at
+   the right (two), or data by · the hint · art by (four). The credits keep
+   their full width; the hint wraps beside them if it must. */
+.vz-foot { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: baseline; column-gap: 16px; margin-top: 6px; }
+.vz-foot .vz-hint { grid-column: 2; margin: 0; }
+.vz-foot .vz-credits { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; }
+.vz-foot .vz-data { grid-column: 1; grid-row: 1; justify-self: start; }
+.vz-foot .vz-mark { grid-column: 3; grid-row: 1; justify-self: end; }
+.vz-foot .vz-credits.vz-line { grid-column: 1 / -1; grid-row: 2; justify-self: center; text-align: center; }
 
 .vz-pop { position: fixed; max-width: min(340px, calc(100vw - 28px)); box-sizing: border-box; padding: 12px 14px;
   background: var(--vz-panel); border: 1px solid var(--vz-rule); border-radius: 12px; backdrop-filter: blur(6px); }
@@ -116,6 +151,17 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
   .vz-row { flex-wrap: wrap; row-gap: 8px; gap: 8px; }
   .vz-row > .vz-scrub { flex: 1 1 calc(100% - 60px); }
   .vz-row > .vz-btn:not(.round) { flex: 1 1 0; min-width: 0; padding: 0 8px; white-space: nowrap; }
+  /* the hint on its own line, then the credits under it: at the right, one
+     to a line (two); data by and art by at the two corners (four); or
+     centred, one to a line (line) */
+  .vz-foot { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+  .vz-foot .vz-hint { grid-column: 1 / -1; grid-row: 1; }
+  .vz-foot .vz-credits { grid-column: 1 / -1; grid-row: 2; }
+  .vz-credits > span { display: block; }
+  .vz-credits > .vz-sep { display: none; }
+  .vz-foot .vz-data { grid-column: 1; grid-row: 2; }
+  .vz-foot .vz-mark { grid-column: 2; grid-row: 2; text-align: right; }
+  .vz-foot .vz-data, .vz-foot .vz-mark { white-space: normal; }   /* a long credit wraps in its half */
 }
 /* Smallest phones: tighter share pills so they stay on one line */
 @media (max-width: 380px) {

@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelisjoel.org/projects/lefttosolve/math/">
 <meta property="og:image" content="https://joelisjoel.org/images/versions/lefttosolve-math.jpg">
-<link rel="stylesheet" href="viz-kit.css">
+<link rel="stylesheet" href="viz-kit.css?v=20261227a">
 <style>
   /* Joel's colour code (Dec 24): grey = known foundations, gold = open, green = closed.
      Gold and green validated as a pair on #000103 (dataviz validator: lightness band, chroma, CVD ΔE 10.1, contrast);
      grey is context, not a category. */
   :root { --grey: #9ea7b0; --gold: #d18f22; --green: #16a982; --vz-emph: #b9a8ff; }   /* emphasis in the kit's purple: amber would read as "open" here */
   h1.vz-title { margin: 4px 0 6px; font: 700 21px/1.2 var(--vz-sans); }
-  .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 150px); overflow: auto; }
+  .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 172px); overflow: auto; }
   .vz-hud .lede { margin: 0 0 8px; font-size: 13.5px; color: var(--vz-muted); }
   .key { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
   .key li { display: grid; grid-template-columns: 16px auto 1fr; gap: 2px 8px; align-items: baseline; margin: 3px 0; }
@@ -65,14 +65,17 @@
   .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 14px; font-size: 13px; color: var(--vz-muted); }
   .vz-hud .keyline i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
   .keyline .g { background: var(--gold); } .keyline .c { background: var(--green); } .keyline .k { background: var(--grey); }
+  .vz-hint .slim { display: none; }
   @media (max-width: 760px) {
+    .vz-hint .wide { display: none; }
+    .vz-hint .slim { display: inline; }
     .vz-hud { padding: 10px 12px; }
     .vz-hud .keyline { display: flex; flex-wrap: wrap; }   /* the colour key, always on: the full key sits behind "More" */
     .vz-hud.open .keyline { display: none; }
     .vz-hud .lede, .vz-hud .key, .vz-hud .sec, .vz-hud .trunks, .vz-hud .finds, .vz-hud details { display: none; }
     .vz-hud.open .lede, .vz-hud.open .key, .vz-hud.open .sec, .vz-hud.open .trunks, .vz-hud.open .finds, .vz-hud.open details { display: block; }
     #newto, #more { display: inline-block; margin-right: 16px; padding: 6px 0; margin-top: 2px; }
-    #pop { top: auto; bottom: 128px; left: 10px; right: 10px; max-width: none; max-height: 46vh; }
+    #pop { top: auto; bottom: 126px; left: 10px; right: 10px; max-width: none; max-height: 46vh; }
   }
 </style>
 <script src="/assets/gtm.js"></script>
@@ -80,6 +83,7 @@
 </head>
 <body>
 <canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: grey ideas from grade school to college, gold open problems, green closed problems"></canvas>
+<p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-27" aria-label="Published Dec 27, 2026" title="Published Dec 27, 2026">2026-12-27</time></p>
 <div class="vz-hud" id="hud">
   <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/lefttosolve/">Left to Solve tree</a><span aria-hidden="true"> / </span>Tree of math</nav>
   <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
@@ -103,9 +107,12 @@
     <button class="vz-btn" type="button" id="share">Share</button>
     <button class="vz-btn" type="button" id="reset">Reset view</button>
   </div>
-  <p class="vz-hint">Tap an idea, a trunk, a field or a problem · drag to pan · pinch or scroll to zoom · Esc closes</p>
+  <div class="vz-foot">
+    <p class="vz-hint"><span class="wide">Tap an idea, a trunk, a field or a problem · drag to pan · pinch or scroll to zoom · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
+    <p class="vz-corner vz-credits"><span>data by <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">Left to Solve</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
+  </div>
 </div>
-<script src="data.js?v=20261226b"></script>
-<script type="module" src="app.js?v=20261226b"></script>
+<script src="data.js?v=20261227a"></script>
+<script type="module" src="app.js?v=20261227a"></script>
 </body>
 </html>

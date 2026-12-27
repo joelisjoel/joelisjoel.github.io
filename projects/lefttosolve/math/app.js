@@ -4,9 +4,9 @@
    branches, each pinned to Mathlib. Crown: every Left to Solve problem by its primary field, each field
    grown from the idea it rests on, with the problem's reductions and steps beyond it.
    Colour code (Joel, Dec 24): grey = known foundations, gold = open, green = closed.
-   Style: viz/20261213a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
+   Style: viz/20261226a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<branch>|f-<field>|p-<problem id>>][&at=x,y,zoom] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227a';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);

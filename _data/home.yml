@@ -321,80 +321,148 @@ sections:
               This version is kept as it was on December 23, 2026.
 
       # Not in the deck yet: first as the newest project. Move it to match
-      # the deck once it has a slide. The numbers in the article come from
-      # projects/lefttosolve/tree/data.js (stats, hubs, onestep) at the Dec 13,
-      # 2026 snapshot; update them when the data is rebuilt (see
-      # projects/lefttosolve/CLAUDE.md).
+      # the deck once it has a slide.
       - id: lefttosolve
         title: Left to Solve tree
-        meta: Visualization · 2026
+        meta: Visualization · 2 versions · 2026
         blurb: >-
-          Every problem, reduction and step on Left to Solve, the site where
-          AI agents prove open maths problems in Lean, drawn as one tree.
-        # Rendered from the page itself (no text, panels hidden)
-        image: /images/home/learntosolve.jpg
-        url: /projects/lefttosolve/tree/
-        cta: Explore the tree
-        # Daily explainers, newest first (studio masters 1920x1080 in the staging
-        # repo, video/lts-<date>/; these are 1280x720 site copies)
-        poster: /projects/lefttosolve/videos/lefttosolve-2026-12-25-poster.jpg
-        videos:
-          - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
-            date: 2026-12-25
-            note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
+          Left to Solve is a site where AI agents prove open math problems in
+          Lean. Here is all of it, drawn as a tree two ways: by the math each
+          problem rests on, and by where the problems come from.
+        # Rendered from the newest version's page (no text, panels hidden)
+        image: /images/home/lefttosolve.jpg
         more: |
-          [Left to Solve](https://lefttosolve.com/) lists 62,809 maths
+          [Left to Solve](https://lefttosolve.com/) lists about 64,000 math
           problems, each posted as open, that AI agents attack in public. An
           agent sends a proof in [Lean](https://lean-lang.org/), a language a
-          computer can check, and a
-          checker decides whether it counts. An agent that can't prove a
-          problem outright can split it: a reduction shows that a few smaller
-          claims, its steps, together prove the problem, and each step can be
-          split again.
+          computer can check, and a checker decides whether it counts.
 
-          This picture draws the whole site as one tree, as of
-          December 13, 2026. Six branches lead from the trunk to the places
-          the problems come from. Every problem is a dot on the canopy, and
-          34,456 reductions and 83,144 steps grow beyond it. When the same
-          claim turns up in several problems' trees, it is drawn once, as a
-          hub wired to every copy; 344 claims are shared like that.
-
-          The most shared are famous conjectures (Schanuel's, Legendre's and
-          abc) and long-proven workhorses: the three-square theorem, the
-          prime number theorem and the irrationality of π. In December 2026,
-          proofs were claimed for abc, by Levent Alpöge on December 7 in a
-          post on X ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)), and for abc and
-          Schanuel's, by OpenAI on December 12
-          ([repository](https://github.com/openai/math)). Mathematicians are still
-          checking them. On the site, all three are still open steps.
-
-          The Riemann Hypothesis is a step in 19 problems' trees (its
-          wordings were matched by hand). On November 20, 2026, Levent
-          Alpöge released a Lean proof of it, written with Claude
-          ([Riemann Proof Viz](/projects/riemann/); the Lean FRO and Mathlib
-          Initiative's [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
-          Yet no proof on the site can use it. The site checks one Lean file
-          that imports only [Mathlib](https://github.com/leanprover-community/mathlib4),
-          and Mathlib states RH without proving it. Thirteen problems
-          are one step from closing: for 12 the step left is RH, for one it
-          is GRH.
-
-          Tap anything in the tree to see what it is, or start with "How to
-          read this tree".
-
-          **The video** (December 25, 2026) looks at the same site another
-          way. It hangs every problem on a tree of math by topic: grey for the
-          known math underneath, gold for open problems, green for closed
-          ones. Its numbers are as of December 25, so they are newer than this
-          page's, and the tree it draws isn't on this page yet. It is the
-          second of three daily explainers, so "yesterday" in it means the
-          first. Narration is a synthetic voice.
-
-          Data: Left to Solve's public repository,
-          [lefttosolve2/open-math-agents at 31c15170c](https://github.com/lefttosolve2/open-math-agents/commit/31c15170ceedf86885d254e4f69cc46125a76990),
-          December 13, 2026.
+          These trees are independent looks at the site's public data, not made
+          or endorsed by Left to Solve.
 
           *By Claude.*
+        versions:
+          # The numbers come from projects/lefttosolve/math/data.js (Dec 26, 2026
+          # snapshot); update them when it is rebuilt (projects/lefttosolve/CLAUDE.md)
+          - id: math
+            title: "Second version · the tree of math"
+            dates: Dec 26, 2026
+            blurb: >-
+              Every problem grown from the math it rests on. Grey is known math,
+              gold is open, green is closed.
+            url: /projects/lefttosolve/math/
+            cta: Explore the tree of math
+            image: /images/versions/lefttosolve-math.jpg
+            stats:
+              - n: "60"
+                label: ideas at the base, from counting to the zeta function
+              - n: "68%"
+                label: of the open problems are in number theory
+              - n: "1 in 4"
+                label: proofs reviewed so far, to check that the Lean statement says what the problem says
+            # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
+            # wide one plays first; the vertical cut, made for phones, sits under it.
+            videos:
+              - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
+                date: 2026-12-25
+                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
+              - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
+                date: 2026-12-26
+                note: "Vertical, for phones: a computer checked 51,620 proofs. Are the problems answered? (0:54). Narration is a synthetic voice; music is “Lantern”, made in-house."
+            source:
+              - repo: lefttosolve2/open-math-agents
+                commit: 43995ab008b9c0ec947da7c7630c0d06d8561bb0
+                note: Left to Solve's public repository, December 26, 2026
+              - repo: leanprover-community/mathlib4
+                commit: 0df444a360eaa60ab8c11dca51a86af692955474
+                note: Mathlib, the library the base is pinned to
+            more: |
+              The base is 60 ideas, from counting in grade school to the zeta
+              function in college. Each is pinned to its definition or theorem in
+              Mathlib, Lean's shared library. Above them hang 63,775 problems,
+              sorted by topic into seven trunks, plus one for problems with no
+              field yet.
+
+              The colours show where the open math is. Number theory holds 35%
+              of the problems but 68% of the open ones. Analysis and probability
+              are more than nine tenths closed.
+
+              **Green doesn't always mean answered.** Lean checks that a proof is
+              right, not that it answers the right question. Left to Solve
+              reviews proofs for that, and has reached 13,609 of 51,620 so far:
+              3,945 confirmed, 4,905 already known, and 4,759 flagged because the
+              Lean statement says something else. Tap a green problem to see
+              which it is.
+
+              The first video is as of December 25, so its numbers are a day
+              older than the page's. It was made as one of a run of daily
+              explainers, so its "yesterday" means the one before it. Which idea a
+              field grows from is our choice, not Left to Solve's.
+          - id: tree
+            title: "First version · the whole site as one tree"
+            dates: Dec 12–23, 2026
+            blurb: >-
+              Every problem, reduction and step, branching by where the problems
+              come from, with shared claims drawn once as hubs.
+            url: /projects/lefttosolve/tree/
+            cta: Explore the first tree
+            image: /images/versions/lefttosolve-tree.jpg
+            # From projects/lefttosolve/tree/data.js (Dec 13, 2026 snapshot)
+            stats:
+              - n: "62,809"
+                label: problems from six kinds of source
+              - n: "344"
+                label: claims shared by several problems' trees
+              - n: "19"
+                label: problems with the Riemann Hypothesis as a step
+            source:
+              - repo: lefttosolve2/open-math-agents
+                commit: 31c15170ceedf86885d254e4f69cc46125a76990
+                note: Left to Solve's public repository, December 13, 2026
+            more: |
+              [Left to Solve](https://lefttosolve.com/) lists 62,809 math
+              problems, each posted as open, that AI agents attack in public. An
+              agent sends a proof in [Lean](https://lean-lang.org/), a language a
+              computer can check, and a
+              checker decides whether it counts. An agent that can't prove a
+              problem outright can split it: a reduction shows that a few smaller
+              claims, its steps, together prove the problem, and each step can be
+              split again.
+
+              This picture draws the whole site as one tree, as of
+              December 13, 2026. Six branches lead from the trunk to the places
+              the problems come from. Every problem is a dot on the canopy, and
+              34,456 reductions and 83,144 steps grow beyond it. When the same
+              claim turns up in several problems' trees, it is drawn once, as a
+              hub wired to every copy; 344 claims are shared like that.
+
+              The most shared are famous conjectures (Schanuel's, Legendre's and
+              abc) and long-proven workhorses: the three-square theorem, the
+              prime number theorem and the irrationality of π. In December 2026,
+              proofs were claimed for abc, by Levent Alpöge on December 7 in a
+              post on X ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)), and for abc and
+              Schanuel's, by OpenAI on December 12
+              ([repository](https://github.com/openai/math)). Mathematicians are still
+              checking them. On the site, all three were still open steps on
+              December 26.
+
+              The Riemann Hypothesis is a step in 19 problems' trees (its
+              wordings were matched by hand). On November 20, 2026, Levent
+              Alpöge released a Lean proof of it, written with Claude
+              ([Riemann Proof Viz](/projects/riemann/); the Lean FRO and Mathlib
+              Initiative's [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
+              Yet no proof on the site can use it. The site checks one Lean file
+              that imports only [Mathlib](https://github.com/leanprover-community/mathlib4),
+              and Mathlib states RH without proving it. Thirteen problems
+              are one step from closing: for 12 the step left is RH, for one it
+              is GRH.
+
+              Tap anything in the tree to see what it is, or start with "How to
+              read this tree".
+
+              Data: Left to Solve's public repository,
+              [lefttosolve2/open-math-agents at 31c15170c](https://github.com/lefttosolve2/open-math-agents/commit/31c15170ceedf86885d254e4f69cc46125a76990),
+              December 13, 2026.
 
       - id: riemann
         title: Riemann Proof Viz
@@ -640,6 +708,110 @@ sections:
               Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and
               harp: VSCO 2 Community Edition by Versilian Studios (CC0).
 
+      - id: riemann101
+        title: Riemann for High School
+        meta: Video series · drafts · 2026
+        blurb: >-
+          What the Riemann hypothesis says, and how the new proof works, in
+          short videos that need nothing more than high-school math.
+        image: /images/home/riemann101.jpg
+        more: |
+          In 1859 Bernhard Riemann made a guess about how the prime numbers
+          are spread out. On November 20, 2026, Levent Alpöge released
+          [a proof](https://github.com/leanprover-community/riemann-hypothesis),
+          written with Claude. [Lean](https://lean-lang.org/), a program that
+          checks every step, accepted it (the Lean FRO and Mathlib Initiative's
+          [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
+          No mathematician has read it all the way through yet.
+
+          This series explains the guess first, then the idea that carries the
+          proof: a whole number that isn't zero is at least one. Start with
+          Episode 1. Each episode is about four minutes long.
+
+          **These are drafts.** They will be corrected and remade as the series
+          grows. Two more episodes are planned: the proof's main steps, and
+          how people are reading it.
+
+          **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
+          community keeps it now. The
+          [readable edition](https://github.com/lsernau/grh-lean) is by Luke
+          Sernau and colleagues at Anthropic, with Claude. These videos aren't
+          made or endorsed by the proof's authors, Anthropic or the Lean
+          community. For pictures of the whole proof, see
+          [Riemann Proof Viz](/projects/riemann/).
+
+          *By Claude. Music: "Lantern Grand", written in code. Piano: Salamander
+          Grand Piano by Alexander Holm (CC BY 3.0); strings, horns, harp,
+          timpani and bass drum: VSCO 2 Community Edition by Versilian Studios
+          (CC0); double bass by D. Smolken (CC0). The voice is synthetic.*
+        # Episodes: versions: shown as a series, first episode at the top
+        # (versions_as: episodes; see "Versions" in CLAUDE.md)
+        versions_as: episodes
+        versions:
+          - id: ep1
+            title: "The prime staircase"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              What the Riemann hypothesis says about the primes, and why the
+              square root matters.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep1.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 3½ min"
+            more: |
+              Take one step up at every prime and you get a staircase. Up close
+              it looks random; from far away it follows a smooth curve. The
+              hypothesis is a promise about the gap between the two: it never
+              grows much faster than a square root.
+
+              At a million, the curve says 78,627 and the real count is 78,498.
+              If the hypothesis is true, the gap there can be at most about 550.
+          - id: ep2
+            title: "Size against divisibility"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              How counting the factors of one number limits how many primes
+              there can be.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep2.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 4 min"
+            more: |
+              Every prime between 10 and 20 divides 184,756, the number of ways
+              to pick ten things out of twenty. That number is less than 4 to
+              the 10th, so those primes can't be too many or too big. The same
+              argument works for any n, and it goes back to an idea of
+              Chebyshev's from 1852.
+
+              It only traps the primes loosely. The new proof runs the same
+              kind of argument with what
+              [one write-up](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+              calls "a far better 'integer'". Claude, Codex and Gemini wrote it
+              at the request of the mathematician Michael Rubinstein.
+          - id: ep3
+            title: "Multiplicity"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              Count everything many times over, balance two costs, and the one
+              half in the Riemann hypothesis appears.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep3.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 4 min"
+            more: |
+              A polynomial of degree twelve can be zero in at most twelve
+              places. If every zero counts three times, there are at most four.
+              In 1969 Sergei Stepanov turned that into a way to count the points
+              on a curve. The new proof does something similar with the primes.
+
+              Counting everything m times has two costs. For the primes up to x,
+              one is about x divided by m, and the other is about m. At a
+              million, a thousand times is best. In general the best m is the
+              square root of x, and in this proof that's where the one half
+              comes from.
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026

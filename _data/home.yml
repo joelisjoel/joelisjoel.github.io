@@ -832,20 +832,26 @@ sections:
             blurb: >-
               Seven short videos: what each answer would have to prove, the
               case for equal and for not equal, and the leading lines of
-              argument. A draft that grows most days.
+              argument. Then a review of OpenGoat's approach. A draft that
+              grows most days.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
-            # Chapter 0 only: the other six play beside their chapters in the
-            # tour (a list here would label them Older videos)
+            # The newest follow-on, then chapter 0: the other six play beside
+            # their chapters in the tour
+            videos_title: More videos
             videos:
+              - file: /projects/pnp/videos/pnp-2026-12-27.mp4
+                date: Dec 27, 2026
+                note: "Is OpenGoat getting closer? A review of the approach: eight lines of attack, four tests, three blind spots. On the record of Dec 26. A draft."
+                share: false
               - file: /projects/pnp/videos/pnp-tour-0.mp4
                 date: Dec 27, 2026
                 note: "Chapter 0, where it stands, on the record of Dec 26 and OpenGoat's live count of Dec 27. The other six chapters' videos play in the tour, each beside its chapter. A draft."
                 share: false
             stats:
-              - n: "7"
-                label: videos, 23 minutes in all
+              - n: "8"
+                label: "videos, 27 minutes in all: seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"

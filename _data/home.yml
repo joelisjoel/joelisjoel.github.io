@@ -362,6 +362,7 @@ sections:
                 label: proofs reviewed so far, to check that the Lean statement says what the problem says
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # wide one plays first; the vertical cut, made for phones, sits under it.
+            videos_title: More videos
             videos:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25

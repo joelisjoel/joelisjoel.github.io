@@ -19,7 +19,7 @@ repo's `video/lts-2026-12-26/tools/check_a400474.py`; the page links to it on Gi
 
 **Review numbers come from two files.** Left to Solve's verdicts are the maintainers' (`content/open_review.json`) plus
 community votes (`content/community_review.json`), merged by its own `lib/outcome.ts`. Until Dec 27 we read only the first, so
-both Dec 26 videos say "about one in four" where it is one in three. After every rebuild run the staging repo's
+the first cuts of both Dec 26 videos said "about one in four" where it is one in three (re-cut the same day, same file names). After every rebuild run the staging repo's
 `research/topical-tree/check_reviews.mjs`, which runs the site's own code against our data.
 
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the

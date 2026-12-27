@@ -30,6 +30,9 @@
     {%- if ihref == include.section.page %}{% assign sanchor = it.id %}{% else %}{% assign sanchor = nil %}{% endif %}
     {% include share.html url=ihref anchor=sanchor id=it.id title=it.title text=it.blurb %}
     {%- endunless %}{% endif %}
+    {%- if vfile and it.youtube == nil %}
+    {% include download.html file=vfile %}
+    {%- endif %}
   </div>
   {%- endunless %}
   <div class="entry-body">

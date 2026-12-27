@@ -6,7 +6,7 @@
    Colour code (Joel, Dec 24): grey = known foundations, gold = open, green = closed.
    Style: viz/20261226a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<branch>|f-<field>|p-<problem id>>][&at=x,y,zoom] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227a';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227b';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -376,7 +376,7 @@ function draw() {
 const GLOSS = {
   colours: '<b>Colours</b>: grey is known math, the ideas this tree is built from. Gold is open: a problem, reduction or step not yet closed (dim gold: a problem with no Lean statement yet). Green is closed.',
   closed: '<b>Closed</b>: on Left to Solve, a problem with a Lean proof, or with a reduction whose every step is closed (proved), or one the site lists as settled elsewhere.',
-  review: '<b>Review</b>: Left to Solve’s own check, after Lean’s, that a Lean statement says what the problem says. Confirmed: it does. Already known: it was settled in the literature before. Flagged: it says something else.',
+  review: '<b>Review</b>: Left to Solve’s own check, after Lean’s, that a Lean statement says what the problem says. Confirmed: it does. Already known: it was settled in the literature before. Flagged: it says something else. The site’s maintainers review, and so does the community, by vote; only a maintainer can confirm.',
   field: '<b>Field</b>: Left to Solve’s label for a problem’s area of math. Most follow the Mathematics Subject Classification (MSC 2020); MathOverflow questions get one from their tags. A problem with several fields hangs from its first.',
   steps: '<b>Reductions and steps</b>: a reduction splits a problem into smaller claims, its steps. Each counts as its own open or closed piece of work.',
   layers: '<b>Layers under it</b>: the longest chain of Mathlib files under this idea’s file, each importing the next, down to Lean itself.',
@@ -435,7 +435,10 @@ const VERDICT = [
   '<b>Reviewed: confirmed.</b> The Lean statement says what the problem says.',
   '<b>Reviewed: already known.</b> The problem was settled in the literature before, and the Lean proof is of that known result.',
   '<b>Reviewed: flagged.</b> The Lean statement does not say what the problem says, so the original question is not answered.',
-];
+  '<b>Checked by a community vote.</b> It found that the Lean statement says what the problem says and that the result is new. The site’s maintainers haven’t signed it off yet.',
+  '<b>Reviewed: already known</b>, by a community vote. It found that the problem was settled in the literature before, and that the Lean proof is of that known result.',
+  '<b>Reviewed: flagged</b>, by a community vote. It found that the Lean statement does not say what the problem says, so Left to Solve doesn’t count the question as answered.',
+];   // codes 0-6, as build.py writes them
 const PSTATUS = ['Open: no Lean statement yet', 'Open: stated in Lean, not yet closed', 'Closed: proved on the site', 'Closed: settled elsewhere'];
 function problemHTML(id) {
   const k = PBY.get(id), j = P.i[k], s = N.s[j], f = FIELDS.find((q) => q.i === N.p[j]);
@@ -490,7 +493,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pop'
 let walkAt = -1;
 const EX_OPEN = 'Erdos1052.erdos_1052', EX_FLAG = 'RudinsConjecture.rudins_conjecture_unique';
 const NUM = BBY.get('b-num'), NUMF = FIELDS.filter((f) => f.branch === 'num').sort((p, q) => q.n - p.n)[0];
-const isOpen = (id) => PBY.has(id) && N.s[P.i[PBY.get(id)]] < 2, isFlagged = (id) => PBY.has(id) && P.r[PBY.get(id)] === 3;
+const isOpen = (id) => PBY.has(id) && N.s[P.i[PBY.get(id)]] < 2, isFlagged = (id) => PBY.has(id) && [3, 6].includes(P.r[PBY.get(id)]);
 const WALK = [
   { title: 'Grey: the math we know', cam: () => fitBox(ROOTS()),
     html: () => `<p>Start at the ground. These ${D.concepts.length} grey dots are ideas taught from grade school to college, from counting near the middle to calculus and beyond at the edge.</p>
@@ -673,7 +676,7 @@ function hud() {
   $('trunks').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });
   $('abouttext').innerHTML = `<p><b>How to read it.</b> The base is the foundations tree: ${D.concepts.length} ideas from grade school (inner ring) to college (outer ring), in seven topical trunks, each pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each grey stem runs from an idea to a Left to Solve field that grows from it; the field fans out into its problems on the arc, closed ones first, then open, then those with no Lean statement yet. Beyond the arc are the problems’ reductions and steps.</p>
     <p><b>Colours</b>: grey is known math, gold is open, green is closed. A problem’s field is the first one Left to Solve gives it. Which idea a field grows from is our choice, not Left to Solve’s.</p>
-    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Closed means proved on the site (a Lean proof, or a reduction whose every step is closed) or settled elsewhere, as the site lists it. Review verdicts are Left to Solve’s own, from the same commit. An independent visualization, not made or endorsed by Left to Solve.</p>`;
+    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Closed means proved on the site (a Lean proof, or a reduction whose every step is closed) or settled elsewhere, as the site lists it. Review verdicts are Left to Solve’s own, from the same commit: its maintainers’ and ${fmt(T.vote)} from community votes, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
 }
 hud();
 resize();

@@ -6,7 +6,7 @@
    Colour code (Joel, Dec 24): grey = known foundations, gold = open, green = closed.
    Style: viz/20261226a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<branch>|f-<field>|p-<problem id>>][&at=x,y,zoom] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227b';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227d';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -431,7 +431,7 @@ function fieldHTML(f) {
 }
 // Left to Solve's own review of a proof: does the Lean statement say what the problem says?
 const VERDICT = [
-  '<b>Not reviewed yet.</b> Lean accepted the proof. No review has checked that the Lean statement asks the original question.',
+  '<b>Not reviewed yet.</b> The proof passed Left to Solve’s Lean check. No review has checked that the Lean statement asks the original question.',
   '<b>Reviewed: confirmed.</b> The Lean statement says what the problem says.',
   '<b>Reviewed: already known.</b> The problem was settled in the literature before, and the Lean proof is of that known result.',
   '<b>Reviewed: flagged.</b> The Lean statement does not say what the problem says, so the original question is not answered.',
@@ -506,7 +506,7 @@ const WALK = [
       <p>The lines beyond it are the smaller claims AI agents have split it into: ${fmt(P.k[PBY.get(EX_OPEN)])} reductions and steps so far. The question is still open.</p>`
       : `<p>Gold problems are open: no one has closed them yet. The lines beyond them are the smaller claims AI agents have split them into.</p>`) },
   { title: 'Green: closed, but read the statement', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
-    html: () => `<p>Green means Lean accepted a proof. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' Take this Lean version of Rudin’s conjecture. A review found that it claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.' : ''}</p>
+    html: () => `<p>Green means a proof passed Left to Solve’s Lean check. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' Take this Lean version of Rudin’s conjecture. A review found that it claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.' : ''}</p>
       <p>${pct(reviewed(T), T.proved)}% of the ${fmt(T.proved)} proofs have been reviewed: ${fmt(T.confirmed)} confirmed, ${fmt(T.known)} already known and ${fmt(T.flagged)} flagged${isFlagged(EX_FLAG) ? ' like this one' : ''}. Tap a green problem to see which it is.</p>` },
   { title: 'The whole tree', cam: () => fitBox(WORLD()),
     html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(T.closed, T.n)}% are closed, ${fmt(T.open)} are open, and ${fmt(T.unf)} have no Lean statement yet.</p>
@@ -670,7 +670,7 @@ function hud() {
   $('finds').innerHTML = [
     `<b>${nm(most)}</b> has ${pct(most.n, T.n)}% of the problems but ${pct(most.open, T.open)}% of the open ones (${fmt(most.open)} of ${fmt(T.open)}), and ${pct(most.work, T.work)}% of all reductions and steps.`,
     `Closed share by trunk runs from ${pct(hiC.closed, hiC.n)}% in <b>${nm(hiC)}</b> to ${pct(loC.closed, loC.n)}% in <b>${nm(loC)}</b> (site: ${pct(T.closed, T.n)}%).`,
-    `<b>Green doesn’t always mean answered.</b> Lean accepted ${fmt(T.proved)} proofs. Of the ${fmt(reviewed(T))} reviewed so far (${pct(reviewed(T), T.proved)}%), ${fmt(T.confirmed)} are confirmed, ${fmt(T.known)} were already known, and ${fmt(T.flagged)} are flagged: the Lean statement says something else.`,
+    `<b>Green doesn’t always mean answered.</b> ${fmt(T.proved)} proofs passed Left to Solve’s Lean check. Of the ${fmt(reviewed(T))} reviewed so far (${pct(reviewed(T), T.proved)}%), ${fmt(T.confirmed)} are confirmed, ${fmt(T.known)} were already known, and ${fmt(T.flagged)} are flagged: the Lean statement says something else.`,
     `Work per problem: ${perP(most)} reductions and steps in <b>${nm(most)}</b>, ${perP(leastW)} in <b>${nm(leastW)}</b>.`,
   ].map((s) => `<li>${s}</li>`).join('');
   $('trunks').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });

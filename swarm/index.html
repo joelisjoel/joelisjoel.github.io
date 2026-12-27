@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Eleven agents, one desk · Joel is Joel</title>
+<meta name="description" content="How Joel's AI agent studio makes the videos on this site: one person, one desk doc, an operations agent, a quality gate and nine team agents.">
+<meta property="og:title" content="Eleven agents, one desk">
+<meta property="og:description" content="How Joel's AI agent studio makes the videos on this site.">
+<meta property="og:url" content="https://joelisjoel.org/swarm/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#a9b8ae);--card:light-dark(#ffffff,#0d1f16);--line:light-dark(#c9cdd3,#2f4a3b);--go:light-dark(#00a862,#2bd48a);--mist:light-dark(#eafaf2,#0f2a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font:700 clamp(32px,7vw,48px)/1.05 system-ui,sans-serif;margin:0 0 10px}
+h2{font:700 22px/1.2 system-ui,sans-serif;margin:36px 0 12px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:60ch}
+figure{margin:0;padding:14px 8px 10px;background:var(--mist);border-radius:16px}
+svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin:10px 8px 0;max-width:60ch}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.me{fill:var(--ink);stroke:none}
+.me+text,.me~.inv{fill:var(--bg)}
+.gate{fill:var(--card);stroke:var(--go);stroke-width:2.2}
+.grp{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:5 4}
+.t{font:600 13px system-ui,sans-serif;fill:currentColor}
+.g{font:700 12px system-ui,sans-serif;fill:currentColor}
+.s{font:400 11px system-ui,sans-serif;fill:var(--mute)}
+.inv{fill:var(--bg)}
+.a{stroke:currentColor;stroke-width:1.4;fill:none}
+.ag{stroke:var(--go);stroke-width:2.2;fill:none}
+.lg{font:600 11px system-ui,sans-serif;fill:var(--go)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;padding:10px 12px;border-radius:10px;background:var(--mist)}
+li b{font:700 15px system-ui,sans-serif;color:var(--go)}
+li.pass{outline:2px solid var(--go)}
+p{max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+a{color:var(--go)}
+</style>
+</head>
+<body>
+<main>
+<h1>Eleven agents, one desk</h1>
+<p class="lede">How Joel's AI agent studio makes the videos on this site. Joel reads one doc and one website. Everything else happens between the agents. As of Sat Dec 26, 2026.</p>
+
+<figure>
+<svg viewBox="0 0 360 812" role="img" aria-label="Joel reads and answers the desk doc and browses joelisjoel.org. Ops writes the desk every hour and routes pull requests to Quality. Five series teams send Ops a daily status and send pull requests to Quality; on a pass the team merges to the site. Four craft teams supply voice, look and music to the series teams, and Distribution makes post kits that Joel posts to YouTube and X by hand.">
+<defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+<marker id="ahg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#00a862"/></marker>
+</defs>
+
+<!-- Joel -->
+<rect class="me" x="110" y="12" width="140" height="50" rx="25"/>
+<text class="t inv" x="180" y="34" text-anchor="middle">Joel</text>
+<text class="s inv" x="180" y="51" text-anchor="middle">on a phone</text>
+
+<!-- Joel to desk and site -->
+<line class="a" x1="138" y1="62" x2="96" y2="116" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text class="s" x="112" y="92" text-anchor="end">reads, answers</text>
+<line class="a" x1="222" y1="62" x2="264" y2="116" marker-end="url(#ah)"/>
+<text class="s" x="250" y="92">browses</text>
+
+<!-- Desk and site -->
+<rect class="box" x="12" y="118" width="150" height="52" rx="10"/>
+<text class="t" x="87" y="140" text-anchor="middle">Joel's desk doc</text>
+<text class="s" x="87" y="157" text-anchor="middle">questions, links, status</text>
+<rect class="box" x="198" y="118" width="150" height="52" rx="10"/>
+<text class="t" x="273" y="140" text-anchor="middle">joelisjoel.org</text>
+<text class="s" x="273" y="157" text-anchor="middle">the live videos</text>
+
+<!-- Ops writes desk; Quality gate to site -->
+<line class="a" x1="87" y1="228" x2="87" y2="172" marker-end="url(#ah)"/>
+<text class="s" x="95" y="204">writes</text>
+<line class="ag" x1="273" y1="228" x2="273" y2="173" marker-end="url(#ahg)"/>
+<text class="lg" x="281" y="196">PASS, then</text>
+<text class="lg" x="281" y="210">team merges</text>
+
+<!-- Ops and Quality -->
+<rect class="box" x="12" y="228" width="150" height="52" rx="10"/>
+<text class="t" x="87" y="250" text-anchor="middle">Ops</text>
+<text class="s" x="87" y="267" text-anchor="middle">hourly check, 24/7</text>
+<rect class="gate" x="198" y="228" width="150" height="52" rx="10"/>
+<text class="t" x="273" y="250" text-anchor="middle">Quality</text>
+<text class="s" x="273" y="267" text-anchor="middle">checks the exact commit</text>
+<line class="a" x1="162" y1="262" x2="196" y2="262" marker-end="url(#ah)"/>
+<text class="s" x="180" y="252" text-anchor="middle">routes</text>
+
+<!-- Series teams to Ops and Quality -->
+<line class="a" x1="87" y1="330" x2="87" y2="282" marker-end="url(#ah)"/>
+<text class="s" x="95" y="312">daily status</text>
+<line class="a" x1="273" y1="330" x2="273" y2="282" marker-end="url(#ah)"/>
+<text class="s" x="265" y="312" text-anchor="end">pull requests</text>
+
+<!-- Series teams -->
+<rect class="grp" x="12" y="330" width="336" height="194" rx="14"/>
+<text class="g" x="24" y="350">Series teams, each on its own schedule</text>
+<rect class="box" x="24" y="362" width="150" height="44" rx="8"/>
+<text class="t" x="99" y="381" text-anchor="middle">Thought Balloons</text>
+<text class="s" x="99" y="397" text-anchor="middle">a video every day</text>
+<rect class="box" x="186" y="362" width="150" height="44" rx="8"/>
+<text class="t" x="261" y="381" text-anchor="middle">Left to Solve</text>
+<text class="s" x="261" y="397" text-anchor="middle">the tree of math</text>
+<rect class="box" x="24" y="414" width="150" height="44" rx="8"/>
+<text class="t" x="99" y="433" text-anchor="middle">P vs NP</text>
+<text class="s" x="99" y="449" text-anchor="middle">the guided tour</text>
+<rect class="box" x="186" y="414" width="150" height="44" rx="8"/>
+<text class="t" x="261" y="433" text-anchor="middle">Riemann</text>
+<text class="s" x="261" y="449" text-anchor="middle">five episodes</text>
+<rect class="box" x="105" y="466" width="150" height="44" rx="8"/>
+<text class="t" x="180" y="485" text-anchor="middle">Data Arts</text>
+<text class="s" x="180" y="501" text-anchor="middle">the pitch, Fridays</text>
+
+<!-- Craft feeds series -->
+<line class="a" x1="180" y1="590" x2="180" y2="526" marker-end="url(#ah)"/>
+<text class="s" x="188" y="562">voice, look, music</text>
+
+<!-- Craft teams -->
+<rect class="grp" x="12" y="590" width="336" height="126" rx="14"/>
+<text class="g" x="24" y="610">Craft teams, shared by every series</text>
+<rect class="box" x="24" y="620" width="150" height="40" rx="8"/>
+<text class="t" x="99" y="637" text-anchor="middle">Voice</text>
+<text class="s" x="99" y="652" text-anchor="middle">house voice, word rules</text>
+<rect class="box" x="186" y="620" width="150" height="40" rx="8"/>
+<text class="t" x="261" y="637" text-anchor="middle">Visual</text>
+<text class="s" x="261" y="652" text-anchor="middle">the house look</text>
+<rect class="box" x="24" y="666" width="150" height="40" rx="8"/>
+<text class="t" x="99" y="683" text-anchor="middle">Music</text>
+<text class="s" x="99" y="698" text-anchor="middle">scores</text>
+<rect class="box" x="186" y="666" width="150" height="40" rx="8"/>
+<text class="t" x="261" y="683" text-anchor="middle">Distribution</text>
+<text class="s" x="261" y="698" text-anchor="middle">post kits</text>
+
+<!-- Distribution to YouTube and X -->
+<line class="a" x1="250" y1="706" x2="222" y2="750" marker-end="url(#ah)"/>
+<text class="s" x="244" y="736">post kits</text>
+<rect class="box" x="110" y="752" width="140" height="48" rx="10"/>
+<text class="t" x="180" y="773" text-anchor="middle">YouTube and X</text>
+<text class="s" x="180" y="790" text-anchor="middle">Joel posts by hand</text>
+</svg>
+<figcaption>Each agent works in its own chat. Ops checks in every hour, and only Quality's pass lets a video onto the site.</figcaption>
+</figure>
+
+<h2>How a video goes live</h2>
+<ol>
+<li><b>1</b><span>A series team makes it and opens a pull request on the site.</span></li>
+<li class="pass"><b>2</b><span>Quality checks that exact commit: numbers, privacy, audio and the page.</span></li>
+<li><b>3</b><span>On a pass, the team merges it and checks the live file.</span></li>
+<li><b>4</b><span>Ops lists it on Joel's desk doc as a joelisjoel.org link.</span></li>
+<li><b>5</b><span>Joel watches it on the site. Nothing to approve.</span></li>
+</ol>
+
+<h2>What still comes to Joel</h2>
+<p>Questions on the desk doc, in plain words, each with a default so the work goes on without waiting. And posting to YouTube and X, which Joel does by hand from Distribution's kits.</p>
+<p class="small">Each agent is a Claude chat with its own job. <a href="/">Back to joelisjoel.org</a></p>
+</main>
+</body>
+</html>

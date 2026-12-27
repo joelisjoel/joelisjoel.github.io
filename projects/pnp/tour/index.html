@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>P vs NP guided tour · Joel is Joel</title>
+<meta name="description" content="Nobody has proved either answer to P vs NP. A tour in seven chapters: what each side would have to prove, the case for equal and for not equal, how the two styles of argument differ, and the leading lines, read beside OpenGoat's public attack by a fleet of AI agents.">
+<meta name="theme-color" content="#090c0b">
+<link rel="canonical" href="https://joelisjoel.org/projects/pnp/tour/">
+<meta property="og:title" content="P vs NP: the case for each side">
+<meta property="og:description" content="Nobody has proved either answer to P vs NP. A tour in seven chapters: what each side would have to prove, the case for equal and for not equal, how the two styles of argument differ, and the leading lines, read beside OpenGoat's public attack by a fleet of AI agents.">
+<meta property="og:url" content="https://joelisjoel.org/projects/pnp/tour/">
+<meta property="og:image" content="https://joelisjoel.org/images/versions/pnp-tour.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Big Shoulders";src:url(fonts/BigShoulders-Bold.woff2) format("woff2");font-weight:600 900;font-display:swap}
+/* VOICE work: an explainer from a graphics desk, calm and exact
+   IDEA a match programme for the tug of war: each chapter is one stop on the pitch, with the record's numbers beside it
+   PICTURE chapter 0, the rope with each side's pull and the autumn's claims strip; chapter 1, one key that opens every lock against a wall that must stop every key
+   COLOUR the tug of war's night pitch #090c0b, Equal blue #4da3ff, Not equal red #ff5f64, amber #ffb547 for the question
+   TYPE Big Shoulders Display + system sans, mono for figures
+   LAYOUT laptop: chapter text left, its picture right, a chapter bar on top; phone: title, picture, text, in that order */
+:root{color-scheme:dark;--bg:#090c0b;--fg:#eef1ef;--muted:#98a59e;--rule:#25302b;--card:#111815;--field:#141a17;--eq:#4da3ff;--neq:#ff5f64;--amber:#ffb547;
+  --disp:"Big Shoulders","Big Shoulders Display","Arial Narrow",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:14px}
+h1{margin:0;font:800 clamp(36px,5.4vw,56px)/1.03 var(--disp);letter-spacing:-.01em}
+.find{margin:10px 0 0;max-width:62ch;font-size:18px}
+.asof{margin:8px 0 0;font:13px/1.4 var(--mono);color:var(--muted)}
+a{color:var(--amber)}
+.asof a{color:inherit}
+.crumbs{margin:0 0 10px;font:13px/1.4 var(--mono);color:var(--muted)}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--fg);text-decoration:underline}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(9,12,11,.94);border-block:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav ol{display:flex;gap:4px;margin:0 auto;max-width:1240px;padding:8px max(4vw,16px);list-style:none;overflow-x:auto;scrollbar-width:none}
+nav li{flex:none}
+nav a,nav span{display:block;padding:6px 10px;border-radius:6px;font:600 14px/1.2 system-ui,sans-serif;color:var(--fg);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+nav span{color:#5d6a63}
+nav b{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
+section.band{border-bottom:1px solid var(--rule)}
+.ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'head pic' 'body pic';grid-template-rows:auto 1fr;column-gap:clamp(22px,4vw,56px);row-gap:0;align-items:start}
+.ch>.head{grid-area:head}.ch>.body{grid-area:body}.ch>.pic{grid-area:pic}
+.num{font:600 13px var(--mono);color:var(--muted)}
+h2{margin:4px 0 12px;font:800 clamp(30px,4vw,42px)/1.05 var(--disp)}
+.lede{font-size:19px;line-height:1.45;margin:0 0 14px}
+ol.say{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.say li{position:relative;padding:0 0 12px 34px;counter-increment:s}
+ol.say li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid var(--rule);border-radius:50%;font:12px/21px var(--mono);text-align:center;color:var(--muted)}
+.src{font-size:13px;color:var(--muted);white-space:nowrap}
+.src a{color:var(--muted)}
+.eq{color:var(--eq)}.neq{color:var(--neq)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;height:100%}
+#rope{height:300px}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tally h3{margin:0 0 6px;font:800 22px/1.1 var(--disp)}
+.tally dl{display:grid;grid-template-columns:max-content auto;gap:2px 12px;margin:0;font-size:14px}
+.tally dt{color:var(--muted)}
+.tally dd{margin:0;font:14px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.claims{margin-top:16px}
+.claims h3,.rec h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
+.claims ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.claims li{position:relative;padding:0 0 12px 18px;font-size:15px;line-height:1.4}
+.claims li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.claims li.leq::before{border-color:var(--eq)}.claims li.lneq::before{border-color:var(--neq)}
+.claims time{display:block;font:12px var(--mono);color:var(--muted)}
+.tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:4px;font:12px/18px var(--mono);border:1px solid var(--rule);color:var(--muted)}
+.tag.leq{color:var(--eq);border-color:rgba(77,163,255,.4)}.tag.lneq{color:var(--neq);border-color:rgba(255,95,100,.4)}
+.rec{margin-top:16px;padding:14px 16px;border:1px dashed var(--rule);border-radius:10px}
+.rec p{margin:0 0 6px;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.keys .panel{display:flex;flex-direction:column}
+.keys h3{margin:0 0 2px;font:800 22px/1.1 var(--disp)}
+.keys p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.keys .fig{aspect-ratio:1/1}
+button{font:600 15px system-ui,sans-serif;color:var(--bg);background:var(--amber);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:10px;align-self:flex-start}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+button[aria-pressed=true]{background:var(--fg)}
+.next{color:var(--muted);font-size:15px}
+footer.band{font-size:14px;color:var(--muted)}
+footer p{max-width:80ch;margin:0 0 8px}
+.lanes{min-height:120px}
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:16px 0 2px;padding-top:10px;border-top:2px solid var(--rule)}
+.grp:first-child{margin-top:4px}
+.grp b{font:800 21px/1.1 var(--disp)}
+.grp span{font-size:13px;color:var(--muted)}
+.grp.r-all b{color:var(--amber)}
+.lane{padding:8px 0;border-bottom:1px solid var(--rule)}
+.lane:last-child{border-bottom:0}
+.lane b{font-weight:600;font-size:15px}
+.track{position:relative;display:flex;height:12px;border-radius:3px;background:#1a2320;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;flex:none;transition:opacity .4s}
+.track .p{background:var(--eq)}
+.track .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.track .k{background:#3a4640}
+.track .x{background:repeating-linear-gradient(45deg,var(--neq) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--neq) 0 2px,transparent 2px 5px)}
+.track.cut::after{content:"";position:absolute;left:58%;top:-2px;bottom:-2px;width:7px;background:var(--card);transform:skewX(-20deg)}
+.deadonly .track .p,.deadonly .track .o,.deadonly .track .k{opacity:.12}
+.fl em.eqc{color:var(--eq)}
+.neqc{color:var(--neq)}
+.why{margin:2px 0 0;font-size:14px;color:var(--muted)}
+#board{height:300px;margin-top:8px}
+#boardsay{min-height:3.2em}
+@media(max-width:519px){#board{height:424px}#boardsay{min-height:4.7em}}
+.surp{list-style:none;margin:4px 0 0;padding:0}
+.surp li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
+.surp time{font:13px/1.6 var(--mono);color:var(--muted)}
+.surp .chip{margin-left:4px;white-space:normal}
+.surp li.no .chip{color:var(--amber);border-color:rgba(255,181,71,.45)}
+.wide.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide.two .rec{margin-top:0}
+main section[id]{scroll-margin-top:50px}
+nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber)}
+.eqc{color:var(--eq)}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.duel figure{margin:0}
+.duel .eqf{grid-column:1;grid-row:1}
+.duel .nef{grid-column:2;grid-row:1}
+.duel h4{margin:0 0 2px;font:800 21px/1.1 var(--disp)}
+.duel .eqf h4{color:var(--eq)}
+.duel .nef h4{color:var(--neq)}
+.duel svg{display:block;width:100%;height:290px;overflow:visible}
+.duel svg text{font:13px system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.duel svg text.k{fill:var(--fg);font-weight:600}
+.duel figcaption{font-size:14px;line-height:1.45;color:var(--muted)}
+.duel figcaption b{color:var(--fg);font-weight:600}
+.bridge{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;font-size:15px}
+.bridge .arr{font:700 20px/1 system-ui,sans-serif;color:var(--amber)}
+.bridge .by{flex:1 1 100%;font-size:14px;color:var(--muted)}
+.vs{margin-top:4px}
+.vsr{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
+.vsr:first-child{border-top:0;padding-top:0}
+.vsr>span{font-size:13px;color:var(--muted);padding-top:2px}
+.vsr p{margin:0}
+.vsr time{font:12px var(--mono);color:var(--muted);margin-right:6px}
+.vsr b{font:800 19px/1.1 var(--disp)}
+.fate{margin:10px 0 4px}
+.frow{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:2px 12px;align-items:center;margin:8px 0}
+.frow>b{font:800 18px/1.1 var(--disp)}
+.fbar{display:flex;height:16px;border-radius:3px;background:#1a2320;overflow:hidden}
+.fbar i{display:block;height:100%;flex:none}
+.fbar .x{background:repeating-linear-gradient(45deg,var(--fg) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--fg) 0 2px,transparent 2px 5px)}
+.fbar .k{background:#3a4640}
+.frow.e .p{background:var(--eq)}
+.frow.e .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.frow.n .p{background:var(--neq)}
+.frow.n .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.6) 0 3px,transparent 3px 5px)}
+.frow .fl{grid-column:2;font-size:13px;color:var(--muted)}
+.glance{list-style:none;margin:0;padding:0}
+.glance li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);background:var(--card)}
+.glance a{display:flex;gap:8px;align-items:baseline;color:var(--fg);text-decoration:none;font-size:15px;font-weight:600}
+.glance a:hover .gn,.glance a:focus-visible .gn{text-decoration:underline}
+.glance .sd{font:700 13px var(--mono);color:var(--neq);flex:none;width:1.4em}
+.glance li.eqs .sd{color:var(--eq)}
+.gb{display:flex;height:12px;border-radius:3px;background:#1a2320;overflow:hidden}
+.gb i{display:block;height:100%;flex:none}
+.gb .p{background:var(--neq)}
+.gb .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.6) 0 3px,transparent 3px 5px)}
+.glance li.eqs .gb .p{background:var(--eq)}
+.glance li.eqs .gb .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.gv{font:13px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.champ{scroll-margin-top:60px}
+.cmore>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;color:var(--amber);font-size:15px;font-weight:600}
+.cmore>summary::-webkit-details-marker{display:none}
+.cmore>summary::before{content:"+";display:inline-block;width:1.2em;font:700 18px var(--mono)}
+.cmore[open]>summary::before{content:"–"}
+@media(min-width:561px){.cmore>summary{display:none}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.seg button{margin:0;background:var(--card);color:var(--fg);border:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--amber);color:var(--bg);border-color:var(--amber)}
+.champs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.champ{position:relative;padding:12px 14px 14px;border:1px solid var(--rule);border-left:4px solid var(--neq);border-radius:10px;background:#0d1311}
+.champ.eqs{border-left-color:var(--eq)}
+.ctop{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ctop .sd{font:800 13px/1 var(--mono);color:var(--neq);white-space:nowrap}
+.champ.eqs .ctop .sd{color:var(--eq)}
+.champ h4{margin:0;font:800 23px/1.1 var(--disp)}
+.prove{margin:4px 0 10px;font-size:15px}
+.trk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trk li{position:relative;padding-top:22px;font-size:14px;line-height:1.4;min-width:0}
+.trk li::before{content:"";position:absolute;top:8px;left:20px;right:-10px;height:2px;background:#3a4640}
+.trk li:last-child::before{display:none}
+.trk li i{position:absolute;top:1px;left:0;width:16px;height:16px;border-radius:50%}
+.trk .best i{background:var(--neq)}
+.champ.eqs .trk .best i{background:var(--eq)}
+.trk .wall i{left:4px;width:8px;height:20px;top:-1px;border-radius:2px;background:repeating-linear-gradient(45deg,var(--amber) 0 3px,#3a2a0c 3px 6px)}
+.trk .goal i{border:2.5px solid var(--neq);background:var(--card)}
+.champ.eqs .trk .goal i{border-color:var(--eq)}
+.trk b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.q{margin:12px 0 0;padding:0 0 0 12px;border-left:2px solid #3a4640;font-size:15px;line-height:1.45}
+.q cite{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.q.none{color:var(--muted)}
+.fleet5{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.fleet5 .f5{display:flex;height:10px;border-radius:3px;background:#1a2320;overflow:hidden;margin:0 0 6px}
+.fleet5 .f5 i{display:block;height:100%;flex:none}
+.fleet5 .f5 .p{background:var(--neq)}
+.fleet5 .f5 .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.6) 0 3px,transparent 3px 5px)}
+.champ.eqs .fleet5 .f5 .p{background:var(--eq)}
+.champ.eqs .fleet5 .f5 .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.fleet5 b{color:var(--fg);font-weight:600}
+.whenrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.whenrow div{border-top:2px solid var(--rule);padding-top:6px;font-size:14px;line-height:1.35}
+.whenrow b{display:block;font:800 34px/1 var(--disp);color:var(--fg)}
+.mood{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.mood .q{margin:0}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,11em);gap:4px 14px;padding:12px 0;border-top:1px solid var(--rule)}
+.watch li:first-child{border-top:0}
+.lamp{width:18px;height:18px;border-radius:50%;border:2.5px solid #5d6a63;margin-top:3px}
+.watch li[data-s=claimed] .lamp{border-color:var(--amber);background:radial-gradient(circle,var(--amber) 0 42%,transparent 47%);animation:breathe 2.4s ease-in-out infinite}
+.watch li[data-s=checked] .lamp{border-color:var(--fg);background:var(--fg)}
+.watch h4{margin:0;font:800 20px/1.15 var(--disp)}
+.watch p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.watch .ln{display:inline-block;margin-top:4px;font-size:13px}
+.watch .st{font-size:14px;line-height:1.4}
+.watch .st b{display:block;font:700 13px var(--mono);color:var(--fg)}
+.watch li[data-s=claimed] .st b{color:var(--amber)}
+.watchsub{margin:18px 0 2px;font:800 18px/1.1 var(--disp);color:var(--muted)}
+@keyframes breathe{50%{box-shadow:0 0 0 7px rgba(255,181,71,.16)}}
+.recap{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.recap li{padding:12px 0;border-top:1px solid var(--rule)}
+.recap a{display:block;color:var(--fg);text-decoration:none;font:800 21px/1.15 var(--disp)}
+.recap a b{font:700 13px var(--mono);color:var(--muted);margin-right:8px}
+.recap a:hover,.recap a:focus-visible{text-decoration:underline}
+.recap p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.claimsh{margin:0 0 4px;font:800 22px/1.1 var(--disp)}
+.ladder{position:relative;list-style:none;margin:6px 0 0;padding:0}
+.ladder>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
+.rail{position:relative;border-left:3px solid #5d6a63;border-right:3px solid #5d6a63;margin:0 8px}
+.rail::after{content:"";position:absolute;left:-3px;right:-3px;top:calc(50% - 3px);height:6px;border-radius:2px}
+.done .rail::after{background:var(--fg)}
+.part .rail::after{background:repeating-linear-gradient(135deg,var(--amber) 0 4px,transparent 4px 8px);outline:1px solid var(--amber)}
+.open .rail::after{height:0;top:50%;border-top:3px dashed #5d6a63}
+.goal .rail{border-color:transparent}
+.goal .rail::after{left:calc(50% - 11px);right:auto;width:16px;top:calc(50% - 11px);height:16px;border-radius:50%;background:none;border:3px solid var(--amber)}
+.lt{padding:10px 0;border-bottom:1px solid var(--rule)}
+.lt b{font:800 21px/1.1 var(--disp)}
+.lt b sup{font:700 .5em system-ui,sans-serif;vertical-align:.9em;margin-left:1px}
+.lt p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.chip{display:inline-block;margin-left:6px;padding:0 7px;border-radius:4px;font:12px/19px var(--mono);border:1px solid var(--rule);color:var(--muted);vertical-align:3px;white-space:nowrap}
+.done .chip{color:var(--fg);border-color:#5d6a63}
+.part .chip,.goal .chip{color:var(--amber);border-color:rgba(255,181,71,.45)}
+.open .chip{border-style:dashed}
+.ladder>li.barrier{grid-template-columns:minmax(0,1fr);position:relative;padding:12px 0 12px 76px;border-block:2px dashed var(--amber);margin:2px 0;font-size:14px}
+.barrier b{color:var(--amber);font:800 19px/1.1 var(--disp)}
+.barrier::before{content:"";position:absolute;left:8px;top:-2px;bottom:-2px;width:36px;border-left:3px solid #5d6a63;border-right:3px solid #5d6a63}
+.fleet{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:7px}
+.fbar{display:flex;height:10px;border-radius:3px;background:#1a2320;overflow:hidden}
+.fbar i{display:block;height:100%}
+.fbar .p{background:var(--neq)}
+.fbar .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.55) 0 3px,transparent 3px 5px)}
+.fl{font-size:13px;color:var(--muted);line-height:1.35}
+.fl em{font-style:normal;color:var(--neq);font-variant-numeric:tabular-nums}
+.climber{position:absolute;left:15px;top:0;width:22px;height:22px;border-radius:50%;background:var(--amber);border:3px solid var(--card);box-shadow:0 0 0 2px var(--amber);transition:top .7s cubic-bezier(.3,.7,.3,1);z-index:2;pointer-events:none}
+.climbrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+.climbrow .note{margin:0;flex:1 1 220px;color:var(--fg)}
+#ropesay{min-height:4.7em}
+@media(max-width:600px){#ropesay{min-height:6.2em}}
+.beside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.beside>div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.beside b{font:800 19px/1.1 var(--disp)}
+.beside p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.beside .chip{margin-left:0;margin-top:4px;white-space:normal}
+.sub{margin:22px 0 4px;font:800 22px/1.1 var(--disp)}
+.wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:10px}
+.wide .beside{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide .rec{margin-top:56px}
+@media(min-width:861px){#neq .body,#eq .body,#styles .body,#champs .body,#watch .body{position:sticky;top:64px;align-self:start}}
+.news{list-style:none;margin:8px 0 0;padding:0}
+.news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+.news time{display:block;font:12px var(--mono);color:var(--muted)}
+.news span{color:var(--muted)}
+.strands{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule);padding-top:clamp(20px,3vw,32px)}
+.strands h3{margin:0 0 6px;font:800 clamp(24px,3vw,32px)/1.05 var(--disp)}
+.slede{max-width:68ch;margin:0 0 16px}
+.sbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.sh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sh b{font:800 22px/1.1 var(--disp)}.sh span{font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.sbar{display:flex;height:22px;margin:6px 0 8px;border-radius:4px;overflow:hidden}
+.sbar i{display:block}.sbar .rest{flex:1}
+.sbar.eq .lead{background:var(--eq)}.sbar.eq .rest{background:rgba(77,163,255,.25)}
+.sbar.ne .lead{background:var(--neq)}.sbar.ne .rest{background:rgba(255,95,100,.25)}
+.srow .fl{margin:2px 0 0;font-size:14px;color:var(--muted)}.srow .fl b{color:var(--fg);font-weight:600}
+.cutgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);margin-top:26px;align-items:start}
+.cuttext h4{margin:0 0 6px;font:800 20px/1.1 var(--disp)}.cuttext p{margin:0 0 10px}
+.cutfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cutfig{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.cutfig figcaption{font-size:14px;margin-bottom:10px;color:var(--muted)}.cutfig figcaption b{display:block;font:800 18px/1.1 var(--disp)}
+.cutlv{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;align-items:center;gap:8px;margin:5px 0;font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.cuttrk{display:flex;justify-content:center}.cutbar{display:flex;height:13px;min-width:2px}.cutbar i{display:block}
+.cutn{text-align:right;font-variant-numeric:tabular-nums}
+.cutfig.eq .p{background:var(--eq)}.cutfig.eq .o{box-shadow:inset 0 0 0 1.5px var(--eq)}
+.cutfig.ne .p{background:var(--neq)}.cutfig.ne .o{box-shadow:inset 0 0 0 1.5px var(--neq)}
+.cutbar .x{background:var(--rule)}
+#cutsay p{margin:0 0 8px}
+.ckey{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--muted)}.ckey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;background:var(--muted)}.ckey .o{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}
+@media(max-width:860px){.wide,.wide.two{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'body' 'pic';row-gap:16px}#where .ch{grid-template-areas:'head' 'pic' 'body'}}
+.pullnow{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.pullnow h4{margin:0 0 8px;font:800 18px/1.1 var(--disp)}
+.pnrow{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.pnrow b{font:800 16px/1 var(--disp)}.pnrow span{font:13px var(--mono);color:var(--muted);white-space:nowrap;text-align:right}
+.pnrow .sbar{height:12px;margin:0}
+@media(max-width:860px){.cutgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sbars,.cutfigs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
+@media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr)}.duel .eqf,.duel .nef,.bridge{grid-column:auto;grid-row:auto}.duel svg{height:250px}.vsr{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr>span{grid-column:1/-1}.vsr:first-child>span{display:none}.frow{grid-template-columns:minmax(0,1fr)}.frow .fl{grid-column:auto}}
+@media(max-width:560px){.glance li{grid-template-columns:minmax(0,1fr) 4.2em}.glance a{grid-column:1/-1}.trk{grid-template-columns:minmax(0,1fr);gap:10px}.trk li{padding:0 0 0 28px}.trk li::before{top:20px;bottom:-12px;left:7px;right:auto;width:2px;height:auto}.trk .wall i{left:4px}.mood{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.watch li{grid-template-columns:26px minmax(0,1fr)}.watch .st{grid-column:2}.recap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber,.track i{transition:none!important}.lamp{animation:none!important}}
+</style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
+  <h1>P vs NP: the case for each side</h1>
+  <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · all seven chapters, a draft</p>
+</div></header>
+
+<nav aria-label="Chapters"><ol>
+  <li><a href="#where"><b>0</b>Where it stands</a></li>
+  <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
+  <li><a href="#neq"><b>2</b>The case for not equal</a></li>
+  <li><a href="#eq"><b>3</b>The case for equal</a></li>
+  <li><a href="#styles"><b>4</b>How the styles differ</a></li>
+  <li><a href="#champs"><b>5</b>The champion lines</a></li>
+  <li><a href="#watch"><b>6</b>What to watch</a></li>
+</ol></nav>
+
+<main>
+<section class="band" id="where"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 0</div>
+    <h2>Where it stands</h2>
+    <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, and it is still open.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Stephen Cook posed it in 1971. Since 2000 it has been one of the Clay Institute's seven Millennium Prize Problems, worth $1 million. <span class="src"><a href="https://www.claymath.org/millennium-problems/">Clay</a></span></li>
+      <li>This autumn, AI systems posted proofs of old problems right next to it. Not this one: "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+      <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack: AI agents split into an Equal side and a Not equal side, and every step is checked by the <a href="https://lean-lang.org/">Lean</a> proof checker.</li>
+      <li>The rope shows how hard each side's open work pulls, by our own strength score. It measures effort and promise, not who is right.</li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <div class="fig" id="rope" role="img" aria-label="Tug of war rope: the knot leans toward the stronger pull; below it, the knot's path since the split"></div>
+      <div class="climbrow" id="replayrow" hidden><button id="replay">Replay since Dec 7</button><p class="note" id="ropesay" aria-live="polite"></p></div>
+      <div class="tally" id="tally"></div>
+      <p class="note" id="frozen"></p>
+    </div>
+    <div class="claims">
+      <h3>The neighbourhood this autumn</h3>
+      <ol>
+        <li class="leq"><time>late Oct 2026</time>OpenAI and Anthropic claim 3-SAT runs faster than the Exponential Time Hypothesis allowed. Still far from fast. <span class="tag leq">leans Equal</span> <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+        <li class="lneq"><time>Nov 23, 2026</time>Anthropic, then OpenAI, post proofs that the permanent needs big algebraic circuits (VP ≠ VNP), the algebraic cousin of P ≠ NP, with Lean files. No human has finished checking them, and it doesn't imply P ≠ NP. <span class="tag lneq">leans Not equal</span> <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a>, <a href="https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai">Harvard SEAS</a></span></li>
+        <li class="lneq"><time>Nov 24–25, 2026</time>OpenAI claims the matrix multiplication exponent is exactly 9/4, with a matching lower bound for algebraic circuits: a lower bound, like the proofs Not equal needs, for a narrower kind of circuit. <span class="tag lneq">a lower bound</span> <span class="src"><a href="https://scottaaronson.blog/?p=10379">Aaronson, Nov 25</a></span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+  <div class="wrap strands" id="strands">
+    <h3>What each rope is made of</h3>
+    <p class="slede" id="strandsay"></p>
+    <div class="sbars" id="sbars"></div>
+    <div class="cutgrid">
+      <div class="cuttext">
+        <h4>How a big task becomes pieces</h4>
+        <p>When a task is too big to check in one go, the fleet cuts it into narrower statements, each with its own proof to write and check. The task rests on its pieces. A piece that is still too big is cut again, one level down. In OpenGoat's own words, hard cases are "cut into pieces small enough for one proof file." <span class="src"><a href="https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json">OpenGoat's plan</a></span></p>
+        <div class="note" id="cutsay"></div>
+      </div>
+      <div>
+        <div class="cutfigs" id="cutfigs"></div>
+        <div class="ckey"><span><i></i>proved</span><span><i class="o"></i>open</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kinds"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 1</div>
+    <h2>Two kinds of proof</h2>
+    <p class="lede">Proving Equal means building one fast method. Proving Not equal means ruling out every method there could ever be.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Some problems are fast to solve. Others are only fast to check, like packing boxes or scheduling flights: a good answer is easy to verify and hard to find. <span class="src"><a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook, for Clay</a></span></li>
+      <li>In 1971 Cook found a problem, SAT, that every checkable problem can be turned into. Leonid Levin found the same idea on his own. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf">Cook 1971</a>, <a href="https://www.mathnet.ru/eng/ppi914">Levin 1973</a></span></li>
+      <li>A year later Richard Karp showed 21 famous problems are just as hard. Today there are tens of thousands, "from theorem proving to graph coloring to airline scheduling." <span class="src"><a href="https://link.springer.com/doi/10.1007/978-1-4684-2001-2_9">Karp 1972</a>, <a href="https://scottaaronson.blog/?p=1720">Aaronson 2014</a></span></li>
+      <li>So one fast method for SAT, proved right on every input, would show P = NP: the key that opens one lock opens them all.</li>
+      <li>P ≠ NP is a statement about every possible program, including ones nobody has imagined. Beyond simulating programs, we have no general way to reason about them all. <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 2026</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="keys">
+      <div class="panel">
+        <h3 class="eq">Equal: one key</h3>
+        <p>One fast method for SAT opens every lock wired to it.</p>
+        <div class="fig" id="key" role="img" aria-label="A key in the SAT lock, wired to many other locks"></div>
+        <button id="turn" aria-pressed="false">Turn the key</button>
+      </div>
+      <div class="panel">
+        <h3 class="neq">Not equal: a wall</h3>
+        <p>A proof must stop every fast method, known or not. Dashed keys: methods nobody has found.</p>
+        <div class="fig" id="wall" role="img" aria-label="A wall stopping keys of every shape, some unknown"></div>
+      </div>
+    </div>
+    <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <p><b class="eq">Equal</b> tries to build one fast rule for three-colouring networks. Three-colouring is as hard as SAT, so a rule that works on every network would settle the question. <span class="src"><a href="https://doi.org/10.1016/0304-3975(76)90059-1">Garey, Johnson, Stockmeyer 1976</a></span></p>
+      <p><b class="neq">Not equal</b> works on walls against small circuits, which are at least as strong as fast programs. Its largest line maps routes to a milestone experts still list as unproved and short of P ≠ NP: that problems whose answers can be checked in exponential time have no small circuits (<i>NEXP ⊄ P/poly</i>). <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></p>
+      <p class="note" id="lines"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="neq"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 2</div>
+    <h2>The case for not equal</h2>
+    <p class="lede">Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Ask the experts. In a 2018 poll of 124 people, 88% said P ≠ NP. Among those known to have thought hard about it, 99% did. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+      <li>Their reasons: half a century without a fast method for any NP-complete problem, though industry badly wants one, and tens of thousands of hard problems that all stand or fall together. <span class="src"><a href="https://scottaaronson.blog/?p=122">Aaronson 2006</a></span></li>
+      <li>Again and again, the best method anyone has found and the best hardness proof meet at exactly the same line, as if an invisible electric fence kept the two sides apart. <span class="src"><a href="https://scottaaronson.blog/?p=1720">Aaronson 2014</a></span></li>
+      <li>Yet a proof must get past three barriers. Relativization (1975), natural proofs (1994) and algebrization (2008) each rule out a whole style of argument. <span class="src"><a href="https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf">Baker, Gill, Solovay</a></span>, <span class="src"><a href="https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html">Razborov, Rudich</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2008/005">Aaronson, Wigderson</a></span></li>
+      <li>So researchers climb a ladder of circuits, from weak to strong. A circuit is a fixed wiring of AND, OR and NOT gates. Show that SAT needs a circuit bigger than any polynomial, and P ≠ NP follows. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></li>
+      <li>The bottom rungs fell in the 1980s. For ordinary circuits the best bound is 3.1n gates: a straight line, where a proof needs growth faster than any polynomial. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2021/023/">Li, Yang 2022</a></span></li>
+      <li>In November 2026, two AI labs posted proofs of the algebraic version, VP ≠ VNP. Experts are still checking it, and it doesn't settle P vs NP. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The circuit ladder, strongest at the top</h3>
+      <ol class="ladder" id="ladder">
+        <li class="goal"><div class="rail"></div><div class="lt"><b>SAT needs huge circuits</b><span class="chip">would prove P ≠ NP</span><p>Every fast program can be wired as small circuits, so this goal is a little stronger than P ≠ NP. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></p></div></li>
+        <li class="open" data-k="ppoly"><div class="rail"></div><div class="lt"><b>General circuits</b><span class="chip">open</span><p>Best bound for any explicit problem: 3.1n gates. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2021/023/">Li, Yang 2022</a></span></p><div class="fleet"></div></div></li>
+        <li class="open" data-k="nc1"><div class="rail"></div><div class="lt"><b>Formulas (NC<sup>1</sup>)</b><span class="chip">open</span><p>Circuits shaped like trees. Best bound: about n³. <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.89">Filmus, Meir, Tal</a></span></p><div class="fleet"></div></div></li>
+        <li class="open" data-k="tc0"><div class="rail"></div><div class="lt"><b>Threshold circuits (TC<sup>0</sup>)</b><span class="chip">open</span><p>Constant depth with majority gates. Open even for classes far bigger than NP. <span class="src"><a href="https://arxiv.org/abs/1805.10698">Chen 2018</a></span></p><div class="fleet"></div></div></li>
+        <li class="barrier" data-k="barrier"><div><b>Natural proofs barrier</b><br>From TC⁰ up, the usual style of proof fails if factoring is as hard as believed, because TC⁰ circuits can compute codes that look random. <span class="src"><a href="https://people.csail.mit.edu/rrw/cs294-2018/natural-proofs.txt">Williams, notes</a></span></div></li>
+        <li class="part" data-k="acc"><div class="rail"></div><div class="lt"><b>ACC<sup>0</sup>: any counting gates</b><span class="chip">partly</span><p>Proved in 2011 and 2018, but only for classes far bigger than NP. Williams got there through a fast algorithm, a route around natural proofs. Open for NP. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2017/188/">Murray, Williams</a></span></p><div class="fleet"></div></div></li>
+        <li class="done" data-k="ac0p"><div class="rail"></div><div class="lt"><b>AC<sup>0</sup>[p]: counting mod a prime</b><span class="chip">proved 1987</span><p>Majority needs exponential size. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Razborov, Smolensky</a></span></p><div class="fleet"></div></div></li>
+        <li class="done" data-k="ac0"><div class="rail"></div><div class="lt"><b>AC<sup>0</sup>: constant depth</b><span class="chip">proved 1981–86</span><p>Parity (is the number of 1s odd?) needs exponential size. <span class="src"><a href="https://people.kth.se/~johanh/largesmalldepth.pdf">Håstad</a></span></p><div class="fleet"></div></div></li>
+        <li class="climber" id="climber" aria-hidden="true"></li>
+      </ol>
+      <div class="climbrow"><button id="climb">Climb the ladder</button><p class="note" id="climbsay" aria-live="polite">For NP itself, the highest rung proved is from 1987.</p></div>
+      <p class="note">Red bars: steps OpenGoat's Not equal fleet has proved on each rung; the striped end is steps still open.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap wide">
+  <div>
+    <h3 class="sub">Beside the ladder</h3>
+    <div class="beside">
+      <div data-k="mono"><b>Monotone circuits</b><br><span class="chip">proved 1985, doesn't carry over</span><p>With no NOT gates, finding a clique needs huge circuits. The proof doesn't reach ordinary circuits. <span class="src"><a href="https://www.mathnet.ru/eng/dan9192">Razborov 1985</a></span></p><div class="fleet"></div></div>
+      <div data-k="alg"><b>Algebraic circuits</b><br><span class="chip">claimed Nov 2026</span><p>VP ≠ VNP: the permanent needs big circuits of plus and times. Lean-checked, not yet checked by people. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></p><div class="fleet"></div></div>
+      <div data-k="pcx"><b>Proof complexity</b><br><span class="chip">open past bounded depth</span><p>Show every proof system needs long proofs of some true facts, and P ≠ NP follows. Proved for weak systems, open for Frege, the ordinary step-by-step proofs of a logic textbook. <span class="src"><a href="https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf">Cook, Reckhow</a></span>, <span class="src"><a href="https://www.cs.toronto.edu/~toni/Courses/ProofComp2017/Papers/siglog.pdf">Pitassi, Tzameret</a></span></p><div class="fleet"></div></div>
+      <div data-k="meta"><b>Meta-complexity</b><br><span class="chip">open</span><p>A barely better bound for a problem about circuits would magnify into NP outside small circuits, but known methods hit a new barrier there. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2018/139/">Oliveira, Santhanam</a></span>, <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.70">Chen et al.</a></span></p><div class="fleet"></div></div>
+      <div data-k="bar"><b>The barriers, checked</b><br><span class="chip">the fleet's own</span><p>The fleet proves the barriers themselves in Lean, to test its other lines against them.</p><div class="fleet"></div></div>
+      <div data-k="other"><b>Other models</b><br><span class="chip">many</span><p>Communication games, covering puzzles, branching programs: smaller worlds where bounds can be proved outright.</p><div class="fleet"></div></div>
+    </div>
+  </div>
+  <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <p id="neqrec"></p>
+      <p class="note">A step can serve lines on two rungs, so the rungs overlap. Lines are sorted onto rungs by the words of their own statements.</p>
+      <h3 class="sub" style="font-size:18px;margin-top:12px">OpenGoat's own news on these rungs</h3>
+      <ul class="news" id="neqnews"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="eq"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 3</div>
+    <h2>The case for equal</h2>
+    <p class="lede">In 2018, 12% of those polled said P = NP, and a few serious experts still do. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Experts have been surprised before. Linear programming fell to a polynomial method in 1979, testing primes in 2002, and graph isomorphism came close in 2015. <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a></span>, <span class="src"><a href="https://annals.math.princeton.edu/2004/160-2/p12">Agrawal, Kayal, Saxena</a></span>, <span class="src"><a href="https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/">Quanta 2017</a></span></li>
+      <li>One theorist recalls advice that may have come from John Hopcroft: even if you work all week on proving P ≠ NP, keep Friday afternoon for trying to prove P = NP. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">Hemaspaandra, 2012 poll</a></span></li>
+      <li>Graph minors show something stranger. For whole families of network problems a fast test is proved to exist, but for most of them nobody knows how to write it down. <span class="src"><a href="https://en.wikipedia.org/wiki/Non-constructive_algorithm_existence_proofs">Robertson, Seymour</a></span></li>
+      <li>Donald Knuth has "come to believe that P = NP" in just this way. In Knuth's words, the proof "will almost surely be nonconstructive"; he thinks a fast method's exponent probably exists, but that "human beings will never know such a value." <span class="src"><a href="https://www.informit.com/articles/article.aspx?p=2213858&amp;seqNum=17">Knuth 2014</a></span></li>
+      <li>If P = NP, a program you could write today, Levin's universal search, would already find a satisfying assignment fast whenever one exists. Nobody could prove it, and it would be useless in practice. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf">Gasarch, on Levin</a></span></li>
+      <li>Moshe Vardi calls the main argument for Not equal, the failed searches, "a very weak argument. The space of algorithms is very large and we are only at the beginning of its exploration." <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">Vardi, 2012 poll</a></span></li>
+      <li>This autumn, AI labs and researchers working with them claimed methods faster than experts thought possible: for 3-SAT, which would refute the Exponential Time Hypothesis, and for two other classic problems, 3SUM and shortest paths. None comes near a fast method for an NP-complete problem. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10362">Nov 24</a></span></li>
+      <li>One door is shut: no small linear program can describe the travelling-salesman problem, which rules out a whole family of claimed P = NP proofs. <span class="src"><a href="https://arxiv.org/abs/1111.0837">Fiorini et al. 2012</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The Equal side's lines, and how far each would reach</h3>
+      <p class="note" style="margin-top:0">Blue: steps proved, then steps open. Grey: parked or dropped. Red crosses: steps shown false.</p>
+      <div class="lanes" id="lanes"><p class="note">Loading the record…</p></div>
+      <div class="climbrow"><button id="dead" aria-pressed="false">Show only what was shown false</button><p class="note" id="deadsay" aria-live="polite"></p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3 class="claimsh">We've been surprised before</h3>
+      <div class="fig" id="board" role="img" aria-label="A map of problems in three zones: in P, unsettled, and NP-complete behind a wall. Linear programming, primes and graph isomorphism moved from unsettled toward P; no NP-complete problem has crossed the wall."></div>
+      <div class="climbrow"><button id="play">Play 1971 to 2026</button><p class="note" id="boardsay" aria-live="polite"></p></div>
+      <ol class="surp">
+        <li><time>1971</time><div>Cook poses P vs NP. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf">Cook 1971</a></span></div></li>
+        <li><time>1979</time><div>Linear programming in polynomial time, by the ellipsoid method. Slow in practice.<span class="chip">polynomial</span> <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a></span></div></li>
+        <li><time>2002</time><div>Testing whether a number is prime, in polynomial time.<span class="chip">polynomial</span> <span class="src"><a href="https://annals.math.princeton.edu/2004/160-2/p12">Agrawal, Kayal, Saxena</a></span></div></li>
+        <li><time>2015–17</time><div>Graph isomorphism in quasi-polynomial time. An error was found and fixed in 2017.<span class="chip">almost polynomial</span> <span class="src"><a href="https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/">Babai, via Quanta</a></span></div></li>
+        <li><time>Oct 2026</time><div>A 3-SAT method that would refute the Exponential Time Hypothesis, and faster 3SUM and shortest paths. Claimed by AI labs and researchers working with them.<span class="chip">faster, still exponential for 3-SAT</span> <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10362">Nov 24</a></span></div></li>
+        <li class="no"><time>not yet</time><div>A fast method for any NP-complete problem.<span class="chip">never found</span></div></li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div class="wrap wide two">
+  <div class="rec">
+    <h3>In OpenGoat's record</h3>
+    <p id="eqrec"></p>
+    <p class="note">How far each line would reach is this tour's reading of the line's own statement, with a source for each outside fact. The fleet's main hunt is one fast rule for three-colouring, which is as hard as SAT: a rule that works on every network would settle the question. <span class="src"><a href="https://doi.org/10.1016/0304-3975(76)90059-1">Garey, Johnson, Stockmeyer 1976</a></span></p>
+  </div>
+  <div class="rec">
+    <h3>OpenGoat's own news on these lines</h3>
+    <ul class="news" id="eqnews"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="styles"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 4</div>
+    <h2>How the styles differ</h2>
+    <p class="lede">An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers. The two meet where faster algorithms turn into proofs of hardness.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>An Equal attempt is a method you can run. Find one input where it fails or runs too slowly, and it is dead. Sometimes a theorem kills a whole family at once, as when small linear programs were ruled out for the travelling-salesman problem. <span class="src"><a href="https://arxiv.org/abs/1111.0837">Fiorini et al. 2012</a></span></li>
+      <li>A Not equal attempt is an argument about every possible method. It rarely dies outright. It stalls at a barrier: relativization, natural proofs, algebrization. <span class="src"><a href="https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf">Baker, Gill, Solovay</a></span>, <span class="src"><a href="https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html">Razborov, Rudich</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2008/005">Aaronson, Wigderson</a></span></li>
+      <li>Scott Aaronson puts it plainly: "lower bounds are harder to prove than upper bounds." So decades without a proof of P ≠ NP count only as weak evidence against it. <span class="src"><a href="https://scottaaronson.blog/?p=122">Aaronson 2006</a></span></li>
+      <li>That is why, Bill Gasarch found, most people hold three views at once: P ≠ NP; if P = NP, we could learn it tomorrow; and if P ≠ NP, "we are in for the long haul." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+      <li>The two styles also meet. Ryan Williams showed that a fast enough algorithm proves hardness: "In order to separate NEXP from a circuit class C, we need only design faster satisfiability algorithms for C-circuits." That is how ACC<sup>0</sup> fell in 2011. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></li>
+      <li>Aaronson calls this "ironic complexity theory". This November he wrote of "ultimate barriers to lower bounds, also known as 'algorithms.'" <span class="src"><a href="https://scottaaronson.blog/?p=3095">Aaronson 2017</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10379">Nov 25</a></span></li>
+      <li>This autumn both styles moved at once. AI labs claimed a faster 3-SAT method, which would refute the Exponential Time Hypothesis, and two of them posted proofs that VP ≠ VNP, a lower bound. Neither would settle P vs NP. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <div class="duel">
+        <figure class="eqf"><h4>Equal: one stroke</h4><svg id="boltfig" role="img" aria-label="An Equal attempt drawn as a bolt toward P = NP, broken by one bad input, above a heap of steps shown false"></svg><figcaption id="eqcap">A method you can run. One bad input ends it.</figcaption></figure>
+        <div class="bridge"><span class="eqc">a faster algorithm</span><span class="arr" aria-hidden="true">→</span><span class="neqc">a proof of hardness</span><span class="by">Where the styles meet: Williams' method, 2010–11, the way ACC<sup>0</sup> fell. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></span></div>
+        <figure class="nef"><h4>Not equal: a long climb</h4><svg id="stairfig" role="img" aria-label="A Not equal argument drawn as a staircase of circuit classes, stopped below the natural proofs barrier, far from P ≠ NP"></svg><figcaption id="necap">An argument about every method. It rarely dies; it stalls.</figcaption></figure>
+      </div>
+      <div class="climbrow"><button id="duel">Test one of each</button><p class="note" id="duelsay" aria-live="polite">Press to send an attempt of each kind on its way.</p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3 class="claimsh">Side by side</h3>
+      <div class="vs" id="vs">
+        <div class="vsr"><span></span><b class="eqc">Equal</b><b class="neqc">Not equal</b></div>
+        <div class="vsr"><span>What an attempt is</span><p>A method you can run and test.</p><p>An argument about every possible method.</p></div>
+        <div class="vsr"><span>How it ends</span><p>One bad input, or a theorem that rules out its whole family.</p><p>It rarely ends. It stalls at a barrier.</p></div>
+        <div class="vsr"><span>When we might know</span><p>Maybe tomorrow, if it is true.</p><p>"We are in for the long haul."</p></div>
+        <div class="vsr" id="vsnews"><span>Seen in OpenGoat's record</span><p></p><p></p></div>
+      </div>
+    </div>
+    <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <div class="fate" id="fate"></div>
+      <p id="stylerec"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="champs"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 5</div>
+    <h2>The champion lines</h2>
+    <p class="lede">Experts name a handful of lines that could one day succeed. None has a proof or a known route to one, and experts disagree sharply on how soon one might come: Aaronson in November, Fortnow in June.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>These are the lines that come up most in expert writing and polls, each with its best result so far and what it still has to beat. Six aim at P ≠ NP, two at P = NP.</li>
+      <li>Not one is close to a proof today, and none has a known path to the end. In 2012 Stephen Cook expected it to "need new techniques"; Russell Impagliazzo said, "I don't think we're close." <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></li>
+      <li>But the mood changed this autumn. Scott Aaronson: "I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far." <span class="src"><a href="https://scottaaronson.blog/?p=10379">Aaronson, Nov 25</a></span></li>
+      <li>Lance Fortnow, in June, said we don't even have a viable approach, and he doesn't expect a proof in his lifetime, by people or machines. <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 10</a></span></li>
+      <li>Polls don't settle it either. In 2018, 84 of 124 people guessed it would be solved before 2100; among experts, 55% did. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+      <li>Peter Shor, in the same poll: "I think nobody can see more than 30 years in the future." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">Where experts look, and where the fleet works</h3>
+      <p class="note" style="margin-top:0">The lines that come up most in expert writing and polls, in the tour's order. Each bar is the fleet's own work on that line, proved steps then open ones: its effort, not how close the line is to a proof.</p>
+      <div class="seg" role="group" aria-label="Order the lines"><button id="ordx" aria-pressed="true">Tour's order</button><button id="ordf" aria-pressed="false">By the fleet's work</button></div>
+      <ol class="glance" id="glance"></ol>
+      <p class="note" id="ordsay" aria-live="polite"></p>
+      <div class="pullnow">
+        <h4>Today's pull</h4>
+        <div class="pnbars" id="pnbars"></div>
+        <p class="note" id="pnsay"></p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3 class="claimsh">Each line, from its best result to what it would reach</h3>
+      <ol class="champs" id="champlist">
+      <li class="champ" data-k="williams" id="c-williams">
+        <div class="ctop"><h4>Williams' algorithmic method</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Turn faster algorithms into proofs of hardness, as in chapter 4.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>No small ACC<sup>0</sup> circuits for NQP (Murray, Williams 2018), after NEXP (Williams 2011). Both classes are far bigger than NP. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2017/188/">Murray, Williams</a></span></li><li class="wall"><i></i><b>Must beat</b>Much faster satisfiability algorithms for stronger circuits. Even NEXP against all small circuits is open.</li><li class="goal"><i></i><b>Would reach</b>No small circuits for NEXP first, then smaller classes; P ≠ NP only at the far end.</li></ol>
+        <blockquote class="q">"The approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance."<cite>Richard Lipton, 2012 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote><blockquote class="q">It gives "a weak hint about the scale of the techniques that would be needed."<cite>Scott Aaronson, 2011 <span class="src"><a href="https://scottaaronson.blog/?p=690">Aaronson</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ" data-k="meta" id="c-meta">
+        <div class="ctop"><h4>Hardness magnification and meta-complexity</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Study how hard it is to tell how hard a problem is, such as finding the smallest circuit for a function.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>Magnification (2018–19): lower bounds barely above linear, for the right problems, would give NP no small circuits. One-way functions, the basis of cryptography, tied to how hard strings are to compress (Liu, Pass 2020). <span class="src"><a href="https://eccc.weizmann.ac.il/report/2018/139/">Oliveira, Santhanam</a></span>, <span class="src"><a href="https://www.quantamagazine.org/complexity-theorys-50-year-journey-to-the-limits-of-knowledge-20230817/">Quanta 2023</a></span></li><li class="wall"><i></i><b>Must beat</b>The locality barrier (2020): known methods work just as well against the circuits magnification would need to rule out. Natural proofs too. <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.70">Chen et al.</a></span></li><li class="goal"><i></i><b>Would reach</b>NP has no small circuits, and so P ≠ NP.</li></ol>
+        <blockquote class="q none">A young field, active since 2018. We found no expert quote that ranks it.</blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ" data-k="gct" id="c-gct">
+        <div class="ctop"><h4>Geometric complexity theory</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Use algebraic geometry and representation theory to show the permanent is no small determinant, then go further.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>The simplest kind of obstruction was ruled out in 2016. VP ≠ VNP came this year without it. <span class="src"><a href="https://www.arxiv.org/pdf/1512.03798">Bürgisser, Ikenmeyer, Panova</a></span></li><li class="wall"><i></i><b>Must beat</b>The 2016 no-go results, and deep open problems in representation theory.</li><li class="goal"><i></i><b>Would reach</b>Permanent against determinant, then P ≠ NP.</li></ol>
+        <blockquote class="q">"The technique will be Geometric complexity theory (GCT)."<cite>Ketan Mulmuley, who founded it, 2012 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote><blockquote class="q">"The only approach out there that even tries to grapple with the biggest barrier we know."<cite>Scott Aaronson, 2011 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote><blockquote class="q">He doesn't expect "some magic bullet from algebraic geometry."<cite>Timothy Gowers, 2012 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ" data-k="alg" id="c-alg">
+        <div class="ctop"><h4>Algebraic circuits, then Boolean</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Prove the permanent needs huge algebraic circuits (VP ≠ VNP), then carry the method to ordinary circuits.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>VP ≠ VNP, claimed Nov 23, 2026 by two AI labs and checked in Lean. Human review is under way. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span>, <span class="src"><a href="https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai">Harvard SEAS</a></span></li><li class="wall"><i></i><b>Must beat</b>No known road from VP ≠ VNP to P ≠ NP. <span class="src"><a href="https://www.quantamagazine.org/updates/transformation/dual-proofs-of-the-longstanding-vp-versus-vnp-conjecture/">Quanta</a></span></li><li class="goal"><i></i><b>Would reach</b>A Boolean version, which would come closer to P ≠ NP.</li></ol>
+        <blockquote class="q">"For now, the most important computational complexity result of the year."<cite>Lance Fortnow, on VP ≠ VNP <span class="src"><a href="https://www.quantamagazine.org/updates/transformation/dual-proofs-of-the-longstanding-vp-versus-vnp-conjecture/">Quanta</a></span></cite></blockquote><blockquote class="q">Aaronson raised his confidence in P ≠ NP from 95% to 96%.<cite>Nov 24, 2026 <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ" data-k="pcx" id="c-pcx">
+        <div class="ctop"><h4>Proof complexity</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Show that some true statements have no short proofs in any proof system.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>Exponential lower bounds for bounded-depth Frege proofs (1993–95), after resolution (1985). <span class="src"><a href="https://collaborate.princeton.edu/en/publications/bounded-depth-frege-lower-bounds-for-weaker-pigeonhole-principles/">Beame et al.</a></span></li><li class="wall"><i></i><b>Must beat</b>Bounded-depth Frege with counting gates, open for over thirty years; then Frege and Extended Frege. <span class="src"><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.99/LIPIcs.ITCS.2026.99.pdf">ITCS 2026</a></span></li><li class="goal"><i></i><b>Would reach</b>NP ≠ coNP, which would give P ≠ NP. <span class="src"><a href="https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf">Cook, Reckhow</a></span></li></ol>
+        <blockquote class="q none">We found no expert quote that ranks it.</blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ" data-k="direct" id="c-direct">
+        <div class="ctop"><h4>Direct circuit and formula bounds</h4><span class="sd">for P ≠ NP</span></div>
+        <p class="prove">Prove by brute strength that some problem in NP needs huge circuits.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>3.1n gates for an explicit function (Li, Yang 2022); about n³ for formulas. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2021/023/">Li, Yang</a></span>, <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.89">Filmus, Meir, Tal</a></span></li><li class="wall"><i></i><b>Must beat</b>Natural proofs. <span class="src"><a href="https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html">Razborov, Rudich</a></span></li><li class="goal"><i></i><b>Would reach</b>NP has no small circuits, and so P ≠ NP.</li></ol>
+        <blockquote class="q">A direct attack "is still the best way to go."<cite>Timothy Gowers, 2012 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ eqs" data-k="fastalg" id="c-fastalg">
+        <div class="ctop"><h4>Faster algorithms</h4><span class="sd">for P = NP</span></div>
+        <p class="prove">Keep finding faster methods for NP-complete problems until one runs in polynomial time.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>3-SAT in time 2<sup>O(n log log n / √log n)</sup>, claimed in October 2026, which would refute the Exponential Time Hypothesis. Still far from polynomial. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li><li class="wall"><i></i><b>Must beat</b>The electric fence: thousands of problems stand or fall together, and none has fallen. <span class="src"><a href="https://scottaaronson.blog/?p=1720">Aaronson 2014</a></span></li><li class="goal"><i></i><b>Would reach</b>P = NP, but only if it reaches polynomial time.</li></ol>
+        <blockquote class="q">Aaronson lowered his confidence in P ≠ NP from 97% to 95% after the faster 3-SAT method.<cite>Nov 24, 2026 <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li><li class="champ eqs" data-k="exist" id="c-exist">
+        <div class="ctop"><h4>Exists, but unknown</h4><span class="sd">for P = NP</span></div>
+        <p class="prove">Prove a fast method exists without finding it.</p>
+        <details class="cmore" open><summary>Best result, barrier, quotes</summary><ol class="trk"><li class="best"><i></i><b>Best so far</b>Graph minors: fast tests proved to exist that nobody can write down. <span class="src"><a href="https://en.wikipedia.org/wiki/Non-constructive_algorithm_existence_proofs">Robertson, Seymour</a></span></li><li class="wall"><i></i><b>Must beat</b>No argument of this kind is known for SAT.</li><li class="goal"><i></i><b>Would reach</b>P = NP, with no method anyone could use.</li></ol>
+        <blockquote class="q">Such a proof "will almost surely be nonconstructive."<cite>Donald Knuth, 2014 <span class="src"><a href="https://www.informit.com/articles/article.aspx?p=2213858&amp;seqNum=17">Knuth</a></span></cite></blockquote><blockquote class="q">"We are only at the beginning of its exploration."<cite>Moshe Vardi, 2012 <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">2012 poll</a></span></cite></blockquote></details>
+        <div class="fleet5"></div>
+      </li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div class="wrap wide two">
+  <div class="rec">
+    <h3>In OpenGoat's record</h3>
+    <p id="champrec"></p>
+    <p class="note">Proved steps measure the fleet's effort on a line, not how close it is to a proof. Each line of the fleet's is matched to one champion by its own statement; the method is in the tour's notes.</p>
+  </div>
+  <div class="rec">
+    <h3>When? Nobody agrees</h3>
+    <div class="whenrow"><div><b>84</b>of 124 guessed before 2100</div><div><b>26</b>guessed 2020–2029</div><div><b>11</b>said never</div></div>
+    <p class="note">The 2018 poll, published 2019. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></p>
+    <div class="mood">
+      <blockquote class="q">"A proof of P ≠ NP is not far."<cite>Scott Aaronson, Nov 25, 2026 <span class="src"><a href="https://scottaaronson.blog/?p=10379">Aaronson</a></span></cite></blockquote>
+      <blockquote class="q">No proof expected in his lifetime, by people or machines.<cite>Lance Fortnow, June 2026 <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow</a></span></cite></blockquote>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="watch"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 6</div>
+    <h2>What would change the picture</h2>
+    <p class="lede">A few specific results would truly move the question. Here is what to watch, in the wider world and in OpenGoat's record.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Watch for these: NEXP without small circuits, NP without ACC<sup>0</sup> circuits, any strong lower bound for ordinary step-by-step (Frege) proofs. None was in this year's AI results as of Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+      <li>Watch whether experts confirm VP ≠ VNP, and whether its method works for ordinary circuits. Both proofs use a "compression" step and then diagonalization, which Aaronson says "should let these arguments evade the infamous natural proofs barrier." <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+      <li>On the Equal side, watch for SAT methods faster still, or any NP-complete problem in polynomial time.</li>
+      <li>In the record, watch for new proved steps on these lines, refutations, and anything stated in Lean about P vs NP itself. Lance Fortnow doubts a proof will come that way; Aaronson notes that "so far, not one of the AI results with Lean certificates has needed to be retracted." <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 10</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10344">Aaronson, Nov 20</a></span></li>
+      <li>Until a proof is checked, the question stays open. No count of steps settles it. Bill Gasarch plans another poll "If P=?NP is not resolved within the next 10 years." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The watch list</h3>
+      <p class="note" style="margin-top:0">Hollow lamp: open. Amber: claimed, under review. Solid: checked and accepted. None is solid yet.</p>
+      <ol class="watch">
+      <li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>No small circuits for NEXP</h4><p>Counts: a proof that some problem in NEXP needs circuits of superpolynomial size. The next big step on Williams' road, still short of NP.</p><a class="ln" href="#c-williams">Line: Williams' method</a></div><div class="st"><b>open</b>Missing from this year's AI results, Aaronson noted on Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>The next rungs of the ladder</h4><p>Counts: NP itself against ACC<sup>0</sup> circuits, or NEXP against small threshold circuits (TC<sup>0</sup>).</p><a class="ln" href="#c-direct">Line: direct circuit and formula bounds</a></div><div class="st"><b>open</b>ACC<sup>0</sup> fell only for NEXP (2011) and NQP (2018). <span class="src"><a href="https://eccc.weizmann.ac.il/report/2017/188/">Murray, Williams</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>A strong lower bound for Frege proofs</h4><p>Counts: any superpolynomial lower bound for Frege proofs (ordinary step-by-step proofs) or Extended Frege proofs.</p><a class="ln" href="#c-pcx">Line: proof complexity</a></div><div class="st"><b>open</b>None known. <span class="src"><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.99/LIPIcs.ITCS.2026.99.pdf">ITCS 2026</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>Finding the smallest circuit shown NP-hard</h4><p>Counts: a proof that MCSP, the problem of finding the smallest circuit for a function, is NP-hard.</p><a class="ln" href="#c-meta">Line: meta-complexity</a></div><div class="st"><b>open</b><span class="src"><a href="https://www.quantamagazine.org/complexity-theorys-50-year-journey-to-the-limits-of-knowledge-20230817/">Quanta 2023</a></span></div></li><li data-s="claimed"><span class="lamp" aria-hidden="true"></span><div><h4>VP ≠ VNP confirmed, then carried to ordinary circuits</h4><p>Counts: human experts accept the Nov 23 proofs, and their method gives a lower bound for ordinary (Boolean) circuits.</p><a class="ln" href="#c-alg">Line: algebraic circuits</a></div><div class="st"><b>claimed Nov 23</b>Checked in Lean; human review under way. <span class="src"><a href="https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai">Harvard SEAS</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>SAT faster still, or any NP-complete problem in polynomial time</h4><p>Counts: a method faster than October's for 3-SAT; polynomial time for any NP-complete problem would settle the question.</p><a class="ln" href="#c-fastalg">Line: faster algorithms</a></div><div class="st"><b>open</b>A faster 3-SAT method was claimed in October, still far from polynomial. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></div></li>
+      </ol>
+      <h4 class="watchsub">In OpenGoat's record, updated with each refresh</h4>
+      <ol class="watch" id="watchrec"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="recap"><div class="wrap">
+  <h2 class="claimsh" style="font-size:clamp(28px,4vw,40px)">The tour in one screen</h2>
+  <ol class="recap">
+    <li><a href="#where"><b>0</b>Where it stands</a><p id="recap0">Open. No accepted proof either way, and the Clay prize is unclaimed.</p></li>
+    <li><a href="#kinds"><b>1</b>Two kinds of proof</a><p>P = NP needs one fast method. P ≠ NP needs an argument about every possible method.</p></li>
+    <li><a href="#neq"><b>2</b>The case for not equal</a><p>Most experts say P ≠ NP: decades of failed searches, and thousands of problems that stand or fall together. But the circuit ladder has been stuck, for NP, since 1987.</p></li>
+    <li><a href="#eq"><b>3</b>The case for equal</a><p>Experts have been surprised before, and some fast methods are proved to exist that nobody can write down.</p></li>
+    <li><a href="#styles"><b>4</b>How the styles differ</a><p>One bad input kills an Equal attempt; Not equal arguments stall at barriers. Williams' method joins the two.</p></li>
+    <li><a href="#champs"><b>5</b>The champion lines</a><p id="recap5">Six lines for P ≠ NP and two for P = NP. None has a known route to the end.</p></li>
+    <li><a href="#watch"><b>6</b>What to watch</a><p>Human review of VP ≠ VNP, NEXP without small circuits, and the record's own breakthrough flag.</p></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Data: <a href="https://opengoat.com/pnp">OpenGoat</a>'s public export, a project by Ami &amp; Lior. Proofs by its fleet of agents and outside contributors. Strength and pull are this page's own scores, not probabilities. Every outside claim links to its source; claims from autumn 2026 are dated and say who has checked them.</p>
+  <p>Version 3 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel. Version 2 is <a href="/projects/pnp/tug/">the tug of war</a>, on the record of Dec 12. An independent visualization, not made by or affiliated with OpenGoat.</p>
+</div></footer>
+
+<script src="tour.js?v=35a72f318a" defer></script>
+</body>
+</html>

@@ -35,6 +35,13 @@
 
     if (!player) return;
     const latest = { src: player.getAttribute('src'), poster: player.getAttribute('poster') };
+    // The Download link under the player follows the video it shows
+    const dl = player.parentElement.querySelector('.download a');
+    const point = (src) => {
+      if (!dl) return;
+      dl.setAttribute('href', src);
+      dl.setAttribute('download', src.split('?')[0].split('/').pop());
+    };
     let note = null;
 
     const mark = (card) => cards.forEach((c) => c.classList.toggle('is-playing', c === card));
@@ -44,6 +51,7 @@
       player.setAttribute('src', latest.src);
       if (latest.poster) player.setAttribute('poster', latest.poster); else player.removeAttribute('poster');
       player.load();
+      point(latest.src);
       mark(null);
       if (note) { note.remove(); note = null; }
     };
@@ -53,6 +61,7 @@
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       player.setAttribute('src', a.getAttribute('href'));
+      point(a.getAttribute('href'));
       if (a.dataset.poster) player.setAttribute('poster', a.dataset.poster); else player.removeAttribute('poster');
       player.load();
       const p = player.play();

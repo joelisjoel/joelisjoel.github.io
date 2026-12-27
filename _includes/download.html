@@ -1,0 +1,9 @@
+{%- comment -%}
+  A direct link to the video file, under the player, so it can be saved on a
+  phone (Joel, Dec 26: "videos in jisj need the direct link so I can download
+  on a phone"). Shown under every video hosted here, drafts included
+  (share: false hides only the share row). assets/videos.js points it at
+  whichever video the player is showing. Params: file.
+{%- endcomment -%}
+{%- assign dl_name = include.file | split: '?' | first | split: '/' | last -%}
+<p class="download"><a href="{{ include.file }}" download="{{ dl_name }}">Download the video</a> (MP4)</p>

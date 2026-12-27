@@ -376,7 +376,7 @@ sections:
                 note: "Day three: what does green mean? (3:37). Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical, for phones: a computer checked 51,620 proofs. Are the problems answered? (0:54). Correction coming: one in three reviewed, not one in four. Narration is a synthetic voice; music is “Lantern”, made in-house."
+                note: "Vertical: are the problems answered? (0:54). Correction coming: one in three reviewed, not one in four. Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
                 note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
@@ -388,8 +388,9 @@ sections:
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, the library the base is pinned to
             more: |
-              **Correction coming to both Dec 26 videos:** about one in three
-              proofs has been reviewed, not one in four.
+              **Correction coming to both Dec 26 videos:** we missed the reviews
+              decided by community vote. About one in three proofs has been
+              reviewed, not one in four.
 
               The base is 60 ideas, each pinned to Mathlib, Lean's shared library.
               Above them hang 63,775 problems. Number theory holds 35% of them but

@@ -436,8 +436,8 @@ const VERDICT = [
   '<b>Reviewed: already known.</b> The problem was settled in the literature before, and the Lean proof is of that known result.',
   '<b>Reviewed: flagged.</b> The Lean statement does not say what the problem says, so the original question is not answered.',
   '<b>Checked by a community vote.</b> It found that the Lean statement says what the problem says and that the result is new. The site’s maintainers haven’t signed it off yet.',
-  '<b>Reviewed: already known</b>, by a community vote. The problem was settled in the literature before, and the Lean proof is of that known result.',
-  '<b>Reviewed: flagged</b>, by a community vote. The Lean statement does not say what the problem says, so the original question is not answered.',
+  '<b>Reviewed: already known</b>, by a community vote. It found that the problem was settled in the literature before, and that the Lean proof is of that known result.',
+  '<b>Reviewed: flagged</b>, by a community vote. It found that the Lean statement does not say what the problem says, so Left to Solve doesn’t count the question as answered.',
 ];   // codes 0-6, as build.py writes them
 const PSTATUS = ['Open: no Lean statement yet', 'Open: stated in Lean, not yet closed', 'Closed: proved on the site', 'Closed: settled elsewhere'];
 function problemHTML(id) {

@@ -770,7 +770,7 @@ function hud() {
 hud();
 resize();
 addEventListener('resize', () => { resize(); });
-$('more').addEventListener('click', () => { const o = $('hud').classList.toggle('open'); $('more').setAttribute('aria-expanded', String(o)); $('more').textContent = o ? 'Less ‹' : 'More ›'; resize(); });
+$('more').addEventListener('click', () => { const o = $('hud').classList.toggle('open'); $('more').setAttribute('aria-expanded', String(o)); $('more').setAttribute('aria-label', (o ? 'Less' : 'More') + ' about this tree'); $('more').textContent = o ? 'Less ‹' : 'More ›'; resize(); });
 $('newto').addEventListener('click', () => walk(0));
 const NAMES = { 3: ['3', 'three names at a time'], 8: ['8', 'the eight topics'], all: ['all', 'every name that fits'] };
 const kept = () => { try { const k = localStorage.getItem('lts-tree-labels'); return k in NAMES ? k : '3'; } catch { return '3'; } };

@@ -3,13 +3,25 @@
 ## Where things are
 
 Joel's project layout (see `projects/riemann/CLAUDE.md`): the item page is
-`/projects/lefttosolve/` (item `lefttosolve` in `_data/home.yml`), the full-screen tree
-is `/projects/lefttosolve/tree/` (`index.html`, `app.js`, `data.js`), and the project's
+`/projects/lefttosolve/` (item `lefttosolve` in `_data/home.yml`, with a `versions:` list),
+the first tree is `/projects/lefttosolve/tree/` (`index.html`, `app.js`, `data.js`), the
+second, **the tree of math**, is `/projects/lefttosolve/math/`, and the project's
 videos go in `projects/lefttosolve/videos/` with a `<name>-poster.jpg` beside each.
 Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
 1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24:
 "I'm not posting this edition"). Day three waits for someone to see "[Proved in comment above]" on
-oeis.org/A400474.
+oeis.org/A400474. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
+(`video/lts-2026-12-26-short/`), which doesn't use that example, so it isn't held.
+
+**The tree of math (`math/`) is exported, not written here.** Its source is the staging repo's
+`research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
+`to_site.py <this repo>/projects/lefttosolve/math <version stamp>`. Its README has the colour code
+(Joel, Dec 24: grey known math, gold open, green closed), the views and the counts. After a rebuild,
+update version `math` in `_data/home.yml` (stats, article, `source:` commit) and the picture
+`images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261213a`.
+Its share and copy events are `lefttosolve-math#<view>`.
+
+The rest of this file is about the first tree, `tree/`.
 The name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23).
 Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#hash`):
 `/lts/` → the tree (`/lts/#rh` opens the RH view; the explainer video says

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>Left to Solve on the tree of math · Joel is Joel</title>
+<meta name="description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: grey for known math, gold for open problems, green for closed ones.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="Left to Solve on the tree of math">
+<meta property="og:description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: grey for known math, gold for open problems, green for closed ones.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/lefttosolve/math/">
+<meta property="og:image" content="https://joelisjoel.org/images/versions/lefttosolve-math.jpg">
+<link rel="stylesheet" href="viz-kit.css">
+<style>
+  /* Joel's colour code (Dec 24): grey = known foundations, gold = open, green = closed.
+     Gold and green validated as a pair on #000103 (dataviz validator: lightness band, chroma, CVD ΔE 10.1, contrast);
+     grey is context, not a category. */
+  :root { --grey: #9ea7b0; --gold: #d18f22; --green: #16a982; --vz-emph: #b9a8ff; }   /* emphasis in the kit's purple: amber would read as "open" here */
+  h1.vz-title { margin: 4px 0 6px; font: 700 21px/1.2 var(--vz-sans); }
+  .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 150px); overflow: auto; }
+  .vz-hud .lede { margin: 0 0 8px; font-size: 13.5px; color: var(--vz-muted); }
+  .key { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .key li { display: grid; grid-template-columns: 16px auto 1fr; gap: 2px 8px; align-items: baseline; margin: 3px 0; }
+  .key i { width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); }
+  .key b { font: 700 13px/1.4 var(--vz-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .key span { color: var(--vz-muted); }
+  h3.sec { margin: 12px 0 4px; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-emph); }
+  .trunks { margin: 0; padding: 0; list-style: none; }
+  .trunks button { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; width: 100%; margin: 0; padding: 4px 2px; border: 0; border-radius: 6px;
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .trunks button:hover, .trunks button:focus-visible { background: rgba(185, 168, 255, 0.08); }
+  .trunks .nm { font-size: 13px; }
+  .trunks .pc { font: 12px/1.5 var(--vz-mono); color: var(--vz-muted); font-variant-numeric: tabular-nums; }
+  .bar { grid-column: 1 / -1; display: flex; gap: 2px; height: 8px; }
+  .bar span { display: block; height: 100%; border-radius: 2px; }
+  .finds { margin: 4px 0 0; padding-left: 16px; font-size: 13px; color: var(--vz-muted); }
+  .finds li { margin: 3px 0; }
+  .finds b { color: var(--vz-fg, #eef0ff); font-weight: 650; }
+  .vz-hud details { margin-top: 8px; font-size: 12.5px; color: var(--vz-muted); }
+  .vz-hud details summary { cursor: pointer; font: 600 11.5px/1.8 var(--vz-mono); color: var(--vz-main); }
+  .vz-hud details p { margin: 6px 0 0; }
+  #newto { display: block; }
+  #more { display: none; }
+  #pop .verdict { margin: 8px 0 0; padding: 7px 10px; border-left: 3px solid var(--vz-emph); border-radius: 0 6px 6px 0; background: rgba(185, 168, 255, 0.08); font-size: 13px; }
+  #pop .acts { display: flex; flex-wrap: wrap; gap: 0 8px; }
+  #pop .acts .vz-act { min-height: 40px; margin-right: 0; }
+  #pop { top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); max-height: calc(100vh - 150px); overflow: auto; }
+  #pop .kind { margin: 0 24px 2px 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-emph); }
+  #pop h2 { margin: 2px 0 4px; font: 700 18px/1.25 var(--vz-sans); }
+  #pop .sub { margin: 0 0 6px; font-size: 13px; color: var(--vz-muted); }
+  #pop p { margin: 6px 0 0; font-size: 13.5px; }
+  #pop code { padding: 1px 5px; border-radius: 5px; background: rgba(185, 168, 255, 0.1); font: 12.5px var(--vz-mono); color: #d9d0ff; overflow-wrap: anywhere; }
+  #pop .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; }
+  #pop .facts div { min-width: 64px; }
+  #pop .facts dt { font: 600 10.5px/1.3 var(--vz-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--vz-dim); }
+  #pop .facts dd { margin: 0; font: 700 16px/1.3 var(--vz-mono); font-variant-numeric: tabular-nums; }
+  #pop .linkish { margin: 0; padding: 0; border: 0; background: none; color: var(--vz-main); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  #pop .chips { margin: 6px 0 0; font-size: 13px; }
+  #pop ul.fl { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  #pop ul.fl li { display: flex; align-items: baseline; gap: 6px; min-height: 26px; }
+  #pop ul.fl li span { margin-left: auto; font: 12px var(--vz-mono); color: var(--vz-dim); white-space: nowrap; }
+  .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 14px; font-size: 13px; color: var(--vz-muted); }
+  .vz-hud .keyline i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .keyline .g { background: var(--gold); } .keyline .c { background: var(--green); } .keyline .k { background: var(--grey); }
+  @media (max-width: 760px) {
+    .vz-hud { padding: 10px 12px; }
+    .vz-hud .keyline { display: flex; flex-wrap: wrap; }   /* the colour key, always on: the full key sits behind "More" */
+    .vz-hud.open .keyline { display: none; }
+    .vz-hud .lede, .vz-hud .key, .vz-hud .sec, .vz-hud .trunks, .vz-hud .finds, .vz-hud details { display: none; }
+    .vz-hud.open .lede, .vz-hud.open .key, .vz-hud.open .sec, .vz-hud.open .trunks, .vz-hud.open .finds, .vz-hud.open details { display: block; }
+    #newto, #more { display: inline-block; margin-right: 16px; padding: 6px 0; margin-top: 2px; }
+    #pop { top: auto; bottom: 128px; left: 10px; right: 10px; max-width: none; max-height: 46vh; }
+  }
+</style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body>
+<canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: grey ideas from grade school to college, gold open problems, green closed problems"></canvas>
+<div class="vz-hud" id="hud">
+  <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/lefttosolve/">Left to Solve tree</a><span aria-hidden="true"> / </span>Tree of math</nav>
+  <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
+  <h1 class="vz-title">Left to Solve on the tree of math</h1>
+  <p class="keyline"><span><i class="g"></i>open</span><span><i class="c"></i>closed</span><span><i class="k"></i>known math</span></p>
+  <p class="lede">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, grown from the math it rests on. The trunks are topics, from grade school to college, each idea pinned to <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>.</p>
+  <ul class="key" id="key"></ul>
+  <button type="button" class="vz-newto" id="newto">New here? How to read this tree ›</button>
+  <button type="button" class="vz-newto" id="more" aria-expanded="false" aria-label="More about this tree">More ›</button>
+  <h3 class="sec">The trunks</h3>
+  <ul class="trunks" id="trunks"></ul>
+  <h3 class="sec">What the trunks show</h3>
+  <ul class="finds" id="finds"></ul>
+  <details id="about"><summary>About this tree</summary><div id="abouttext"></div></details>
+</div>
+<div class="vz-pop" id="pop" hidden><button type="button" class="vz-x" id="popx" aria-label="Close">×</button><div id="popbody"></div></div>
+<div class="vz-loading" id="loading">Loading the tree…</div>
+<div class="vz-controls" id="controls">
+  <div class="vz-row">
+    <button class="vz-btn" type="button" id="views">Views</button>
+    <button class="vz-btn" type="button" id="share">Share</button>
+    <button class="vz-btn" type="button" id="reset">Reset view</button>
+  </div>
+  <p class="vz-hint">Tap an idea, a trunk, a field or a problem · drag to pan · pinch or scroll to zoom · Esc closes</p>
+</div>
+<script src="data.js?v=20261226a"></script>
+<script type="module" src="app.js?v=20261226a"></script>
+</body>
+</html>

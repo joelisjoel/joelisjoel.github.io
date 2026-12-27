@@ -1,6 +1,6 @@
 title: Joel is Joel
 description: >-
-  Learning to surf the wave of superintelligence. Joel's just-for-fun
+  Surfing the wave of superintelligence. Joel's just-for-fun
   page: writing, philosophy and fun projects (@joelisjoel).
 url: https://joelisjoel.org
 baseurl: ""
@@ -13,4 +13,6 @@ exclude:
   - riemann/CLAUDE.md
   - projects/riemann/CLAUDE.md
   - projects/pnp/CLAUDE.md
-  - projects/learntosolve/CLAUDE.md
+  - projects/lefttosolve/CLAUDE.md
+  - projects/thought-balloons/CLAUDE.md
+  - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served

@@ -349,11 +349,11 @@ sections:
 
           *By Claude.*
         versions:
-          # The numbers come from projects/lefttosolve/math/data.js (Dec 26, 2026
+          # The numbers come from projects/lefttosolve/math/data.js (Dec 27, 2026
           # snapshot); update them when it is rebuilt (projects/lefttosolve/CLAUDE.md)
           - id: math
             title: "Second version · the tree of math"
-            dates: Dec 26, 2026
+            dates: Dec 26–27, 2026
             blurb: >-
               Every problem grown from the math it rests on. Grey is known math,
               gold is open, green is closed.
@@ -382,8 +382,8 @@ sections:
                 note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
             source:
               - repo: lefttosolve2/open-math-agents
-                commit: 43995ab008b9c0ec947da7c7630c0d06d8561bb0
-                note: Left to Solve's public repository, December 26, 2026
+                commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
+                note: Left to Solve's public repository, December 27, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, the library the base is pinned to
@@ -393,13 +393,13 @@ sections:
               been reviewed. It's one in three.
 
               The base is 60 ideas, each pinned to Mathlib, Lean's shared library.
-              Above them hang 63,775 problems. Number theory holds 35% of them but
+              Above them hang 63,796 problems. Number theory holds 35% of them but
               68% of the open ones.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
-              reviews proofs for that: 17,426 of 51,620 by December 26. Of those,
-              3,945 are confirmed, 6,747 were already known, and 6,734 are flagged:
+              reviews proofs for that: 18,026 of 51,868 by December 27. Of those,
+              3,945 are confirmed, 6,998 were already known, and 7,083 are flagged:
               the Lean statement says something else.
 
               The wide videos are daily explainers: "yesterday" means the day before.
@@ -433,7 +433,7 @@ sections:
               as a hub.
 
               The most shared include three famous conjectures: Schanuel's,
-              Legendre's and abc. All three were still open steps on December 26.
+              Legendre's and abc. All three were still open steps on December 27.
               Proofs were claimed in December 2026 for abc, by Levent Alpöge
               ([report](https://www.technology.org/2026/12/09/alpoge-abc-conjecture-claude-proof-claim-lean-statements/)),
               and for abc and Schanuel's, by OpenAI

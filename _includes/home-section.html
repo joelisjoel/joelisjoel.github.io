@@ -1,9 +1,48 @@
 {%- comment -%}
-  A section on the homepage: heading, blurb, first 3 items, the rest folded.
+  A section on the homepage: heading, blurb, the first items, the rest folded.
   Params: section.
+  A section with `recent_days` shows the items whose `updated:` date is that
+  recent (as of the site build) and folds the rest; with none that recent,
+  or without `recent_days`, it shows the first 3.
 {%- endcomment -%}
 {%- assign s = include.section -%}
-{%- assign extra = s.items.size | minus: 3 -%}
+{%- assign shown = 0 -%}
+{%- if s.recent_days -%}
+  {%- assign window = s.recent_days | times: 86400 -%}
+  {%- assign cutoff = site.time | date: '%s' | plus: 0 | minus: window -%}
+  {%- for item in s.items -%}
+    {%- if item.updated -%}
+      {%- assign u = item.updated | date: '%s' | plus: 0 -%}
+      {%- if u >= cutoff -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign by_date = true -%}
+{%- if shown == 0 -%}
+  {%- assign by_date = false -%}
+  {%- assign shown = s.items.size | at_most: 3 -%}
+{%- endif -%}
+{%- assign extra = s.items.size | minus: shown -%}
+{%- capture top -%}{%- endcapture -%}
+{%- capture rest -%}{%- endcapture -%}
+{%- for item in s.items -%}
+  {%- assign is_top = false -%}
+  {%- if by_date -%}
+    {%- if item.updated -%}
+      {%- assign u = item.updated | date: '%s' | plus: 0 -%}
+      {%- if u >= cutoff -%}{%- assign is_top = true -%}{%- endif -%}
+    {%- endif -%}
+  {%- elsif forloop.index <= 3 -%}
+    {%- assign is_top = true -%}
+  {%- endif -%}
+  {%- if is_top -%}
+    {%- capture top %}{{ top }}
+    {% include card.html item=item section=s %}{% endcapture -%}
+  {%- else -%}
+    {%- capture rest %}{{ rest }}
+      {% include card.html item=item section=s %}{% endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
 <section class="section" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
   <div class="section-head">
     <h2 id="{{ s.id }}-h"><a href="{{ s.page }}">{{ s.title }}</a></h2>
@@ -11,18 +50,12 @@
     <p class="section-blurb">{{ s.blurb }}</p>
     {%- endif %}
   </div>
-  <ul class="cards cards-{{ s.style | default: 'grid' }}">
-    {%- for item in s.items limit:3 %}
-    {% include card.html item=item section=s %}
-    {%- endfor %}
+  <ul class="cards cards-{{ s.style | default: 'grid' }}">{{ top }}
   </ul>
   {%- if extra > 0 %}
   <details class="more">
     <summary>Show {{ extra }} more</summary>
-    <ul class="cards cards-rows">
-      {%- for item in s.items offset:3 %}
-      {% include card.html item=item section=s %}
-      {%- endfor %}
+    <ul class="cards cards-rows">{{ rest }}
     </ul>
   </details>
   {%- endif %}

@@ -29,7 +29,7 @@
           <a class="sm-sub" href="{{ it.url }}"{% if page.url == it.url %} aria-current="page"{% endif %}>{{ it.cta | default: "Open" }}</a>
           {%- endif %}
           {%- for v in it.versions %}
-          <a class="sm-sub" href="{{ v.url | default: ihref }}">{{ v.title }}</a>
+          <a class="sm-sub" href="{% if v.url %}{{ v.url }}{% else %}{{ ihref }}#{{ v.id }}{% endif %}">{{ v.title }}</a>
           {%- endfor %}
         </li>
         {%- endunless %}

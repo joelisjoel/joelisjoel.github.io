@@ -6,11 +6,14 @@
   picture, linked to the viz), an Open button to its full-screen page, its key
   numbers (stats:), its explainer (more:, Markdown), what it is built from
   (source:) and its older videos. Params: item.
+  With versions_as: episodes on the item, the list is a series instead: listed
+  first episode first, numbered from the top, with no Latest badge.
 {%- endcomment -%}
 {%- assign it = include.item -%}
 {%- assign vn = it.versions.size -%}
+{%- assign eps = false -%}{%- if it.versions_as == 'episodes' %}{% assign eps = true %}{% endif -%}
 <nav class="vindex" aria-labelledby="vindex-h">
-  <h2 class="vindex-title" id="vindex-h">{{ vn }} versions · newest first</h2>
+  <h2 class="vindex-title" id="vindex-h">{% if eps %}{{ vn }} episode{% if vn != 1 %}s{% endif %} · start with the first{% else %}{{ vn }} versions · newest first{% endif %}</h2>
   <ol>
     {%- for v in it.versions %}
     <li><a href="#{{ v.id }}"><span class="vindex-name">{{ v.title }}</span><span class="vindex-date">{{ v.dates }}</span></a></li>
@@ -30,7 +33,7 @@
   {%- endif %}
   {%- assign vposter = vposter | default: v.image %}
   <section class="version{% if v.todo %} is-todo{% endif %}" id="{{ v.id }}" aria-labelledby="{{ v.id }}-h">
-    <p class="meta">Version {{ num }} · {{ v.dates }}{% if forloop.first %} <span class="badge">Latest</span>{% endif %}</p>
+    <p class="meta">{% if eps %}Episode {{ forloop.index }}{% else %}Version {{ num }}{% endif %} · {{ v.dates }}{% if forloop.first and eps == false %} <span class="badge">Latest</span>{% endif %}</p>
     <h2 class="version-title" id="{{ v.id }}-h">{{ v.title }}</h2>
     {%- if v.blurb %}
     <p class="entry-tagline">{{ v.blurb }}</p>

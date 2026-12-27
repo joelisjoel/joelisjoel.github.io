@@ -36,6 +36,7 @@ a { color: var(--violet); text-underline-offset: 2px; }
 .eyebrow a { color: inherit; text-decoration: none; }
 #stage { margin: 6px 0 0; font: 700 22px/1.15 var(--f-body); color: var(--cyan); letter-spacing: 0.01em; }
 #who { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+#stagenote { margin: 5px 0 0; max-width: 34ch; font-size: 12px; line-height: 1.35; color: var(--muted); font-style: italic; }
 .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 12px 0 0; }
 .counts div { min-width: 0; }
 .counts dt { font: 500 10.5px/1.2 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
@@ -178,6 +179,7 @@ body:not(.atR) #legend { display: none; }
   <p class="eyebrow"><a href="/projects/riemann/">Lean proof of the Riemann Hypothesis</a></p>
   <p id="stage">Nov 20 · The submission</p>
   <p id="who">Levent Alpöge, with Claude</p>
+  <p id="stagenote" hidden></p>
   <dl class="counts">
     <div class="big"><dt>Files</dt><dd id="c-files">–</dd></div>
     <div class="big"><dt>Lines</dt><dd id="c-lines">–</dd></div>
@@ -256,6 +258,6 @@ body:not(.atR) #legend { display: none; }
   <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="app.js?v=20261212a"></script>
+<script type="module" src="app.js?v=20261218a"></script>
 </body>
 </html>

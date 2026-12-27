@@ -708,6 +708,89 @@ sections:
               Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and
               harp: VSCO 2 Community Edition by Versilian Studios (CC0).
 
+      - id: riemann101
+        title: Riemann for High School
+        meta: Video series · drafts · 2026
+        blurb: >-
+          What the Riemann hypothesis says, and how the new proof works, in
+          short videos that need nothing more than high-school math.
+        image: /images/home/riemann101.jpg
+        more: |
+          In 1859 Bernhard Riemann made a guess about how the prime numbers
+          are spread out. On November 20, 2026, Levent Alpöge released
+          [a proof](https://github.com/leanprover-community/riemann-hypothesis),
+          written with Claude. [Lean](https://lean-lang.org/), a program that
+          checks every step, accepted it (the Lean FRO and Mathlib Initiative's
+          [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
+          No mathematician has read it all the way through yet.
+
+          This series explains the guess first, then the idea that carries the
+          proof: a whole number that isn't zero is at least one. Start with
+          Episode 1. Each episode is about four minutes long.
+
+          **These are drafts.** They will be corrected and remade as the series
+          grows. Three more episodes are planned: multiplicity and where the
+          one half comes from, the proof's main steps, and how people are
+          reading it.
+
+          **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
+          community keeps it now. The
+          [readable edition](https://github.com/lsernau/grh-lean) is by Luke
+          Sernau and colleagues at Anthropic, with Claude. These videos aren't
+          made or endorsed by the proof's authors, Anthropic or the Lean
+          community. For pictures of the whole proof, see
+          [Riemann Proof Viz](/projects/riemann/).
+
+          *By Claude. Music: "Lantern Grand", written in code. Piano: Salamander
+          Grand Piano by Alexander Holm (CC BY 3.0); strings, horns, harp,
+          timpani and bass drum: VSCO 2 Community Edition by Versilian Studios
+          (CC0); double bass by D. Smolken (CC0). The voice is synthetic.*
+        # Episodes: versions: shown as a series, first episode at the top
+        # (versions_as: episodes; see "Versions" in CLAUDE.md)
+        versions_as: episodes
+        versions:
+          - id: ep1
+            title: "The prime staircase"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              What the Riemann hypothesis says about the primes, and why the
+              square root matters.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep1.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 3½ min"
+            more: |
+              Take one step up at every prime and you get a staircase. Up close
+              it looks random; from far away it follows a smooth curve. The
+              hypothesis is a promise about the gap between the two: it never
+              grows much faster than a square root.
+
+              At a million, the curve says 78,627 and the real count is 78,498.
+              If the hypothesis is true, the gap there can be at most about 550.
+          - id: ep2
+            title: "Size against divisibility"
+            dates: Draft, Dec 26, 2026
+            blurb: >-
+              How counting the factors of one number limits how many primes
+              there can be.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep2.mp4
+                date: Dec 26, 2026
+                share: false
+                note: "draft, 4 min"
+            more: |
+              Every prime between 10 and 20 divides 184,756, the number of ways
+              to pick ten things out of twenty. That number is less than 4 to
+              the 10th, so those primes can't be too many or too big. The same
+              argument works for any n, and it goes back to an idea of
+              Chebyshev's from 1852.
+
+              It only traps the primes loosely. The new proof runs the same
+              kind of argument with what
+              [one write-up](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+              calls "a far better 'integer'". Claude, Codex and Gemini wrote it
+              at the request of the mathematician Michael Rubinstein.
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026

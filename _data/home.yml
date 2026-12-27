@@ -627,7 +627,7 @@ sections:
 
       - id: pnp
         title: PequalsNP Lemma Visualizer
-        meta: Visualization · 2 versions · 2026
+        meta: Visualization · 3 versions · 2026
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -655,6 +655,41 @@ sections:
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
+          - id: tour
+            title: "Guided tour · the case for each side"
+            dates: Dec 26, 2026
+            blurb: >-
+              Seven short chapters: what each answer would have to prove, the
+              case for equal and for not equal, and the leading lines of
+              argument. A draft that grows most days.
+            url: /projects/pnp/tour/
+            cta: Take the tour
+            # Shown until the version has a video
+            image: /images/versions/pnp-tour.jpg
+            stats:
+              - n: "7"
+                label: chapters, from where it stands to what to watch
+              - n: "8"
+                label: "lines of argument compared: six for P ≠ NP, two for P = NP"
+              - n: "0"
+                label: accepted proofs of either answer
+            more: |
+              Most experts expect P ≠ NP, and nobody has proved either answer.
+              The tour sets the two cases side by side. P = NP needs one fast
+              method that works on every input. P ≠ NP needs an argument about
+              every method there could ever be, and three known barriers rule
+              out the usual ways of making one.
+
+              Each chapter pairs what experts have written, with a link to the
+              source, with what [OpenGoat](https://opengoat.com/pnp)'s fleet
+              has built toward it. You can turn a key that would open every
+              lock, climb the ladder of circuit classes, replay the tug of war
+              since it began, and compare the lines experts name with the ones
+              the fleet pulls on hardest.
+
+              No number of lemmas proves either side. The counts show where
+              the work is, not who is right.
+
           - id: tug
             title: "Tug of war · Equal vs Not equal"
             dates: Dec 12, 2026

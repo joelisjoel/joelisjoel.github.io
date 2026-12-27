@@ -3,6 +3,11 @@
 The project page is `index.html` (item `pnp` in `_data/home.yml`, with `versions:`), and each version has a
 full-screen view of its own:
 
+- `tour/`: version 3, the guided tour (`index.html`, `tour.js`, `tour.json`, `fonts/`), written by
+  `pipeline/site_tour.py <this repo>` from `pages/tour.html`, `pages/tour.js` and `tour/data/tour.json` in
+  `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there and rebuild. It's a draft that is rebuilt most days, so its
+  numbers move with OpenGoat's record; keep numbers that would go stale out of its `stats:` in `_data/home.yml`. The
+  picture is `images/versions/pnp-tour.jpg`. Every outside claim's source is in `pnp/tour/RESEARCH.md` there.
 - `tug/`: version 2, the tug of war (`index.html`, `tug_v2.json`, and `tug_hist.json` for its replay, loaded on first
   play), written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json>` from `pages/tug_v2.html` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. `tug_hist.json` comes from

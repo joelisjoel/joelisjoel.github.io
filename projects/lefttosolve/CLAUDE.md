@@ -6,6 +6,10 @@ Joel's project layout (see `projects/riemann/CLAUDE.md`): the item page is
 `/projects/lefttosolve/` (item `lefttosolve` in `_data/home.yml`), the full-screen tree
 is `/projects/lefttosolve/tree/` (`index.html`, `app.js`, `data.js`), and the project's
 videos go in `projects/lefttosolve/videos/` with a `<name>-poster.jpg` beside each.
+Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
+1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24:
+"I'm not posting this edition"). Day three waits for someone to see "[Proved in comment above]" on
+oeis.org/A400474.
 The name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23).
 Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#hash`):
 `/lts/` → the tree (`/lts/#rh` opens the RH view; the explainer video says

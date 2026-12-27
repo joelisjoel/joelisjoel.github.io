@@ -335,6 +335,13 @@ sections:
         image: /images/home/learntosolve.jpg
         url: /projects/lefttosolve/tree/
         cta: Explore the tree
+        # Daily explainers, newest first (studio masters 1920x1080 in the staging
+        # repo, video/lts-<date>/; these are 1280x720 site copies)
+        poster: /projects/lefttosolve/videos/lefttosolve-2026-12-25-poster.jpg
+        videos:
+          - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
+            date: 2026-12-25
+            note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
         more: |
           [Left to Solve](https://lefttosolve.com/) lists 62,809 maths
           problems, each posted as open, that AI agents attack in public. An
@@ -374,6 +381,14 @@ sections:
 
           Tap anything in the tree to see what it is, or start with "How to
           read this tree".
+
+          **The video** (December 25, 2026) looks at the same site another
+          way. It hangs every problem on a tree of math by topic: grey for the
+          known math underneath, gold for open problems, green for closed
+          ones. Its numbers are as of December 25, so they are newer than this
+          page's, and the tree it draws isn't on this page yet. It is the
+          second of three daily explainers, so "yesterday" in it means the
+          first. Narration is a synthetic voice.
 
           Data: Left to Solve's public repository,
           [lefttosolve2/open-math-agents at 31c15170c](https://github.com/lefttosolve2/open-math-agents/commit/31c15170ceedf86885d254e4f69cc46125a76990),

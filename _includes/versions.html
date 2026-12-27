@@ -76,7 +76,7 @@
     </div>
     {%- endif %}
     {%- if v.videos.size > 1 %}
-    {% include older-videos.html videos=v.videos id=v.id level='h3' %}
+    {% include older-videos.html videos=v.videos id=v.id level='h3' title=v.videos_title %}
     {%- endif %}
   </section>
   {%- endfor %}

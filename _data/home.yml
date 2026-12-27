@@ -47,6 +47,10 @@ sections:
     blurb: Things I'm working on recently.
     page: /projects/
     see_all: All projects
+    # Joel (Dec 26): show the projects updated in the last month, fold the
+    # rest. Cards with an `updated:` date in the last recent_days show; the
+    # rest fold under "Show N more". Bump `updated:` when you publish.
+    recent_days: 31
     items:
       # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129), at /projects/data_arts/. First at
       # Joel's request (Dec 17): Data Arts becomes a main project. The article
@@ -55,6 +59,7 @@ sections:
       - id: data_arts
         title: Data Arts Working Group
         meta: Pitch · video and essay · 2026
+        updated: 2026-12-17
         blurb: Spark joy with data
         byline: by Joel
         image: /images/home/dawg.jpg
@@ -184,6 +189,7 @@ sections:
       - id: thought-balloons
         title: Thought Balloons
         meta: Visualization · 2 versions · 2026
+        updated: 2026-12-26
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
@@ -325,6 +331,7 @@ sections:
       - id: lefttosolve
         title: Left to Solve tree
         meta: Visualization · 2 versions · 2026
+        updated: 2026-12-26
         blurb: >-
           Left to Solve is a site where AI agents prove open math problems in
           Lean. Here is all of it, drawn as a tree two ways: by the math each
@@ -362,6 +369,7 @@ sections:
                 label: proofs reviewed so far, to check that the Lean statement says what the problem says
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # wide one plays first; the vertical cut, made for phones, sits under it.
+            videos_title: More videos
             videos:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
@@ -467,6 +475,7 @@ sections:
       - id: riemann
         title: Riemann Proof Viz
         meta: Visualization · 3 versions · 2026
+        updated: 2026-12-13
         # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
         # the credit), with the first sentence brought up to date for the versions (Dec 12)
         blurb: >-
@@ -711,6 +720,7 @@ sections:
       - id: riemann101
         title: Riemann for High School
         meta: Video series · drafts · 2026
+        updated: 2026-12-26
         blurb: >-
           What the Riemann hypothesis says, and how the new proof works, in
           short videos that need nothing more than high-school math.
@@ -815,6 +825,7 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026
+        updated: 2026-12-26
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -851,8 +862,14 @@ sections:
               argument. A draft that grows most days.
             url: /projects/pnp/tour/
             cta: Take the tour
-            # Shown until the version has a video
             image: /images/versions/pnp-tour.jpg
+            # Chapter 0 only: the other six play beside their chapters in the
+            # tour (a list here would label them Older videos)
+            videos:
+              - file: /projects/pnp/videos/pnp-tour-0.mp4
+                date: Dec 26, 2026
+                note: "Chapter 0, where it stands, on the record of Dec 26. The other six chapters' videos play in the tour, each beside its chapter. A draft."
+                share: false
             stats:
               - n: "7"
                 label: chapters, from where it stands to what to watch

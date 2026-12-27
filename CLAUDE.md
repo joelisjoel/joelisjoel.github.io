@@ -47,6 +47,12 @@ Pushing to `main` publishes within about a minute.
   the full section page says more than a page of their own would.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
+  **Projects is different** (Joel, Dec 26: "show all projects that have been
+  updated in the last month and zip up the rest"): it shows every card whose
+  `updated: YYYY-MM-DD` (Pacific) is within `recent_days` (31) of the site
+  build, and folds the rest. **When you publish to a project, bump its
+  `updated:`.** A card with no `updated:` folds; if none is recent, the
+  first 3 show.
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a

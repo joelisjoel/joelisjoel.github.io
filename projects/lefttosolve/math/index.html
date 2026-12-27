@@ -79,6 +79,10 @@
     body:has(#pop:not([hidden])) #hud:not(.open) :is(.keyline, .vz-newto) { display: none; }   /* a card is open: more room for the tree */
     #pop { top: auto; bottom: 126px; left: 10px; right: 10px; max-width: none; max-height: 44vh; }
   }
+  @media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) {   /* a small phone: an open card also hides the title */
+    body:has(#pop:not([hidden])) #hud:not(.open) :is(.vz-eyebrow, h1) { display: none; }
+    #pop { max-height: 40vh; }
+  }
   @media (max-height: 520px) and (orientation: landscape) {   /* a phone on its side: the panel left, the card right */
     .vz-hud { width: 236px; max-height: calc(100vh - 130px); } h1.vz-title { font-size: 17px; }
     #pop { top: 12px; bottom: auto; left: auto; right: 10px; width: 270px; max-height: calc(100vh - 104px); }

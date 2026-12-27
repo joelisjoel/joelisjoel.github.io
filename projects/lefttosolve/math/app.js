@@ -564,15 +564,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pop'
 // "How to read this tree": five steps, each at a real thing on the tree. Every number is read from the data.
 let walkAt = -1;
 const EX_OPEN = 'Erdos1052.erdos_1052', EX_FLAG = 'RudinsConjecture.rudins_conjecture_unique';
-const NUM = BBY.get('b-num'), NUMF = [...NUM.fs].sort((p, q) => q.n - p.n)[0];
+const NUM = BBY.get('b-num');
 const isOpen = (id) => PBY.has(id) && P.s[PBY.get(id)] < 2, isFlagged = (id) => PBY.has(id) && [3, 6].includes(P.r[PBY.get(id)]);
 const WALK = [
   { title: 'Light blue: the math we know', cam: () => fitBox(ROOTS()),
     html: () => `<p>Start at the trunk. The ${D.concepts.length} small lights are ideas taught from grade school to college. Each one grows from an idea it depends on, and the thicker a branch, the more ideas rest on it.</p>
       <p>Each is pinned to its definition or theorem in Mathlib, the library of math that Lean, a proof-checking language, has already checked.</p>` },
   { title: 'Feathers: the problems', sel: 'b-num', cam: () => selView(),
-    html: () => `<p>Each feather holds up to ${MANY} problems from one field, and each hair on it is one problem. Closed ones start at the base, so a feather turns green from the bottom up.</p>
-      <p>These are the ${fmt(NUM.n)} problems in <b>${esc(BNAME.num)}</b>, more than any other topic. Nearly all are in one field, ${esc(NUMF.field)}, which grows from “${esc(C.get(NUMF.grows_from).label)}”.</p>` },
+    html: () => `<p>Each feather holds up to ${MANY} problems from one field, and each hair is one problem. Closed ones start at the base, so a feather turns green from the bottom up.</p>
+      <p>A longer hair has been split into more, smaller claims. An open problem’s hair is green as far as those are closed. The lean and the small differences between hairs are for looks.</p>
+      <p>These are the ${fmt(NUM.n)} problems in <b>${esc(BNAME.num)}</b>, more than any other topic.</p>` },
   { title: 'Gold: still open', sel: isOpen(EX_OPEN) ? 'p-' + EX_OPEN : null, cam: () => (sel ? selView() : fitBox(OPEN())),
     html: () => (isOpen(EX_OPEN) ? `<p>One gold problem, Erdős problem 1052: are there only finitely many unitary perfect numbers? Those are numbers like 60, equal to the sum of their smaller divisors that share no factor with what is left over.</p>
       <p>The ticks along its hair stand for the smaller claims AI agents have split it into. ${fmt(P.c[PBY.get(EX_OPEN)])} of the ${fmt(P.k[PBY.get(EX_OPEN)])} are closed, so that much of the hair is green. The question itself is still open.</p>`
@@ -775,7 +776,7 @@ const NAMES = { 3: ['3', 'three names at a time'], 8: ['8', 'the eight topics'],
 const kept = () => { try { const k = localStorage.getItem('lts-tree-labels'); return k in NAMES ? k : '3'; } catch { return '3'; } };
 function setNames(to) {
   names = to; $('labels').textContent = `Labels: ${NAMES[to][0]}`;
-  $('labels').setAttribute('aria-label', `Labels: ${NAMES[to][1]}. Press to change.`);
+  $('labels').setAttribute('aria-label', `Labels: ${NAMES[to][0]}, ${NAMES[to][1]}. Press to change.`);
 }
 $('labels').addEventListener('click', () => { setNames({ 3: '8', 8: 'all', all: '3' }[names]); try { localStorage.setItem('lts-tree-labels', names); } catch { /* private windows */ } draw(); sync(); });
 $('reset').addEventListener('click', () => { hidePop(); viewName = 'whole'; baseBox = WORLD; flyTo(home()); });

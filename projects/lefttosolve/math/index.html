@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>Left to Solve on the tree of math · Joel is Joel</title>
-<meta name="description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: grey for known math, gold for open problems, green for closed ones.">
+<meta name="description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: light blue for known math, gold for open problems, green for closed ones.">
 <meta name="theme-color" content="#000103">
 <meta property="og:title" content="Left to Solve on the tree of math">
-<meta property="og:description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: grey for known math, gold for open problems, green for closed ones.">
+<meta property="og:description" content="Every problem on Left to Solve, the site where AI agents prove open math problems in Lean, grown from the math it rests on: light blue for known math, gold for open problems, green for closed ones.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelisjoel.org/projects/lefttosolve/math/">
 <meta property="og:image" content="https://joelisjoel.org/images/versions/lefttosolve-math.jpg">
-<link rel="stylesheet" href="viz-kit.css?v=20261227d">
+<link rel="stylesheet" href="viz-kit.css?v=20261227e">
 <style>
-  /* Joel's colour code (Dec 24): grey = known foundations, gold = open, green = closed.
-     Gold and green validated as a pair on #000103 (dataviz validator: lightness band, chroma, CVD ΔE 10.1, contrast);
-     grey is context, not a category. */
-  :root { --grey: #9ea7b0; --gold: #d18f22; --green: #16a982; --vz-emph: #b9a8ff; }   /* emphasis in the kit's purple: amber would read as "open" here */
+  /* Joel's colour code (Dec 24 and 27): light blue = known math, gold = open, green = closed. Softer since Dec 27, with Visual's
+     direction (Saga style/reviews/2026-12-27-lts-tree-direction.md). Gold and green sit fairly close in lightness, so position
+     carries the difference too: green at a feather's base, gold at its tip. */
+  :root { --known: #b3c4ff; --gold: #e8b35a; --green: #3fae96; --twig: #55639a; --rim: #dbe3ff; --vz-emph: #b9a8ff; }   /* emphasis in the kit's purple: amber would read as "open" here */
   h1.vz-title { margin: 4px 0 6px; font: 700 21px/1.2 var(--vz-sans); }
   .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 172px); overflow: auto; }
   .vz-hud .lede { margin: 0 0 8px; font-size: 13.5px; color: var(--vz-muted); }
@@ -64,10 +64,11 @@
   #pop ul.fl li span { margin-left: auto; font: 12px var(--vz-mono); color: var(--vz-dim); white-space: nowrap; }
   .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 14px; font-size: 13px; color: var(--vz-muted); }
   .vz-hud .keyline i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  .keyline .g { background: var(--gold); } .keyline .c { background: var(--green); } .keyline .k { background: var(--grey); }
+  .keyline .k { background: var(--known); } .vz-hud .keyline .f { width: 34px; border-radius: 5px; background: linear-gradient(90deg, var(--green) 55%, var(--gold) 80%); }
   .vz-hint .slim { display: none; }
-  @media (max-width: 760px) {
-    .vz-hint .wide { display: none; }
+  #labels { min-width: 92px; }
+  @media (max-width: 760px), (max-width: 980px) and (orientation: portrait), (max-height: 520px) {   /* app.js uses the same rule */
+    .vz-hint .wide, .vz-btn .wide { display: none; }
     .vz-hint .slim { display: inline; }
     .vz-hud { padding: 10px 12px; }
     .vz-hud .keyline { display: flex; flex-wrap: wrap; }   /* the colour key, always on: the full key sits behind "More" */
@@ -75,27 +76,36 @@
     .vz-hud .lede, .vz-hud .key, .vz-hud .sec, .vz-hud .trunks, .vz-hud .finds, .vz-hud details { display: none; }
     .vz-hud.open .lede, .vz-hud.open .key, .vz-hud.open .sec, .vz-hud.open .trunks, .vz-hud.open .finds, .vz-hud.open details { display: block; }
     #newto, #more { display: inline-block; margin-right: 16px; padding: 6px 0; margin-top: 2px; }
-    #pop { top: auto; bottom: 126px; left: 10px; right: 10px; max-width: none; max-height: 46vh; }
+    body:has(#pop:not([hidden])) #hud:not(.open) :is(.keyline, .vz-newto) { display: none; }   /* a card is open: more room for the tree */
+    #pop { top: auto; bottom: 126px; left: 10px; right: 10px; max-width: none; max-height: 44vh; }
+  }
+  @media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) {   /* a small phone: an open card also hides the title */
+    body:has(#pop:not([hidden])) #hud:not(.open) :is(.vz-eyebrow, h1) { display: none; }
+    #pop { max-height: 40vh; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {   /* a phone on its side: the panel left, the card right */
+    .vz-hud { width: 236px; max-height: calc(100vh - 130px); } h1.vz-title { font-size: 17px; }
+    #pop { top: 12px; bottom: auto; left: auto; right: 10px; width: 270px; max-height: calc(100vh - 104px); }
   }
 </style>
 <script src="/assets/gtm.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
-<canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: grey ideas from grade school to college, gold open problems, green closed problems"></canvas>
+<canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: known math branches from the trunk in light blue; each feather in the crown is green for closed problems at its base and gold for open ones at its tip"></canvas>
 <p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-27" aria-label="Published Dec 27, 2026" title="Published Dec 27, 2026">2026-12-27</time></p>
 <div class="vz-hud" id="hud">
   <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/lefttosolve/">Left to Solve tree</a><span aria-hidden="true"> / </span>Tree of math</nav>
   <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
   <h1 class="vz-title">Left to Solve on the tree of math</h1>
-  <p class="keyline"><span><i class="g"></i>open</span><span><i class="c"></i>closed</span><span><i class="k"></i>known math</span></p>
-  <p class="lede">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, grown from the math it rests on. The trunks are topics, from grade school to college, each idea pinned to <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>.</p>
+  <p class="keyline"><span><i class="k"></i>known math</span><span><i class="f"></i>closed to open</span></p>
+  <p class="lede">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, grown from the math it rests on. One hair is one problem. A feather is green as far as its problems are closed, then gold.</p>
   <ul class="key" id="key"></ul>
   <button type="button" class="vz-newto" id="newto">New here? How to read this tree ›</button>
   <button type="button" class="vz-newto" id="more" aria-expanded="false" aria-label="More about this tree">More ›</button>
-  <h3 class="sec">The trunks</h3>
+  <h3 class="sec">The topics</h3>
   <ul class="trunks" id="trunks"></ul>
-  <h3 class="sec">What the trunks show</h3>
+  <h3 class="sec">What the topics show</h3>
   <ul class="finds" id="finds"></ul>
   <details id="about"><summary>About this tree</summary><div id="abouttext"></div></details>
 </div>
@@ -105,14 +115,15 @@
   <div class="vz-row">
     <button class="vz-btn" type="button" id="views">Views</button>
     <button class="vz-btn" type="button" id="share">Share</button>
-    <button class="vz-btn" type="button" id="reset">Reset view</button>
+    <button class="vz-btn" type="button" id="labels">Labels: 3</button>
+    <button class="vz-btn" type="button" id="reset" aria-label="Reset view">Reset<span class="wide"> view</span></button>
   </div>
   <div class="vz-foot">
-    <p class="vz-hint"><span class="wide">Tap an idea, a trunk, a field or a problem · drag to pan · pinch or scroll to zoom · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
+    <p class="vz-hint"><span class="wide">Tap an idea or a feather · zoom in to tap one problem · drag to pan · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
     <p class="vz-corner vz-credits"><span>data by <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">Left to Solve</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
   </div>
 </div>
-<script src="data.js?v=20261227d"></script>
-<script type="module" src="app.js?v=20261227d"></script>
+<script src="data.js?v=20261227e"></script>
+<script type="module" src="app.js?v=20261227e"></script>
 </body>
 </html>

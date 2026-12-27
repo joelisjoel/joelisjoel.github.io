@@ -28,7 +28,9 @@ main product).
 **The tree of math (`math/`) is exported, not written here.** Its source is the staging repo's
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
 `to_site.py <this repo>/projects/lefttosolve/math <version stamp>`. Its README has the colour code
-(Joel, Dec 24: grey known math, gold open, green closed), the views and the counts. After a rebuild,
+(Joel, Dec 24 and 27: light blue known math, gold open, green closed; it was grey until Dec 27), the views and the counts. Its
+look since Dec 27 is feathers on a round crown, one hair per problem, from Joel's desk notes. Links made before that with an
+`at=` position open the right view without it. After a rebuild,
 update version `math` in `_data/home.yml` (stats, article, `source:` commit) and the picture
 `images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261226a`, with
 the two-corner credits; `to_site.py` sets the corner date from the version stamp.

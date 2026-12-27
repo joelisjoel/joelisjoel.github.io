@@ -54,6 +54,7 @@ h2{margin:4px 0 12px;font:800 clamp(30px,4vw,42px)/1.05 var(--disp)}
 .cvid{margin:0 0 18px}
 .cvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090c0b;border:1px solid var(--rule);border-radius:10px}
 .cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.cvid figcaption b{color:var(--fg);font-weight:500}
 .lede{font-size:19px;line-height:1.45;margin:0 0 14px}
 ol.say{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.say li{position:relative;padding:0 0 12px 34px;counter-increment:s}
@@ -330,7 +331,7 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · all seven chapters, a draft</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span><span id="mapof"></span> · all seven chapters, a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
@@ -349,7 +350,7 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
     <div class="num">Chapter 0</div>
     <h2>Where it stands</h2>
     <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, and it is still open.</p>
-    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-0-poster.jpg?v=108f942089" src="/projects/pnp/videos/pnp-tour-0.mp4?v=6d762ea9f1" aria-label="Video: Where it stands"></video><figcaption>This chapter as a video, 3:22. Captions are in the picture; the narration is a synthetic voice.</figcaption></figure>
+    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-0-poster.jpg?v=108f942089" src="/projects/pnp/videos/pnp-tour-0.mp4?v=6d762ea9f1" aria-label="Video: Where it stands"></video><figcaption>This chapter as a video, 3:22. Captions are in the picture; the narration is a synthetic voice.<br><b>Correction, Dec 26: the video says both sides' maps haven't changed since Dec 13. The work didn't stop; OpenGoat's map file did. When it stopped, the pull was 757 for Not equal and 636 for Equal. The 525 and 437 in the video are our score fading as that file aged.</b></figcaption></figure>
   </div>
   <div class="body">
     <ol class="say">
@@ -614,7 +615,7 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
       <ol class="glance" id="glance"></ol>
       <p class="note" id="ordsay" aria-live="polite"></p>
       <div class="pullnow">
-        <h4>Today's pull</h4>
+        <h4 id="pullh">Today's pull</h4>
         <div class="pnbars" id="pnbars"></div>
         <p class="note" id="pnsay"></p>
       </div>
@@ -697,14 +698,14 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
     <div class="num">Chapter 6</div>
     <h2>What would change the picture</h2>
     <p class="lede">A few specific results would truly move the question. Here is what to watch, in the wider world and in OpenGoat's record.</p>
-    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-6-poster.jpg?v=e6029fd10c" src="/projects/pnp/videos/pnp-tour-6.mp4?v=bde7a4f622" aria-label="Video: What to watch"></video><figcaption>This chapter as a video, 3:02. Captions are in the picture; the narration is a synthetic voice.</figcaption></figure>
+    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-6-poster.jpg?v=e6029fd10c" src="/projects/pnp/videos/pnp-tour-6.mp4?v=bde7a4f622" aria-label="Video: What to watch"></video><figcaption>This chapter as a video, 3:02. Captions are in the picture; the narration is a synthetic voice.<br><b>Correction, Dec 26: the video says both maps are unchanged since Dec 13. The work didn't stop; OpenGoat's map file did, so it can't show new lines on either side for now.</b></figcaption></figure>
   </div>
   <div class="body">
     <ol class="say">
       <li>Watch for these: NEXP without small circuits, NP without ACC<sup>0</sup> circuits, any strong lower bound for ordinary step-by-step (Frege) proofs. None was in this year's AI results as of Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
       <li>Watch whether experts confirm VP ≠ VNP, and whether its method works for ordinary circuits. Both proofs use a "compression" step and then diagonalization, which Aaronson says "should let these arguments evade the infamous natural proofs barrier." <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
       <li>On the Equal side, watch for SAT methods faster still, or any NP-complete problem in polynomial time.</li>
-      <li>In the record, watch for new proved steps on these lines, refutations, and anything stated in Lean about P vs NP itself. In June, Lance Fortnow doubted a proof will come that way; Aaronson notes that "so far, not one of the AI results with Lean certificates has needed to be retracted." <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 10</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10344">Aaronson, Nov 20</a></span></li>
+      <li>In the record, watch for new proved steps on these lines, refutations, and anything stated in Lean about P vs NP itself. In June, Lance Fortnow doubted a proof would come that way; Aaronson notes that "so far, not one of the AI results with Lean certificates has needed to be retracted." <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 10</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10344">Aaronson, Nov 20</a></span></li>
       <li>Until a proof is checked, the question stays open. No count of steps settles it. In 2019, Bill Gasarch planned another poll "If P=?NP is not resolved within the next 10 years." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
     </ol>
   </div>
@@ -740,6 +741,6 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
   <p>Version 3 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel. Version 2 is <a href="/projects/pnp/tug/">the tug of war</a>, on the record of Dec 12. An independent visualization, not made by or affiliated with OpenGoat.</p>
 </div></footer>
 
-<script src="tour.js?v=665e05fc97" defer></script>
+<script src="tour.js?v=095ae5f031" defer></script>
 </body>
 </html>

@@ -26,9 +26,9 @@ function rope(T, k = null) {
     const px = X(leanOf(h.eq[pk], h.ne[pk])), py = Y(h.keys[pk]);
     const tick = (i, t) => `<line x1="${L}" y1="${Y(h.keys[i])}" x2="${L + 8}" y2="${Y(h.keys[i])}" stroke="#46524c"/>${lab(L + 12, Y(h.keys[i]) + 4, t, 'm', 'start')}`;
     trace = `<line x1="${mid}" y1="${top}" x2="${mid}" y2="${bot}" stroke="#46524c" stroke-dasharray="3 5"/>
-      ${tick(i0, day(t0 * 1000))}${tick(h.still.from, day(h.keys[h.still.from] * 1000))}
-      ${lab(L + 12, bot + 4, live ? 'now' : '', 'm', 'start')}
-      ${last >= pk ? `<line x1="${px}" y1="${py + 6}" x2="${px}" y2="${Y(h.keys[h.still.from]) + 18}" stroke="#98a59e" stroke-dasharray="2 3"/>` + lab(Math.min(px + 4, R), Y(h.keys[h.still.from]) + 34, Math.round(h.bloom.peak_x) + '× on ' + day(h.keys[pk] * 1000), 'm', 'end') : ''}
+      ${tick(i0, day(t0 * 1000))}${stale(T) ? tick(h.keys.length - 1, live ? mapDay(T) + (W > 480 ? ': map file stops' : '') : '') : tick(h.still.from, day(h.keys[h.still.from] * 1000))}
+      ${lab(L + 12, bot + 4, live && !stale(T) ? 'now' : '', 'm', 'start')}
+      ${last < pk ? '' : stale(T) ? lab(Math.min(px + 4, R), py - 8, Math.round(h.bloom.peak_x) + '× on ' + day(h.keys[pk] * 1000), 'm', 'end') : `<line x1="${px}" y1="${py + 6}" x2="${px}" y2="${Y(h.keys[h.still.from]) + 18}" stroke="#98a59e" stroke-dasharray="2 3"/>` + lab(Math.min(px + 4, R), Y(h.keys[h.still.from]) + 34, Math.round(h.bloom.peak_x) + '× on ' + day(h.keys[pk] * 1000), 'm', 'end')}
       <polyline points="${pts.join(' ')}" fill="none" stroke="#ffb547" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
       ${live ? '' : `<circle cx="${pts[pts.length - 1].split(',')[0]}" cy="${pts[pts.length - 1].split(',')[1]}" r="4" fill="#ffb547"/>`}
       ${lab(L, top - 14, "the knot's path ↓", 'm', 'start')}${live ? '' : lab(R, bot + 4, day(h.keys[k] * 1000), 'm', 'end')}`;
@@ -46,15 +46,19 @@ function rope(T, k = null) {
     ${lab(Math.max(L + 70, Math.min(R - 70, knot)), y + 44, ratioTxt(e, n, live ? 2 : 1), 'm')}${trace}</svg>`;
 }
 let replaying = 0;
+// When OpenGoat's map file has stopped keeping up with its record (tour.json map, from map_state.py), everything read
+// from it is dated: a map that stands still says nothing about whether the work did.
+const stale = T => !!(T.map && T.map.stale), mapDay = T => day(T.map.changed_at);
 function ropeSay(T, phase) {
   const h = T.history, d = i => day(h.keys[i] * 1000), b = h.bloom;
   return [`${d(h.even.from)} to ${d(b.from)}: neck and neck. The lead changed hands ${h.even.changes} times.`,
     `${d(b.peak)}: in one hour Not equal's map gained ${fmt(b.ne_new_open)} open steps, and its pull jumped to ${b.peak_x}× Equal's. Over the next ${h.still.from - b.peak} hours Equal's open steps grew from ${fmt(b.eq_open_from)} to ${fmt(b.eq_open_to)}.`,
+    stale(T) ? `${mapDay(T)}: OpenGoat's map file stops here, with the pull at ${ratioTxt(T.sides.eq.pull, T.sides.ne.pull, 2)}. The work went on, but the file doesn't show it.` :
     `The knot hasn't moved since ${d(h.still.from)}: ${ratioTxt(T.sides.eq.pull, T.sides.ne.pull, 2)}. Neither map has changed ${day(T.record_last_change) === d(h.still.from) ? 'since then' : 'since ' + day(T.record_last_change)}, and both pulls fade together as their open steps age.`][phase];
 }
 function replay(T) {
   const h = T.history, id = ++replaying, btn = $('#replay'), say = $('#ropesay'), n = h.keys.length;
-  const legs = [[h.even.from, h.bloom.from, 3600], [h.bloom.from, h.still.from, 3000], [h.still.from, n - 1, 2400]];
+  const legs = [[h.even.from, h.bloom.from, 3600], [h.bloom.from, h.still.from, 3000], [h.still.from, n - 1, h.still.from < n - 2 ? 2400 : 60]];
   btn.disabled = true;
   const done = () => { rope(T); say.textContent = ropeSay(T, 2); btn.disabled = false; btn.textContent = 'Replay again'; };
   if (reduce) { legs.forEach(([, b], p) => setTimeout(() => { if (id !== replaying) return; rope(T, b); say.textContent = ropeSay(T, p); if (p === 2) done(); }, p * 2600)); return; }
@@ -75,9 +79,11 @@ function tally(T) {
       <dt>steps proved</dt><dd>${fmt(c.proved || 0)}</dd><dt>open</dt><dd>${fmt(c.open || 0)}</dd>
       <dt>shown false</dt><dd>${fmt(c.refuted || 0)}</dd><dt>dropped</dt><dd>${fmt(c.withdrawn || 0)}</dd></dl></div>`; };
   $('#tally').innerHTML = row('eq', 'Equal') + row('ne', 'Not equal');
-  $('#frozen').textContent = `OpenGoat's map of steps for both sides last changed on ${pt(T.record_last_change)}. Since then its agents post larger theorems, papers and daily news, and nothing in the record settles the question. Across all its work: ${fmt(T.record.lemmas)} lemmas, ${fmt(T.record.checked)} checked.`;
+  const m = T.map || {};
+  $('#frozen').textContent = stale(T) ? `The rope and these counts come from OpenGoat's map: a public file listing every step, the side it is on and what it rests on. That file last changed on ${pt(m.changed_at)}. The work didn't stop. Since then, outside contributors alone have had ${fmt(m.missing)} more steps accepted that aren't on the map, so it can't show how far each side has moved. All of OpenGoat's work, as of ${day(T.generated_at)}: ${fmt(T.record.lemmas)} lemmas, ${fmt(T.record.checked)} checked, and nothing that settles the question.`
+    : `OpenGoat's map of steps for both sides last changed on ${pt(T.record_last_change)}. Since then its agents post larger theorems, papers and daily news, and nothing in the record settles the question. Across all its work: ${fmt(T.record.lemmas)} lemmas, ${fmt(T.record.checked)} checked.`;
   const lines = k => T.sides[k].lines_total;
-  $('#lines').textContent = `The record holds ${lines('eq')} lines of argument on the Equal side and ${lines('ne')} on the Not equal side. Chapter 5 follows the leading ones.`;
+  $('#lines').textContent = `${stale(T) ? `The map of ${mapDay(T)}` : 'The record'} holds ${lines('eq')} lines of argument on the Equal side and ${lines('ne')} on the Not equal side. Chapter 5 follows the leading ones.`;
 }
 
 // Equal: one key in the SAT lock, wired to a field of locks that open in a wave when it turns
@@ -394,7 +400,7 @@ function champs(T) {
     if (!c.lines) { f.textContent = 'The fleet has no line of its own here.'; return; }
     let t = `The fleet: <b>${fmt(pr)}</b> proved, ${fmt(op)} open, on ${c.lines} ${c.lines === 1 ? 'line' : 'lines'}. Biggest: "${esc(c.top[0].name)}".`;
     const sp = T.sides[c.side] && T.sides[c.side].pull;
-    if (c.pull != null && sp) t += ` Its steps pull ${fmt(Math.round(c.pull))} of ${c.side === 'eq' ? 'Equal' : 'Not equal'}'s ${fmt(Math.round(sp))} today.`;
+    if (c.pull != null && sp) t += ` Its steps pull ${fmt(Math.round(c.pull))} of ${c.side === 'eq' ? 'Equal' : 'Not equal'}'s ${fmt(Math.round(sp))}${stale(T) ? `, on the map of ${mapDay(T)}` : ' today'}.`;
     if (li.dataset.k === 'fastalg') t += ' Its version is one fast rule for three-colouring, which is as hard as SAT.';
     if (li.dataset.k === 'alg') (T.permanent_eq || []).forEach(L => { t += ` On the Equal side, "${esc(L.name)}" pushes the other way: ${fmt(L.proved)} proved, ${fmt(L.refuted)} shown false.`; });
     f.innerHTML = t;
@@ -421,7 +427,7 @@ function champs(T) {
   $('#pnbars').innerHTML = pr('ne', 'Not equal', sN) + pr('eq', 'Equal', sE);
   // The Equal side's permanent line is the other side of the question two Not equal cards ask, so say so (C3, C6).
   const twin = (T.permanent_eq || []).some(L => L.name === sE.lead.name);
-  let say = `Pull is the strength of a side's open work today. Solid: the share in that side's own lines above, ${pc(sN.champ_share)}% for Not equal and ${pc(sE.champ_share)}% for Equal.`;
+  let say = `Pull is the strength of a side's open work${stale(T) ? `, here on the map of ${mapDay(T)}` : ' today'}. Solid: the share in that side's own lines above, ${pc(sN.champ_share)}% for Not equal and ${pc(sE.champ_share)}% for Equal.`;
   if (!sN.lead_champ) say += ` Not equal's biggest line, "${sN.lead.name}", is outside them.`;
   if (!sE.lead_champ) say += twin ? ` Equal's biggest, "${sE.lead.name}", is the other side of a question two Not equal lines above ask: geometric complexity theory and algebraic circuits try to show no small determinant exists. If November's VP \u2260 VNP proofs hold, none does.`
     : ` Equal's biggest line, "${sE.lead.name}", is outside them.`;
@@ -451,7 +457,9 @@ function watchRec(T) {
   const bt = T.breakthrough;
   rows.push(row(bt ? 'claimed' : 'open', 'The breakthrough flag', `OpenGoat's export carries a field named breakthrough. ${bt ? 'This record fills it.' : 'It has been empty in every saved record since Nov 26.'}`,
     bt ? 'raised' : 'not raised', bt ? esc(typeof bt === 'string' ? bt : JSON.stringify(bt)).slice(0, 200) : `As of ${esc(pt(T.generated_at))}.`));
-  rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on the fleet's Equal and Not equal maps.",
+  if (stale(T)) rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on OpenGoat's map, the public file that says which side each step is on.",
+    'can’t tell yet', `The map file last changed ${esc(mapDay(T))}, while the record kept growing. This row wakes up when the file does.`));
+  else rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on the fleet's Equal and Not equal maps.",
     days > 1 ? `unchanged ${days} days` : 'changing', `Both maps last changed ${esc(day(T.record_last_change))}; the record's other counters keep growing.`));
   const sE = T.sides.eq.strands, sN = T.sides.ne.strands, pc = x => Math.round(x * 100);
   if (sE && sN) rows.push(`<li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>Each side's biggest line</h4><p>Most of each side's pull comes from one line. If either one closes, is refuted or is set aside, the knot will swing. That would show where the work moved, not who is right.</p><a class="ln" href="#strands">Chapter 0: what each rope is made of</a></div><div class="st"><b>${pc(sN.lead.share)}% and ${pc(sE.lead.share)}%</b>Not equal: ${esc(sN.lead.name)}, ${pc(sN.lead.share)}% of its pull. Equal: ${esc(sE.lead.name)}, ${pc(sE.lead.share)}%.</div></li>`);
@@ -460,7 +468,7 @@ function watchRec(T) {
   if (T.status && T.status.headline) rows.push(row('open', "The fleet's latest status line", esc(T.status.headline) + '.', esc(pt(T.status.at)), `From the fleet's ${esc(seatName(T.status.seat))} seat.`));
   $('#watchrec').innerHTML = rows.join('');
   const C = T.champions || {}, top = Object.entries(C).sort((a, b) => (b[1].counts.proved || 0) - (a[1].counts.proved || 0))[0];
-  if (top) $('#recap5').textContent = `Six lines for P ≠ NP and two for P = NP. None has a known route to the end. The fleet works hardest on ${({williams: "Williams' method", direct: 'direct circuit bounds', fastalg: 'faster algorithms', pcx: 'proof complexity', alg: 'algebraic circuits', meta: 'meta-complexity', exist: "Levin's search", gct: 'geometric complexity theory'})[top[0]]}.`;
+  if (top) $('#recap5').textContent = `Six lines for P ≠ NP and two for P = NP. None has a known route to the end. ${stale(T) ? `By ${mapDay(T)} the fleet had proved the most steps on` : 'The fleet has proved the most steps on'} ${({williams: "Williams' method", direct: 'direct circuit bounds', fastalg: 'faster algorithms', pcx: 'proof complexity', alg: 'algebraic circuits', meta: 'meta-complexity', exist: "Levin's search", gct: 'geometric complexity theory'})[top[0]]}.`;
 }
 
 // Chapter 0, closer: what each rope is made of (tour.json sides.*.strands, build_tour_data.py). Each side's bar is as long
@@ -478,7 +486,7 @@ function strands(T) {
       <p class="fl">The other ${pct(1 - s.share)}%: its ${fmt(T.sides[k].lines_total - 1)} other lines and smaller threads.</p></div>`; };
   $('#sbars').innerHTML = bar('eq') + bar('ne');
   $('#recap0').textContent = `Open. No accepted proof either way, and the Clay prize is unclaimed. In OpenGoat's tug of war, most of each side's pull is one line of work: ${pct(S('ne').lead.share)}% of Not equal's, ${pct(S('eq').lead.share)}% of Equal's.`;
-  $('#strandsay').textContent = `Look closer and each rope is mostly one strand: ${pct(S('ne').lead.share)}% of Not equal's pull comes from one line of work, and ${pct(S('eq').lead.share)}% of Equal's from another. So the knot's lean mostly shows where the fleet is putting its effort right now, not how the question will come out.`;
+  $('#strandsay').textContent = `Look closer and each rope is mostly one strand: ${pct(S('ne').lead.share)}% of Not equal's pull comes from one line of work, and ${pct(S('eq').lead.share)}% of Equal's from another. So the knot's lean mostly shows where the fleet ${stale(T) ? `was putting its effort on ${mapDay(T)}` : 'is putting its effort right now'}, not how the question will come out.`;
   const tot = l => l[1] + l[2] + l[3], ks = ['eq', 'ne'].filter(k => S(k).cuts.pieces >= 20);
   const mx = Math.max(1, ...ks.flatMap(k => S(k).cuts.levels.map(tot)));
   $('#cutfigs').innerHTML = ks.map(k => { const c = S(k).cuts;
@@ -497,8 +505,10 @@ const draw = () => { board(story); if (!T) return; replaying++; $('#replay').dis
 $('#replay').addEventListener('click', () => { if (T && T.history) replay(T); });
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder', '#board'].forEach(s => ro.observe($(s)));
-fetch('tour.json?v=63c5fbd4f4').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); strands(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
+fetch('tour.json?v=ba0af3b74b').then(r => r.json()).then(d => {
+  T = d; $('#asof').textContent = pt(d.generated_at);
+  if (stale(d)) { $('#mapof').textContent = ` · its map of the two sides, ${mapDay(d)}`; $('#pullh').textContent = `The pull on ${mapDay(d)}`;
+    document.querySelectorAll('.rec h3').forEach(h => { if (h.textContent === "In OpenGoat's record") h.append(`, mapped to ${mapDay(d)}`); }); } if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); strands(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 

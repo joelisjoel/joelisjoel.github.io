@@ -439,8 +439,8 @@ sections:
 
               The Riemann Hypothesis is a step in 19 problems' trees. Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/)), but no proof on the site can
-              use it yet: the checker imports only
+              ([Riemann Proof Viz](/projects/riemann/)). No proof on the site can use
+              it yet: the checker imports only
               [Mathlib](https://github.com/leanprover-community/mathlib4), which
               states RH without proving it.
 

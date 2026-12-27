@@ -796,7 +796,7 @@
      "units": 4064,
      "pull": 400.9,
      "share": 0.764,
-     "field": 2409,
+     "field": 2408,
      "field_total": 3345
     },
     "cuts": {
@@ -1212,7 +1212,7 @@
      "reach": "walls",
      "why": "If any fast program exists, this one machine is fast too, but nobody could prove it. A tool, not a method.",
      "src": [
-      "Gasarch",
+      "Gasarch, on Levin",
       "https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf"
      ],
      "known": "",
@@ -1304,7 +1304,7 @@
      "units": 9032,
      "pull": 404.4,
      "share": 0.925,
-     "field": 2437,
+     "field": 2436,
      "field_total": 2604
     },
     "cuts": {

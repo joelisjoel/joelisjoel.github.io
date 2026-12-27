@@ -474,7 +474,7 @@ function strands(T) {
   const bar = k => { const s = S(k).lead;
     return `<div class="srow"><div class="sh"><b class="${cls(k)}">${NAME[k]}</b><span>pull ${fmt(Math.round(P(k)))}</span></div>
       <div class="sbar ${k}" style="width:${(P(k) / max * 100).toFixed(1)}%"><i class="lead" style="width:${(s.share * 100).toFixed(1)}%"></i><i class="rest"></i></div>
-      <p class="fl"><b class="${cls(k)}">${pct(s.share)}%</b> from one line, <b>${esc(s.name)}</b>: ${fmt(s.field)} of the side's ${fmt(s.field_total)} open steps. ${esc(s.try)}</p>
+      <p class="fl"><b class="${cls(k)}">${pct(s.share)}%</b> from one line, <b>${esc(s.name)}</b>: ${fmt(s.field)} of the side's ${fmt(s.field_total)} open steps${k === 'ne' ? ', and newer steps pull harder' : ''}. ${esc(s.try)}</p>
       <p class="fl">The other ${pct(1 - s.share)}%: its ${fmt(T.sides[k].lines_total - 1)} other lines and smaller threads.</p></div>`; };
   $('#sbars').innerHTML = bar('eq') + bar('ne');
   $('#recap0').textContent = `Open. No accepted proof either way, and the Clay prize is unclaimed. In OpenGoat's tug of war, most of each side's pull is one line of work: ${pct(S('ne').lead.share)}% of Not equal's, ${pct(S('eq').lead.share)}% of Equal's.`;
@@ -487,9 +487,9 @@ function strands(T) {
   $('#cutsay').innerHTML = ks.map(k => { const c = S(k).cuts, L = c.levels, s = S(k).lead;
     const pr = L.reduce((a, l) => a + l[1], 0), op = L.reduce((a, l) => a + l[2], 0);
     const wide = L.reduce((a, l) => (tot(l) > tot(a) ? l : a), L[0]), first = L[0];
-    const shape = wide === L[L.length - 1] && L.length > 2 ? `its widest level is its deepest, ${fmt(tot(wide))} pieces, ${fmt(wide[2])} of them open: its pieces keep needing cuts of their own`
+    const shape = wide === L[L.length - 1] && L.length > 2 ? `its widest level is its deepest, ${fmt(tot(wide))} pieces, ${fmt(wide[2])} of them open. Its pieces keep needing cuts of their own`
       : `${pct(first[1] / Math.max(tot(first), 1))}% of its first-level pieces are proved${L.every((l, i) => !i || tot(l) <= tot(L[i - 1])) ? ', and the levels narrow from there' : ''}`;
-    return `<p><b class="${cls(k)}">${esc(s.name)}</b>: ${fmt(c.cut)} tasks cut into ${fmt(c.pieces)} pieces, ${L.length} levels deep, ${fmt(pr)} proved and ${fmt(op)} open; ${shape}.</p>`; }).join('');
+    return `<p><b class="${cls(k)}">${esc(s.name)}</b>: ${fmt(c.cut)} tasks cut into ${fmt(c.pieces)} pieces, ${L.length} levels deep, ${fmt(pr)} proved and ${fmt(op)} open. ${shape[0].toUpperCase() + shape.slice(1)}.</p>`; }).join('');
 }
 
 let T = null, open = false;
@@ -497,7 +497,7 @@ const draw = () => { board(story); if (!T) return; replaying++; $('#replay').dis
 $('#replay').addEventListener('click', () => { if (T && T.history) replay(T); });
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder', '#board'].forEach(s => ro.observe($(s)));
-fetch('tour.json?v=ec820813f8').then(r => r.json()).then(d => {
+fetch('tour.json?v=63c5fbd4f4').then(r => r.json()).then(d => {
   T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); strands(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
@@ -508,3 +508,6 @@ fetch('tour.json?v=ec820813f8').then(r => r.json()).then(d => {
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#c-"]'); if (!a) return;
     const d = document.querySelector(a.getAttribute('href') + ' .cmore'); if (d) d.open = true; });
 }
+
+// chapter videos: starting one pauses the others
+document.addEventListener('play', (e) => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);

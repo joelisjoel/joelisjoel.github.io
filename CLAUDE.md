@@ -92,7 +92,10 @@ Pushing to `main` publishes within about a minute.
   the same way. Under each player is a share row (`_includes/share.html`,
   web style 20261213a: Share, Copy link, X, Email, each tagged `?source=`);
   `share: false` on the first video (or on an item) leaves it out, for a cut
-  that shouldn't be passed around yet.
+  that shouldn't be passed around yet. Under every hosted video, drafts
+  included, is a direct **Download the video** link (`_includes/download.html`,
+  Joel, Dec 26: so he can save videos on his phone); `assets/videos.js`
+  points it at whichever video the player shows.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the

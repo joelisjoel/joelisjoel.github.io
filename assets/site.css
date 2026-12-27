@@ -776,6 +776,10 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   padding: 0; border: 0; background: none; white-space: nowrap;
   color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer;
 }
+/* Direct link to the video file under each player (_includes/download.html) */
+.download { margin: 10px 0 0; font-size: 0.92rem; color: var(--muted); }
+.download a { color: var(--ink); text-underline-offset: 3px; }
+.download a:hover { color: var(--accent); }
 
 /* Versions (versions: on an item, _includes/versions.html): on the item's own
    page, a short index, then one section per version in one column, newest at

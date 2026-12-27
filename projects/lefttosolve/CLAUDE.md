@@ -9,9 +9,13 @@ second, **the tree of math**, is `/projects/lefttosolve/math/`, and the project'
 videos go in `projects/lefttosolve/videos/` with a `<name>-poster.jpg` beside each.
 Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
 1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24:
-"I'm not posting this edition"). Day three waits for someone to see "[Proved in comment above]" on
-oeis.org/A400474. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
-(`video/lts-2026-12-26-short/`), which doesn't use that example, so it isn't held.
+"I'm not posting this edition"). `lefttosolve-2026-12-26.mp4` is day three (`video/lts-2026-12-26/`), without its
+first cut's claim that the OEIS marks A400474 as proved: Joel opened that page on Dec 27 and didn't see
+it. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
+(`video/lts-2026-12-26-short/`), which doesn't use that example.
+
+**Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
+main product).
 
 **The tree of math (`math/`) is exported, not written here.** Its source is the staging repo's
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then

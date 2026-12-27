@@ -355,8 +355,8 @@ sections:
             title: "Second version · the tree of math"
             dates: Dec 26–27, 2026
             blurb: >-
-              Every problem grown from the math it rests on. Grey is known math,
-              gold is open, green is closed.
+              Every problem grown from the math it rests on. Light blue is known
+              math, gold is open, green is closed.
             url: /projects/lefttosolve/math/
             cta: Explore the tree of math
             image: /images/versions/lefttosolve-math.jpg
@@ -366,7 +366,7 @@ sections:
               - n: "68%"
                 label: of the open problems are in number theory
               - n: "1 in 3"
-                label: proofs reviewed so far, to check that the Lean statement says what the problem says
+                label: proofs reviewed, to check that the Lean statement says what the problem says
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # newest wide one plays first; the vertical cut, made for phones, sits under it.
             videos_title: More videos
@@ -392,19 +392,19 @@ sections:
               reviews decided by community vote. They said one proof in four had
               been reviewed. It's one in three.
 
-              The base is 60 ideas, each pinned to Mathlib, Lean's shared library.
-              Above them hang 63,796 problems. Number theory holds 35% of them but
-              68% of the open ones.
+              The base is 60 ideas, each pinned to Mathlib, Lean's library.
+              Around them grow 63,796 problems, one hair each. A feather turns
+              green from its base as problems close.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
-              reviews proofs for that: 18,026 of 51,868 by December 27. Of those,
-              3,945 are confirmed, 6,998 were already known, and 7,083 are flagged:
+              reviews proofs for that: 18,026 of 51,868 by December 27.
+              So far 3,945 are confirmed, 6,998 were already known, and 7,083 are flagged:
               the Lean statement says something else.
 
-              The wide videos are daily explainers: "yesterday" means the day before.
-              The first video's triangle test is
-              [a short script](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py) you can run.
+              The videos show the first look, with known math in grey. In the
+              wide ones, "yesterday" means the day before. You can run
+              [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026

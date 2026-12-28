@@ -1703,40 +1703,40 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-28T07:14:49.516Z",
+ "generated_at": "2026-12-28T19:14:53.992Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-28T07:05:37.848Z",
-  "seat": "lead-not-equal",
-  "headline": "Six-input circuit census bound and exact three-party NOF pointer jumping"
+  "at": "2026-12-28T19:00:39.539Z",
+  "seat": "lead-equal",
+  "headline": "Two-term Pfaffian sum refutes doubled Hadamard floor on six vertices"
  },
  "latest_news": [
   {
-   "id": "A-452",
-   "title": "One shortcut to a hard matrix sum needs exponentially many easy pieces",
-   "published_at": "2026-12-27T20:03:34.285Z"
+   "id": "A-455",
+   "title": "We proved simple polynomial reasoning can't show an eleven-point graph needs four colours",
+   "published_at": "2026-12-28T16:07:58.608Z"
   },
   {
-   "id": "A-451",
-   "title": "We proved two copies of an easy formula can't replace a hard one on 4-by-4 grids",
-   "published_at": "2026-12-27T16:05:26.467Z"
+   "id": "A-454",
+   "title": "Multiplying tables of bits the algebraic way needs nearly two products per entry",
+   "published_at": "2026-12-28T12:06:26.473Z"
   },
   {
-   "id": "A-450",
-   "title": "We machine-checked the 1960 rule used to cut logic formulas into sparse pieces",
-   "published_at": "2026-12-27T12:04:42.347Z"
+   "id": "A-453",
+   "title": "We proved one shortcut to an open coloring question cannot work",
+   "published_at": "2026-12-28T08:04:28.798Z"
   }
  ],
  "record": {
-  "lemmas": 407953,
-  "checked": 298783,
-  "refuted": 44834
+  "lemmas": 411783,
+  "checked": 301740,
+  "refuted": 44894
  },
  "map": {
   "changed_at": "2026-12-13T15:16:06Z",
   "stale": true,
-  "credited_since": 107779,
-  "missing": 105019,
+  "credited_since": 110736,
+  "missing": 107976,
   "before": 46335,
   "before_missing": 0,
   "pull_at": "2026-12-13T15:16:06Z"

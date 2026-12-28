@@ -715,6 +715,14 @@ sections:
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
           wasn't finished on December 28.
 
+          **Corrected December 28:** Episodes 1 to 3 say that no mathematician
+          has read the proof all the way through yet, and so did this page. That
+          goes further than we can show. The mathematician William D. Banks has
+          posted [a 39-page account of the proof](https://arxiv.org/abs/2612.09198),
+          and we haven't been able to open it yet. New versions of the three
+          videos will say what we can show: "People are still reading the proof,
+          and one group's file-by-file review isn't finished."
+
           This series explains the guess first, then the idea that carries the
           proof: a whole number that isn't zero is at least one. Start with
           Episode 1. Each episode is four or five minutes long.
@@ -757,6 +765,11 @@ sections:
 
               At a million, the curve says 78,627 and the real count is 78,498.
               If the hypothesis is true, the gap there can be at most about 550.
+
+              **Corrected December 28:** this video says that no mathematician
+              has read the whole proof yet. That goes further than we can show.
+              People are still reading it, and one group's file-by-file review
+              isn't finished. More at the top of this page.
           - id: ep2
             title: "Size against divisibility"
             dates: Dec 26, 2026
@@ -779,6 +792,11 @@ sections:
               [one write-up](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
               calls "a far better 'integer'". Claude, Codex and Gemini wrote it
               at the request of the mathematician Michael Rubinstein.
+
+              **Corrected December 28:** this video says that no mathematician
+              has read the whole proof yet. That goes further than we can show.
+              People are still reading it, and one group's file-by-file review
+              isn't finished. More at the top of this page.
           - id: ep3
             title: "Multiplicity"
             dates: Dec 26, 2026
@@ -800,6 +818,11 @@ sections:
               million, a thousand times is best. In general the best m is the
               square root of x, and in this proof that's where the one half
               comes from.
+
+              **Corrected December 28:** this video says that no mathematician
+              has read the whole proof yet. That goes further than we can show.
+              People are still reading it, and one group's file-by-file review
+              isn't finished. More at the top of this page.
           - id: ep4
             title: "The relay"
             dates: Draft, Dec 28, 2026
@@ -819,8 +842,9 @@ sections:
               root. An idea of Edmund Landau's from 1905 does the rest.
 
               In the picture of a running track, each light is 100 lines of the
-              proof's code. The floor alone takes 37% of it. The step that
-              squeezes the two together takes 218 lines out of 295,700.
+              proof's code, in its December 21 version. The floor alone takes
+              about 37% of it. The step that squeezes the two together takes 218
+              lines out of 295,700.
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026

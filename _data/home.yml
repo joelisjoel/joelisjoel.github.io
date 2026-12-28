@@ -711,7 +711,9 @@ sections:
           written with Claude. [Lean](https://lean-lang.org/), a program that
           checks every step, accepted it (the Lean FRO and Mathlib Initiative's
           [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
-          No mathematician has read it all the way through yet.
+          People are still reading it: one group's file-by-file review, the
+          [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
+          wasn't finished on December 28.
 
           This series explains the guess first, then the idea that carries the
           proof: a whole number that isn't zero is at least one. Start with

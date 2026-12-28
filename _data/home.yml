@@ -475,7 +475,12 @@ sections:
           25, Luke Sernau and colleagues at Anthropic, with Claude, published
           a readable edition (803 files, 477,124 lines) and a compact one
           (112,827 lines, 154 times shorter than the original). Computers have
-          checked the proof, but no mathematician has read it through yet.
+          checked the proof, and people are still reading it: one group's
+          file-by-file review, the
+          [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
+          wasn't finished on December 28. (Corrected December 28: this page used
+          to say that no mathematician has read the proof through yet, which goes
+          further than we can show.)
 
           How do you see a proof this big, let alone read it? Each version
           below is a new view that asks a sharper question.
@@ -718,9 +723,10 @@ sections:
           **Corrected December 28:** Episodes 1 to 3 say that no mathematician
           has read the proof all the way through yet, and so did this page. That
           goes further than we can show. The mathematician William D. Banks has
-          posted [a 39-page account of the proof](https://arxiv.org/abs/2612.09198),
-          and we haven't been able to open it yet. New versions of the three
-          videos will say what we can show: "People are still reading the proof,
+          posted [a 39-page account of the proof](https://arxiv.org/abs/2612.09198).
+          Its abstract says that it explains the proof rather than certifying it,
+          and we haven't been able to open the paper itself yet. New versions of
+          the three videos will say what we can show: "People are still reading the proof,
           and one group's file-by-file review isn't finished."
 
           This series explains the guess first, then the idea that carries the

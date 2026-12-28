@@ -382,25 +382,24 @@ sections:
                 note: "Vertical: are the problems answered? (0:54). Corrected Dec 27. Synthetic voice; in-house music, “Lantern”."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27, as above. Closed: probability 93%, not 94%; analysis 91%, not 92%; logic 64%, not 73%; combinatorics 83%, not 84%; no field yet 86%, not 69%. Synthetic voice; in-house music, “Lantern”."
+                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%. Synthetic voice; in-house music, “Lantern”."
             source:
               - repo: lefttosolve2/open-math-agents
                 commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
-                note: Left to Solve's repository, December 27, 2026
+                note: Left to Solve's public repository, December 27, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, which the base is pinned to
             more: |
-              **Corrected December 27:** the Dec 26 video says logic went from
-              73% closed to 86%. It went from 64% to 77%. We had filed about a
-              thousand problems under "no field yet" by mistake: 2,316 belong
-              there, not 3,288. The tree has this mistake until its next update.
+              **Corrected December 27:** we filed about a thousand problems under
+              "no field yet" by mistake. The Dec 26 video says 3,288; it was
+              2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
+              of new work: logic is 468, not 294; no field yet is 15, not 524.
+              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/corrections.md).
+              The tree has this mistake until its next update.
 
               Both Dec 26 videos first said one proof in four was reviewed. It's
-              one in three.
-
-              Each hair is one of 63,796 problems. Feathers turn green from
-              the base as problems close.
+              one in three. In the wide ones, "yesterday" means the day before.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve

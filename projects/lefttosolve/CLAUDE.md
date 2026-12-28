@@ -24,7 +24,8 @@ the first cuts of both Dec 26 videos said "about one in four" where it is one in
 
 **Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
 didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
-right. Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
+right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
+Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
 
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).

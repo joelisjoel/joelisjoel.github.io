@@ -389,7 +389,7 @@ sections:
                 note: Left to Solve's public repository, December 27, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
-                note: Mathlib, which the base is pinned to
+                note: Mathlib, pinned for the base
             more: |
               **Corrected December 27:** we filed about a thousand problems under
               "no field yet" by mistake. The Dec 26 video says 3,288; it was

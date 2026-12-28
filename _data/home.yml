@@ -228,6 +228,9 @@ sections:
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-28.mp4
+                date: 2026-12-28
+                note: "Daily · One film, three opening nights: a flat top on a graph, and the balloon that follows a film’s release round the world (1:22). Narration is a synthetic voice; music is “Starfield”, made in-house."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-27.mp4
                 date: 2026-12-27
                 note: "Daily · Bigger isn’t higher: two days that look the same on a graph, and the balloons that tell them apart (1:19). Narration is a synthetic voice; music is “Starfield”, made in-house."

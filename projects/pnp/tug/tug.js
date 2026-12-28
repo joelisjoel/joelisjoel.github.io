@@ -39,7 +39,7 @@ function init(d) {
   const duo = 'linear-gradient(90deg,#4da3ff 50%,#ff5f64 50%)', row = (c, sw) => `<tr><td><span class="sw" style="background:${sw}"></span>${CATW[c]}</td><td class="n">${n(E.count[c])}</td><td class="n">${n(N.count[c])}</td></tr>`;
   $('#key tbody').innerHTML = row('field', duo) + row('parked', 'transparent;box-shadow:inset 0 0 0 1.5px #98a59e') + row('endzone', duo) + row('stands', duo) + row('refuted', '#fff') + row('withdrawn', '#6d7771') +
     `<tr><th>Pull</th><td class="n" style="color:var(--eq)">${n(E.pull)}</td><td class="n" style="color:var(--neq)">${n(N.pull)}</td></tr>` +
-    `<tr><td colspan="3"><span class="sw" style="background:var(--tru)"></span>Truth, in the stands below: ${n(T.count.truth)} units. ${n(T.rows.filter((r) => r[1] === 0).length)} checked (pale); the rest still open, doubted or withdrawn (amber)</td></tr>`;
+    `<tr><td colspan="3"><span class="sw" style="background:var(--tru)"></span>Truth, in the stands below: ${n(T.count.truth)} items. ${n(T.rows.filter((r) => r[1] === 0).length)} are proved (pale); the rest are open, in work, blocked, withdrawn or refuted (amber)</td></tr>`;
   const top = (s, name, cls) => { const sd = d.sides[s];
     return `<div><h3 style="color:var(--${cls})">${name}: pulling hardest</h3><ol>${sd.top.map((id) => { const r = sd.rows[sd.ids.indexOf(id)];
       return `<li>${esc(d.titles[id] || 'Statement not loaded in this view')} <span>strength ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
@@ -203,7 +203,7 @@ function draw() {
     if (narrow) { const [tx] = P(along(s, 0.5), 0); label(`${nm} · pull ${n(pl)}`, tx, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); }
     else { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(pl)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); } }
   const tr = cnt('0', 'truth');
-  label(narrow ? `TRUTH · ${n(tr)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(tr)} RE-CHECKED RESULTS, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
+  label(narrow ? `TRUTH · ${n(tr)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(tr)} ITEMS IN ITS RECORD, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
   // hit grid
   grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
   if (pinned >= 0) ring(U[pinned]);

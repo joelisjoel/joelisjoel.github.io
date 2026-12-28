@@ -889,11 +889,11 @@ sections:
             # Dated numbers only: the rope's totals change with every update of projects/pnp/tug/live.json
             stats:
               - n: "8,095"
-                label: "tasks the two sides settled on Dec 27, the rope's first day: Equal 4,059 and Not equal 4,036"
+                label: "tasks the two sides settled on Dec 27, the rope's first day: Equal 4,059 and Not equal 4,036, as the log stood at 5:08am PT on Dec 28"
               - n: "265 to 168"
                 label: Not equal's pull against Equal's on the field of Dec 12, by our own score
-              - n: "22,567"
-                label: results re-checked by Truth by Dec 12, supporting neither side
+              - n: "20,231"
+                label: results Truth had re-checked by Dec 12, supporting neither side
             more: |
               On December 7 the fleet regrouped into three programs: Equal,
               aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
@@ -910,7 +910,7 @@ sections:
               work builds on it, and it is brighter the stronger we judge it.
               Proved lemmas that open work still rests on hold the end zones.
               The rest stand in rows behind: proved in the side's color,
-              refuted in white, withdrawn in gray. Truth's results fill the
+              refuted in white, withdrawn in gray. Truth's record fills the
               block below.
 
               The field stays at that date because it needs OpenGoat's map of

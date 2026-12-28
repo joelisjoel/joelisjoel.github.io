@@ -1073,6 +1073,7 @@ main > pre { overflow-x: auto; }
   display: inline-block;
   margin: 12px 0 0;
 }
+.share[hidden] { display: none; }   /* until share.js shows it (no entry works without it) */
 
 .share-btn,
 .share-item {

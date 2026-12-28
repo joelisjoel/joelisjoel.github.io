@@ -24,6 +24,8 @@
 
   Without JavaScript the menu still opens (it's a <details>) and Download and
   X work as plain links; Share… and Copy link appear when assets/share.js runs.
+  A menu with neither (a YouTube embed with no written post) starts hidden,
+  so it never opens empty; assets/share.js shows it.
 {%- endcomment -%}
 {%- assign base = include.url | absolute_url -%}
 {%- if include.anchor %}{% capture hash %}#{{ include.anchor }}{% endcapture %}{% else %}{% assign hash = '' %}{% endif -%}
@@ -31,7 +33,8 @@
 {%- if include.file %}{% assign dl_name = include.file | split: '?' | first | split: '/' | last %}{% endif -%}
 {%- if include.links == false %}{% assign sharing = false %}{% else %}{% assign sharing = true %}{% endif -%}
 {%- if sharing or include.file -%}
-<details class="share" data-share-menu data-share-url="{{ base | append: hash | escape }}" data-share-id="{{ include.id | escape }}" data-share-title="{{ include.title | escape }}" data-share-text="{{ include.post | default: include.text | escape }}">
+{%- if include.file or include.post %}{% assign nojs = true %}{% else %}{% assign nojs = false %}{% endif -%}
+<details class="share"{% unless nojs %} hidden{% endunless %} data-share-menu data-share-url="{{ base | append: hash | escape }}" data-share-id="{{ include.id | escape }}" data-share-title="{{ include.title | escape }}" data-share-text="{{ include.post | default: include.text | escape }}">
   <summary class="share-btn share-toggle">
     {%- if sharing %}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>

@@ -62,6 +62,8 @@
   });
 
   boxes.forEach((box) => {
+    // A menu with no entry that works without this script starts hidden
+    box.hidden = false;
     const url = box.dataset.shareUrl;
     const status = box.querySelector('.share-status');
     const copyBtn = box.querySelector('[data-method="copy"]');

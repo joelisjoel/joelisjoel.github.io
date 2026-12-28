@@ -60,8 +60,121 @@ footer p{margin:0 0 10px;max-width:78ch;font-size:14px;color:var(--muted)}
 footer a{color:inherit}
 @media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.lede{margin-top:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.share,.share-menu{--line:var(--rule);--surface:var(--card);--ink:var(--fg);--accent:var(--amber);--radius:10px;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
+/* copy of style/web/20261228a/share/share.css in joelisjoel/Saga, pinned to that version. Unchanged below this line. */
+/* The Share menu under a video (web style 20261228a, share/). Uses the site's
+   tokens (tokens.css here, assets/site.css on the site). One pill in the
+   "Link me" shape opens a small card of entries, one to a line. Teal only on
+   hover, focus, while open and the moment after a copy. */
+
+.share {
+  position: relative;
+  display: inline-block;
+  margin: 12px 0 0;
+}
+.share[hidden] { display: none; }   /* until share.js shows it (no entry works without it) */
+
+.share-btn,
+.share-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.9rem/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The <details> toggle: no disclosure triangle */
+.share-toggle { list-style: none; user-select: none; }
+.share-toggle::-webkit-details-marker { display: none; }
+.share[open] > .share-toggle { border-color: var(--accent); }
+
+.share-btn svg,
+.share-item svg { width: 16px; height: 16px; flex: none; }
+.share-btn:hover,
+.share-item:hover { border-color: var(--accent); }
+.share-btn:hover svg,
+.share-item:hover svg { color: var(--accent); }
+.share-btn:focus-visible,
+.share-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* The card: opens below the pill, over what follows, never wider than the
+   screen */
+.share-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  gap: 6px;
+  width: max-content;      /* its own width, not the pill's */
+  min-width: 220px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.share-menu li[hidden] { display: none; }
+.share-item { display: flex; width: 100%; box-sizing: border-box; border-radius: 10px; }
+
+/* Just copied: the one moment the menu lights up */
+.share-item.is-done { border-color: var(--accent); color: var(--accent); }
+
+/* Spoken by screen readers. On screen only for an error: after a copy the
+   entry itself says "Copied" */
+.share-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.share-status.is-error {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font: 600 12px/1.3 var(--mono);
+  color: var(--muted);
+}
+
+/* Fingers, not pointers: 44px targets (web prompt) */
+@media (pointer: coarse) {
+  .share-btn,
+  .share-item { min-height: 44px; }
+}
+
+/* The fallback copy's scratch textarea, never seen */
+.share-scratch { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+
+/* Screen-reader-only words */
+.share-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 </style>
 <script src="tour.js?v=d5df97c1a8" defer></script>
+<script src="share.js?v=e0bd6fecc0" defer></script>
 <script src="/assets/gtm.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
@@ -70,7 +183,7 @@ footer a{color:inherit}
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 27, 11:16 AM PT · a draft</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 27, 11:14 PM PT · a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
@@ -90,14 +203,23 @@ footer a{color:inherit}
   <h2>Where it stands</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-0-poster.jpg?v=9b3aa75fbc" src="/projects/pnp/videos/pnp-tour-0.mp4?v=1f3da51ce1" aria-label="Video: Where it stands"></video>
-    <figcaption><p>3:29, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-0.mp4?v=1f3da51ce1" download="pnp-tour-0.mp4" aria-label="Download the video: Where it stands">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v0/sources.md" aria-label="Sources, line by line: Where it stands">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#where" data-share-id="pnp-tour-0" data-share-title="P vs NP: Where it stands" data-share-text="Can every problem whose answer is easy to check also be solved fast? That is P vs NP, open since 1971.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-0.mp4?v=1f3da51ce1" download="pnp-tour-0.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:29, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v0/sources.md" aria-label="Sources, line by line: Where it stands">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, open since 1971.</p>
   <ul class="pts">
     <li>This autumn, AI systems posted proofs of old problems right next to it. Not this one: "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
-    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 27 the record held 405,001 lemmas, 296,908 of them checked.</li>
+    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 27 the record held 407,953 lemmas, 298,783 of them checked.</li>
     <li>On Dec 13, the last day our field covers, Not equal pulled 1.2 times as hard as Equal, by our own score of effort and promise. It isn't a probability. By Dec 27, OpenGoat's live site listed a different count, 84,555 tasks for Equal and 83,689 for Not equal: lemmas, and also questions, computations and papers to read.</li>
-    <li><a href="/projects/pnp/tug/">Open the tug of war</a> to see every lemma on the field, on the record of Dec 12.</li>
+    <li><a href="/projects/pnp/tug/">Open the tug of war</a> to see how many tasks each side has settled since Dec 27, and every lemma on the field of Dec 12.</li>
   </ul>
   </div>
   </div>
@@ -108,7 +230,16 @@ footer a{color:inherit}
   <h2>Two kinds of proof</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-1-poster.jpg?v=ef6fe76efc" src="/projects/pnp/videos/pnp-tour-1.mp4?v=cac52a638d" aria-label="Video: Two kinds of proof"></video>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-1.mp4?v=cac52a638d" download="pnp-tour-1.mp4" aria-label="Download the video: Two kinds of proof">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v1/sources.md" aria-label="Sources, line by line: Two kinds of proof">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#kinds" data-share-id="pnp-tour-1" data-share-title="P vs NP: Two kinds of proof" data-share-text="Proving Equal means building one fast method. Proving Not equal means ruling out every method there could ever be.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-1.mp4?v=cac52a638d" download="pnp-tour-1.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v1/sources.md" aria-label="Sources, line by line: Two kinds of proof">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Proving Equal means building one fast method. Proving Not equal means ruling out every method there could ever be.</p>
   <ul class="pts">
@@ -125,7 +256,16 @@ footer a{color:inherit}
   <h2>The case for not equal</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-2-poster.jpg?v=b8ba5a50c3" src="/projects/pnp/videos/pnp-tour-2.mp4?v=4846b87952" aria-label="Video: The case for not equal"></video>
-    <figcaption><p>3:27, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-2.mp4?v=4846b87952" download="pnp-tour-2.mp4" aria-label="Download the video: The case for not equal">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v2/sources.md" aria-label="Sources, line by line: The case for not equal">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#neq" data-share-id="pnp-tour-2" data-share-title="P vs NP: The case for not equal" data-share-text="Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-2.mp4?v=4846b87952" download="pnp-tour-2.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:27, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v2/sources.md" aria-label="Sources, line by line: The case for not equal">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.</p>
   <ul class="pts">
@@ -143,7 +283,16 @@ footer a{color:inherit}
   <h2>The case for equal</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-3-poster.jpg?v=8d3a42b95e" src="/projects/pnp/videos/pnp-tour-3.mp4?v=f9448ee8a7" aria-label="Video: The case for equal"></video>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-3.mp4?v=f9448ee8a7" download="pnp-tour-3.mp4" aria-label="Download the video: The case for equal">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/91671cf52429da41094128502c83cd740c8ab25a/pnp/tourvid/v3/sources.md" aria-label="Sources, line by line: The case for equal">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#eq" data-share-id="pnp-tour-3" data-share-title="P vs NP: The case for equal" data-share-text="In the 2018 poll, 12% said P = NP. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-3.mp4?v=f9448ee8a7" download="pnp-tour-3.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/91671cf52429da41094128502c83cd740c8ab25a/pnp/tourvid/v3/sources.md" aria-label="Sources, line by line: The case for equal">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">In the 2018 poll, 12% said P = NP. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.</p>
   <ul class="pts">
@@ -160,11 +309,20 @@ footer a{color:inherit}
   <h2>How the styles differ</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-4-poster.jpg?v=4471bae721" src="/projects/pnp/videos/pnp-tour-4.mp4?v=dddc1aad06" aria-label="Video: How the styles differ"></video>
-    <figcaption><p>3:30, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-4.mp4?v=dddc1aad06" download="pnp-tour-4.mp4" aria-label="Download the video: How the styles differ">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v4/sources.md" aria-label="Sources, line by line: How the styles differ">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#styles" data-share-id="pnp-tour-4" data-share-title="P vs NP: How the styles differ" data-share-text="An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-4.mp4?v=dddc1aad06" download="pnp-tour-4.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:30, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v4/sources.md" aria-label="Sources, line by line: How the styles differ">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers.</p>
   <ul class="pts">
-    <li>OpenGoat's record shows it. By Dec 13, 7.4 in 100 of Equal's settled steps had been shown false (1,131), against 1.2 in 100 of Not equal's (181). Settled means proved or shown false.</li>
+    <li>OpenGoat's record shows it. By Dec 13, 1,131 of Equal's steps had been shown false and 14,152 proved: 7.4 in 100 were false. For Not equal it was 181 and 14,793: 1.2 in 100.</li>
     <li>Scott Aaronson: "lower bounds are harder to prove than upper bounds." So decades without a proof of P ≠ NP are only weak evidence against it. <span class="src"><a href="https://scottaaronson.blog/?p=122">Aaronson 2006</a></span></li>
     <li>The two styles meet. Ryan Williams showed that a fast enough algorithm can prove hardness. That is how, in 2011, Williams ruled out small circuits of one kind, ACC⁰, for NEXP, a class far bigger than NP. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></li>
   </ul>
@@ -177,7 +335,16 @@ footer a{color:inherit}
   <h2>The champion lines</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-5-poster.jpg?v=a7f2d45c55" src="/projects/pnp/videos/pnp-tour-5.mp4?v=a2c7c78f83" aria-label="Video: The champion lines"></video>
-    <figcaption><p>3:16, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-5.mp4?v=a2c7c78f83" download="pnp-tour-5.mp4" aria-label="Download the video: The champion lines">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v5/sources.md" aria-label="Sources, line by line: The champion lines">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#champs" data-share-id="pnp-tour-5" data-share-title="P vs NP: The champion lines" data-share-text="Eight lines come up most in expert writing and polls: six for P ≠ NP, two for P = NP. None has a proof, or a known route to one.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-5.mp4?v=a2c7c78f83" download="pnp-tour-5.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:16, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v5/sources.md" aria-label="Sources, line by line: The champion lines">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Eight lines come up most in expert writing and polls: six for P ≠ NP, two for P = NP. None has a proof, or a known route to one.</p>
   <ul class="pts">
@@ -195,11 +362,20 @@ footer a{color:inherit}
   <h2>What to watch</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-6-poster.jpg?v=527f14a648" src="/projects/pnp/videos/pnp-tour-6.mp4?v=923b702fa0" aria-label="Video: What to watch"></video>
-    <figcaption><p>3:03, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-tour-6.mp4?v=923b702fa0" download="pnp-tour-6.mp4" aria-label="Download the video: What to watch">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v6/sources.md" aria-label="Sources, line by line: What to watch">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#watch" data-share-id="pnp-tour-6" data-share-title="P vs NP: What to watch" data-share-text="A few specific results would truly move the question. No count of steps will.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-tour-6.mp4?v=923b702fa0" download="pnp-tour-6.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:03, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v6/sources.md" aria-label="Sources, line by line: What to watch">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">A few specific results would truly move the question. No count of steps will.</p>
   <ul class="pts">
-    <li>Three to watch for: a proof that NEXP, a class far bigger than NP, has no small circuits; NP without ACC⁰ circuits; or a strong lower bound for ordinary step-by-step proofs. None was among this year's AI results as of Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+    <li>Three to watch for. One is a proof that NEXP, a class far bigger than NP, has no small circuits. The others are NP without ACC⁰ circuits, and a strong lower bound for ordinary step-by-step proofs. None was among this year's AI results as of Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
     <li>Two AI labs claimed VP ≠ VNP, the algebraic cousin of P ≠ NP, in November. Watch whether experts confirm it, and whether its method works for ordinary circuits. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
     <li>For Equal: a fast method for any NP-complete problem.</li>
     <li>In OpenGoat's record: anything checked in Lean about P vs NP itself. Its breakthrough flag was still empty on Dec 27.</li>
@@ -213,7 +389,16 @@ footer a{color:inherit}
   <h2>Is OpenGoat getting closer?</h2>
   <div class="ch">
   <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-2026-12-27-poster.jpg?v=99c9ee5772" src="/projects/pnp/videos/pnp-2026-12-27.mp4?v=760603d224" aria-label="Video: Is OpenGoat getting closer?"></video>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p class="download"><a href="/projects/pnp/videos/pnp-2026-12-27.mp4?v=760603d224" download="pnp-2026-12-27.mp4" aria-label="Download the video: Is OpenGoat getting closer?">Download the video</a> (MP4)</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v8/sources.md" aria-label="Sources, line by line: Is OpenGoat getting closer?">Sources, line by line</a></p></figcaption></figure>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#review" data-share-id="pnp-2026-12-27" data-share-title="P vs NP: Is OpenGoat getting closer?" data-share-text="OpenGoat&#x27;s record nearly doubled in three weeks. Four tests of whether that brings an answer closer.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-2026-12-27.mp4?v=760603d224" download="pnp-2026-12-27.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/d476a3cd248a1670399318c6feb37c0fdcb0bb70/pnp/tourvid/v8/sources.md" aria-label="Sources, line by line: Is OpenGoat getting closer?">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">OpenGoat's record nearly doubled in three weeks. Four tests of whether that brings an answer closer.</p>
   <ul class="pts">

@@ -396,7 +396,7 @@ sections:
               2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
               of new work: logic is 468, not 294; no field yet is 15, not 524.
               [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/corrections.md).
-              The tree has this mistake until its next update.
+              Fixed in the tree.
 
               Both Dec 26 videos first said one proof in four was reviewed. It's
               one in three. In the wide ones, "yesterday" means the day before.
@@ -406,7 +406,7 @@ sections:
               reviews proofs for that: 18,026 of 51,868 by December 27.
               Of those, 7,083 are flagged: the Lean statement says something else.
 
-              Run
+              The videos show an earlier look. Run
               [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"

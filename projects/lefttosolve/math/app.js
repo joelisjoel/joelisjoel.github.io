@@ -2,13 +2,14 @@
    research/topical-tree by to_site.py: change it there, not here.
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
-   Crown: every Left to Solve problem by its primary field, on feathers of up to 400. One hair is one problem.
-   Colour code (Joel, Dec 24 and 27): light blue = known foundations, gold = open, green = closed. A feather is green from its
-   base as far as its problems are closed, then gold to the tip (Joel, Dec 27).
-   Style: viz/20261226a (viz-kit.css and viewlink.js, pinned copies next to this file), and Visual's direction in
-   Saga style/reviews/2026-12-27-lts-tree-direction.md. Data: data.js, from ../build.py.
-   Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|p-<problem id>>][&at=x,y,zoom&v=2][&labels=8|all] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, linkButton } from './viewlink.js?v=20261227e';
+   Crown: every Left to Solve problem, on branches that exist in the data: its first field, then the topic
+   tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (Joel, Dec 27: "keep the
+   image faithful to the data"); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
+   Colour code (Joel, Dec 24 and 27): light blue = known foundations, gold = open, green = closed. The ring shows each problem's
+   state. A line beyond it is the work recorded on that problem, green for the closed share, then gold.
+   Style: viz/20261228a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
+   Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|t-<field>.<tag>…|p-<problem id>>][&at=x,y,zoom&v=3][&labels=8|all] */
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261227f';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -40,25 +41,45 @@ const FBY = new Map(FIELDS.map((f) => [f.sid, f]));
 const BR = D.branches.map((b) => ({ ...b, sid: 'b-' + b.id, fs: FIELDS.filter((f) => f.branch === b.id) }));
 const BBY = new Map(BR.map((b) => [b.sid, b]));
 const P = D.problems, PBY = new Map(P.id.map((id, k) => [id, k])), NP = P.id.length;
-const MANY = D.meta.feather;                  // the most problems one feather holds
+const isClosed = (k) => P.s[k] >= 2, share = (k) => (isClosed(k) ? 1 : P.k[k] ? P.c[k] / P.k[k] : 0);   // how much of a line is green
+// The branches between a field and its problems, in the order they are drawn. A branch holds the problems at .. at + n - 1:
+// first those of its own sub-branches, then those that hang from it directly.
+const G = D.groups.f.map((f, i) => ({ i, f: FIELDS[f], up: D.groups.p[i], n: D.groups.n[i], name: D.groups.t[i], kind: D.groups.k[i], ch: [] }));
+for (const g of G) if (g.up >= 0) G[g.up].ch.push(g); else g.f.top = g;
+{ let at = 0; for (const f of FIELDS) { (function put(g, a) { g.at = a; g.d = g.up < 0 ? 0 : G[g.up].d + 1; for (const c of g.ch) { put(c, a); a += c.n; } g.own = a; })(f.top, at); f.at = at; at += f.n; } }
+const GBY = new Map();
+for (const g of G) {                            // a branch's address: its field and tags, spelled out
+  if (g.up < 0) { g.sid = g.f.sid; continue; }
+  const base = (g.d === 1 ? 't-' + slug(g.f.field) : G[g.up].sid) + '.' + (slug(g.name) || 'x'); let id = base;
+  for (let q = 2; GBY.has(id); q++) id = `${base}-${q}`;
+  g.sid = id; GBY.set(id, g);
+}
 
 // ---------------------------------------------------------------- layout ----
 // The crown stands on a true circle, RB from the centre, at every screen size. Inside it the ideas branch from a root
 // below the centre: they are placed in a disc by angle and by how many ideas deep they are, and a Moebius map moves the
 // disc's centre down to the root. It keeps circles circular, so branches still meet the crown squarely.
-const deg = Math.PI / 180, SWEEP = 248, RB = 7, LF = 4.5, RX = RB + LF, LOW = 0.55, DROOP = 0.005, ROW = LF / (MANY / 2), GROUND = -RB - 0.6;
-const GAP_FIELD = 0.12, GAP_TOPIC = 1.1;       // gaps in the crown, in feathers
-const droop = (a) => -DROOP * Math.sin(a - Math.PI / 2);                    // feathers hang a little, away from the top
-const F = []; { let at = 0; for (const [f, m] of D.feathers) { F.push({ i: F.length, f: FIELDS[f], at, m }); at += m; } }
+// Every problem gets the same angle. Its state is on the ring (R1, BAND wide: the width is layout only). A line goes out from RL
+// only for recorded work: STEP for each doubling of its reductions and steps, so lengths can be compared all the way round.
+const deg = Math.PI / 180, SWEEP = 248, RB = 6.8, R1 = 8.6, BAND = 0.2, RL = R1 + BAND + 0.06, STEP = 0.28, LOW = 0.55, GROUND = -RB - 0.6;
+const GAP_FIELD = 0.3 * deg, GAP_TOPIC = 1.5 * deg;                          // empty angle between fields, and between topics
+const lenOf = (k) => STEP * Math.log2(1 + P.k[k]);
+const TALL = P.k.reduce((m, x, k) => (x > P.k[m] ? k : m), 0), RX = RL + lenOf(TALL);            // the problem with the most reductions and steps, and how far its line goes
+const VR = RL + STEP * Math.log2(1 + [...P.k].sort((a, b) => a - b)[Math.floor(NP * 0.99)]);      // the whole-tree view holds 99 problems in 100; the longest lines run past it
+const PER = (SWEEP * deg - FIELDS.reduce((s, f, i) => s + (!i ? 0 : FIELDS[i - 1].branch === f.branch ? GAP_FIELD : GAP_TOPIC), 0)) / NP, ROW = PER * R1;   // one problem's angle, and its width on the ring
+const A = new Float64Array(NP);                 // each problem's angle
 {
-  let tot = 0;
-  F.forEach((g, i) => { g.w = 0.3 + 0.7 * g.m / MANY; g.gap = !i || F[i - 1].f === g.f ? 0 : F[i - 1].f.branch === g.f.branch ? GAP_FIELD : GAP_TOPIC; tot += g.w + g.gap; });
-  const per = SWEEP / tot; let cur = 90 + SWEEP / 2;
-  for (const g of F) { cur -= g.gap * per; g.a0 = cur * deg; cur -= g.w * per; g.a1 = cur * deg; g.a = (g.a0 + g.a1) / 2; g.half = (g.a0 - g.a1) / 2; g.bend = droop(g.a); (g.f.fe ??= []).push(g); }
-  for (const f of FIELDS) { f.a0 = f.fe[0].a0; f.a1 = f.fe[f.fe.length - 1].a1; }
+  let cur = (90 + SWEEP / 2) * deg;
+  FIELDS.forEach((f, i) => {
+    if (i) cur -= FIELDS[i - 1].branch === f.branch ? GAP_FIELD : GAP_TOPIC;
+    f.a0 = cur; for (let k = f.at; k < f.at + f.n; k++) A[k] = f.a0 - (k - f.at + 0.5) * PER;
+    cur -= f.n * PER; f.a1 = cur; f.a = (f.a0 + f.a1) / 2;
+  });
   for (const b of BR) { b.a0 = b.fs[0].a0; b.a1 = b.fs[b.fs.length - 1].a1; }
+  for (const g of G) { g.a0 = g.f.a0 - (g.at - g.f.at) * PER; g.a1 = g.a0 - g.n * PER; g.a = (g.a0 + g.a1) / 2; g.r = RB + (R1 - RB - 0.06) * (1 - 0.5 ** g.d); }   // the more tags, the closer to the ring
 }
-const crownAt = (a, al) => { const t = a - droop(a) * al * al, r = RB + 0.04 + al; return [r * Math.cos(t), r * Math.sin(t)]; };
+const pol = (a, r) => [r * Math.cos(a), r * Math.sin(a)];
+const crownAt = (a, al) => pol(a, RB + al);
 const disc = (rho, phi) => {                    // the map: 0 goes to the root, the rim to the rim
   const x = rho * Math.cos(phi), y = rho * Math.sin(phi), ni = y - LOW, dr = 1 - LOW * y, di = LOW * x, d = dr * dr + di * di;
   return [RB * (x * dr + ni * di) / d, RB * (ni * dr - x * di) / d];
@@ -69,19 +90,19 @@ const rimPhi = (th) => {                        // the angle at the root of the 
 };
 const rhoOf = (t) => { const y = -LOW + t * (1 + LOW); return (y + LOW) / (1 + LOW * y); };   // even steps up the middle
 const at0 = (p) => disc(rhoOf(p.t), p.p);
-F.forEach((g) => { g.phi = rimPhi(g.a); });
+for (const f of FIELDS) f.phi = rimPhi(f.a);
 const POS = {};                                 // idea id → { t: how far out, 0 to 1; p: angle at the root }
 {
-  // Tips first: a tip stands near its own feathers, or in order between its neighbours, with room to breathe.
+  // Tips first: a tip stands near its own fields, or in order between its neighbours, with room to breathe.
   const tips = [], own = {}, DEEP = Math.max(...D.concepts.map((c) => c.step));
   for (const c of D.concepts) {                 // concepts come in drawing order; its own fields come after its branches
-    const fe = FIELDS.filter((f) => f.grows_from === c.id).flatMap((f) => f.fe);
-    if (!grows.get(c.id).length || fe.length) tips.push({ id: c.id, fe, w: 0.9 + 0.13 * Math.sqrt(fe.length) });
+    const fe = FIELDS.filter((f) => f.grows_from === c.id), n = fe.reduce((s, f) => s + f.n, 0);
+    if (!grows.get(c.id).length || fe.length) tips.push({ id: c.id, fe, n, w: 0.9 + 0.13 * Math.sqrt(n / 250) });
   }
   const order = []; (function walk(id) { grows.get(id).forEach(walk); const q = tips.find((x) => x.id === id); if (q) order.push(q); })('logic');
-  const p0 = rimPhi(F[0].a0), p1 = rimPhi(F.filter((g) => g.f.grows_from).pop().a1), tw = order.reduce((s, q) => s + q.w, 0);
+  const p0 = rimPhi(FIELDS[0].a0), p1 = rimPhi(FIELDS.filter((f) => f.grows_from).pop().a1), tw = order.reduce((s, q) => s + q.w, 0);
   let cur = p0;
-  for (const q of order) { const w = q.w / tw * (p0 - p1), mid = cur - w / 2; cur -= w; own[q.id] = q.fe.length ? 0.22 * mid + 0.78 * q.fe.reduce((s, g) => s + g.phi, 0) / q.fe.length : mid; }
+  for (const q of order) { const w = q.w / tw * (p0 - p1), mid = cur - w / 2; cur -= w; own[q.id] = q.fe.length ? 0.22 * mid + 0.78 * q.fe.reduce((s, f) => s + f.phi * f.n, 0) / q.n : mid; }
   for (let it = 0; it < 400; it++) for (let i = 1; i < order.length; i++) { const e = (0.05 - own[order[i - 1].id] + own[order[i].id]) / 2; if (e > 0) { own[order[i - 1].id] += e; own[order[i].id] -= e; } }
   const ang = {};
   (function up(id) { const ks = grows.get(id); ks.forEach(up); const xs = ks.map((k) => ang[k]); if (id in own) xs.push(own[id]); ang[id] = xs.reduce((s, x) => s + x, 0) / xs.length; })('logic');
@@ -104,21 +125,12 @@ function strip(p0, p1, w0, w1, m = 26) {
   return { l, r };
 }
 function outline(s, p = new Path2D()) { s.l.forEach((q, i) => (i ? p.lineTo(...q) : p.moveTo(...q))); for (let i = s.r.length - 1; i >= 0; i--) p.lineTo(...s.r[i]); p.closePath(); return p; }
-function grain(s, w) {                          // fine lines along a branch, more on a thicker one
-  const p = new Path2D(), m = Math.min(7, Math.floor(w / 0.075));
-  for (let q = 1; q <= m; q++) s.l.forEach((a, k) => { const b = s.r[k], u = q / (m + 1), x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u; k ? p.lineTo(x, y) : p.moveTo(x, y); });
-  return p;
-}
 const LIMBS = [...D.concepts].sort((a, b) => a.rests - b.rests).map((c) => {
   const w = thick(c.id), knot = new Path2D(); knot.arc(...posC(c), w / 2, 0, 7);
   let s;
-  if (c.main) s = strip(POS[c.main], POS[c.id], Math.min(thick(c.main) * 0.94, w * 1.3), w);
-  else {                                        // the trunk, from the root down to the ground
-    const y0 = posC(c)[1], ys = Array.from({ length: 25 }, (_, k) => GROUND + (y0 - GROUND) * k / 24);
-    const half = (y) => { const u = (y0 - y) / (y0 - GROUND); return w / 2 * (1 + 0.15 * u + 2.1 * u ** 5); };
-    s = { l: ys.map((y) => [-half(y), y]), r: ys.map((y) => [half(y), y]) };
-  }
-  return { id: c.id, w, path: outline(s), grain: grain(s, w), knot };
+  if (c.main) s = strip(POS[c.main], POS[c.id], w, w);
+  else { const y0 = posC(c)[1]; s = { l: [[-w / 2, GROUND], [-w / 2, y0]], r: [[w / 2, GROUND], [w / 2, y0]] }; }   // the trunk
+  return { id: c.id, w, path: outline(s), knot, mid: s.l.map((q, i) => [(q[0] + s.r[i][0]) / 2, (q[1] + s.r[i][1]) / 2]) };
 });
 const THREADS = [];                             // an idea's other dependencies
 for (const c of D.concepts) for (const q of c.parents) if (q !== c.main) {
@@ -126,61 +138,54 @@ for (const c of D.concepts) for (const q of c.parents) if (q !== c.main) {
   for (let k = 0; k <= 24; k++) { const u = k / 24, e = u * u * (3 - 2 * u), xy = disc(rhoOf(a.t + (b.t - a.t) * u), a.p + (b.p - a.p) * e); k ? p.lineTo(...xy) : p.moveTo(...xy); }
   THREADS.push({ from: q, to: c.id, p });
 }
-for (const f of FIELDS) {                       // twigs: from the idea a field grows from, splitting until each reaches a feather
-  f.twigs = new Path2D(); f.lines = new Path2D();
-  if (!f.grows_from) {                          // no field yet: a shoot from the ground
-    for (const g of f.fe) { const b = crownAt(g.a, 0); f.lines.moveTo(0.12, GROUND + 0.35); f.lines.bezierCurveTo(0.7, -RB * 0.72, b[0] * 0.62, b[1] * 0.78, ...b); }
-    continue;
-  }
-  const wide = (m) => 0.022 * Math.sqrt(m) + 0.012;
-  (function split(lo, hi, p0, w) {
-    const m = hi - lo;
-    if (m === 1) { outline(strip(p0, { t: 1, p: f.fe[lo].phi }, w, 0.025, 18), f.twigs); return; }
-    const mean = f.fe.slice(lo, hi).reduce((s, g) => s + g.phi, 0) / m, mid = { t: p0.t + (1 - p0.t) * (m > 9 ? 0.34 : m > 3 ? 0.5 : 0.45), p: p0.p + (mean - p0.p) * 0.85 }, ways = Math.min(m, 3);
-    outline(strip(p0, mid, w, wide(m), 18), f.twigs);
-    for (let q = 0; q < ways; q++) split(lo + Math.round(q * m / ways), lo + Math.round((q + 1) * m / ways), mid, wide(m));
-  })(0, f.fe.length, POS[f.grows_from], wide(f.fe.length));
+// Topic branches: width by the problems on them, the same rule from the idea a field grows from down to the last tag.
+// The smallest (under a dozen problems) are thinner than the rule, at 0.7 of the room their problems have, so that neighbours don't merge.
+const wideOf = (n) => Math.min(0.0014 * Math.sqrt(n), 0.7 * n * ROW);
+for (const f of FIELDS) {                       // from the idea a field grows from to the field
+  const end = pol(f.a, RB);
+  if (f.grows_from) { const s = strip(POS[f.grows_from], { t: 1, p: f.phi }, wideOf(f.n), wideOf(f.n)); f.line = s.l.map((q, i) => [(q[0] + s.r[i][0]) / 2, (q[1] + s.r[i][1]) / 2]); }
+  else f.line = Array.from({ length: 27 }, (_, q) => { const u = q / 26, w = 1 - u, c0 = [0.7, -RB * 0.72], c1 = [end[0] * 0.62, end[1] * 0.78]; return [0, 1].map((i) => w * w * w * [0.12, GROUND + 0.05][i] + 3 * w * w * u * c0[i] + 3 * w * u * u * c1[i] + u * u * u * end[i]); });   // no field yet: straight from the ground, not from any idea
+  f.path = new Path2D(); f.line.forEach((q, i) => (i ? f.path.lineTo(...q) : f.path.moveTo(...q)));
 }
+const bend = (a0, r0, a1, r1) => { const m = r0 + (r1 - r0) * 0.55; return [pol(a0, r0), pol(a0, m), pol(a1, m), pol(a1, r1)]; };   // leaves outward, arrives outward
+for (const g of G) if (g.up >= 0) {             // from a field or tag to the next tag
+  const u = G[g.up], b = bend(u.a, u.r, g.a, g.r); g.b = b;
+  g.path = new Path2D(); g.path.moveTo(...b[0]); g.path.bezierCurveTo(...b[1], ...b[2], ...b[3]);
+}
+const alongB = (b, u) => { const w = 1 - u; return [0, 1].map((i) => w * w * w * b[0][i] + 3 * w * w * u * b[1][i] + 3 * w * u * u * b[2][i] + u * u * u * b[3][i]); };
+const UNDER = R1 - 0.07, ARC = 0.03;                         // the arc under the ring that holds a stem's problems
+for (const g of G) if (g.own < g.at + g.n) {    // the problems that hang from a branch directly: one stem, as thick as a branch of that many, and an arc along them
+  const a0 = g.a0 - (g.own - g.at) * PER, p = new Path2D(), m = g.r + (R1 - g.r) * 0.55, q = Math.max(2, Math.ceil((a0 - g.a1) / 0.03));
+  p.moveTo(...pol(g.a, g.r)); p.bezierCurveTo(...pol(g.a, m), ...pol(a0, m), ...pol(a0, R1));
+  for (let i = 1; i <= q; i++) p.lineTo(...pol(a0 + (g.a1 - a0) * i / q, R1));
+  p.bezierCurveTo(...pol(g.a1, m), ...pol(g.a, m), ...pol(g.a, g.r)); p.closePath(); g.fan = p;   // the space between, for taps
+  const b = bend(g.a, g.r, (a0 + g.a1) / 2, UNDER + ARC / 2); g.stem = new Path2D(); g.stem.moveTo(...b[0]); g.stem.bezierCurveTo(...b[1], ...b[2], ...b[3]);
+  g.arc = new Path2D(); g.arc.arc(0, 0, UNDER, g.a1, a0); g.on = g.at + g.n - g.own;
+}
+const GOF = new Uint16Array(NP); for (const g of G) for (let k = g.own; k < g.at + g.n; k++) GOF[k] = g.i;   // the branch each problem hangs from
 
-// the feathers: a spine, and one hair for each problem, on alternate sides
-const BREEZE = 5 * deg;                          // every hair leans the same way a little
-const jitter = (id) => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return [0, 10, 20].map((q) => ((h >>> q) & 1023) / 511.5 - 1); };   // small, and always the same for one problem
-const HAIR = new Float32Array(NP * 6), FE = new Uint16Array(NP);   // each hair's start, control and end
-const isClosed = (k) => P.s[k] >= 2, share = (k) => (isClosed(k) ? 1 : P.k[k] ? P.c[k] / P.k[k] : 0);   // how much of a hair is green
-for (const g of F) {
-  const size = Math.min(0.55, (RB + LF / 2) * g.half * 1.7);
-  g.green = 0; while (g.green < g.m && isClosed(g.at + g.green)) g.green++;
-  g.len = g.m / 2 * ROW;
-  g.spine = (al) => { const a = g.a - g.bend * al * al, r = RB + 0.04 + al; return [r * Math.cos(a), r * Math.sin(a), a - 2 * g.bend * al * r]; };
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (let q = 0; q < g.m; q++) {
-    const k = g.at + q, side = q % 2 ? 1 : -1, work = Math.min(1.25, Math.log(1 + P.k[k]) / Math.log(101));   // more reductions and steps, a longer hair
-    const [j1, j2, j3] = jitter(P.id[k]), al = Math.max(0, (q / 2 + 0.3 * j1) * ROW), shut = 1 - 0.7 * Math.max(0, Math.min(1, 1 - (g.len - al) / 0.4));   // near the tip hairs close along the spine
-    const len = size * (0.8 + 2.6 * work) * (1 + 0.04 * j2), a0 = 52 * deg * shut, a1 = ((isClosed(k) ? 32 : 32 - 17 * Math.min(1, work)) + 4 * j3) * deg * shut, [x, y, an] = g.spine(al), ca = Math.cos(an), sa = Math.sin(an);
-    const u0 = 0.45 * len * Math.cos(a0), v0 = side * 0.36 * size * Math.sin(a0), a2 = side * a1 + BREEZE, u1 = len * Math.cos(a2), v1 = len * Math.sin(a2);
-    const h = [x, y, x + u0 * ca - v0 * sa, y + u0 * sa + v0 * ca, x + u1 * ca - v1 * sa, y + u1 * sa + v1 * ca];
-    HAIR.set(h, k * 6); FE[k] = g.i;
-    x0 = Math.min(x0, x, h[4]); x1 = Math.max(x1, x, h[4]); y0 = Math.min(y0, y, h[5]); y1 = Math.max(y1, y, h[5]);
+// The problems: each has its state on the ring, and a straight line outward for its recorded work.
+const onHair = (k, t) => pol(A[k], RL + lenOf(k) * t);
+const LAYERS = 8;                               // neighbours go to different layers, so where many lines share a pixel its colour is a fair mix
+function linesOf(lo, hi) {
+  const out = Array.from({ length: LAYERS }, () => ({ g: new Path2D(), o: new Path2D(), u: new Path2D() }));
+  for (let k = lo; k < hi; k++) {
+    const L = out[k % LAYERS], c = Math.cos(A[k]), s = Math.sin(A[k]), len = lenOf(k), m = RL + len * share(k), e = RL + len, t = R1 + BAND, open = L[P.s[k] ? 'o' : 'u'], ring = isClosed(k) ? L.g : open;
+    ring.moveTo(R1 * c, R1 * s); ring.lineTo(t * c, t * s);
+    if (m > RL) { L.g.moveTo(RL * c, RL * s); L.g.lineTo(m * c, m * s); }
+    if (m < e) { open.moveTo(m * c, m * s); open.lineTo(e * c, e * s); }
   }
-  g.box = [x0, y0, x1, y1];
+  return out;
 }
-const onHair = (k, t) => { const i = k * 6, w = 1 - t; return [w * w * HAIR[i] + 2 * w * t * HAIR[i + 2] + t * t * HAIR[i + 4], w * w * HAIR[i + 1] + 2 * w * t * HAIR[i + 3] + t * t * HAIR[i + 5]]; };
-function piece(p, k, t0, t1) {                  // the part of a hair from t0 to t1
-  if (t1 - t0 < 1e-3) return;
-  const i = k * 6, a = 1 - t0, b = 1 - t1, mix = (q) => a * b * HAIR[i + q] + (a * t1 + t0 * b) * HAIR[i + 2 + q] + t0 * t1 * HAIR[i + 4 + q];
-  p.moveTo(...onHair(k, t0)); p.quadraticCurveTo(mix(0), mix(1), ...onHair(k, t1));
+const CHUNK = 512, CH = [];
+for (let lo = 0; lo < NP; lo += CHUNK) {
+  const hi = Math.min(NP, lo + CHUNK); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let k = lo; k < hi; k++) for (const r of [R1, RL + lenOf(k)]) { const [x, y] = pol(A[k], r); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  CH.push({ lo, hi, box: [x0, y0, x1, y1], lines: linesOf(lo, hi) });
 }
-const PART = [0, 0.5, 0.86, 1], FADE = [1, 0.78, 0.34];   // each hair is strongest near the spine and fades out at its tip
-for (const g of F) {
-  g.hair = { g: PART.slice(1).map(() => new Path2D()), o: PART.slice(1).map(() => new Path2D()), u: PART.slice(1).map(() => new Path2D()) }; g.sg = new Path2D(); g.so = new Path2D();
-  const spine = (p, a, b) => { for (let q = 0; q <= 14; q++) { const [x, y] = g.spine(a + (b - a) * q / 14); q ? p.lineTo(x, y) : p.moveTo(x, y); } };
-  spine(g.sg, 0, g.green / 2 * ROW); if (g.green < g.m) spine(g.so, g.green / 2 * ROW, g.len);
-  for (let k = g.at; k < g.at + g.m; k++) for (let q = 0; q < 3; q++) {
-    const s = share(k), lo = PART[q], hi = PART[q + 1];
-    if (s > lo) piece(g.hair.g[q], k, lo, Math.min(s, hi));
-    if (s < hi) piece(g.hair[P.s[k] ? 'o' : 'u'][q], k, Math.max(s, lo), hi);
-  }
-}
+const EXT = [-VR, GROUND, VR, VR];              // what the whole-tree view holds
+const REACH = new Float32Array(720); for (let k = 0; k < NP; k++) { const q = Math.floor(((A[k] + 2 * Math.PI) % (2 * Math.PI)) / Math.PI * 360) % 720; REACH[q] = Math.max(REACH[q], RL + lenOf(k)); }   // the longest line in each half degree
+const reach = (a, half) => { let m = R1; for (let x = a - half; x <= a + half + 1e-9; x += Math.PI / 720) m = Math.max(m, REACH[Math.floor(((x + 4 * Math.PI) % (2 * Math.PI)) / Math.PI * 360) % 720]); return m; };
 
 // ---------------------------------------------------------------- camera ----
 const cv = $('cv'), mainCtx = cv.getContext('2d');
@@ -191,7 +196,7 @@ let W = 0, H = 0, DPR = 1;
 const cam = { x: 0, y: 0, s: 40 };               // one scale for x and y: a circle stays a circle
 const sx = (x) => W / 2 + (x - cam.x) * cam.s, sy = (y) => H / 2 - (y - cam.y) * cam.s;
 const wx = (X) => cam.x + (X - W / 2) / cam.s, wy = (Y) => cam.y - (Y - H / 2) / cam.s;
-const WORLD = () => { const m = W >= 760 ? 1.5 : 0.4; return [-RX - m, GROUND - 0.7, RX + m, RX + (W >= 760 ? 1 : 2.6)]; };
+const WORLD = () => { const m = W >= 760 ? 1.5 : 0.4; return [EXT[0] - m, GROUND - 0.7, EXT[2] + m, EXT[3] + (W >= 760 ? 0.6 : 2)]; };
 const ROOTS = () => [-RB - 0.3, GROUND - 0.7, RB + 0.3, RB + 0.3];
 const COMPACT = matchMedia('(max-width: 760px), (max-width: 980px) and (orientation: portrait), (max-height: 520px)');   // same rule as the page's CSS: the panel is folded
 let beside = true, small = false;                // the tree stands beside the panel, or below it; a small tree has shorter names
@@ -199,7 +204,7 @@ function freeRect(withPop = true) {              // where the tree goes: beside 
   const h = $('hud').getBoundingClientRect(), p = !$('pop').hidden && withPop ? $('pop').getBoundingClientRect() : null, side = p && p.width < W * 0.6;
   const bar = $('controls').querySelector('.vz-row').getBoundingClientRect().top - 10, r = (side ? p.left : W) - 12, b = p && !side ? p.top - 10 : bar;
   const next = [h.right + 12, 12, r, Math.max(120, b)], under = [8, h.bottom + 8, r + 4, Math.max(h.bottom + 120, b)];
-  const size = (q) => Math.min((q[2] - q[0]) / (2 * RX), (q[3] - q[1]) / (RX - GROUND));
+  const size = (q) => Math.min((q[2] - q[0]) / (EXT[2] - EXT[0]), (q[3] - q[1]) / (EXT[3] - GROUND));
   beside = size(next) > size(under); return beside ? next : under;
 }
 function fitBox(b, rect = freeRect()) {
@@ -230,20 +235,28 @@ function tick(now) {
 }
 
 // ------------------------------------------------------------- selection ----
-let sel = null, over = null;                     // { kind: 'concept'|'branch'|'field'|'problem', id }; what the pointer is on
+let sel = null, over = null;                     // { kind: 'concept'|'branch'|'field'|'group'|'problem', id }; what the pointer is on
 function ancestors(id) {
   const out = new Set([id]), stack = [id];
   while (stack.length) { const k = stack.pop(); for (const p of C.get(k).parents) if (!out.has(p)) { out.add(p); stack.push(p); } }
   return out;
 }
-const fieldOf = (k) => F[FE[k]].f;
+const fieldOf = (k) => G[GOF[k]].f;
 function selFields() {          // the fields a selection lights
   if (!sel) return null;
   if (sel.kind === 'field') return new Set([sel.id]);
   if (sel.kind === 'branch') return new Set(BBY.get(sel.id).fs.map((f) => f.sid));
   if (sel.kind === 'problem') return new Set([fieldOf(PBY.get(sel.id)).sid]);
+  if (sel.kind === 'group') return new Set([GBY.get(sel.id).f.sid]);
   return new Set(FIELDS.filter((f) => f.grows_from && ancestors(f.grows_from).has(sel.id)).map((f) => f.sid));
 }
+function litRanges() {        // the problems a selection lights, as [first, last + 1)
+  if (!sel) return null;
+  if (sel.kind === 'problem') { const k = PBY.get(sel.id); return [[k, k + 1]]; }
+  if (sel.kind === 'group') { const g = GBY.get(sel.id); return [[g.at, g.at + g.n]]; }
+  const fs = selFields(); return FIELDS.filter((f) => fs.has(f.sid)).map((f) => [f.at, f.at + f.n]);
+}
+const lineage = (g) => { const out = []; for (; g; g = g.up < 0 ? null : G[g.up]) out.unshift(g); return out; };   // a branch and all it grows from, the field first
 function litIdeas() {
   if (!sel) return null;
   if (sel.kind === 'concept') return ancestors(sel.id);
@@ -278,13 +291,13 @@ function label(text, cands, { size = 12, weight = 500, color = FG, tries = 1, fo
   return null;
 }
 const around = (X, Y, r, sd) => [[X + sd * r, Y, sd], [X - sd * r, Y, -sd], [X, Y - r - 5, 0], [X, Y + r + 5, 0]];
-// A topic's name stands just outside the crown, clear of the feathers and on the screen.
+// A topic's name stands just outside the crown, clear of the longest line there and on the screen.
 function topicLabel(b, on) {
   const size = small ? 12 : 13.5, sub = small ? `${pct(b.closed, b.n)}% closed` : `${fmt(b.n)} · ${pct(b.closed, b.n)}% closed`, ss = small ? 11 : 11.5;
-  const w = Math.max(wide(SHORT_B[b.id], size, 650), wide(sub, ss, 500)), h = size + ss + 9, R = (RX + 0.55) * cam.s, cx = sx(0), cy = sy(0);
+  const w = Math.max(wide(SHORT_B[b.id], size, 650), wide(sub, ss, 500)), h = size + ss + 9, cx = sx(0), cy = sy(0);
   const mid = (b.a0 + b.a1) / 2, spots = [0, 0.2, -0.2, 0.36, -0.36, 0.48, -0.48].map((q) => mid + q * (b.a0 - b.a1));
   for (const a of spots) for (const lift of [0, 14, 30, 48]) {
-    const c = Math.cos(a), s = Math.sin(a), r = R + lift, X = cx + r * c, Y = cy - r * s;
+    const c = Math.cos(a), s = Math.sin(a), R = (Math.min(VR, reach(a, Math.min(0.5, w / 2 / (R1 * cam.s)))) + 0.25) * cam.s, r = R + lift, X = cx + r * c, Y = cy - r * s;
     const x0 = X - w * (0.5 - 0.5 * c / Math.max(Math.abs(c), Math.abs(s))), y0 = Y - h * (0.5 + 0.5 * s / Math.max(Math.abs(c), Math.abs(s)));
     const box = [x0 - 3, y0, x0 + w + 3, y0 + h];
     const nx = Math.max(box[0], Math.min(cx, box[2])), ny = Math.max(box[1], Math.min(cy, box[3]));
@@ -314,56 +327,64 @@ function topicLabel(b, on) {
 function worldT() { ctx.setTransform(DPR * cam.s, 0, 0, -DPR * cam.s, DPR * (W / 2 - cam.x * cam.s), DPR * (H / 2 + cam.y * cam.s)); }
 function screenT() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
 const inView = (b, pad = 0) => sx(b[2]) > -pad && sx(b[0]) < W + pad && sy(b[1]) > -pad && sy(b[3]) < H + pad;
-function drawFeathers(list, px, z) {            // world transform set
-  const near = Math.min(1, Math.max(0, (z - 1) / 5)), base = 0.42 + 0.35 * near;
-  const glow = (hex, a) => { const q = ctx.createRadialGradient(0, 0, RB, 0, 0, RX); q.addColorStop(0, rgba(hex, a * base)); q.addColorStop(0.55, rgba(hex, a * (base + 1) / 2)); q.addColorStop(1, rgba(hex, a)); return q; };
-  const al = (DPR >= 1.5 ? 0.62 : 0.8) + 0.18 * near, hair = 0.55 * px * Math.min(1.8, z ** 0.25), spine = 0.8 * px * Math.min(2.6, z ** 0.4);
-  const run = (of, style, lw) => { ctx.strokeStyle = style; ctx.lineWidth = lw; for (const g of list) ctx.stroke(of(g)); };
-  const fade = (q) => FADE[q] + (1 - FADE[q]) * 0.5 * near;
-  ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
-  for (const q of [2, 1, 0]) run((g) => g.hair.g[q], glow(GREEN, al * fade(q)), hair);
-  run((g) => g.sg, glow(GREEN, 0.88), spine);
-  for (const q of [2, 1, 0]) { run((g) => g.hair.o[q], rgba(GOLD, Math.min(1, al * fade(q) * (q ? 1 : 1.12))), hair); run((g) => g.hair.u[q], rgba(GOLD, al * fade(q) * UNF_A), hair); }
-  run((g) => g.so, rgba(GOLD, 0.8), spine);
-  if (ROW * cam.s >= 7) for (const g of list) for (let k = g.at; k < g.at + g.m; k++) if (P.k[k]) ticks(k, hair * 0.8, 0.5);
+function piecesOf(ranges) {                     // the parts of the crown on the screen: all of it, or some problems
+  if (!ranges) return CH.filter((c) => inView(c.box, 4));
+  const out = [];
+  for (const [lo, hi] of ranges) for (const c of CH) if (c.lo < hi && c.hi > lo && inView(c.box, 4)) out.push(c.lo >= lo && c.hi <= hi ? c : { lines: linesOf(Math.max(lo, c.lo), Math.min(hi, c.hi)) });
+  return out;
 }
-function ticks(k, lw, a, scale = 1) {           // close in: a problem's reductions and steps as ticks, closed ones first, as many as fit
-  const i = k * 6, L = Math.hypot(HAIR[i + 4] - HAIR[i], HAIR[i + 5] - HAIR[i + 1]);
-  if (!inView([Math.min(HAIR[i], HAIR[i + 4]), Math.min(HAIR[i + 1], HAIR[i + 5]), Math.max(HAIR[i], HAIR[i + 4]), Math.max(HAIR[i + 1], HAIR[i + 5])], 20)) return;
-  const all = P.k[k], m = Math.min(all, Math.floor(L * cam.s / 3.4)), done = P.c[k] / all, len = Math.min(ROW * 0.42 * scale, L * 0.2);
-  const ps = [new Path2D(), new Path2D()];
-  for (let q = 0; q < m; q++) {
-    const u = (q + 0.5) / m, t = 0.04 + 0.94 * u, [x, y] = onHair(k, t), [x2, y2] = onHair(k, Math.min(1, t + 0.02)), an = Math.atan2(y2 - y, x2 - x) + (q % 2 ? 1 : -1) * 0.85, p = ps[u < done ? 0 : 1];
-    p.moveTo(x, y); p.lineTo(x + len * Math.cos(an), y + len * Math.sin(an));
-  }
+function drawCrown(ranges, px) {                // world transform set
+  const sp = ROW * cam.s, al = Math.max(0.3, Math.min(0.95, 0.3 + 0.2 * Math.log(sp / 0.04))), lw = px * Math.max(0.45, Math.min(sp * 0.62, 3));
+  ctx.lineCap = 'butt'; ctx.lineWidth = lw;
+  const styles = { g: rgba(GREEN, al), o: rgba(GOLD, al), u: rgba(GOLD, al * UNF_A) };
+  for (const c of piecesOf(ranges)) c.lines.forEach((L, i) => { for (const w of i % 2 ? 'gou' : 'oug') { ctx.strokeStyle = styles[w]; ctx.stroke(L[w]); } });
+  if (sp >= 5) for (const c of CH) if (inView(c.box, 4)) for (let k = c.lo; k < c.hi; k++) if (P.k[k] && (!ranges || ranges.some(([lo, hi]) => k >= lo && k < hi))) ticks(k, lw * 0.6, 0.8, ROW * 0.36);
+}
+function ticks(k, lw, a, half) {                // close in: a problem's reductions and steps as ticks across its line, closed ones first, as many as fit
+  const L = lenOf(k), c = Math.cos(A[k]), s = Math.sin(A[k]), p0 = pol(A[k], RL), p1 = pol(A[k], RL + L);
+  if (!inView([Math.min(p0[0], p1[0]), Math.min(p0[1], p1[1]), Math.max(p0[0], p1[0]), Math.max(p0[1], p1[1])], 20)) return;
+  const all = P.k[k], m = Math.min(all, Math.floor(L * cam.s / 3.4)), done = P.c[k] / all, ps = [new Path2D(), new Path2D()];
+  for (let q = 0; q < m; q++) { const u = (q + 0.5) / m, r = RL + L * u, p = ps[u < done ? 0 : 1]; p.moveTo(r * c - half * s, r * s + half * c); p.lineTo(r * c + half * s, r * s - half * c); }
   ctx.lineWidth = lw; ctx.strokeStyle = rgba(GREEN, a); ctx.stroke(ps[0]); ctx.strokeStyle = rgba(GOLD, a); ctx.stroke(ps[1]);
 }
+const THICK = G.filter((g) => g.path).sort((p, q) => q.n - p.n);   // thick branches first, so a thin one is never hidden
+const SHOOT = mix(TWIG, KNOWN, 0.22), LIT = '#bccaff';
+function drawBranches(ranges, px) {             // from each field out to its problems; world transform set
+  const on = (g) => !ranges || ranges.some(([lo, hi]) => g.at < hi && g.at + g.n > lo), sp = ROW * cam.s, stems = sp >= 1.2, color = ranges ? LIT : SHOOT;
+  ctx.lineCap = 'butt';
+  if (!stems) for (const g of G) if (g.stem && on(g) && (!ranges || ranges.some(([lo, hi]) => g.own < hi && g.at + g.n > lo && hi - lo > 1))) {
+    ctx.strokeStyle = color; ctx.lineWidth = Math.max(wideOf(g.on), (ranges ? 0.9 : 0.4) * px); ctx.stroke(g.stem); ctx.lineWidth = Math.max(ARC, 0.6 * px); ctx.stroke(g.arc);
+  }
+  if (stems || (ranges && ranges.length === 1 && ranges[0][1] - ranges[0][0] === 1)) {   // room for each problem's own stem
+    const p = new Path2D(), stem = (k) => { const g = G[GOF[k]], b = bend(g.a, g.r, A[k], R1); p.moveTo(...b[0]); p.bezierCurveTo(...b[1], ...b[2], ...b[3]); };
+    for (const [lo, hi] of ranges || [[0, NP]]) for (const c of CH) if (c.lo < hi && c.hi > lo && (hi - lo === 1 || inView(c.box, 40 + (R1 - RB) * cam.s))) for (let k = Math.max(lo, c.lo); k < Math.min(hi, c.hi); k++) stem(k);
+    ctx.strokeStyle = rgba(color, ranges ? 0.8 : 0.5); ctx.lineWidth = px * Math.max(ranges ? 0.9 : 0.4, Math.min(sp * 0.3, 1.6)); ctx.stroke(p);
+  }
+  ctx.strokeStyle = color;
+  for (const g of THICK) if (on(g)) { ctx.lineWidth = Math.max(wideOf(g.n), (ranges ? 0.9 : 0.4) * px); ctx.stroke(g.path); }
+}
 const woodOf = (rests) => mix(TWIG, KNOWN, Math.sqrt((1 + rests) / D.concepts.length));   // the trunk is light blue; the wood darkens toward the twigs
-function drawBase(px, FS, LI) {                 // known math: threads, twigs, then branches from thin to thick
+function drawBase(px, FS, LI) {                 // known math: threads, the way out to each field, then branches from thin to thick
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (const q of THREADS) { const on = LI && LI.has(q.from) && LI.has(q.to); ctx.strokeStyle = on ? rgba(SELC, 0.6) : rgba(KNOWN, LI ? 0.05 : 0.13); ctx.lineWidth = (on ? 1.2 : 0.7) * px; ctx.stroke(q.p); }
-  for (const pass of [0, 1]) for (const f of FIELDS) {
-    const on = FS && FS.has(f.sid); if (on !== !!pass && FS) continue; if (!FS && pass) continue;
-    ctx.fillStyle = ctx.strokeStyle = on ? (px < 1 / 200 ? '#8b9bd6' : '#d3dcff') : TWIG; ctx.globalAlpha = FS && !on ? 0.4 : 1; ctx.fill(f.twigs);
-    ctx.globalAlpha *= on ? 1 : 0.3; ctx.lineWidth = 0.025; ctx.stroke(f.lines);                  // no field yet: only a hint of a stem
+  for (const pass of FS ? [0, 1] : [0]) for (const f of FIELDS) {   // round ends, so a field meets its branches without a notch
+    const on = FS && FS.has(f.sid); if (!!on !== !!pass) continue;
+    ctx.strokeStyle = on ? LIT : SHOOT; ctx.globalAlpha = (FS && !on ? 0.35 : 1) * (f.grows_from ? 1 : 0.6); ctx.lineWidth = Math.max(wideOf(f.n), 0.5 * px); ctx.stroke(f.path);
   }
-  ctx.globalAlpha = 1;
-  const y1 = posC(C.get('logic'))[1], fade = (hex, a) => { const g = ctx.createLinearGradient(0, GROUND, 0, y1); g.addColorStop(0, rgba(hex, 0)); g.addColorStop(0.55, rgba(hex, a)); g.addColorStop(1, rgba(hex, a)); return g; };
-  const ink = (q, hex, a) => (q.id === 'logic' ? fade(hex, a) : rgba(hex, a));
+  ctx.globalAlpha = 1; ctx.lineCap = 'round';
   for (const pass of LI ? [0, 1] : [1]) {        // the lit branches go on top of the rest
     const list = LIMBS.filter((q) => !LI || LI.has(q.id) === !!pass), on = LI && pass;
     ctx.globalAlpha = pass ? 1 : 0.38;
-    for (const q of list) { ctx.strokeStyle = ink(q, on ? SELC : RIM, on ? 0.95 : 0.5 + 0.45 * Math.sqrt(C.get(q.id).rests / 60)); ctx.lineWidth = 2 * Math.min((on ? 1.5 : 1.1) * px, q.w * 0.16); ctx.stroke(q.path); ctx.stroke(q.knot); }
+    for (const q of list) { ctx.strokeStyle = rgba(on ? SELC : RIM, on ? 0.95 : 0.5 + 0.45 * Math.sqrt(C.get(q.id).rests / 60)); ctx.lineWidth = 2 * Math.min((on ? 1.5 : 1.1) * px, q.w * 0.16); ctx.stroke(q.path); ctx.stroke(q.knot); }
     ctx.globalAlpha = 1;
-    for (const q of list) { const wood = pass ? woodOf(C.get(q.id).rests) : '#38426b', c = q.id === 'logic' ? fade(wood, 1) : wood; ctx.fillStyle = BG; ctx.fill(q.path); ctx.fill(q.knot); ctx.fillStyle = c; ctx.fill(q.path); ctx.fill(q.knot); }
-    for (const q of list) { ctx.strokeStyle = ink(q, BG, pass ? 0.4 : 0.25); ctx.lineWidth = Math.min(0.6 * px, q.w * 0.05); ctx.stroke(q.grain); }
+    for (const q of list) { const wood = pass ? woodOf(C.get(q.id).rests) : '#38426b'; ctx.fillStyle = BG; ctx.fill(q.path); ctx.fill(q.knot); ctx.fillStyle = wood; ctx.fill(q.path); ctx.fill(q.knot); }
   }
 }
 function drawTree() {
-  const px = 1 / cam.s, z = Math.max(1, cam.s / home().s), FS = selFields(), LI = litIdeas(), seen = F.filter((g) => inView(g.box, 4));
+  const px = 1 / cam.s, FS = selFields(), LI = litIdeas(), lit = litRanges();
   ctx = treeCtx; treeCv.width = cv.width; treeCv.height = cv.height;
-  worldT(); drawFeathers(seen, px, z);
-  if (FS) { screenT(); ctx.fillStyle = 'rgba(0,1,3,0.74)'; ctx.fillRect(0, 0, W, H); worldT(); drawFeathers(seen.filter((g) => FS.has(g.f.sid)), px, z); }
+  worldT(); drawBranches(null, px); drawCrown(null, px);
+  if (lit) { screenT(); ctx.fillStyle = 'rgba(0,1,3,0.74)'; ctx.fillRect(0, 0, W, H); worldT(); drawBranches(lit, px); drawCrown(lit, px); }
   drawBase(px, FS, LI);
   ctx = mainCtx;
 }
@@ -383,7 +404,7 @@ function draw() {
   if (!cache || (!busy && cache.key !== key)) { drawTree(); cache = { key, cam: { ...cam }, W, H }; }
   if (cache.key !== key) { clearTimeout(idleT); idleT = setTimeout(() => { if (!fly && !drag) draw(); }, 180); }
   ctx.save();
-  if (grow < 1) { const [x, y] = posC(C.get('logic')), e = 1 - (1 - grow) ** 2.2; ctx.beginPath(); ctx.arc(sx(x), sy(y), Math.max(1, e * (RX + 5.5) * cam.s), 0, 7); ctx.clip(); }
+  if (grow < 1) { const [x, y] = posC(C.get('logic')), e = 1 - (1 - grow) ** 2.2; ctx.beginPath(); ctx.arc(sx(x), sy(y), Math.max(1, e * (RX + 7) * cam.s), 0, 7); ctx.clip(); }
   { const a = cam.s / cache.cam.s, bx = W / 2 - a * cache.W / 2 + (cache.cam.x - cam.x) * cam.s, by = H / 2 - a * cache.H / 2 - (cache.cam.y - cam.y) * cam.s;
     ctx.setTransform(a, 0, 0, a, DPR * bx, DPR * by); ctx.drawImage(treeCv, 0, 0); }
   ctx.restore(); screenT();
@@ -394,13 +415,13 @@ function draw() {
     ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fillStyle = FG; ctx.globalAlpha = LI && !LI.has(c.id) ? 0.3 : 1; ctx.fill(); ctx.globalAlpha = 1;
     placed.push(Object.assign([X - r - 1, Y - r - 1, X + r + 1, Y + r + 1], { dot: true }));
   }
-  if (sel && sel.kind === 'problem') {           // a selected problem: its hair, bright on a dark halo
-    const k = PBY.get(sel.id), s = share(k), [x0, y0] = onHair(k, 0), big = cam.s * ROW >= 5, paths = [new Path2D(), new Path2D(), new Path2D()];
-    piece(paths[0], k, 0, 1); piece(paths[1], k, 0, s); piece(paths[2], k, s, 1); worldT(); ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(0,1,3,0.92)'; ctx.lineWidth = Math.max(8 / cam.s, big ? ROW * 0.8 : 0); ctx.stroke(paths[0]);
-    ctx.lineWidth = 2.6 / cam.s; ctx.strokeStyle = GREEN; ctx.stroke(paths[1]); ctx.strokeStyle = rgba(GOLD, P.s[k] ? 1 : 0.8); ctx.stroke(paths[2]);
-    if (P.k[k]) ticks(k, 1.3 / cam.s, 1, big ? 1.5 : 3);
-    screenT(); ctx.strokeStyle = SELC; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx(x0), sy(y0), 5.5, 0, 7); ctx.stroke();
+  if (sel && sel.kind === 'problem') {           // a selected problem: its state and its line, bright on a dark halo
+    const k = PBY.get(sel.id), s = share(k), L = lenOf(k), bit = (r0, r1) => { const p = new Path2D(); p.moveTo(...pol(A[k], r0)); p.lineTo(...pol(A[k], r1)); return p; }, gold = rgba(GOLD, P.s[k] ? 1 : 0.8);
+    worldT(); ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(0,1,3,0.92)'; ctx.lineWidth = Math.max(15 / cam.s, ROW); ctx.stroke(bit(R1, RL + L));
+    if (P.k[k]) ticks(k, 1.2 / cam.s, 0.95, Math.max(5 / cam.s, ROW * 0.36));
+    ctx.lineWidth = 4 / cam.s; ctx.strokeStyle = isClosed(k) ? GREEN : gold; ctx.stroke(bit(R1, R1 + BAND));
+    ctx.lineWidth = 2.6 / cam.s; if (L && s > 0) { ctx.strokeStyle = GREEN; ctx.stroke(bit(RL, RL + L * s)); } if (L && s < 1) { ctx.strokeStyle = gold; ctx.stroke(bit(RL + L * s, RL + L)); }
+    const [x0, y0] = pol(A[k], R1 + BAND / 2); screenT(); ctx.strokeStyle = SELC; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx(x0), sy(y0), Math.max(5.5, BAND * 0.62 * cam.s), 0, 7); ctx.stroke();
   }
   if (COMPACT.matches && $('hud').classList.contains('open')) return;   // the open panel covers the tree
   drawNames(LI);
@@ -408,12 +429,16 @@ function draw() {
 // Names. The setting is how many: three at a time (the default), the topics, or everything that fits.
 let names = '3';
 const ideaSpots = (c, r = 9) => { const [x, y] = posC(c); return around(sx(x), sy(y), r, x < -0.5 ? -1 : 1); };
-const fieldSpot = (f) => { const a = (f.a0 + f.a1) / 2, [x, y] = crownAt(a, -0.45), sd = Math.cos(a) > 0.4 ? -1 : Math.cos(a) < -0.4 ? 1 : 0; return [[sx(x), sy(y), sd]]; };   // just inside the crown, clear of the feathers
+const fieldSpot = (f) => { const a = (f.a0 + f.a1) / 2, [x, y] = crownAt(a, -0.45), sd = Math.cos(a) > 0.4 ? -1 : Math.cos(a) < -0.4 ? 1 : 0; return [[sx(x), sy(y), sd]]; };   // just inside the crown, clear of the branches
+const groupSpot = (g) => { const [x, y] = pol(g.a, g.r), X = sx(x), Y = sy(y), sd = x < 0 ? 1 : -1; return [[X + sd * 9, Y, sd], [X - sd * 9, Y, -sd], [X, Y - 12, 0], [X, Y + 12, 0]]; };   // beside the end of its branch, inward first
+const BIG = G.filter((g) => g.up >= 0).sort((p, q) => q.n - p.n);
 const rootLabel = (o) => label('Logic', [[sx(0), sy(GROUND) + 12, 0], [sx(0) + 22, sy((GROUND + posC(C.get('logic'))[1]) / 2), 1]], { weight: 650, tries: 0, ...o });
+const inFree = (xy) => { const X = sx(xy[0]), Y = sy(xy[1]), r = freeRect(); return X > r[0] && X < r[2] && Y > r[1] && Y < r[3]; };
 function drawNames(LI) {
   if (sel) {
     if (sel.kind === 'concept') { const c = C.get(sel.id), [x, y] = posC(c); label(c.label, [[sx(x) + 11, sy(y), 1]], { size: 14, weight: 700, color: SELC, force: true }); }
     if (sel.kind === 'field') { const f = FBY.get(sel.id); label(`${f.field} · ${fmt(f.n)}`, fieldSpot(f), { size: 14, weight: 700, color: SELC, force: true }); }
+    if (sel.kind === 'group') { const g = GBY.get(sel.id); label(`${g.name} · ${fmt(g.n)}`, groupSpot(g), { size: 14, weight: 700, color: SELC, force: true }); }
     if (sel.kind === 'problem') { const k = PBY.get(sel.id), [x, y] = onHair(k, 0), [x2] = onHair(k, 1), sd = x2 > x ? -1 : 1; label(clip(P.ti[k], small ? 34 : 56), [[sx(x) + sd * 12, sy(y), sd], [sx(x) - sd * 12, sy(y), -sd]], { size: 13, weight: 700, color: SELC, force: true, slack: small ? 1 : 0.5 }); }
     if (sel.kind === 'branch') topicLabel(BBY.get(sel.id), true);
   }
@@ -421,13 +446,15 @@ function drawNames(LI) {
   const idea = (c) => !isSel(c.id) && c.id !== 'logic' && label(c.label, ideaSpots(c), { size: small ? 11 : 12, color: LI && !LI.has(c.id) ? DIM : FG, tries: 1 });
   const field = (f) => !isSel(f.sid) && label(f.field, fieldSpot(f), { size: small ? 10.5 : 11.5, color: MUTED, tries: 1 });
   const byUse = [...D.concepts].sort((p, q) => q.rests - p.rests), byF = [...FIELDS].sort((p, q) => q.n - p.n);
+  const close = cam.s / home().s >= 1.6, tag = (g) => !isSel(g.sid) && g.n * ROW * cam.s >= 22 && inFree(pol(g.a, g.r)) && label(g.name, groupSpot(g), { size: small ? 10.5 : 11.5, color: MUTED, tries: 0 });   // zoomed in: topic tags with room for a name
   if (names === '3') {
     if (over && !(sel && sel.id === over.id)) { nameOver(); }
     if (sel) return;                             // the card and its own label say the rest
-    let left = 3; const on = (xy) => { const X = sx(xy[0]), Y = sy(xy[1]), r = freeRect(); return X > r[0] && X < r[2] && Y > r[1] && Y < r[3]; };
+    let left = 3; const on = inFree;
     if (on([0, GROUND]) && rootLabel()) left--;
     for (const b of byN) if (left && topicLabel(b, false)) left--;
     for (const f of byF) if (left && f.n >= 60 && on(crownAt((f.a0 + f.a1) / 2, -0.35)) && field(f)) left--;
+    if (close) for (const g of BIG) if (left && tag(g)) left--;
     for (const c of byUse) if (left && on(posC(c)) && idea(c)) left--;
     return;
   }
@@ -436,11 +463,13 @@ function drawNames(LI) {
   if (names === 'all') {
     for (const c of LI ? [...byUse].sort((p, q) => LI.has(q.id) - LI.has(p.id)) : byUse) idea(c);
     for (const f of byF) if (f.n >= 300 || cam.s / home().s >= 2.5) field(f);
+    if (close) { let m = 60; for (const g of BIG) if (m && tag(g)) m--; }
   }
   if (over) nameOver();
 }
 function nameOver() {                            // under the pointer: its name, whatever the setting
   if (over.kind === 'concept') label(C.get(over.id).label, ideaSpots(C.get(over.id), 11), { size: 13, weight: 650, color: SELC, force: true });
+  if (over.kind === 'group') { const g = GBY.get(over.id); label(`${g.name} · ${fmt(g.n)}`, groupSpot(g), { size: 13, weight: 650, color: SELC, force: true }); }
   if (over.kind === 'field') { const f = FBY.get(over.id); label(`${f.field} · ${fmt(f.n)}`, fieldSpot(f), { size: 13, weight: 650, color: SELC, force: true }); }
 }
 
@@ -450,7 +479,8 @@ const GLOSS = {
   closed: '<b>Closed</b>: on Left to Solve, a problem with a Lean proof, or with a reduction whose every step is closed (proved), or one the site lists as settled elsewhere.',
   review: '<b>Review</b>: Left to Solve’s own check, after Lean’s, that a Lean statement says what the problem says. Confirmed: it does. Already known: it was settled in the literature before. Flagged: it says something else. The site’s maintainers review, and so does the community, by vote; only a maintainer can confirm.',
   field: '<b>Field</b>: Left to Solve’s label for a problem’s area of math. Most follow the Mathematics Subject Classification (MSC 2020); MathOverflow questions get one from their tags. A problem with several fields hangs from its first.',
-  steps: '<b>Reductions and steps</b>: a reduction splits a problem into smaller claims, its steps. Each counts as its own open or closed piece of work, and shows as a tick on its problem’s hair when you zoom in.',
+  steps: '<b>Reductions and steps</b>: a reduction splits a problem into smaller claims, its steps. Each counts as its own open or closed piece of work, and shows as a tick on its problem’s line when you zoom in.',
+  tag: '<b>Topic branches</b>: the tags each source gives its own problems, in the order it lists them. The first tag is the branch, the next one a smaller branch on it. A tag used only once on its branch gets no branch of its own. Problems without a topic tag hang from the collection they came from. The thicker a branch, the more problems on it.',
   rests: '<b>Ideas resting on it</b>: how many of the ideas on this tree depend on this one, directly or through others. The more there are, the thicker its branch.',
   layers: '<b>Layers under it</b>: the longest chain of Mathlib files under this idea’s file, each importing the next, down to Lean itself.',
   mathlib: '<b>Mathlib</b>: Lean’s shared library of mathematics. Every proof on Left to Solve may use it, and nothing else.',
@@ -464,7 +494,7 @@ const bar = (x, max) => {
 const ideaBtn = (id) => `<button type="button" class="linkish" data-sel="${esc(id)}">${esc(C.get(id).label)}</button>`;
 const fieldBtn = (f) => `<button type="button" class="linkish" data-sel="${esc(f.sid)}">${esc(f.field)}</button>`;
 const ML = `https://github.com/leanprover-community/mathlib4/blob/${D.meta.mathlib}/`;
-const acts = (extra = '') => `<p>${extra}<button type="button" class="vz-act" id="flyhere">Fly here</button> <button type="button" class="vz-act" id="linkthis">Link to this</button></p>`;
+const acts = (extra = '') => `<p>${extra}<button type="button" class="vz-act" id="flyhere">Fly here</button> <button type="button" class="vz-act" id="sharethis">Share</button></p>`;
 const closedLine = (x) => `${pct(x.closed, x.n)}% closed (${fmt(x.proved)} proved${x.settled ? `, ${fmt(x.settled)} settled elsewhere` : ''}); ${fmt(x.open)} open${x.unf ? `, and ${fmt(x.unf)} with no Lean statement yet` : ''}.`;
 const reviewed = (x) => x.confirmed + x.known + x.flagged;
 const reviewLine = (x) => (x.proved ? `<p class="verdict">${reviewed(x) ? `<b>${fmt(reviewed(x))} of the ${fmt(x.proved)} proofs reviewed</b>: ${fmt(x.confirmed)} confirmed, ${fmt(x.known)} already known, ${fmt(x.flagged)} flagged because the Lean statement says something else.` : `<b>None of the ${fmt(x.proved)} proofs has been reviewed yet.</b>`}</p>` : '');
@@ -481,6 +511,41 @@ function conceptHTML(c) {
     ${ks.length || fs.length ? `<p class="chips">Leads to: ${[...ks.map(ideaBtn), ...fs.map((f) => fieldBtn(f) + ' (field)')].join(', ')}</p>` : ''}
     <p>${where}</p>
     ${acts()}${gloss(['colours', 'rests', 'layers', 'mathlib'])}`;
+}
+function stat(lo, hi) {      // the same counts as a field's, for any run of problems
+  const x = { n: hi - lo, closed: 0, proved: 0, settled: 0, open: 0, unf: 0, work: 0, work_closed: 0, confirmed: 0, known: 0, flagged: 0 };
+  for (let k = lo; k < hi; k++) {
+    const st = P.s[k], r = P.r[k]; x.work += P.k[k]; x.work_closed += P.c[k];
+    if (st >= 2) x.closed++; if (st === 2) x.proved++; else if (st === 3) x.settled++; else if (st === 1) x.open++; else x.unf++;
+    if (r === 1) x.confirmed++; else if (r === 2 || r === 5) x.known++; else if (r === 3 || r === 6) x.flagged++;
+  }
+  return x;
+}
+const groupBtn = (g) => `<button type="button" class="linkish" data-sel="${esc(g.sid)}">${esc(g.name)}</button>`;
+const row = (g) => { const x = stat(g.at, g.at + g.n); return `<li>${groupBtn(g)}<span>${fmt(x.n)} · ${pct(x.closed, x.n)}%</span></li>`; };
+function subHTML(g) {        // a branch's own branches, the biggest first
+  const xs = [...g.ch].sort((p, q) => q.n - p.n); if (!xs.length) return '';
+  return `<p class="chips"><b>${fmt(xs.length)} ${xs.length === 1 ? 'branch' : 'branches'}</b> on it, with problems and share closed:</p><ul class="fl">${xs.slice(0, 6).map(row).join('')}</ul>${xs.length > 6 ? `<details class="vz-gloss" data-rest="${g.i}"><summary>Show the other ${fmt(xs.length - 6)}</summary></details>` : ''}`;
+}
+$('popbody').addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.rest && d.open && !d.querySelector('ul')) d.insertAdjacentHTML('beforeend', `<ul class="fl">${[...G[d.dataset.rest].ch].sort((p, q) => q.n - p.n).slice(6).map(row).join('')}</ul>`); }, true);
+function listHTML(lo, hi) {  // the problems themselves: all of a small branch, or the ones with the most work
+  const few = hi - lo <= 12, ks = Array.from({ length: hi - lo }, (_, i) => lo + i).sort((p, q) => P.k[q] - P.k[p] || p - q).slice(0, few ? 12 : 6);
+  return `<p class="chips"><b>${few ? 'Its problems' : 'The most reductions and steps'}</b></p><ul class="fl">${ks.map((k) => `<li><i class="dot" style="background:${isClosed(k) ? GREEN : GOLD}" role="img" aria-label="${isClosed(k) ? 'closed' : 'open'}"></i><button type="button" class="linkish" data-sel="p-${esc(P.id[k])}">${esc(clip(P.ti[k], 44))}</button><span>${fmt(P.k[k])}</span></li>`).join('')}</ul>`;
+}
+const KIND = { t: 'A topic tag', s: 'A collection', k: 'An OEIS keyword', y: 'A year' };
+const OEIS_SAYS = { core: 'one of its core sequences', easy: 'it is easy to produce terms', hard: 'more terms are hard to find', more: 'more terms are wanted', nice: 'an exceptionally nice sequence' };
+function groupHTML(g) {
+  const x = stat(g.at, g.at + g.n), from = new Map(); for (let k = g.at; k < g.at + g.n; k++) from.set(P.o[k], (from.get(P.o[k]) || 0) + 1);
+  const src = [...from].sort((p, q) => q[1] - p[1]).map(([o, n]) => `${esc(D.sources[o])}${from.size > 1 ? ` (${fmt(n)})` : ''}`), shown = src.slice(0, 4).join(', ') + (src.length > 4 ? ` and ${src.length - 4} more` : '');
+  const up = lineage(g).slice(1, -1), where = `<button type="button" class="linkish" data-sel="${esc(g.f.sid)}">${esc(g.f.field)}</button>${up.map((u) => ' › ' + groupBtn(u)).join('')}`;
+  const why = g.kind === 't' ? `The ${up.length ? 'next' : 'first'} topic tag these problems carry${up.length ? '' : ` in ${esc(g.f.field)}`}, as given by ${shown}.`
+    : g.kind === 'k' ? `OEIS’s own label for a sequence: ${OEIS_SAYS[g.name]}.` : g.kind === 'y' ? `Papers first posted on arXiv in ${esc(g.name)}.`
+    : g.name === 'OEIS' ? 'Conjectures from the On-Line Encyclopedia of Integer Sequences. It gives keywords, not topics, so its branches are those.' : g.name === 'arXiv papers' ? 'Open questions stated in arXiv abstracts. Left to Solve lists the year of each, so its branches are years.' : 'These problems carry no topic tag, so they hang from the collection they came from.';
+  return `<p class="kind">${KIND[g.kind]} · ${esc(g.f.field)}</p><h2>${esc(g.name)}</h2><p class="sub">${where} › ${esc(g.name)}</p>
+    <p>${why}</p><p>${fmt(x.n)} problems: ${closedLine(x)}</p>
+    ${facts([['Problems', fmt(x.n)], ['Closed', pct(x.closed, x.n) + '%'], ['Open', fmt(x.open + x.unf)], ['Reductions + steps', fmt(x.work)]])}
+    ${subHTML(g)}${listHTML(g.at, g.at + g.n)}${reviewLine(x)}
+    ${acts()}${gloss(['colours', 'closed', 'tag', 'review', 'steps'])}`;
 }
 function branchHTML(b) {
   const fs = FIELDS.filter((f) => f.branch === b.id).sort((p, q) => q.n - p.n), maxn = Math.max(...fs.map((f) => f.n));
@@ -499,8 +564,8 @@ function fieldHTML(f) {
     <p>${fmt(f.n)} problems list this as their main field: ${closedLine(f)}</p>
     ${facts([['Problems', fmt(f.n)], ['Closed', pct(f.closed, f.n) + '%'], ['Open', fmt(f.open)], ['Reductions + steps', fmt(f.work)]])}
     <p class="chips">Topic: <button type="button" class="linkish" data-sel="b-${esc(f.branch)}">${esc(f.branch === 'none' ? 'No field yet' : BNAME[f.branch])}</button></p>
-    ${reviewLine(f)}
-    ${acts()}${gloss(['colours', 'closed', 'review', 'field', 'steps'])}`;
+    ${subHTML(f.top)}${reviewLine(f)}
+    ${acts()}${gloss(['colours', 'closed', 'tag', 'review', 'field', 'steps'])}`;
 }
 // Left to Solve's own review of a proof: does the Lean statement say what the problem says?
 const VERDICT = [
@@ -519,19 +584,20 @@ function problemHTML(id) {
     <p class="sub"><span style="color:${s >= 2 ? GREEN : GOLD}">●</span> ${PSTATUS[s]}</p>
     ${s === 2 ? `<p class="verdict">${VERDICT[P.r[k]]}</p>` : ''}
     ${facts([['Reductions + steps', fmt(P.k[k])], ...(P.k[k] ? [['Of them closed', fmt(P.c[k])]] : [])])}
-    <p class="chips">Field: ${fieldBtn(f)}</p>
+    <p class="chips">Where it hangs: ${fieldBtn(f)}${lineage(G[GOF[k]]).slice(1).map((g) => ' › ' + groupBtn(g)).join('')}</p>
+    ${G[GOF[k]].name === D.sources[P.o[k]] ? '' : `<p class="chips">From: ${esc(D.sources[P.o[k]])}</p>`}
     ${acts(`<a class="vz-act" href="https://lefttosolve.com/p/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on Left to Solve ↗</a> `)}${gloss(['colours', 'closed', 'review', 'steps'])}`;
 }
 function showPop(html) {
   $('popbody').innerHTML = html; $('pop').hidden = false;
-  const l = $('linkthis'); if (l) linkButton(l, getState, 'lefttosolve-math');
+  const l = $('sharethis'); if (l) shareFrom(l, shareMenu);
   const f = $('flyhere'); if (f) f.addEventListener('click', () => { if (sel) flyToSel(); });
   draw();
 }
 function hidePop() { $('pop').hidden = true; sel = null; leaveWalk(); draw(); sync(); }
-function sectorBox(a) {            // a field's or topic's part of the crown
-  const pts = [], pad = 0.4;
-  for (let q = 0; q <= 8; q++) for (const al of [-0.3, LF + 0.4]) pts.push(crownAt(a.a0 + (a.a1 - a.a0) * q / 8, al));
+function sectorBox(a, r0 = RB - 0.3) {            // a topic's, field's or branch's part of the crown
+  const pts = [], pad = 0.3, r1 = reach((a.a0 + a.a1) / 2, (a.a0 - a.a1) / 2) + 0.1;
+  for (let q = 0; q <= 8; q++) for (const r of [r0, r1]) pts.push(pol(a.a0 + (a.a1 - a.a0) * q / 8, r));
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
 }
@@ -539,7 +605,8 @@ const MOST_OPEN = BR.filter((b) => b.id !== 'none').sort((p, q) => q.open - p.op
 const OPEN = () => sectorBox(MOST_OPEN);
 function selBox() {
   if (sel.kind === 'concept') { const [x, y] = posC(C.get(sel.id)), r = 1.6; return [x - r * 1.6, y - r, x + r * 1.6, y + r]; }
-  if (sel.kind === 'problem') { const k = PBY.get(sel.id), [x, y] = onHair(k, 0.4), r = 0.75; return [x - r, y - r, x + r, y + r]; }
+  if (sel.kind === 'problem') { const k = PBY.get(sel.id), p = [pol(A[k], R1 - 0.5), onHair(k, 1)], pad = 0.25; return [Math.min(p[0][0], p[1][0]) - pad, Math.min(p[0][1], p[1][1]) - pad, Math.max(p[0][0], p[1][0]) + pad, Math.max(p[0][1], p[1][1]) + pad]; }
+  if (sel.kind === 'group') { const g = GBY.get(sel.id); return sectorBox(g, (g.up < 0 ? RB : G[g.up].r) - 0.1); }
   return sectorBox(sel.kind === 'field' ? FBY.get(sel.id) : BBY.get(sel.id));
 }
 function selView() { const v = fitBox(selBox()), h = home(); return { ...v, s: Math.max(h.s * (COMPACT.matches ? 0.7 : 1), Math.min(v.s, h.s * 40)) }; }
@@ -547,12 +614,13 @@ function flyToSel() { flyTo(selView()); }
 function select(kind, id, flyToo = false) {
   leaveWalk();
   sel = { kind, id };
-  showPop(kind === 'concept' ? conceptHTML(C.get(id)) : kind === 'branch' ? branchHTML(BBY.get(id)) : kind === 'field' ? fieldHTML(FBY.get(id)) : problemHTML(id));
+  showPop(kind === 'concept' ? conceptHTML(C.get(id)) : kind === 'branch' ? branchHTML(BBY.get(id)) : kind === 'field' ? fieldHTML(FBY.get(id)) : kind === 'group' ? groupHTML(GBY.get(id)) : problemHTML(id));
+  $('pop').scrollTop = 0;
   if (flyToo) flyToSel();
   sync();
 }
-const kindOf = (s) => (C.has(s) ? 'concept' : s.startsWith('b-') ? 'branch' : s.startsWith('f-') ? 'field' : 'problem');
-const selOK = (s) => C.has(s) || BBY.has(s) || FBY.has(s) || (s.startsWith('p-') && PBY.has(s.slice(2)));
+const kindOf = (s) => (C.has(s) ? 'concept' : s.startsWith('b-') ? 'branch' : s.startsWith('f-') ? 'field' : GBY.has(s) ? 'group' : 'problem');
+const selOK = (s) => C.has(s) || BBY.has(s) || FBY.has(s) || GBY.has(s) || (s.startsWith('p-') && PBY.has(s.slice(2)));
 const selKey = () => (sel ? (sel.kind === 'problem' ? 'p-' + sel.id : sel.id) : null);
 function selectKey(s, flyToo) { const kd = kindOf(s); select(kd, kd === 'problem' ? s.slice(2) : s, flyToo); }
 $('popbody').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });
@@ -570,14 +638,14 @@ const WALK = [
   { title: 'Light blue: the math we know', cam: () => fitBox(ROOTS()),
     html: () => `<p>Start at the trunk. The ${D.concepts.length} small lights are ideas taught from grade school to college. Each one grows from an idea it depends on, and the thicker a branch, the more ideas rest on it.</p>
       <p>Each is pinned to its definition or theorem in Mathlib, the library of math that Lean, a proof-checking language, has already checked.</p>` },
-  { title: 'Feathers: the problems', sel: 'b-num', cam: () => selView(),
-    html: () => `<p>Each feather holds up to ${MANY} problems from one field, and each hair is one problem. Closed ones start at the base, so a feather turns green from the bottom up.</p>
-      <p>A longer hair has been split into more, smaller claims. An open problem’s hair is green as far as those are closed. The lean and the small differences between hairs are for looks.</p>
+  { title: 'The crown: topics, then problems', sel: 'b-num', cam: () => selView(),
+    html: () => `<p>From known math the branches reach out to fields, then to the topic tags each problem’s own source gives it. The thicker a branch, the more problems on it. Tap any branch to see what it holds.</p>
+      <p>On the ring each problem has its own place: green if it is closed, gold if it is open. A line goes out where AI agents have split a problem into reductions and steps. The more of them, the longer the line. It is green for the share that is closed, then gold.</p>
       <p>These are the ${fmt(NUM.n)} problems in <b>${esc(BNAME.num)}</b>, more than any other topic.</p>` },
   { title: 'Gold: still open', sel: isOpen(EX_OPEN) ? 'p-' + EX_OPEN : null, cam: () => (sel ? selView() : fitBox(OPEN())),
     html: () => (isOpen(EX_OPEN) ? `<p>One gold problem, Erdős problem 1052: are there only finitely many unitary perfect numbers? Those are numbers like 60, equal to the sum of their smaller divisors that share no factor with what is left over.</p>
-      <p>The ticks along its hair stand for the smaller claims AI agents have split it into. ${fmt(P.c[PBY.get(EX_OPEN)])} of the ${fmt(P.k[PBY.get(EX_OPEN)])} are closed, so that much of the hair is green. The question itself is still open.</p>`
-      : `<p>Gold problems are open: no one has closed them yet. A longer gold hair has been split into more, smaller claims by AI agents.</p>`) },
+      <p>The ticks along its line stand for the smaller claims AI agents have split it into. ${fmt(P.c[PBY.get(EX_OPEN)])} of the ${fmt(P.k[PBY.get(EX_OPEN)])} are closed, so that much of the line is green. The question itself is still open.</p>`
+      : `<p>Gold problems are open: no one has closed them yet. A longer gold line has been split into more, smaller claims by AI agents.</p>`) },
   { title: 'Green: closed, but read the statement', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
     html: () => `<p>Green means a proof passed Left to Solve’s Lean check. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' Take this Lean version of Rudin’s conjecture. A review found that it claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.' : ''}</p>
       <p>${pct(reviewed(T), T.proved)}% of the ${fmt(T.proved)} proofs have been reviewed: ${fmt(T.confirmed)} confirmed, ${fmt(T.known)} already known and ${fmt(T.flagged)} flagged${isFlagged(EX_FLAG) ? ' like this one' : ''}. Tap a green problem to see which it is.</p>` },
@@ -606,7 +674,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // --------------------------------------------------------------- addresses --
-const spec = { views: ['whole', 'open', 'roots', ...WALK.map((_, k) => 'walk-' + (k + 1))], aliases: { walk: 'walk-1' }, at: [[-16, 16], [-12, 16], [0.2, 60]], sel: selOK, keys: { labels: ['8', 'all'], v: ['2'] } };
+const spec = { views: ['whole', 'open', 'roots', ...WALK.map((_, k) => 'walk-' + (k + 1))], aliases: { walk: 'walk-1' }, at: [[-16, 16], [-12, 16], [0.2, 4000]], sel: selOK, keys: { labels: ['8', 'all'], v: ['2', '3'] } };
 let viewName = 'whole', baseBox = WORLD;
 function getState() {
   const s = { view: viewName };
@@ -614,13 +682,13 @@ function getState() {
   if (names !== '3') s.keys = { labels: names };
   if (!fly) {
     const h = home(), v = walkAt >= 0 ? WALK[walkAt].cam() : fitBox(baseBox());
-    if (Math.abs(cam.x - v.x) * cam.s > 4 || Math.abs(cam.y - v.y) * cam.s > 4 || Math.abs(cam.s / v.s - 1) > 0.02) { s.at = [cam.x, cam.y, cam.s / h.s]; s.keys = { ...s.keys, v: '2' }; }   // v=2: a place on this drawing, not on the half-circle tree before Dec 27
+    if (Math.abs(cam.x - v.x) * cam.s > 4 || Math.abs(cam.y - v.y) * cam.s > 4 || Math.abs(cam.s / v.s - 1) > 0.02) { s.at = [cam.x, cam.y, cam.s / h.s]; s.keys = { ...s.keys, v: '3' }; }   // v=3: a place on this drawing, not on the ones before Dec 28
   }
   return s;
 }
 const sync = keepAddress(getState);
 function go(s, first = false) {
-  if (s.at && !(s.keys && s.keys.v === '2')) s = { ...s, at: undefined };   // an older link's camera pointed at the old layout
+  if (s.at && !(s.keys && s.keys.v === '3')) s = { ...s, at: undefined };   // an older link's camera pointed at the old layout
   if (s.keys && s.keys.labels) setNames(s.keys.labels); else if (first) setNames(kept());   // a link's setting wins; otherwise the reader's own stays
   const wk = /^walk-(\d)$/.exec(s.view);
   if (wk && !s.sel) {
@@ -637,22 +705,22 @@ function go(s, first = false) {
   flyTo(target, first ? 0 : 900);
 }
 const TITLES = { whole: 'The whole tree', open: 'Where the open problems are', roots: 'The base: known math', ...Object.fromEntries(WALK.map((w, k) => ['walk-' + (k + 1), `How to read this tree, step ${k + 1}: ${w.title}`])) };
-const describe = (s) => {
-  if (!s.sel) return TITLES[s.view];
-  const kd = kindOf(s.sel), nm = kd === 'concept' ? C.get(s.sel).label : kd === 'branch' ? BNAME[s.sel.slice(2)] || 'No field yet' : kd === 'field' ? FBY.get(s.sel).field : P.ti[PBY.get(s.sel.slice(2))];
-  return `${TITLES[s.view]} · ${nm} selected`;
+const nameOf = (id) => {
+  const kd = kindOf(id); return kd === 'concept' ? C.get(id).label : kd === 'branch' ? BNAME[id.slice(2)] || 'No field yet' : kd === 'field' ? FBY.get(id).field : kd === 'group' ? GBY.get(id).name : P.ti[PBY.get(id.slice(2))];
 };
+const describe = (s) => (s.sel ? `${TITLES[s.view]} · ${nameOf(s.sel)} selected` : TITLES[s.view]);
 
 // ------------------------------------------------------------------ input ---
 const ptrs = new Map();
-let drag = null, moved = false, lastTap = 0;
-const zoomLimits = (s) => Math.max(home().s * 0.5, Math.min(home().s * 60, s));
+let drag = null, moved = false, lastTap = 0, touch = false;
+const zoomLimits = (s) => Math.max(home().s * 0.5, Math.min(16 / ROW, s));   // in to 16 pixels a problem
 cv.addEventListener('pointerdown', (e) => {
+  touch = e.pointerType === 'touch';
   cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   moved = false; fly = null; drag = { cam: { ...cam }, pts: new Map(ptrs) };
 });
 cv.addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'mouse' && !ptrs.size) { hover(e.clientX, e.clientY); return; }
+  if (e.pointerType === 'mouse' && !ptrs.size) { touch = false; hover(e.clientX, e.clientY); return; }
   if (!ptrs.has(e.pointerId) || !drag) return;
   ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   const ids = [...ptrs.keys()];
@@ -690,37 +758,59 @@ cv.addEventListener('wheel', (e) => {
   draw(); sync();
 }, { passive: false });
 function hover(X, Y) {
-  const h = fly ? null : hit(X, Y), kd = h && kindOf(h), next = kd === 'concept' || kd === 'field' ? { kind: kd, id: h } : kd === 'problem' ? { kind: 'field', id: fieldOf(PBY.get(h.slice(2))).sid } : null;
+  const h = fly ? null : hit(X, Y), kd = h && kindOf(h), next = kd === 'concept' || kd === 'field' || kd === 'group' ? { kind: kd, id: h } : null;
   cv.style.cursor = h ? 'pointer' : '';
   if ((next && next.id) !== (over && over.id)) { over = next; draw(); }
 }
 cv.addEventListener('pointerleave', () => { if (over) { over = null; draw(); } });
-const CLOSE = () => ROW * cam.s >= 2.4;            // zoomed in far enough to pick out one hair
+const CLOSE = () => ROW * cam.s >= (touch ? 5 : 3);   // zoomed in far enough to pick out one problem
+const WAYS = [];                                 // every branch as points along its middle, for finding the one under a finger
+for (const q of LIMBS) { const c = C.get(q.id); if (c.main) WAYS.push({ id: c.id, w: q.w, pts: q.mid }); }
+for (const f of FIELDS) WAYS.push({ id: f.sid, w: wideOf(f.n), pts: f.line });
+for (const g of G) if (g.b) WAYS.push({ id: g.sid, g, w: wideOf(g.n), pts: Array.from({ length: 11 }, (_, q) => alongB(g.b, q / 10)) });
+for (const w of WAYS) { const xs = w.pts.map((p) => p[0]), ys = w.pts.map((p) => p[1]); w.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+function wayAt(x, y, far) {                      // the branch nearest a point, within far
+  let best = null, bd = far;
+  for (const w of WAYS) {
+    const pad = bd + w.w / 2; if (x < w.box[0] - pad || x > w.box[2] + pad || y < w.box[1] - pad || y > w.box[3] + pad) continue;
+    let near = 1e9, at = 0;
+    for (let q = 1; q < w.pts.length; q++) {
+      const [ax, ay] = w.pts[q - 1], ux = w.pts[q][0] - ax, uy = w.pts[q][1] - ay, u = Math.max(0, Math.min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1))), d = Math.hypot(ax + u * ux - x, ay + u * uy - y);
+      if (d < near) { near = d; at = (q - 1 + u) / (w.pts.length - 1); }
+    }
+    if (w.g && near - w.w / 2 < bd + 0.05) for (let h = 0.05; h > 1e-6; h /= 2) for (const u of [at - h, at + h]) if (u >= 0 && u <= 1) { const [ax, ay] = alongB(w.g.b, u), d = Math.hypot(ax - x, ay - y); if (d < near) { near = d; at = u; } }   // the curve itself, not its chords
+    const score = Math.max(0, near - w.w / 2) + 0.001 * near;   // where branches overlap, the one whose middle is nearest
+    if (score < bd) { bd = score; best = w; }
+  }
+  return best;
+}
+const roomy = (g) => { while (g.up >= 0 && g.n * ROW * cam.s < (touch ? 6 : 2)) g = G[g.up]; return g.sid; };   // a branch too thin to aim at gives the one it grows from: zoom in for the rest
 function hit(X, Y) {
   for (const [sid, b] of nameBoxes) if (X >= b[0] && X <= b[2] && Y >= b[1] && Y <= b[3]) return sid;
   let best = null, bd = 16;
   for (const c of D.concepts) { const [x, y] = posC(c), d = Math.hypot(sx(x) - X, sy(y) - Y); if (d < bd) { bd = d; best = c.id; } }
   if (best) return best;
-  const x = wx(X), y = wy(Y), al = Math.hypot(x, y) - RB - 0.04;
-  if (al < -0.35 || al > LF + 0.9) return null;
-  let th = Math.atan2(y, x); if (th < -Math.PI / 2) th += 2 * Math.PI;
-  if (CLOSE()) {                                   // the nearest hair
-    let bk = -1, bdist = 11;
-    for (const g of F) if (Math.abs(g.a - g.bend * al * al - th) * (RB + al) < 0.9) for (let k = g.at; k < g.at + g.m; k++) {
-      let [ax, ay] = onHair(k, 0); if (Math.abs(ax - x) + Math.abs(ay - y) > 3) continue;
-      for (const t of [0.25, 0.5, 0.75, 1]) { const [bx, by] = onHair(k, t), ux = bx - ax, uy = by - ay, u = Math.max(0, Math.min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy))), d = Math.hypot(ax + u * ux - x, ay + u * uy - y) * cam.s; if (d < bdist) { bdist = d; bk = k; } ax = bx; ay = by; }
-    }
-    if (bk >= 0) return 'p-' + P.id[bk];
+  const x = wx(X), y = wy(Y), r = Math.hypot(x, y), px = 1 / cam.s; let th = Math.atan2(y, x); if (th < -Math.PI / 2) th += 2 * Math.PI;
+  if (r < R1) {                                    // among the branches
+    const w = wayAt(x, y, (touch ? 14 : 8) * px); if (w) return w.g ? roomy(w.g) : w.id;
+    if (r < RB) return null;
+    ctx.save(); worldT(); const g = G.find((q) => q.fan && r >= q.r && ctx.isPointInPath(q.fan, X * DPR, Y * DPR)); ctx.restore();
+    return g ? roomy(g) : null;
   }
-  let a = th; for (let q = 0; q < 4; q++) a = th + droop(a) * al * al;
-  let f = FIELDS.find((q) => a <= q.a0 && a >= q.a1);
-  if (!f) { let dm = 10 / cam.s / (RB + Math.max(0, al)); for (const q of FIELDS) { const d = Math.min(Math.abs(a - q.a0), Math.abs(a - q.a1)); if (d < dm) { dm = d; f = q; } } }   // small fields get a wider target
-  return f ? f.sid : null;
+  if (r > reach(th, 0.02) + 0.5) return null;
+  let f = FIELDS.find((q) => th <= q.a0 && th >= q.a1);
+  if (!f) { let dm = 10 * px / r; for (const q of FIELDS) { const d = Math.min(Math.abs(th - q.a0), Math.abs(th - q.a1)); if (d < dm) { dm = d; f = q; } } }   // small fields get a wider target
+  if (!f) return null;
+  const k0 = Math.max(f.at, Math.min(f.at + f.n - 1, f.at + Math.floor((f.a0 - th) / PER)));
+  if (!CLOSE()) return roomy(G[GOF[k0]]);
+  let best2 = k0, bd2 = 1e9; const m = Math.ceil(10 * px / (PER * r));     // the nearest line that reaches this far out
+  for (let k = Math.max(f.at, k0 - m); k <= Math.min(f.at + f.n - 1, k0 + m); k++) { const d = Math.hypot((A[k] - th) * r, Math.max(0, r - RL - lenOf(k))); if (d < bd2) { bd2 = d; best2 = k; } }
+  return 'p-' + P.id[best2];
 }
 function tap(X, Y) {
   const h = hit(X, Y), now = performance.now(), dbl = now - lastTap < 320;
   lastTap = now;
-  if (h && sel && kindOf(h) === 'field' && sel.id === h) { flyTo({ x: wx(X), y: wy(Y), s: Math.max(cam.s * 2, 5.5 / ROW) }); return; }   // a second tap goes in to the hairs
+  if (h && sel && ['field', 'group'].includes(kindOf(h)) && sel.id === h) { flyTo({ x: wx(X), y: wy(Y), s: zoomLimits(cam.s * 3) }); return; }   // a second tap goes in, where smaller branches and single problems have room
   if (h) selectKey(h, dbl || COMPACT.matches);   // a phone's card covers the tree, so go to what was tapped
   else if (dbl) { hidePop(); flyTo(home()); }
   else if (sel) hidePop();
@@ -753,18 +843,31 @@ function hud() {
   const real = BR.filter((b) => b.id !== 'none');
   const most = [...real].sort((p, q) => q.open - p.open)[0];
   const byC = [...real].sort((p, q) => q.closed / q.n - p.closed / p.n), hiC = byC[0], loC = byC[byC.length - 1];
-  const perP = (b) => (b.work / b.n).toFixed(1), leastW = [...real].filter((b) => b.n >= 5000).sort((p, q) => p.work / p.n - q.work / q.n)[0];   // among the big topics
   const nm = (b) => BNAME[b.id];
+  let WORKED = 0, WORKED_OPEN = 0; for (let k = 0; k < NP; k++) if (P.k[k]) { WORKED++; if (!isClosed(k)) WORKED_OPEN++; }
   $('finds').innerHTML = [
     `<b>${nm(most)}</b> has ${pct(most.n, T.n)}% of the problems but ${pct(most.open, T.open)}% of the open ones (${fmt(most.open)} of ${fmt(T.open)}), and ${pct(most.work, T.work)}% of all reductions and steps.`,
     `Closed share by topic runs from ${pct(hiC.closed, hiC.n)}% in <b>${nm(hiC)}</b> to ${pct(loC.closed, loC.n)}% in <b>${nm(loC)}</b> (site: ${pct(T.closed, T.n)}%).`,
     `<b>Green doesn’t always mean answered.</b> ${fmt(T.proved)} proofs passed Left to Solve’s Lean check. Of the ${fmt(reviewed(T))} reviewed so far (${pct(reviewed(T), T.proved)}%), ${fmt(T.confirmed)} are confirmed, ${fmt(T.known)} were already known, and ${fmt(T.flagged)} are flagged: the Lean statement says something else.`,
-    `Work per problem: ${perP(most)} reductions and steps in <b>${nm(most)}</b>, ${perP(leastW)} in <b>${nm(leastW)}</b>.`,
+    `<b>The recorded work sits in few problems.</b> Only ${pct(WORKED, NP)}% have any reductions or steps on record: ${pct(WORKED_OPEN, T.open + T.unf)}% of the open ones and ${pct(WORKED - WORKED_OPEN, T.closed)}% of the closed.`,
   ].map((s) => `<li>${s}</li>`).join('');
   $('trunks').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });
-  $('abouttext').innerHTML = `<p><b>The base</b> is ${D.concepts.length} ideas from grade school to college, each pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each idea grows from one it depends on; faint threads show what else it depends on. It sits as far out as its longest chain of ideas back to logic. A branch’s thickness follows how many of the ${D.concepts.length} ideas rest on it.</p>
-    <p><b>The crown</b> is Left to Solve’s problems, one hair each, on feathers of up to ${MANY} from one field, in the site’s own order. Along a feather, closed problems come first, then open, then those with no Lean statement yet. An open problem’s hair is green for the share of its reductions and steps that are closed. A longer hair has more of them. Close in, they show as ticks along it, as many as fit.</p>
-    <p><b>Our choices, not Left to Solve’s</b>: which idea a field grows from, and which of its dependencies an idea’s branch follows. A problem’s field is the first one Left to Solve gives it.</p>
+  $('markstext').innerHTML = [   // every mark on the tree; the same list, with the data field behind each, is in ../SOURCES.md
+    ['Light-blue branch, with a point of light', `an idea, grown from one it depends on. Thicker, lighter and with a bigger light the more of the ${D.concepts.length} ideas rest on it. Farther out the longer its chain of ideas back to logic.`],
+    ['Thin outline on those branches', 'marks the major trunks: stronger the more ideas rest on them.'],
+    ['Faint thread', 'something else that idea depends on.'],
+    ['Blue branch beyond the ideas', 'a field, then a topic tag, then the next tag. Four times the problems, twice the thickness. Those with under a dozen problems are thinner still, so they don’t merge.'],
+    ['Stem and arc under the ring', 'the problems along the arc hang straight from that branch. Close in, each has its own stem.'],
+    ['The ring', 'one place for each problem, all the same width. Green: closed. Gold: open. Dimmer gold: open, with no Lean statement yet.'],
+    ['Line beyond the ring', `the reductions and steps recorded on that problem. Each doubling adds the same length. No line: none recorded, as for ${pct(NP - WORKED, NP)}% of problems.`],
+    ['Green, then gold, on a line', 'the share of them that is closed, then the rest. A closed problem’s line is all green.'],
+    ['Ticks across a line', 'its reductions and steps, as many as fit, closed ones first. They show close in.'],
+    ['Past the edge', `the opening view holds 99 lines in 100. The longest, ${esc(P.ti[TALL])}, has ${fmt(P.k[TALL])} reductions and steps.`],
+    ['No meaning', 'the ring’s thickness, the curves, the gaps, which side a topic stands on, and the opening sweep. The branch to “No field yet” starts at the ground because it rests on no idea here.'],
+  ].map(([t, d]) => `<li><b>${t}</b>: ${d}</li>`).join('');
+  $('abouttext').innerHTML = `<p><b>The base</b> is ${D.concepts.length} ideas from grade school to college, each pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each idea grows from one it depends on; faint threads show what else it depends on. It sits as far out as its longest chain of ideas back to logic.</p>
+    <p><b>The crown</b> is Left to Solve’s problems. They hang from their field, then from the topic tags their own source gives them, in the order it lists them. OEIS gives keywords instead of topics, arXiv papers go by year, and a problem with no topic tag hangs from its collection.</p>
+    <p><b>Our choices, not Left to Solve’s</b>: where things stand and how branches curve (sub-branches are in alphabetical order, problems in the order of their ids), which idea a field grows from, and which of its dependencies an idea’s branch follows. A problem’s field is the first one Left to Solve gives it.</p>
     <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Closed means proved on the site (a Lean proof, or a reduction whose every step is closed) or settled elsewhere, as the site lists it. Review verdicts are Left to Solve’s own, from the same commit: its maintainers’ and ${fmt(T.vote)} from community votes, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
 }
 hud();
@@ -787,10 +890,23 @@ viewsMenu($('views'), {
     { name: 'open', title: 'Where the open problems are', line: `${BNAME[MOST_OPEN.id]}: ${pct(MOST_OPEN.open, T.open)}% of the open problems` },
     { name: 'roots', title: 'The base', line: 'Known math, branching by what depends on what' } ] }],
 });
-sharePanel($('share'), { piece: 'lefttosolve-math', title: 'Left to Solve on the tree of math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe });
+// The picture on screen, with its title and corner credits drawn in: the tree in the part of the screen the panels leave free.
+function picture() {
+  draw(); const st = getState(), [l, t, r, b] = freeRect().map((q) => Math.round(q * DPR)), u = DPR, pad = 34 * u, c = document.createElement('canvas'), g = c.getContext('2d'), mono = v('--vz-mono') || 'monospace';
+  c.width = Math.max(r - l, 340 * u); c.height = b - t + pad * 2 + 18 * u; g.fillStyle = BG; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(cv, l, t, r - l, b - t, (c.width - (r - l)) / 2, pad + 6 * u, r - l, b - t);
+  g.textBaseline = 'alphabetic'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText(document.querySelector('.vz-stamp').textContent.trim(), 14 * u, 20 * u);
+  g.fillStyle = FG; g.font = `700 ${14 * u}px ${SANS}`; g.fillText((st.sel ? nameOf(st.sel) + ' · ' : '') + 'Left to Solve on the tree of math', 14 * u, 39 * u, c.width - 28 * u);
+  g.textAlign = 'right'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText('data by Left to Solve · art by @joelisjoel + Claude', c.width - 14 * u, c.height - 14 * u, c.width - 28 * u);
+  return new Promise((ok, no) => c.toBlob((q) => (q ? ok(q) : no(new Error('no picture'))), 'image/png'));
+}
+const shareMenu = sharePanel($('share'), {
+  piece: 'lefttosolve-math', title: 'Left to Solve on the tree of math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
+  download: { label: 'Download picture', name: (s) => `lefttosolve-math-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
+});
 followAddress(spec, (s) => go(s));
 $('loading').hidden = true;
 go(readView(location.hash, spec), true);
 sync();
 if (!reduceMotion && !location.hash.includes('sel=') && !location.hash.includes('walk')) { grow = 0.001; growT0 = performance.now(); frame(); }   // the tree comes up from its root, once
-window.__topical = { getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, F, FIELDS, BR, C, D, posC, onHair, crownAt, home, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, LF * 0.4), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };
+window.__topical = { getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, G, GBY, GOF, A, CH, LIMBS, THREADS, WAYS, FIELDS, BR, C, D, posC, onHair, crownAt, home, lenOf, share, lineage, wideOf, alongB, ROW, PER, R1, RL, VR, BAND, TALL, isClosed, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, R1 - RB + 0.2), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };

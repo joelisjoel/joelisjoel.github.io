@@ -1,9 +1,9 @@
-// copy of style/viz/20261226a/viewlink.js in joelisjoel/Saga (main 7521cb7), pinned
-// Viz view links · 20261226a (style/viz/20261226a/viewlink.js)
+// copy of style/viz/20261228a/viewlink.js in joelisjoel/Saga (main 7fc29d9), pinned
+// Viz view links · 20261228a (style/viz/20261228a/viewlink.js)
 //
 // Gives every view of a visualization an address (#view=…&at=…&sel=…), keeps
 // the address bar on the view as the reader moves, and wires the Views menu
-// and the Share panel in the control bar. The rules are in README.md,
+// and the one Share menu in the control bar (20261228a). The rules are in README.md,
 // "Addresses", "Views menu" and "Share".
 //
 // A plain ES module with no build step: copy it next to the page and say
@@ -157,7 +157,7 @@ function untagged(href, source) {
  * and not an ad network's click id. ?source= goes in the query, before the
  * #, as on site pages.
  * @param {ViewState} s
- * @param {string} [source]  copy, share, x or email
+ * @param {string} [source]  copy, share or x (email until 20261228a)
  */
 export function viewUrl(s, source) {
   const u = untagged(location.href, source);
@@ -279,7 +279,7 @@ function sheet(button, cls, label, onOpen) {
   document.addEventListener('pointerdown', (e) => {
     if (!box.hidden && !box.contains(e.target) && !button.contains(e.target)) close(false);
   });
-  return { box, body, close };
+  return { box, body, close, open };
 }
 
 /**
@@ -322,7 +322,7 @@ export function viewsMenu(button, { groups, getState }) {
 const ICON = {
   share: 'M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
   copy: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
-  email: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6',
+  download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
 };
 const SVG = 'http://www.w3.org/2000/svg';
@@ -361,25 +361,38 @@ export async function copyText(text) {
   if (!ok) throw new Error('copy failed');
 }
 
-/** Counts a share as GA4's "share" event, if Tag Manager is on the page. */
+/** Counts a share as GA4's "share" event (method share, copy, download or x), if Tag Manager is on the page. */
 function count(piece, s, method) {
   if (!Array.isArray(window.dataLayer)) return;
   window.dataLayer.push({ event: 'share', method, content_type: 'viz_view', item_id: piece + '#' + s.view });
 }
 
 /**
- * The Share panel: what will be shared in plain words, then the phone's
- * share sheet (where there is one), Copy link, X and Email, each with its
- * ?source= tag. Matches the share row under videos (web 20261213a, share/).
+ * The Share menu (20261228a, Joel's house standard): sharing in all its modes
+ * behind one Share button. Joel, Dec 27: "Share, copy link, x download are all
+ * modes of sharing. Collapse into a single "share" menu. X link is probably
+ * redundant unless is has pre written explanation."
+ *
+ * Top to bottom: what will be shared, in plain words; Share… (the phone's own
+ * share sheet, only where the browser has one); Copy link; Download (only if
+ * the page gives one); Post on X (only if the piece has a written post). No
+ * Email: the share sheet covers it, and Copy link does on a desktop.
  * @param {HTMLButtonElement} button  "Share" in the control bar
  * @param {object} o
  * @param {string} o.piece  short id for the share count, e.g. "riemann-knowtree2"
- * @param {string} o.title  the piece's title, for X and the email subject
- * @param {string} [o.text]  one line, for the email and the share sheet
+ * @param {string} o.title  the piece's title, for the share sheet
+ * @param {string} [o.text]  one line, for the share sheet
+ * @param {string} [o.post]  the written post for X: a sentence or two that
+ *   explains the view (the link is added after it). Without one, no X entry.
+ * @param {{label?: string, name: (s: ViewState) => string,
+ *          blob: (s: ViewState) => Promise<Blob>}} [o.download]
+ *   e.g. the picture on screen, corners and credits included: label "Download
+ *   picture", name "riemann-knowtree2-walk-3.png", blob from canvas.toBlob.
  * @param {() => ViewState} o.getState
  * @param {(s: ViewState) => string} o.describe  "Walk step 2 · Lemma 42 selected"
+ * @returns {{box: HTMLElement, open: () => void, close: (refocus: boolean) => void}}
  */
-export function sharePanel(button, { piece, title, text = '', getState, describe }) {
+export function sharePanel(button, { piece, title, text = '', post = '', download, getState, describe }) {
   const native = typeof navigator.share === 'function';
   let state = getState();
   let timer = 0;
@@ -387,16 +400,15 @@ export function sharePanel(button, { piece, title, text = '', getState, describe
   const s = sheet(button, 'vz-share', 'Share this view', (body) => {
     state = getState();
     what.textContent = describe(state);
-    xLink.href = 'https://x.com/intent/post?' +
-      new URLSearchParams({ text: title, url: viewUrl(state, 'x') }).toString();
-    mail.href = 'mailto:?subject=' + encodeURIComponent(title) +
-      '&body=' + encodeURIComponent((text ? text + '\n\n' : '') + viewUrl(state, 'email'));
-    if (!body.firstChild) body.append(what, row, status);
+    if (xLink) xLink.href = 'https://x.com/intent/post?' +
+      new URLSearchParams({ text: post, url: viewUrl(state, 'x') }).toString();
+    if (!body.firstChild) body.append(what, list, status);
   });
 
+  // Quality's check finds the menu by this marker (Saga 216)
+  s.box.dataset.shareMenu = '';
   const what = el('p', 'vz-share-what');
-  const row = el('div', 'vz-share-row');
-  if (native) s.box.classList.add('has-native');
+  const list = el('ul', 'vz-share-list');
   const status = el('span', 'vz-share-status');
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
@@ -407,30 +419,30 @@ export function sharePanel(button, { piece, title, text = '', getState, describe
     timer = setTimeout(() => { status.textContent = ''; }, 2500);
   };
 
-  const btn = (method, label, iconOnly) => {
-    const b = el(method === 'x' || method === 'email' ? 'a' : 'button', 'vz-share-btn');
-    if (b.tagName === 'BUTTON') b.type = 'button';
+  const item = (method, label, isLink) => {
+    const b = el(isLink ? 'a' : 'button', 'vz-share-btn');
+    if (!isLink) b.type = 'button';
     b.dataset.method = method;
-    b.append(icon(method === 'share' ? 'share' : method));
-    const l = el('span', iconOnly ? 'vz-sr' : 'vz-share-label', label);
-    b.append(l);
-    if (iconOnly) b.classList.add('vz-icon-only');
-    row.append(b);
+    b.append(icon(method), el('span', 'vz-share-label', label));
+    const li = el('li');
+    li.append(b);
+    list.append(li);
     return b;
   };
 
   if (native) {
-    btn('share', 'Share').addEventListener('click', async () => {
+    item('share', 'Share…').addEventListener('click', async () => {
       try {
-        await navigator.share({ title, text, url: viewUrl(state, 'share') });
+        await navigator.share({ title, text: post || text, url: viewUrl(state, 'share') });
         count(piece, state, 'share');
+        s.close(false);
       } catch (e) {
         // Closing the sheet without sharing is not an error worth showing
       }
     });
   }
 
-  const copy = btn('copy', 'Copy link');
+  const copy = item('copy', 'Copy link');
   const copyLabel = copy.querySelector('.vz-share-label');
   copy.addEventListener('click', async () => {
     try {
@@ -445,33 +457,45 @@ export function sharePanel(button, { piece, title, text = '', getState, describe
     }
   });
 
-  const xLink = btn('x', 'Post on X (opens x.com)', true);
-  xLink.target = '_blank';
-  xLink.rel = 'noopener';
-  const mail = btn('email', 'Email');
-  for (const a of [xLink, mail]) a.addEventListener('click', () => count(piece, state, a.dataset.method));
+  if (download) {
+    const d = item('download', download.label || 'Download picture');
+    d.addEventListener('click', async () => {
+      try {
+        const blob = await download.blob(state);
+        const a = el('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = download.name(state);
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        count(piece, state, 'download');
+        say('Downloading');
+      } catch (e) {
+        say('Couldn’t make the picture here.', true);
+      }
+    });
+  }
+
+  let xLink = null;
+  if (post) {
+    xLink = item('x', 'Post on X', true);
+    xLink.target = '_blank';
+    xLink.rel = 'noopener';
+    xLink.append(el('span', 'vz-sr', ' (opens x.com, with a written post)'));
+    xLink.addEventListener('click', () => count(piece, state, 'x'));
+  }
 
   return s;
 }
 
 /**
- * "Link to this" in a popover: copies the link to a view (usually the
- * current one with the thing selected) and says so on the button.
- * @param {HTMLButtonElement} button  a .vz-act in the popover
- * @param {() => ViewState} getState
- * @param {string} piece
+ * "Share" in a popover (20261228a; it replaces "Link to this"): opens the one
+ * Share menu, whose view already carries what is selected. No second way to
+ * copy a link.
+ * @param {HTMLButtonElement} button  a .vz-act in the popover, labelled "Share"
+ * @param {{open: () => void}} menu  what sharePanel returned
  */
-export function linkButton(button, getState, piece) {
-  const idle = button.textContent;
-  button.addEventListener('click', async () => {
-    const s = getState();
-    try {
-      await copyText(viewUrl(s, 'copy'));
-      count(piece, s, 'copy');
-      button.textContent = 'Link copied';
-    } catch (e) {
-      button.textContent = 'Copy the address bar';
-    }
-    setTimeout(() => { button.textContent = idle; }, 2500);
-  });
+export function shareFrom(button, menu) {
+  button.addEventListener('click', () => menu.open());
 }

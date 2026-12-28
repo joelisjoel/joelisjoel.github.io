@@ -1,7 +1,9 @@
 // Older videos (the row of thumbnails under an item or one of its versions,
 // from its videos: list).
 // A card plays in the item's main player, which scrolls into view; a line under
-// the player says which video it is and leads back to the latest. The arrows
+// the player says which video it is and leads back to the latest. The video's
+// date and note under the Share menu (_includes/video-note.html), and the
+// menu's title and text, follow the video that plays. The arrows
 // show only when the row is wider than the screen. Without this script each
 // card simply opens its video file.
 (() => {
@@ -42,6 +44,33 @@
       dl.setAttribute('href', src);
       dl.setAttribute('download', src.split('?')[0].split('/').pop());
     };
+    // The playing video's date and note, and the Share menu's title and text
+    const menu = player.parentElement.querySelector('[data-share-menu]');
+    const cap = player.parentElement.querySelector('[data-video-note]');
+    const capDate = cap && cap.querySelector('.video-note-date');
+    const capText = cap && cap.querySelector('.video-note-text');
+    const keep = (el) => (el ? { text: el.textContent, hidden: el.hidden } : null);
+    const put = (el, k) => { if (el && k) { el.textContent = k.text; el.hidden = k.hidden; } };
+    const first = {
+      cap: cap ? cap.hidden : true, date: keep(capDate), text: keep(capText),
+      title: menu ? menu.dataset.shareTitle : '', stext: menu ? menu.dataset.shareText : '',
+    };
+    const describe = (date, words) => {
+      if (cap) {
+        put(capDate, { text: date, hidden: !date });
+        put(capText, { text: words, hidden: !words });
+        cap.hidden = !date && !words;
+      }
+      if (menu && cap) {
+        const base = cap.dataset.shareBase || '';
+        menu.dataset.shareTitle = date ? `${base} · ${date}` : base;
+        menu.dataset.shareText = words || cap.dataset.shareBlurb || '';
+      }
+    };
+    const describeLatest = () => {
+      if (cap) { cap.hidden = first.cap; put(capDate, first.date); put(capText, first.text); }
+      if (menu) { menu.dataset.shareTitle = first.title; menu.dataset.shareText = first.stext; }
+    };
     let note = null;
 
     const mark = (card) => cards.forEach((c) => c.classList.toggle('is-playing', c === card));
@@ -52,6 +81,7 @@
       if (latest.poster) player.setAttribute('poster', latest.poster); else player.removeAttribute('poster');
       player.load();
       point(latest.src);
+      describeLatest();
       mark(null);
       if (note) { note.remove(); note = null; }
     };
@@ -67,12 +97,14 @@
       const p = player.play();
       if (p && p.catch) p.catch(() => {});
       mark(a.closest('.older-card'));
+      describe(a.dataset.date || '', a.dataset.note || '');
 
       if (!note) {
         note = document.createElement('p');
         note.className = 'now-playing';
         note.setAttribute('aria-live', 'polite');
-        player.insertAdjacentElement('afterend', note);
+        // After the date and note (or the Share menu), so the menu stays right under the player
+        (cap || menu || player).insertAdjacentElement('afterend', note);
       }
       note.textContent = `Playing the video of ${a.dataset.date}.`;
       const btn = document.createElement('button');

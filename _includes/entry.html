@@ -30,7 +30,19 @@
     {%- if ihref == include.section.page %}{% assign sanchor = it.id %}{% else %}{% assign sanchor = nil %}{% endif %}
     {%- if it.share == false or it.videos.first.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
     {%- if it.youtube %}{% assign sfile = nil %}{% else %}{% assign sfile = vfile %}{% endif %}
-    {% include share.html url=ihref anchor=sanchor id=it.id title=it.title text=it.blurb post=it.share_post file=sfile links=slinks %}
+    {%- comment -%} With a videos: list, the Share title and text name the video that plays (the item and its date; its note, else the tagline), and its date and note show under the menu {%- endcomment %}
+    {%- assign stitle = it.title %}{% assign stext = it.blurb %}{% assign vdate = '' %}{% assign vlist = false %}
+    {%- if it.videos and it.youtube == nil %}{% assign vlist = true %}{% endif %}
+    {%- if vlist %}
+    {%- assign vdate = it.videos.first.date | append: '' %}
+    {%- if vdate != '' %}{% capture stitle %}{{ it.title }} · {{ vdate }}{% endcapture %}{% endif %}
+    {%- assign stext = it.videos.first.note | default: it.blurb %}
+    {%- endif %}
+    {% include share.html url=ihref anchor=sanchor id=it.id title=stitle text=stext post=it.share_post file=sfile links=slinks %}
+    {%- if vlist %}
+    {%- if vdate != '' %}{% assign showdate = true %}{% else %}{% assign showdate = false %}{% endif %}
+    {% include video-note.html date=vdate show_date=showdate note=it.videos.first.note base=it.title blurb=it.blurb %}
+    {%- endif %}
     {%- endif %}
   </div>
   {%- endunless %}

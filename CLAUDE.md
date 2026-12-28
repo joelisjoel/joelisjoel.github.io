@@ -99,7 +99,14 @@ Pushing to `main` publishes within about a minute.
   email that video (Quality checks it). `share: false` on the first video (or
   on an item) keeps only Download, for a cut that shouldn't be passed around
   yet. `assets/videos.js` points Download at whichever video the player
-  shows.
+  shows. **Under the menu, the playing video's date and note**
+  (`_includes/video-note.html`, web style 20261228b): a clip's `note:` is its
+  own title, length and disclosures (synthetic voice, music), so write it for
+  the newest clip too and it shows wherever the clip plays; the date is left
+  out when the version's `dates:` already say it. The Share title and text
+  name the playing video as well (a version: the item and the clip's date,
+  then its note; an episode: the series and episode, then its tagline), and
+  `assets/videos.js` swaps all of it when an older video plays.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the

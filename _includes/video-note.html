@@ -1,0 +1,16 @@
+{%- comment -%}
+  The playing video's date and note, under the Share menu of an item's or a
+  version's main player. A videos: entry's note is its own title, length and
+  disclosures (synthetic voice, music), and is often the only place they are
+  written, so they show wherever the video plays. assets/videos.js swaps both
+  when an older video plays, and points the Share menu's title and text at it.
+  Used by entry.html and versions.html. Params: date, show_date (false when
+  the version's dates already say it), note, base (the Share title before
+  " · <date>" for an older video) and blurb (the Share text for a video with
+  no note).
+{%- endcomment -%}
+{%- assign vn_has = false -%}{%- if include.show_date or include.note %}{% assign vn_has = true %}{% endif -%}
+<div class="video-note" data-video-note data-share-base="{{ include.base | escape }}" data-share-blurb="{{ include.blurb | escape }}"{% unless vn_has %} hidden{% endunless %}>
+  <p class="video-note-date"{% unless include.show_date %} hidden{% endunless %}>{{ include.date }}</p>
+  <p class="video-note-text"{% unless include.note %} hidden{% endunless %}>{{ include.note }}</p>
+</div>

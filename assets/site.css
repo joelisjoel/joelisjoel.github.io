@@ -768,6 +768,11 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .older-card.is-playing .older-date::after { content: " · playing"; color: var(--accent); }
 .older-date { margin: 8px 0 0; font: 600 13px/1.3 var(--mono); color: var(--ink); }
 .older-note { margin: 3px 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+/* The playing video's date and note, under its Share menu (_includes/video-note.html) */
+.video-note { margin: 10px 0 0; max-width: 72ch; }
+.video-note[hidden], .video-note [hidden] { display: none; }
+.video-note-date { margin: 0; font: 600 13px/1.3 var(--mono); color: var(--ink); }
+.video-note-text { margin: 3px 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
 /* Shown under the main player while it plays an older video */
 .now-playing { margin: 8px 0 0; font-size: 0.92rem; color: var(--muted); }
 /* The main player, when a card scrolls it into view, clears the sticky top bar */

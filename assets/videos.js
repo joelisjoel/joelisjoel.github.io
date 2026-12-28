@@ -35,8 +35,8 @@
 
     if (!player) return;
     const latest = { src: player.getAttribute('src'), poster: player.getAttribute('poster') };
-    // The Download link under the player follows the video it shows
-    const dl = player.parentElement.querySelector('.download a');
+    // The Share menu's Download entry follows the video the player shows
+    const dl = player.parentElement.querySelector('[data-share-menu] [data-method="download"]');
     const point = (src) => {
       if (!dl) return;
       dl.setAttribute('href', src);

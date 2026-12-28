@@ -777,9 +777,6 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
   color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer;
 }
 /* Direct link to the video file under each player (_includes/download.html) */
-.download { margin: 10px 0 0; font-size: 0.92rem; color: var(--muted); }
-.download a { color: var(--ink); text-underline-offset: 3px; }
-.download a:hover { color: var(--accent); }
 
 /* Versions (versions: on an item, _includes/versions.html): on the item's own
    page, a short index, then one section per version in one column, newest at
@@ -1064,25 +1061,24 @@ main > pre { overflow-x: auto; }
 
 .issue-links a { color: var(--accent); text-decoration: none; }
 
-/* Share row under each video: copy of style/web/20261213a/share/share.css in
+/* Share menu under each video: copy of style/web/20261228a/share/share.css in
    joelisjoel/sagan, pinned to that version. Unchanged below this comment. */
-/* Share row under a video (web style 20261213a, share/). Uses the site's
-   tokens (tokens.css here, assets/site.css on the site). Flat like every site
-   control: a row of pills in the "Link me" shape, teal only on hover, focus
-   and the moment after a copy. */
+/* The Share menu under a video (web style 20261228a, share/). Uses the site's
+   tokens (tokens.css here, assets/site.css on the site). One pill in the
+   "Link me" shape opens a small card of entries, one to a line. Teal only on
+   hover, focus, while open and the moment after a copy. */
 
 .share {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  display: inline-block;
   margin: 12px 0 0;
 }
 
-.share-btn {
+.share-btn,
+.share-item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -1095,23 +1091,48 @@ main > pre { overflow-x: auto; }
   -webkit-tap-highlight-color: transparent;
 }
 
-.share-btn svg { width: 16px; height: 16px; flex: none; }
-.share-btn:hover { border-color: var(--accent); }
-.share-btn:hover svg { color: var(--accent); }
-.share-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.share-btn[hidden] { display: none; }
+/* The <details> toggle: no disclosure triangle */
+.share-toggle { list-style: none; user-select: none; }
+.share-toggle::-webkit-details-marker { display: none; }
+.share[open] > .share-toggle { border-color: var(--accent); }
 
-/* Just copied: the one moment the row lights up */
-.share-btn.is-done { border-color: var(--accent); color: var(--accent); }
+.share-btn svg,
+.share-item svg { width: 16px; height: 16px; flex: none; }
+.share-btn:hover,
+.share-item:hover { border-color: var(--accent); }
+.share-btn:hover svg,
+.share-item:hover svg { color: var(--accent); }
+.share-btn:focus-visible,
+.share-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* X is known by its mark; the words are for screen readers */
-.share-btn.share-icon-only { padding: 0; width: 36px; justify-content: center; }
+/* The card: opens below the pill, over what follows, never wider than the
+   screen */
+.share-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  gap: 6px;
+  width: max-content;      /* its own width, not the pill's */
+  min-width: 220px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.share-menu li[hidden] { display: none; }
+.share-item { display: flex; width: 100%; box-sizing: border-box; border-radius: 10px; }
 
-/* With a share sheet (phones), Email is one of its choices: no second button */
-.share.has-native [data-method="email"] { display: none; }
+/* Just copied: the one moment the menu lights up */
+.share-item.is-done { border-color: var(--accent); color: var(--accent); }
 
 /* Spoken by screen readers. On screen only for an error: after a copy the
-   button itself says "Copied" */
+   entry itself says "Copied" */
 .share-status {
   position: absolute;
   width: 1px;
@@ -1122,8 +1143,10 @@ main > pre { overflow-x: auto; }
 }
 .share-status.is-error {
   position: static;
+  display: block;
   width: auto;
   height: auto;
+  margin-top: 8px;
   overflow: visible;
   clip-path: none;
   white-space: normal;
@@ -1133,14 +1156,8 @@ main > pre { overflow-x: auto; }
 
 /* Fingers, not pointers: 44px targets (web prompt) */
 @media (pointer: coarse) {
-  .share-btn { min-height: 44px; }
-  .share-btn.share-icon-only { width: 44px; }
-}
-
-/* Smallest phones: tighter pills so the row stays on one line */
-@media (max-width: 380px) {
-  .share { gap: 6px; }
-  .share-btn { padding: 0 11px; font-size: 0.85rem; }
+  .share-btn,
+  .share-item { min-height: 44px; }
 }
 
 /* The fallback copy's scratch textarea, never seen */

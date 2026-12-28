@@ -1,10 +1,12 @@
-// copy of style/web/20261213a/share/share.js in joelisjoel/sagan, pinned to that version. Unchanged below this line.
-// Share row under a video (web style 20261213a, share/).
-// Each .share box carries its video's address in data-share-url (absolute,
-// with the #anchor of the item or version). The X and Email links are already
-// written into the page with their ?source= tag, so they work without this
-// script. This script adds the two that need it: Copy link, and Share (the
-// phone's own share sheet, shown only where the browser has one).
+// copy of style/web/20261228a/share/share.js in joelisjoel/sagan, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261228a, share/). Joel's house
+// standard, Dec 27: one Share menu for every way to share. Each .share box is
+// a <details> carrying its video's address in data-share-url (absolute, with
+// the #anchor of the item or version). Download and X are plain links already
+// written into the page, so they work without this script. This script adds
+// the two that need it, Share… (the phone's own share sheet, only where the
+// browser has one) and Copy link, and closes the menu on Esc, a tap outside
+// or after a share.
 //
 // Safety: the address comes only from the page's own data attributes, never
 // from location; text is set with textContent, never innerHTML. Works under
@@ -45,12 +47,28 @@
     if (!ok) throw new Error('copy failed');
   };
 
-  document.querySelectorAll('.share[data-share-url]').forEach((box) => {
+  const boxes = document.querySelectorAll('details[data-share-menu][data-share-url]');
+
+  // One menu open at a time; Esc or a tap outside closes it
+  const closeAll = (except) => boxes.forEach((b) => { if (b !== except) b.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    boxes.forEach((b) => {
+      if (b.open) { b.open = false; b.querySelector('summary').focus(); }
+    });
+  });
+  document.addEventListener('pointerdown', (e) => {
+    boxes.forEach((b) => { if (b.open && !b.contains(e.target)) b.open = false; });
+  });
+
+  boxes.forEach((box) => {
     const url = box.dataset.shareUrl;
     const status = box.querySelector('.share-status');
     const copyBtn = box.querySelector('[data-method="copy"]');
     const nativeBtn = box.querySelector('[data-method="share"]');
     let timer = 0;
+
+    box.addEventListener('toggle', () => { if (box.open) closeAll(box); });
 
     // Spoken by screen readers; shown on screen only when it is an error
     const say = (msg, isError = false) => {
@@ -61,8 +79,25 @@
       timer = setTimeout(() => { status.textContent = ''; }, 2500);
     };
 
+    if (nativeBtn && typeof navigator.share === 'function') {
+      nativeBtn.parentElement.hidden = false;
+      nativeBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: box.dataset.shareTitle || document.title,
+            text: box.dataset.shareText || '',
+            url: tagged(url, 'share'),
+          });
+          count(box, 'share');
+          box.open = false;
+        } catch (e) {
+          // Closing the sheet without sharing is not an error worth showing
+        }
+      });
+    }
+
     if (copyBtn) {
-      copyBtn.hidden = false;
+      copyBtn.parentElement.hidden = false;
       const label = copyBtn.querySelector('.share-label');
       const idle = label ? label.textContent : '';
       copyBtn.addEventListener('click', async () => {
@@ -82,28 +117,12 @@
       });
     }
 
-    if (nativeBtn && typeof navigator.share === 'function') {
-      nativeBtn.hidden = false;
-      // The share sheet already offers email, so the row drops its Email
-      // button and stays on one line on a phone
-      box.classList.add('has-native');
-      nativeBtn.addEventListener('click', async () => {
-        try {
-          await navigator.share({
-            title: box.dataset.shareTitle || document.title,
-            text: box.dataset.shareText || '',
-            url: tagged(url, 'share'),
-          });
-          count(box, 'share');
-        } catch (e) {
-          // Closing the sheet without sharing is not an error worth showing
-        }
-      });
-    }
-
-    // The two plain links count when they are followed
+    // The plain links count when they are followed, and close the menu
     box.querySelectorAll('a[data-method]').forEach((a) => {
-      a.addEventListener('click', () => count(box, a.dataset.method));
+      a.addEventListener('click', () => {
+        count(box, a.dataset.method);
+        setTimeout(() => { box.open = false; }, 0);
+      });
     });
   });
 })();

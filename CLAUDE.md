@@ -89,13 +89,17 @@ Pushing to `main` publishes within about a minute.
   ones (a vertical cut, say), set `videos_title: More videos` next to `videos:`
   to change that heading. A version
   (see Versions) takes the same `videos:` list, and its section plays them
-  the same way. Under each player is a share row (`_includes/share.html`,
-  web style 20261213a: Share, Copy link, X, Email, each tagged `?source=`);
-  `share: false` on the first video (or on an item) leaves it out, for a cut
-  that shouldn't be passed around yet. Under every hosted video, drafts
-  included, is a direct **Download the video** link (`_includes/download.html`,
-  Joel, Dec 26: so he can save videos on his phone); `assets/videos.js`
-  points it at whichever video the player shows.
+  the same way. Under each player is **one Share menu** (`_includes/share.html`,
+  web style 20261228a, Joel's house standard of Dec 27: "Collapse into a
+  single "share" menu"): Share… (the phone's share sheet), Copy link,
+  **Download video (MP4)** for a video hosted here (Joel, Dec 26: so he can
+  save videos on his phone), and **Post on X** only when the item or version
+  has `share_post:`, a sentence or two that explains the video. Links are
+  tagged `?source=`. Nothing else on the page may copy, download, post or
+  email that video (Quality checks it). `share: false` on the first video (or
+  on an item) keeps only Download, for a cut that shouldn't be passed around
+  yet. `assets/videos.js` points Download at whichever video the player
+  shows.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the
@@ -137,8 +141,8 @@ Pushing to `main` publishes within about a minute.
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item and section
-  pages) and `assets/share.js` (Copy link and the share sheet in the share
-  row under videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
+  pages) and `assets/share.js` (Share… and Copy link in the Share menu under
+  videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Analytics: Google Tag Manager container `GTM-NVN5TL52` (added 2026-12-03
   at Joel's request) loads on every page that uses the default layout, via

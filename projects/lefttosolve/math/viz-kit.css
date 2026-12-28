@@ -1,5 +1,5 @@
-/* copy of style/viz/20261226a/viz-kit.css in joelisjoel/Saga (main 7521cb7), pinned */
-/* Viz kit · 20261226a. Shared frame for full-screen visualizations:
+/* copy of style/viz/20261228a/viz-kit.css in joelisjoel/Saga (main 7fc29d9), pinned */
+/* Viz kit · 20261228a (the one Share menu; otherwise as 20261226a). Shared frame for full-screen visualizations:
    HUD panel, breadcrumb, control bar, hint line, popover, loading box,
    (20261213a) the Views menu and Share panel that viewlink.js opens, and
    (20261226a) the quiet corner credits, as in the videos: two corners
@@ -129,17 +129,15 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
 .vz-views-line { display: block; font-size: 12.5px; line-height: 1.4; color: var(--vz-muted); }
 
 .vz-share-what { margin: 6px 0 10px; font-size: 13px; color: var(--vz-muted); }
-.vz-share-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.vz-share-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px;
+.vz-share-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }   /* 20261228a: one menu */
+.vz-share-btn { display: flex; width: 100%; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px;
   box-sizing: border-box; border: 1px solid var(--vz-rule); border-radius: 22px; background: rgba(185, 168, 255, 0.12);
   color: var(--vz-fg); font: 600 13px/1 var(--vz-sans); text-decoration: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; }
 .vz-share-btn svg { width: 16px; height: 16px; flex: none; }
 .vz-share-btn:hover { border-color: var(--vz-main); }
-.vz-share-btn.vz-icon-only { width: 44px; padding: 0; justify-content: center; }
 .vz-share-btn.is-done { border-color: var(--vz-emph); color: var(--vz-emph); background: rgba(255, 181, 71, 0.12); }
 /* With a share sheet (phones), Email is one of its choices: no second button */
-.vz-share.has-native [data-method="email"] { display: none; }
 /* Spoken by screen readers; on screen only for an error */
 .vz-share-status:not(.is-error), .vz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; }
@@ -165,7 +163,6 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
 }
 /* Smallest phones: tighter share pills so they stay on one line */
 @media (max-width: 380px) {
-  .vz-share-row { gap: 6px; }
   .vz-share-btn { padding: 0 11px; }
 }
 

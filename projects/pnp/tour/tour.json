@@ -1703,40 +1703,40 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-27T19:16:18.841Z",
+ "generated_at": "2026-12-28T19:14:53.992Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-27T19:10:09.029Z",
+  "at": "2026-12-28T19:00:39.539Z",
   "seat": "lead-equal",
-  "headline": "Ternary matrix peeling pins order-four permanent rank ceiling at four"
+  "headline": "Two-term Pfaffian sum refutes doubled Hadamard floor on six vertices"
  },
  "latest_news": [
   {
-   "id": "A-451",
-   "title": "We proved two copies of an easy formula can't replace a hard one on 4-by-4 grids",
-   "published_at": "2026-12-27T16:05:26.467Z"
+   "id": "A-455",
+   "title": "We proved simple polynomial reasoning can't show an eleven-point graph needs four colours",
+   "published_at": "2026-12-28T16:07:58.608Z"
   },
   {
-   "id": "A-450",
-   "title": "We machine-checked the 1960 rule used to cut logic formulas into sparse pieces",
-   "published_at": "2026-12-27T12:04:42.347Z"
+   "id": "A-454",
+   "title": "Multiplying tables of bits the algebraic way needs nearly two products per entry",
+   "published_at": "2026-12-28T12:06:26.473Z"
   },
   {
-   "id": "A-449",
-   "title": "A grid test for three-colouring five-point networks needs at least nine rows",
-   "published_at": "2026-12-27T08:07:15.805Z"
+   "id": "A-453",
+   "title": "We proved one shortcut to an open coloring question cannot work",
+   "published_at": "2026-12-28T08:04:28.798Z"
   }
  ],
  "record": {
-  "lemmas": 405001,
-  "checked": 296908,
-  "refuted": 44790
+  "lemmas": 411783,
+  "checked": 301740,
+  "refuted": 44894
  },
  "map": {
   "changed_at": "2026-12-13T15:16:06Z",
   "stale": true,
-  "credited_since": 105907,
-  "missing": 103148,
+  "credited_since": 110736,
+  "missing": 107976,
   "before": 46335,
   "before_missing": 0,
   "pull_at": "2026-12-13T15:16:06Z"

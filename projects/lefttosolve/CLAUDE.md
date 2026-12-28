@@ -22,6 +22,11 @@ community votes (`content/community_review.json`), merged by its own `lib/outcom
 the first cuts of both Dec 26 videos said "about one in four" where it is one in three (re-cut the same day, same file names). After every rebuild run the staging repo's
 `research/topical-tree/check_reviews.mjs`, which runs the site's own code against our data.
 
+**Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
+didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
+right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
+Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
+
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).
 
@@ -29,10 +34,12 @@ main product).
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
 `to_site.py <this repo>/projects/lefttosolve/math <version stamp>`. Its README has the colour code
 (Joel, Dec 24 and 27: light blue known math, gold open, green closed; it was grey until Dec 27), the views and the counts. Its
-look since Dec 27 is feathers on a round crown, one hair per problem, from Joel's desk notes. Links made before that with an
-`at=` position open the right view without it. After a rebuild,
+look since the evening of Dec 27 is data only, after Joel's desk note ("keep the image faithful to the data"): fields split into branches
+made from the sources' own topic tags, a ring shows each problem's state, and a line goes out only for recorded work. The staging folder's
+`SOURCES.md` lists what each mark shows; its `check_marks.cjs` tests that every mark is real and can be tapped, so run it after a
+rebuild. Links made before that with an `at=` position open the right view without it. After a rebuild,
 update version `math` in `_data/home.yml` (stats, article, `source:` commit) and the picture
-`images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261226a`, with
+`images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261228a`, with
 the two-corner credits; `to_site.py` sets the corner date from the version stamp.
 Its share and copy events are `lefttosolve-math#<view>`.
 

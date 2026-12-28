@@ -12,11 +12,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelisjoel.org/projects/lefttosolve/math/">
 <meta property="og:image" content="https://joelisjoel.org/images/versions/lefttosolve-math.jpg">
-<link rel="stylesheet" href="viz-kit.css?v=20261227e">
+<link rel="stylesheet" href="viz-kit.css?v=20261227f">
 <style>
   /* Joel's colour code (Dec 24 and 27): light blue = known math, gold = open, green = closed. Softer since Dec 27, with Visual's
      direction (Saga style/reviews/2026-12-27-lts-tree-direction.md). Gold and green sit fairly close in lightness, so position
-     carries the difference too: green at a feather's base, gold at its tip. */
+     carries the difference too: green at a line's start, gold at its end. */
   :root { --known: #b3c4ff; --gold: #e8b35a; --green: #3fae96; --twig: #55639a; --rim: #dbe3ff; --vz-emph: #b9a8ff; }   /* emphasis in the kit's purple: amber would read as "open" here */
   h1.vz-title { margin: 4px 0 6px; font: 700 21px/1.2 var(--vz-sans); }
   .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 172px); overflow: auto; }
@@ -61,10 +61,11 @@
   #pop .chips { margin: 6px 0 0; font-size: 13px; }
   #pop ul.fl { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
   #pop ul.fl li { display: flex; align-items: baseline; gap: 6px; min-height: 26px; }
+  #pop ul.fl .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
   #pop ul.fl li span { margin-left: auto; font: 12px var(--vz-mono); color: var(--vz-dim); white-space: nowrap; }
   .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 14px; font-size: 13px; color: var(--vz-muted); }
   .vz-hud .keyline i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  .keyline .k { background: var(--known); } .vz-hud .keyline .f { width: 34px; border-radius: 5px; background: linear-gradient(90deg, var(--green) 55%, var(--gold) 80%); }
+  .keyline .k { background: var(--known); } .keyline .c { background: var(--green); } .keyline .o { background: var(--gold); }
   .vz-hint .slim { display: none; }
   #labels { min-width: 92px; }
   @media (max-width: 760px), (max-width: 980px) and (orientation: portrait), (max-height: 520px) {   /* app.js uses the same rule */
@@ -92,14 +93,14 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
 <body>
-<canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: known math branches from the trunk in light blue; each feather in the crown is green for closed problems at its base and gold for open ones at its tip"></canvas>
+<canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: known math branches from the trunk in light blue; then into fields and topics; on the ring, each problem is green if closed and gold if open; lines beyond the ring show the work recorded on it"></canvas>
 <p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-27" aria-label="Published Dec 27, 2026" title="Published Dec 27, 2026">2026-12-27</time></p>
 <div class="vz-hud" id="hud">
   <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/lefttosolve/">Left to Solve tree</a><span aria-hidden="true"> / </span>Tree of math</nav>
   <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
   <h1 class="vz-title">Left to Solve on the tree of math</h1>
-  <p class="keyline"><span><i class="k"></i>known math</span><span><i class="f"></i>closed to open</span></p>
-  <p class="lede">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, grown from the math it rests on. One hair is one problem. A feather is green as far as its problems are closed, then gold.</p>
+  <p class="keyline"><span><i class="k"></i>known math</span><span><i class="c"></i>closed</span><span><i class="o"></i>open</span></p>
+  <p class="lede">Every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, grown from the math it rests on. The ring holds every problem: green if closed, gold if open. The lines beyond it show the work recorded on each.</p>
   <ul class="key" id="key"></ul>
   <button type="button" class="vz-newto" id="newto">New here? How to read this tree ›</button>
   <button type="button" class="vz-newto" id="more" aria-expanded="false" aria-label="More about this tree">More ›</button>
@@ -107,6 +108,7 @@
   <ul class="trunks" id="trunks"></ul>
   <h3 class="sec">What the topics show</h3>
   <ul class="finds" id="finds"></ul>
+  <details id="marks"><summary>What each mark shows</summary><ul class="finds" id="markstext"></ul></details>
   <details id="about"><summary>About this tree</summary><div id="abouttext"></div></details>
 </div>
 <div class="vz-pop" id="pop" hidden><button type="button" class="vz-x" id="popx" aria-label="Close">×</button><div id="popbody"></div></div>
@@ -119,11 +121,11 @@
     <button class="vz-btn" type="button" id="reset" aria-label="Reset view">Reset<span class="wide"> view</span></button>
   </div>
   <div class="vz-foot">
-    <p class="vz-hint"><span class="wide">Tap an idea or a feather · zoom in to tap one problem · drag to pan · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
+    <p class="vz-hint"><span class="wide">Tap any branch · zoom in for smaller branches and single problems · drag to pan · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
     <p class="vz-corner vz-credits"><span>data by <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">Left to Solve</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
   </div>
 </div>
-<script src="data.js?v=20261227e"></script>
-<script type="module" src="app.js?v=20261227e"></script>
+<script src="data.js?v=20261227f"></script>
+<script type="module" src="app.js?v=20261227f"></script>
 </body>
 </html>

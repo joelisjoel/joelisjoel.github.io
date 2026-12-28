@@ -250,7 +250,7 @@ cv.addEventListener('pointermove', (e) => { if (pinned >= 0 || e.pointerType !==
 cv.addEventListener('pointerleave', () => { if (pinned < 0) card.hidden = true; });
 cv.addEventListener('click', (e) => { const [x, y] = at(e), i = pick(x, y); pinned = i === pinned ? -1 : i; draw(); show(pinned, x, y); });
 
-// ---- the live rope: live.json, written by pipeline/build_tug_live.py from our own readings of OpenGoat's totals ----
+// ---- the live rope: live.json, written by pipeline/build_tug_live.py from OpenGoat's public event log ----
 const lv = $('#lv'), lx = lv.getContext('2d'), liveBox = $('#live');
 let L = null; const dots = document.createElement('canvas');
 const pt = (s, o) => new Date(s * 1000).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', ...o });
@@ -258,17 +258,16 @@ const hm = (s) => pt(s, { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '
 const longDay = (s) => pt(s, { month: 'long', day: 'numeric' });
 const dayName = (s) => pt(s, { weekday: 'short', month: 'short', day: 'numeric' });
 fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
-  L = d; const E = d.settled.eq, N = d.settled.ne, B = d.busiest, S = d.sample, one = (a, b) => longDay(a) === longDay(b);
+  L = d; const E = d.settled.eq, N = d.settled.ne, one = (a, b) => longDay(a) === longDay(b);
   $('#find').innerHTML = `Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. Since ${esc(longDay(d.first))}, <b class="eq">Equal</b> has settled ${n(E)} tasks and <b class="neq">Not equal</b> ${n(N)}. ${Math.abs(N - E) / (N + E || 1) < 0.02 ? 'That is almost level, so the knot sits close to the middle.' : 'The rope leans toward the side that has settled more.'}`;
   $('#asof').textContent = `, ${dayName(d.first)}, ${hm(d.first)} to ${one(d.first, d.last) ? '' : `${dayName(d.last)}, `}${hm(d.last)} PT`;
-  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers the hours between two of our readings, so the wider it is, the faster tasks were settled.${L.days.length > 1 ? ' A line across marks the last reading of each day, Pacific time, and the numbers are the tasks settled since the line below it.' : ''}${B.n > (E + N) / 2 ? ` Most came in one block: ${n(B.n)} of the ${n(E + N)}, from ${hm(B.from)} to ${one(B.from, B.to) ? '' : `${longDay(B.to)}, `}${hm(B.to)} PT${one(B.from, B.to) ? ` on ${longDay(B.to)}` : ''}.` : ''}`;
-  $('#smp').textContent = `Of ${n(S.settled)} we sampled on December 27, ${n(S.checked_proofs)} are proofs that passed the Lean checker and ${n(S.accepted_answers)} are answers that OpenGoat's own reviewers accepted.`;
+  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}`;
+  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.`;
   $('#tru').textContent = `Truth, the program that re-checks known results for both sides, settled ${n(d.settled.truth)} and pulls for neither.`;
-  $('#src').href = d.source;
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
   if (document.fonts) document.fonts.ready.then(rope);
-}).catch((e) => { $('#lcap').textContent = `Could not load the live totals (${e.message}).`; });
+}).catch((e) => { $('#lcap').textContent = `Could not load the live rope (${e.message}).`; });
 
 function rope() {
   if (!L) return;
@@ -303,12 +302,12 @@ function rope() {
       for (let k = 0; k < v; k++) { const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
         if (sp < 3) c.rect(x - dx * 0.36, y - dy * 0.36, dx * 0.72, dy * 0.72); else { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } }
       c.fill(); } }); }
-  // the time line between the two sides: days, and our readings where they fit
+  // the time line between the two sides: days, and the hours where they fit
   const used = []; const free = (y, h) => used.every(([a, b]) => y + h < a || y > b) && used.push([y, y + h]);
   L.days.forEach((d, i) => { const from = i ? L.days[i - 1].to : L.first, a = Y(d.to), z = Y(from);
     if (i) { c.strokeStyle = 'rgba(238,241,239,.2)'; c.lineWidth = 1; c.beginPath(); c.moveTo(narrow ? 8 : pad, z); c.lineTo(W - (narrow ? 8 : pad), z); c.stroke(); }
     const room2 = z - a > 34, y = room2 ? a + 15 : (a + z) / 2 + 5; if (!free(y - 13, 17)) return;
-    text(dayName(d.to).split(', ')[narrow ? 1 : 1], mid, y, `600 14px ${sans}`, '#eef1ef', 'center');
+    text(dayName(d.from).split(', ')[1], mid, y, `600 14px ${sans}`, '#eef1ef', 'center');
     if (many) for (const [v, s, col] of [[d.eq, -1, '#4da3ff'], [d.ne, 1, '#ff5f64']]) text(n(v), mid + s * (narrow ? 30 : 36), y, `600 ${narrow ? 13 : 14}px ${mono}`, col, s < 0 ? 'right' : 'left'); });
   if (L.days.length < 3) for (const b of [...L.bars].reverse()) for (const t of [b.to, b.from]) { const y = Math.min(y1 + 4, Y(t) + (t === L.last ? 33 : 5)); if (free(y - 12, 14)) text(hm(t), mid, y, `13px ${mono}`, '#98a59e', 'center'); }
 }

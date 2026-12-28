@@ -880,7 +880,7 @@ sections:
             dates: "Dec 12, 2026 · live since Dec 27"
             blurb: >-
               Which side is settling more? A rope that moves with OpenGoat's
-              live totals, above the field where every lemma stood on
+              public log, above the field where every lemma stood on
               December 12.
             url: /projects/pnp/tug/
             cta: Open the tug of war
@@ -888,8 +888,8 @@ sections:
             image: /images/versions/pnp-tug.jpg
             # Dated numbers only: the rope's totals change with every update of projects/pnp/tug/live.json
             stats:
-              - n: "30 of 145"
-                label: "settled tasks we sampled on Dec 27 that are proofs checked by Lean; the other 115 are answers OpenGoat's reviewers accepted"
+              - n: "8,095"
+                label: "tasks the two sides settled on Dec 27, the rope's first day: Equal 4,059 and Not equal 4,036"
               - n: "265 to 168"
                 label: Not equal's pull against Equal's on the field of Dec 12, by our own score
               - n: "22,567"
@@ -900,8 +900,8 @@ sections:
               re-proves known theorems in Lean and supports neither.
 
               The rope counts what the two sides have done since December 27.
-              Each dot is one task that OpenGoat lists as settled, which means
-              it has its result: a proof, a refutation or an answer. The knot
+              Each dot is one task that OpenGoat's log records as settled, which
+              means it has its result: a proof, a refutation or an answer. The knot
               sits at each side's share. A settled task isn't a step toward a
               proof, and the side that settles more isn't likelier to be right.
 

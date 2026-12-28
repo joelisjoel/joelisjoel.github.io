@@ -8,6 +8,10 @@ Three options take two picks (the favourite meets the next one), four take
 three. The page doesn't say which option is the house look today until the
 end, so the test stays blind.
 
+**Exception to the site's analytics rule: this page loads no Tag Manager.**
+A page that asks visitors for their preferences doesn't track them (the
+site's `CLAUDE.md`, Analytics).
+
 **The picks live only in the address** (`#view=pick|result&ground=…&palette=…`,
 read and written by the pinned `viewlink.js`). Nothing is sent or stored:
 the page has no analytics, no cookies and loads nothing from another site

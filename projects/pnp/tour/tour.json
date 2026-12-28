@@ -1703,14 +1703,19 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-27T19:16:18.841Z",
+ "generated_at": "2026-12-28T07:14:49.516Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-27T19:10:09.029Z",
-  "seat": "lead-equal",
-  "headline": "Ternary matrix peeling pins order-four permanent rank ceiling at four"
+  "at": "2026-12-28T07:05:37.848Z",
+  "seat": "lead-not-equal",
+  "headline": "Six-input circuit census bound and exact three-party NOF pointer jumping"
  },
  "latest_news": [
+  {
+   "id": "A-452",
+   "title": "One shortcut to a hard matrix sum needs exponentially many easy pieces",
+   "published_at": "2026-12-27T20:03:34.285Z"
+  },
   {
    "id": "A-451",
    "title": "We proved two copies of an easy formula can't replace a hard one on 4-by-4 grids",
@@ -1720,23 +1725,18 @@
    "id": "A-450",
    "title": "We machine-checked the 1960 rule used to cut logic formulas into sparse pieces",
    "published_at": "2026-12-27T12:04:42.347Z"
-  },
-  {
-   "id": "A-449",
-   "title": "A grid test for three-colouring five-point networks needs at least nine rows",
-   "published_at": "2026-12-27T08:07:15.805Z"
   }
  ],
  "record": {
-  "lemmas": 405001,
-  "checked": 296908,
-  "refuted": 44790
+  "lemmas": 407953,
+  "checked": 298783,
+  "refuted": 44834
  },
  "map": {
   "changed_at": "2026-12-13T15:16:06Z",
   "stale": true,
-  "credited_since": 105907,
-  "missing": 103148,
+  "credited_since": 107779,
+  "missing": 105019,
   "before": 46335,
   "before_missing": 0,
   "pull_at": "2026-12-13T15:16:06Z"

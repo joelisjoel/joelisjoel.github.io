@@ -1,0 +1,130 @@
+// copy of style/web/20261228a/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261228a, share/). Joel's house
+// standard, Dec 27: one Share menu for every way to share. Each .share box is
+// a <details> carrying its video's address in data-share-url (absolute, with
+// the #anchor of the item or version). Download and X are plain links already
+// written into the page, so they work without this script. This script adds
+// the two that need it, Share… (the phone's own share sheet, only where the
+// browser has one) and Copy link, and closes the menu on Esc, a tap outside
+// or after a share.
+//
+// Safety: the address comes only from the page's own data attributes, never
+// from location; text is set with textContent, never innerHTML. Works under
+// the site's CSP (script-src 'self'); no third-party code.
+(() => {
+  // The address with ?source= set (before the #anchor, where it belongs)
+  const tagged = (url, source) => {
+    const u = new URL(url, location.href);
+    u.searchParams.set('source', source);
+    return u.toString();
+  };
+
+  // Tells Tag Manager about a share, if it is on the page (GA4's "share" event)
+  const count = (box, method) => {
+    if (!Array.isArray(window.dataLayer)) return;
+    window.dataLayer.push({
+      event: 'share',
+      method,
+      content_type: 'video',
+      item_id: box.dataset.shareId || '',
+    });
+  };
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    // Older browsers: a hidden textarea and the old copy command
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.className = 'share-scratch';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (!ok) throw new Error('copy failed');
+  };
+
+  const boxes = document.querySelectorAll('details[data-share-menu][data-share-url]');
+
+  // One menu open at a time; Esc or a tap outside closes it
+  const closeAll = (except) => boxes.forEach((b) => { if (b !== except) b.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    boxes.forEach((b) => {
+      if (b.open) { b.open = false; b.querySelector('summary').focus(); }
+    });
+  });
+  document.addEventListener('pointerdown', (e) => {
+    boxes.forEach((b) => { if (b.open && !b.contains(e.target)) b.open = false; });
+  });
+
+  boxes.forEach((box) => {
+    // A menu with no entry that works without this script starts hidden
+    box.hidden = false;
+    const url = box.dataset.shareUrl;
+    const status = box.querySelector('.share-status');
+    const copyBtn = box.querySelector('[data-method="copy"]');
+    const nativeBtn = box.querySelector('[data-method="share"]');
+    let timer = 0;
+
+    box.addEventListener('toggle', () => { if (box.open) closeAll(box); });
+
+    // Spoken by screen readers; shown on screen only when it is an error
+    const say = (msg, isError = false) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle('is-error', isError);
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ''; }, 2500);
+    };
+
+    if (nativeBtn && typeof navigator.share === 'function') {
+      nativeBtn.parentElement.hidden = false;
+      nativeBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: box.dataset.shareTitle || document.title,
+            text: box.dataset.shareText || '',
+            url: tagged(url, 'share'),
+          });
+          count(box, 'share');
+          box.open = false;
+        } catch (e) {
+          // Closing the sheet without sharing is not an error worth showing
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.parentElement.hidden = false;
+      const label = copyBtn.querySelector('.share-label');
+      const idle = label ? label.textContent : '';
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await copyText(tagged(url, 'copy'));
+          count(box, 'copy');
+          if (label) label.textContent = 'Copied';
+          copyBtn.classList.add('is-done');
+          say('Link copied');
+          setTimeout(() => {
+            if (label) label.textContent = idle;
+            copyBtn.classList.remove('is-done');
+          }, 2500);
+        } catch (e) {
+          say('Couldn’t copy here. Copy the address bar instead.', true);
+        }
+      });
+    }
+
+    // The plain links count when they are followed, and close the menu
+    box.querySelectorAll('a[data-method]').forEach((a) => {
+      a.addEventListener('click', () => {
+        count(box, a.dataset.method);
+        setTimeout(() => { box.open = false; }, 0);
+      });
+    });
+  });
+})();

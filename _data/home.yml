@@ -365,11 +365,11 @@ sections:
             image: /images/versions/lefttosolve-math.jpg
             stats:
               - n: "60"
-                label: ideas at the base, from counting to the zeta function
-              - n: "68%"
+                label: known ideas at the base
+              - n: "69%"
                 label: of the open problems are in number theory
               - n: "1 in 3"
-                label: proofs reviewed, to check that the Lean statement says what the problem says
+                label: proofs reviewed, to check that they answer the question
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # newest wide one plays first; the vertical cut, made for phones, sits under it.
             videos_title: More videos
@@ -379,34 +379,34 @@ sections:
                 note: "Day three: what does green mean? (3:37). Narration is a synthetic voice; music is “Lantern”, made in-house."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27. Narration is a synthetic voice; music is “Lantern”, made in-house."
+                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27. Synthetic voice; in-house music, “Lantern”."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Narration is a synthetic voice; music is “Lantern”, made in-house."
+                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%. Synthetic voice; in-house music, “Lantern”."
             source:
               - repo: lefttosolve2/open-math-agents
                 commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
                 note: Left to Solve's public repository, December 27, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
-                note: Mathlib, the library the base is pinned to
+                note: Mathlib, pinned for the base
             more: |
-              **Corrected December 27:** both Dec 26 videos first left out the
-              reviews decided by community vote. They said one proof in four had
-              been reviewed. It's one in three.
+              **Corrected December 27:** we filed about a thousand problems under
+              "no field yet" by mistake. The Dec 26 video says 3,288; it was
+              2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
+              of new work: logic is 468, not 294; no field yet is 15, not 524.
+              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/corrections.md).
+              The tree has this mistake until its next update.
 
-              The base is 60 ideas, each pinned to Mathlib, Lean's library.
-              Around them grow 63,796 problems, one hair each. A feather turns
-              green from its base as problems close.
+              Both Dec 26 videos first said one proof in four was reviewed. It's
+              one in three. In the wide ones, "yesterday" means the day before.
 
               **Green doesn't always mean answered.** Lean checks that a proof is
               right, not that it answers the right question. Left to Solve
               reviews proofs for that: 18,026 of 51,868 by December 27.
-              So far 3,945 are confirmed, 6,998 were already known, and 7,083 are flagged:
-              the Lean statement says something else.
+              Of those, 7,083 are flagged: the Lean statement says something else.
 
-              The videos show the first look, with known math in grey. In the
-              wide ones, "yesterday" means the day before. You can run
+              Run
               [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"

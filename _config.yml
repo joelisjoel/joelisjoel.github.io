@@ -14,5 +14,6 @@ exclude:
   - projects/riemann/CLAUDE.md
   - projects/pnp/CLAUDE.md
   - projects/lefttosolve/CLAUDE.md
+  - projects/lefttosolve/corrections.md      # read on GitHub, linked from the project page
   - projects/thought-balloons/CLAUDE.md
   - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served

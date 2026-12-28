@@ -22,6 +22,11 @@ community votes (`content/community_review.json`), merged by its own `lib/outcom
 the first cuts of both Dec 26 videos said "about one in four" where it is one in three (re-cut the same day, same file names). After every rebuild run the staging repo's
 `research/topical-tree/check_reviews.mjs`, which runs the site's own code against our data.
 
+**Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
+didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
+right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
+Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
+
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).
 

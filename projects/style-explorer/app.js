@@ -365,12 +365,21 @@ function caption(ctx, w, h, look, p, ink, hero, light) {
 // The test: one dimension at a time, the current favourite against the next
 // option, so three options take two picks and four take three.
 
+// "same" lists, by letter (a = ground … j = title card), the dimensions
+// where every round was "Same to me": no preference, kept apart from a
+// real choice of today's look (Quality, Dec 28).
+const LETTERS = 'abcdefghij';
 const SPEC = {
   views: ['pick', 'result'],
-  keys: Object.fromEntries(DIMS.map((d) => [d.key, d.options.map((o) => o[0])])),
+  keys: {
+    ...Object.fromEntries(DIMS.map((d) => [d.key, d.options.map((o) => o[0])])),
+    same: (v) => /^[a-j]{1,10}$/.test(v),
+  },
 };
 
 const picks = {};          // the dimensions decided so far
+const tied = new Set();    // the decided dimensions with no preference
+let sameOnly = true;       // every round of the current dimension was "Same to me"
 let view = 'pick';
 let round = 0;             // which challenger is up in the current dimension
 let champ = null;          // the current favourite in the current dimension
@@ -378,13 +387,19 @@ let champ = null;          // the current favourite in the current dimension
 const $ = (s) => document.querySelector(s);
 const current = () => DIMS.find((d) => !(d.key in picks));
 const look = (over = {}) => ({ ...TODAY, ...picks, ...over });
-const state = () => ({ view, keys: { ...picks } });
+const state = () => {
+  const same = DIMS.map((d, i) => (tied.has(d.key) ? LETTERS[i] : '')).join('');
+  return { view, keys: { ...picks, ...(same ? { same } : {}) } };
+};
 const keep = keepAddress(state);
 
 function load() {
   const s = readView(location.hash, SPEC);
   for (const k of Object.keys(picks)) delete picks[k];
-  Object.assign(picks, s.keys || {});
+  tied.clear();
+  const { same = '', ...chosen } = s.keys || {};
+  Object.assign(picks, chosen);
+  for (const ch of String(same)) { const d = DIMS[LETTERS.indexOf(ch)]; if (d && d.key in picks) tied.add(d.key); }
   view = s.view === 'result' && !current() ? 'result' : current() ? 'pick' : 'result';
   startDim();
 }
@@ -392,6 +407,7 @@ function load() {
 function startDim() {
   const d = current();
   round = 1;
+  sameOnly = true;
   champ = d ? d.options[0][0] : null;
   render();
 }
@@ -403,13 +419,15 @@ function pairing() {
   return flip ? [challenger, champ] : [champ, challenger];
 }
 
-function choose(v) {
+function choose(v, same = false) {
   const d = current();
   if (!d) return;
+  if (!same) sameOnly = false;
   champ = v;
   round++;
   if (round >= d.options.length) {
     picks[d.key] = champ;
+    if (sameOnly) tied.add(d.key); else tied.delete(d.key);
     if (!current()) view = 'result';
     keep();
     if (current()) startDim();
@@ -426,6 +444,7 @@ function back() {
     const last = done[done.length - 1];
     if (!last) return;
     delete picks[last.key];
+    tied.delete(last.key);
     view = 'pick';
     keep();
     startDim();
@@ -461,16 +480,19 @@ function render() {
     $('#lb').textContent = label(d.key, pair[1]);
     $('#round').textContent = d.options.length > 2 ? `Round ${round} of ${d.options.length - 1}` : '';
   } else {
-    const kept = DIMS.filter((x) => picks[x.key] === TODAY[x.key]).length;
+    const kept = DIMS.filter((x) => picks[x.key] === TODAY[x.key] && !tied.has(x.key)).length;
+    const changed = DIMS.filter((x) => picks[x.key] !== TODAY[x.key]).length;
+    const none = tied.size ? `, and had no preference on ${tied.size}` : '';
     $('#dim').textContent = 'Your look.';
-    $('#asktext').textContent = `You kept ${kept} of today's ${DIMS.length} choices. Share this page to send your picks: they're all in its link.`;
+    $('#asktext').textContent = `You kept ${kept} of today's ${DIMS.length} choices, changed ${changed}${none}. Share this page to send your picks: they're all in its link.`;
     const ul = $('#summary');
     ul.replaceChildren(...DIMS.map((x) => {
       const li = document.createElement('li');
       const b = document.createElement('b');
       b.textContent = x.name;
       const s = document.createElement('span');
-      s.textContent = label(x.key, picks[x.key]) + (picks[x.key] === TODAY[x.key] ? ' (today)' : ' (a change)');
+      s.textContent = label(x.key, picks[x.key]) +
+        (tied.has(x.key) ? ' (no preference, so today\'s)' : picks[x.key] === TODAY[x.key] ? ' (today)' : ' (a change)');
       li.append(b, s);
       return li;
     }));
@@ -505,9 +527,9 @@ for (const [el, i] of [[A, 0], [B, 1]]) {
 }
 $('#pa').addEventListener('click', () => choose(pair[0]));
 $('#pb').addEventListener('click', () => choose(pair[1]));
-$('#same').addEventListener('click', () => choose(champ));
+$('#same').addEventListener('click', () => choose(champ, true));
 $('#back').addEventListener('click', back);
-$('#again').addEventListener('click', () => { for (const k of Object.keys(picks)) delete picks[k]; view = 'pick'; keep(); startDim(); });
+$('#again').addEventListener('click', () => { for (const k of Object.keys(picks)) delete picks[k]; tied.clear(); view = 'pick'; keep(); startDim(); });
 addEventListener('hashchange', load);
 
 const menu = sharePanel($('#share'), {
@@ -532,7 +554,7 @@ void menu;
 // For checks (Quality, Playwright): the data and the look, read-only.
 window.STYLEX = {
   dims: DIMS.map((d) => ({ key: d.key, options: d.options.map((o) => o[0]) })),
-  picks: () => ({ ...picks }), view: () => view, pair: () => [...pair],
+  picks: () => ({ ...picks }), tied: () => [...tied], view: () => view, pair: () => [...pair],
   counts: { numbers: N, primes: PRIMES.length, eulerPrimes: euler.size, eulerRun },
   choose, frame, look,
 };

@@ -13,6 +13,8 @@ A page that asks visitors for their preferences doesn't track them (the
 site's `CLAUDE.md`, Analytics).
 
 **The picks live only in the address** (`#view=pick|result&ground=…&palette=…`,
+plus `same=`, the letters of the dimensions where every round was "Same to
+me", so a tie isn't counted as keeping today's look;
 read and written by the pinned `viewlink.js`). Nothing is sent or stored:
 the page has no analytics, no cookies and loads nothing from another site
 (`connect-src 'none'`). That is on purpose, unlike the other full-screen

@@ -698,8 +698,8 @@ sections:
 
       - id: riemann101
         title: Riemann for High School
-        meta: Video series · 3 episodes · 2026
-        updated: 2026-12-26
+        meta: Video series · 4 episodes · 2026
+        updated: 2026-12-28
         blurb: >-
           What the Riemann hypothesis says, and how the new proof works, in
           short videos that need nothing more than high-school math.
@@ -715,10 +715,10 @@ sections:
 
           This series explains the guess first, then the idea that carries the
           proof: a whole number that isn't zero is at least one. Start with
-          Episode 1. Each episode is about four minutes long.
+          Episode 1. Each episode is four or five minutes long.
 
-          Two more episodes are planned: the proof's main steps, and how people
-          are reading it. The first three may still get clearer versions as the
+          Episode 4 is a draft. One more episode is planned: how people are
+          reading the proof. The others may still get clearer versions as the
           series grows.
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
@@ -798,6 +798,27 @@ sections:
               million, a thousand times is best. In general the best m is the
               square root of x, and in this proof that's where the one half
               comes from.
+          - id: ep4
+            title: "The relay"
+            dates: Draft, Dec 28, 2026
+            blurb: >-
+              The whole proof as a relay race: five runners pass on one
+              question, and the last one brings it home.
+            videos:
+              - file: /projects/riemann101/videos/riemann101-ep4.mp4
+                date: Dec 28, 2026
+                share: false
+                note: "draft, 5 min"
+            more: |
+              The question is how far above its smooth curve the count of the
+              primes can climb. The proof builds a many-sided box that the
+              primes divide. It puts a ceiling on the box's size, then a floor
+              under it. Between them, the climb has to stay close to a square
+              root. An idea of Edmund Landau's from 1905 does the rest.
+
+              In the picture of a running track, each light is 100 lines of the
+              proof's code. The floor alone takes 37% of it. The step that
+              squeezes the two together takes 218 lines out of 295,700.
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 3 versions · 2026

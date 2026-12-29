@@ -24,8 +24,7 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
   the slur, vandal-title, adult and unusual-traffic filters as it builds, and
   `scrub.py` afterwards must change nothing. Don't rebuild `globe1/`.
 
-Ground rules (Joel's brief): public, external data only; no employer data of
-any kind; built on Joel's own time and accounts. Keep everything at country,
+Ground rules: public data only; nothing private. Keep everything at country,
 language and day level. Adult content is hidden by default with a switch
 (Joel, Dec 23, 2026); the one list is `data-tools/adult.py`.
 

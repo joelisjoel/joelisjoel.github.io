@@ -68,6 +68,11 @@ whats_new:
       subtitle: "Five states on the tree, a 118-digit counterexample, and a proof that answered a different question."
       url: /projects/treeofmath/#latest
     - date: 2026-12-29
+      series: tb
+      title: "What does Earth mean by “football”?"
+      subtitle: "A year of Wikipedia reads, split into five games. In June, soccer leads in all 75 countries counted."
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-29
       series: lts
       title: "Where is the open math?"
       subtitle: "Almost half of the open problems sit on one branch: conjectures about number sequences."
@@ -335,9 +340,8 @@ sections:
           Talk data and art with us on [the Data Arts Discord](https://discord.gg/xpEEmRREts).
 
       # Thought Balloons (Saga series thought-balloons), at Joel's request on
-      # Dec 23, 2026 ("an interactive tool published on Joel is Joel"). Not in
-      # the deck yet: second, after Data Arts, as the newest project. Two
-      # versions since Dec 25 (Joel: "good enough to publish"): the new globe at
+      # Dec 23, 2026. Not in the deck yet: second, after Data Arts, as the newest
+      # project. Two versions since Dec 25 (Joel, Dec 25): the new globe at
       # globe/ and the first version, frozen, at globe1/. The numbers come from
       # each version's data (projects/thought-balloons/globe/data, printed by
       # data-tools/findings.py; globe1/data for the first version, adult content
@@ -346,7 +350,7 @@ sections:
       - id: thought-balloons
         title: Thought Balloons
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-26
+        updated: 2026-12-29
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
@@ -391,6 +395,9 @@ sections:
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-29.mp4
+                date: 2026-12-29
+                note: "Daily · What does Earth mean by “football”? One word, five games: split by game, its balloon comes apart, and only in June does soccer lead in every country with 100 or more reads a day (1:18)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-28.mp4
                 date: 2026-12-28
                 note: "Daily · What does Earth think of Doomsday? On a graph, the new Avengers film has a flat top. On the globe, its balloon swings across the Arctic as the film opens in one country after another (1:22)."

@@ -182,11 +182,12 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
+  <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with two minutes and a map</a>.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 28, 11:14 AM PT · a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
+  <li><a href="#start"><b>&#9656;</b>Start here</a></li>
   <li><a href="#where"><b>0</b>Where it stands</a></li>
   <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
   <li><a href="#neq"><b>2</b>The case for not equal</a></li>
@@ -198,6 +199,34 @@ footer a{color:inherit}
 </ol></nav>
 
 <main>
+<section class="band" id="start"><div class="wrap">
+  <p class="num">Start here: P vs NP in two minutes</p>
+  <h2>Three colors, a million dollars</h2>
+  <div class="ch">
+  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-2026-12-28-poster.jpg?v=afb856ab3f" src="/projects/pnp/videos/pnp-2026-12-28.mp4?v=2a8972a6bf" aria-label="Video: Three colors, a million dollars"></video>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#start" data-share-id="pnp-2026-12-28" data-share-title="P vs NP: Three colors, a million dollars" data-share-text="Can you color a map so that no two neighbors match? That puzzle holds the whole question.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-2026-12-28.mp4?v=2a8972a6bf" download="pnp-2026-12-28.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>2:03, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/f7a8b16ce568d7f9477270562aeeccc266d90317/pnp/tourvid/v7/sources.md" aria-label="Sources, line by line: Three colors, a million dollars">Sources, line by line</a></p></figcaption></figure>
+  <div class="txt">
+  <p class="lede">Can you color a map so that no two neighbors match? That puzzle holds the whole question.</p>
+  <ul class="pts">
+    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
+    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is 46 of the 48 connected states.</li>
+    <li><b>Other maps can be done.</b> Three colors are enough for the county maps of seven of those states: Connecticut, Delaware, Maryland, Massachusetts, Nevada, New Hampshire and Rhode Island.</li>
+    <li><b>Telling them apart is P vs NP.</b> Checking a finished map is quick. A method that is quick for every map, however big, would prove P = NP. A proof that there is none would prove P ≠ NP. <span class="src"><a href="https://mathworld.wolfram.com/Three-ColoringProblem.html">Why this puzzle stands in for the rest</a></span></li>
+    <li>We worked out every coloring from the Census Bureau's map shapes, and a second solver agreed.</li>
+  </ul>
+  </div>
+  </div>
+</div></section>
+
 <section class="band" id="where"><div class="wrap">
   <p class="num">Chapter 0</p>
   <h2>Where it stands</h2>

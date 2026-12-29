@@ -984,17 +984,21 @@ sections:
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
             blurb: >-
-              Seven short videos: what each answer would have to prove, the
-              case for equal and for not equal, and the leading lines of
-              argument. Then a review of OpenGoat's approach. A draft that
-              grows most days.
+              Start with two minutes and a map. Then seven short videos: what
+              each answer would have to prove, the case for equal and for not
+              equal, and the leading lines of argument. Then a review of
+              OpenGoat's approach. A draft that grows most days.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
-            # The newest follow-on, then chapter 0: the other six play beside
+            # The two-minute start, the review, then chapter 0: the other six play beside
             # their chapters in the tour
             videos_title: More videos
             videos:
+              - file: /projects/pnp/videos/pnp-2026-12-28.mp4
+                date: Dec 28, 2026
+                note: "Three colors, a million dollars: P vs NP in two minutes, on one puzzle. Four colors do the US map, three can't, and nobody knows a quick way to tell, for every map, whether three will do. A draft."
+                share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4
                 date: Dec 27, 2026
                 note: "Is OpenGoat getting closer? A review of the approach: eight lines of attack, four tests, three blind spots. On the record of Dec 26. A draft."
@@ -1004,8 +1008,8 @@ sections:
                 note: "Chapter 0, where it stands, on the record of Dec 26 and OpenGoat's live count of Dec 27. The other six chapters' videos play in the tour, each beside its chapter. A draft."
                 share: false
             stats:
-              - n: "8"
-                label: "videos, 27 minutes in all: seven chapters and a review"
+              - n: "9"
+                label: "videos, 29 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1017,7 +1021,9 @@ sections:
               every method there could ever be, and three known barriers rule
               out the usual ways of making one.
 
-              Each video is about three minutes and pairs what experts have
+              New here? The first video tells the whole question with one
+              puzzle: coloring the US map with three colors. Each of the
+              others is about three minutes and pairs what experts have
               written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
               has built toward it. Beside each one are a few facts worth
               keeping, a Share menu with the download, and the source of every

@@ -1078,21 +1078,9 @@ sections:
         more: |
           P vs NP asks whether every problem whose answer is easy to check is
           also easy to solve. [OpenGoat](https://opengoat.com/pnp), a project
-          by Ami & Lior built in Brilliant, is
-          attacking it in public with a fleet of AI agents. The
-          [Lean](https://lean-lang.org/) proof checker is the only judge of
-          what counts.
-
-          Each version below is a new way to read that record. [Tug 1](#tug1)
-          sorted it by the answer each result supports and followed it day by
-          day until December 6. On December 7 the fleet regrouped into Equal,
-          Not equal and Truth. The [tug of war](#tug) shows Equal and Not equal
-          pulling on the question, with Truth supporting neither. The newest
-          view is at the top; scroll down for the first.
-
-          The numbers come
-          from OpenGoat's public record. This is an independent
-          visualization, not made by OpenGoat.
+          by Ami & Lior, is attacking it in public with a fleet of AI agents,
+          and [Lean](https://lean-lang.org/) checks their proofs. This is an
+          independent view of that record, not made by OpenGoat.
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:

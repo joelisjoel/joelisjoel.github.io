@@ -319,6 +319,9 @@ sections:
         # Rendered from the page itself (panels hidden)
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
+        # For the project-page layout's YouTube button; the playlist link is view-only
+        hashtag: ThoughtBalloons
+        playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
         more: |
           What is the world thinking about today? Thought Balloons is a cartoon
           answer, drawn from what people read on [Wikipedia](https://www.wikipedia.org/).
@@ -356,7 +359,7 @@ sections:
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-28.mp4
                 date: 2026-12-28
-                note: "Daily · One film, three opening nights: a flat top on a graph, and the balloon that follows a film’s release round the world (1:22)."
+                note: "Daily · What does Earth think of Doomsday? On a graph, the new Avengers film has a flat top. On the globe, its balloon swings across the Arctic as the film opens in one country after another (1:22)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-27.mp4
                 date: 2026-12-27
                 note: "Daily · Bigger isn’t higher: two days that look the same on a graph, and the balloons that tell them apart (1:19)."
@@ -497,7 +500,7 @@ sections:
             dates: Dec 29, 2026
             blurb: >-
               Open, flagged, solved, vetted, or solved before: every problem by
-              its state. A phone climbs the tree one level at a time.
+              its state. Tap a branch and the view glides to it.
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
@@ -537,8 +540,10 @@ sections:
               3,930 and flagged 6,983. In algebra, 70% of the problems are solved
               but not vetted; in number theory, 22%.
 
-              On a phone, you can also
-              [see the whole tree at once](/projects/treeofmath/viz/?tree=whole).
+              **To go around**, tap any branch, on a phone too. The tree turns
+              to it and makes room for it, with what it grows from and what
+              grows from it. The rows on its card lead back down to the
+              [whole tree](/projects/treeofmath/viz/).
           - id: math
             title: "Second version · three colors, in three videos"
             dates: Dec 26–27, 2026

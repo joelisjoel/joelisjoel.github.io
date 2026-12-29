@@ -27,7 +27,7 @@ Pushing to `main` publishes within about a minute.
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
 | `projects/riemann101/` | Exploring the Riemann Proof (item `riemann101`; "Riemann for High School" until Dec 29, when Joel renamed it; the address stays): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
-| `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `viz/` (the interactive tree) and `viz/levels/` (its phone view, one level at a time), both exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link, and `/mathtree/` a second one. Redirect stubs: `/projects/treeofmath/vis/` (and its `levels/`), `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
+| `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `viz/` (the interactive tree), exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link, and `/mathtree/` a second one. Redirect stubs: `/projects/treeofmath/vis/` (and its `levels/`), `/projects/treeofmath/viz/levels/`, `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
@@ -165,9 +165,9 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. The nine full-screen visualizations (the Riemann views in
+  more. The eight full-screen visualizations (the Riemann views in
   `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Tree of
-  Math's in `projects/treeofmath/viz/`, `viz/levels/` and `tree/`, and the P vs NP views in
+  Math's in `projects/treeofmath/viz/` and `tree/`, and the P vs NP views in
   `projects/pnp/tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
   measurement, Saga #20 and #37): the same two script tags before `</head>`,
   and the same Google hosts added to their own CSP's `img-src`, `script-src`

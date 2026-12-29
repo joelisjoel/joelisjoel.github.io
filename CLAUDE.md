@@ -20,14 +20,14 @@ Pushing to `main` publishes within about a minute.
 | `_includes/versions.html` | An item's versions on its own page: an index, then one section per version (see Versions below) |
 | `_includes/icons/*.svg` | Brand icons (Simple Icons, CC0) |
 | `assets/site.css` | All styles; dark by default (a light palette is kept for a future switch) |
-| (house style) | **Not in this repo.** The versioned house style (`web/ viz/ video/ audio/ voice/`, dated folders like `20261128a`) lives in `style/` of `joelisjoel/Saga` (private), moved there 2026-12-12. Start new visualizations, videos and sound from the current version in its `style/README.md`. A page that needs the shared code carries a pinned copy next to itself (e.g. `projects/lefttosolve/tree/viz-kit.css`) |
+| (house style) | **Not in this repo.** The versioned house style (`web/ viz/ video/ audio/ voice/`, dated folders like `20261128a`) lives in `style/` of `joelisjoel/Saga` (private), moved there 2026-12-12. Start new visualizations, videos and sound from the current version in its `style/README.md`. A page that needs the shared code carries a pinned copy next to itself (e.g. `projects/treeofmath/tree/viz-kit.css`) |
 | `images/home/` | Card thumbnails, 640x360 JPEG |
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
 | `projects/riemann101/` | Riemann for High School (item `riemann101`): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
-| `projects/lefttosolve/` | Left to Solve tree (LTS is "Left to Solve", lefttosolve.com): the item page plus one full-screen view per version, `math/` (the tree of math, exported from the staging repo) and `tree/` (the first tree) (notes: `projects/lefttosolve/CLAUDE.md`); `/lts/`, `/projects/left-to-solve/` and the old `/projects/learntosolve/` (and its `tree/`) are redirect stubs |
+| `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `vis/` (the interactive tree, exported from the staging repo) and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link. Redirect stubs: `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
@@ -70,7 +70,7 @@ Pushing to `main` publishes within about a minute.
   that change nothing people can see. **Chip colours:** only three tints
   exist (the dataviz palette's first three slots, the only colours that
   stay apart for colour-blind readers on both themes), and they belong to
-  Joel's hot series: Riemann, P vs NP and Left to Solve. Don't add a fourth
+  Joel's hot series: Riemann, P vs NP and the Tree of Math (key `lts`). Don't add a fourth
   or move one to another series without running the validator.
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
@@ -164,8 +164,8 @@ Pushing to `main` publishes within about a minute.
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
   more. The eight full-screen visualizations (the Riemann views in
-  `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Left to
-  Solve trees in `projects/lefttosolve/math/` and `tree/`, and the P vs NP views in
+  `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Tree of
+  Math's in `projects/treeofmath/vis/` and `tree/`, and the P vs NP views in
   `projects/pnp/tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
   measurement, Saga #20 and #37): the same two script tags before `</head>`,
   and the same Google hosts added to their own CSP's `img-src`, `script-src`

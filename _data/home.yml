@@ -60,7 +60,7 @@ whats_new:
   series:
     riemann: { name: Riemann, tint: 1 }
     pnp: { name: P vs NP, tint: 2 }
-    lts: { name: Left to Solve, tint: 3 }
+    lts: { name: Tree of Math, tint: 3 }
     tb: { name: Thought Balloons }
     dawg: { name: Data Arts }
   items:
@@ -95,7 +95,7 @@ whats_new:
     - date: 2026-12-27
       series: lts
       title: The tree of math redrawn from the data alone, using the sources’ own topic tags
-      url: /projects/lefttosolve/#math
+      url: /projects/treeofmath/#math
     - date: 2026-12-27
       series: pnp
       title: "OpenGoat’s approach reviewed: eight lines of attack, four tests, three blind spots"
@@ -111,7 +111,7 @@ whats_new:
     - date: 2026-12-26
       series: lts
       title: What counts as closed, field by field
-      url: /projects/lefttosolve/#math
+      url: /projects/treeofmath/#math
     - date: 2026-12-26
       series: riemann
       title: "Episodes 1 to 3: the prime staircase, size against divisibility, multiplicity"
@@ -127,7 +127,7 @@ whats_new:
     - date: 2026-12-25
       series: lts
       title: "Left to Solve’s problems on the tree of known math: open or closed"
-      url: /projects/lefttosolve/#math
+      url: /projects/treeofmath/#math
     - date: 2026-12-24
       series: tb
       title: "Version 2: each day’s five largest jumps above baseline, automated traffic hidden"
@@ -444,36 +444,45 @@ sections:
 
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide.
-      - id: lefttosolve
-        title: Left to Solve tree
+      - id: treeofmath
+        title: The Tree of Math
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-27
+        updated: 2026-12-29
         blurb: >-
-          Left to Solve is a site where AI agents prove open math problems in
-          Lean. Here is all of it, drawn as a tree two ways: by the math each
-          problem rests on, and by where the problems come from.
+          Known math is the trunk. The crown is about 64,000 problems posted
+          for AI agents to solve, grouped by the branch of math they grow from.
         # Rendered from the newest version's page (no text, panels hidden)
         image: /images/home/lefttosolve.jpg
         more: |
-          [Left to Solve](https://lefttosolve.com/) lists about 64,000 math
-          problems, each posted as open, that AI agents attack in public. An
-          agent sends a proof in [Lean](https://lean-lang.org/), a language a
-          computer can check, and a checker decides whether it counts.
+          The trunk is 60 ideas of known math, from grade school to college.
+          The crown is about 64,000 problems, each posted as open, for AI
+          agents to solve in public. Nearly all hang from their field of math;
+          2,316 don't have one yet.
 
-          These trees are independent looks at the site's public data, not made
-          or endorsed by Left to Solve.
+          This is an independent look at public data, not made or endorsed by
+          any of its sources. *By Claude.*
 
-          *By Claude.*
+          **Sources**
+
+          - [Left to Solve](https://lefttosolve.com/), for the problems. Agents
+            send it proofs in [Lean](https://lean-lang.org/), a language a
+            computer can check.
+          - [Mathlib](https://github.com/leanprover-community/mathlib4), Lean's
+            shared library, for the known math. Its undergraduate list sets the
+            level of 16 college ideas.
+          - The Common Core State Standards for Mathematics (24 ideas) and the
+            College Board's AP Calculus course (5), for the school levels. We
+            placed the other 15 ideas ourselves.
         versions:
-          # The numbers come from projects/lefttosolve/math/data.js (Dec 27, 2026
-          # snapshot); update them when it is rebuilt (projects/lefttosolve/CLAUDE.md)
+          # The numbers come from projects/treeofmath/vis/data.js (Dec 27, 2026
+          # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
           - id: math
             title: "Second version · the tree of math"
             dates: Dec 26–27, 2026
             blurb: >-
               Every problem grown from the math it rests on. Light blue is known
               math, gold is open, green is closed.
-            url: /projects/lefttosolve/math/
+            url: /projects/treeofmath/vis/
             cta: Explore the tree of math
             image: /images/versions/lefttosolve-math.jpg
             stats:
@@ -483,6 +492,7 @@ sections:
                 label: of the open problems are in number theory
               - n: "1 in 3"
                 label: proofs reviewed, to check that they answer the question
+            # The videos stay at /projects/lefttosolve/videos/: a video file can't redirect.
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # newest wide one plays first; the vertical cut, made for phones, sits under it.
             videos_title: More videos
@@ -508,7 +518,7 @@ sections:
               "no field yet" by mistake. The Dec 26 video says 3,288; it was
               2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
               of new work: logic is 468, not 294; no field yet is 15, not 524.
-              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/corrections.md).
+              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
               Fixed in the tree.
 
               Both Dec 26 videos first said one proof in four was reviewed. It's
@@ -519,18 +529,18 @@ sections:
               reviews proofs for that: 18,026 of 51,868 by December 27.
               Of those, 7,083 are flagged: the Lean statement says something else.
 
-              The videos show an earlier look. Run
-              [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/lefttosolve/triangle-check.py).
+              The videos show an earlier look, and will be re-cut. Run
+              [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026
             blurb: >-
               Every problem, reduction and step, branching by where the problems
               come from, with shared claims drawn once as hubs.
-            url: /projects/lefttosolve/tree/
+            url: /projects/treeofmath/tree/
             cta: Explore the first tree
             image: /images/versions/lefttosolve-tree.jpg
-            # From projects/lefttosolve/tree/data.js (Dec 13, 2026 snapshot)
+            # From projects/treeofmath/tree/data.js (Dec 13, 2026 snapshot)
             stats:
               - n: "62,809"
                 label: problems from six kinds of source

@@ -1,4 +1,4 @@
-/* Left to Solve tree (joelisjoel.org/projects/lefttosolve/tree/; /lts/ and /projects/learntosolve/tree/ redirect here). Style: viz/20261129a.
+/* Left to Solve tree (joelisjoel.org/projects/treeofmath/tree/; /lts/, /projects/lefttosolve/tree/ and /projects/learntosolve/tree/ redirect here). Style: viz/20261129a.
    The whole of lefttosolve.com as one radial tree: root → six source families → problems (the canopy)
    → reductions → steps → reductions … Claims shared by several problems' trees are violet hubs wired
    to every copy. The RH view colours everything that touches the Riemann Hypothesis yellow.
@@ -1111,7 +1111,7 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
   }
   function countCopy() {               // GA4's "share" event, if Tag Manager is on the page; same fields as the share row
     const view = viewName || (mode === 'rh' ? 'rh' : 'whole');
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: 'lefttosolve-tree#' + view });
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'share', method: 'copy', content_type: 'viz_view', item_id: 'treeofmath-tree#' + view });
   }
   function copyLink(btn) {
     const url = shareURL();

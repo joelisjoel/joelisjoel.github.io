@@ -1,13 +1,21 @@
-# Left to Solve tree
+# The Tree of Math
 
 ## Where things are
 
-Joel's project layout (see `projects/riemann/CLAUDE.md`): the item page is
-`/projects/lefttosolve/` (item `lefttosolve` in `_data/home.yml`, with a `versions:` list),
-the first tree is `/projects/lefttosolve/tree/` (`index.html`, `app.js`, `data.js`), the
-second, **the tree of math**, is `/projects/lefttosolve/math/`, and the project's
-videos go in `projects/lefttosolve/videos/` with a `<name>-poster.jpg` beside each.
-Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
+Joel, desk, Dec 28: "Let's rename this project "The Tree of Math" with LTS as just one source of data", and Dec 29,
+"yes" to the new address. The page is `/projects/treeofmath/` (item `treeofmath` in `_data/home.yml`, with a `versions:`
+list), the interactive tree is `/projects/treeofmath/vis/` (his layout for every project: page at `/projects/<project>`,
+alias `/<project>`, viz at `<project>/vis`), and the first tree is `/projects/treeofmath/tree/` (`index.html`, `app.js`,
+`data.js`). `/treeofmath/` is the short link.
+
+**Old addresses are redirect stubs; never delete one** (`assets/redirect.js` keeps `?query` and `#hash`). They point straight at
+the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-to-solve/` and `/projects/learntosolve/` → the page;
+`/projects/lefttosolve/math/` → `vis/`; `/projects/lefttosolve/tree/`, `/projects/learntosolve/tree/` and `/lts/` → `tree/`
+(`/lts/#rh` opens the RH view; the explainer video says "joelisjoel dot org slash L T S"). The version ids are still `math` and
+`tree`, so old `#math` and `#tree` links open the right section.
+
+**The posted videos stay in `projects/lefttosolve/videos/`**, because a video file can't redirect. New ones go in
+`projects/treeofmath/videos/`, with a `<name>-poster.jpg` beside each. Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
 1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24:
 "I'm not posting this edition"). `lefttosolve-2026-12-26.mp4` is day three (`video/lts-2026-12-26/`), without its
 first cut's claim that the OEIS marks A400474 as proved: Joel opened that page on Dec 27 and didn't see
@@ -30,9 +38,9 @@ Don't post either video until it is re-cut; keep the corrections on the page as 
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).
 
-**The tree of math (`math/`) is exported, not written here.** Its source is the staging repo's
+**The interactive tree (`vis/`) is exported, not written here.** Its source is the staging repo's
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
-`to_site.py <this repo>/projects/lefttosolve/math <version stamp>`. Its README has the colour code
+`to_site.py <this repo>/projects/treeofmath/vis <version stamp>`. Its README has the colour code
 (Joel, Dec 24 and 27: light blue known math, gold open, green closed; it was grey until Dec 27), the views and the counts. Its
 look since the evening of Dec 27 is data only, after Joel's desk note ("keep the image faithful to the data"): fields split into branches
 made from the sources' own topic tags, a ring shows each problem's state, and a line goes out only for recorded work. The staging folder's
@@ -41,21 +49,13 @@ rebuild. Links made before that with an `at=` position open the right view witho
 update version `math` in `_data/home.yml` (stats, article, `source:` commit) and the picture
 `images/versions/lefttosolve-math.jpg` (also its social card). Style: `viz/20261228a`, with
 the two-corner credits; `to_site.py` sets the corner date from the version stamp.
-Its share and copy events are `lefttosolve-math#<view>`.
+Its share and copy events are `treeofmath-vis#<view>` (`lefttosolve-math#<view>` before Dec 29), and the first tree's are
+`treeofmath-tree#<view>` (`lefttosolve-tree` before Dec 29, `learntosolve-tree` before Dec 23), so a report across those dates needs every name.
 
 The rest of this file is about the first tree, `tree/`.
-The name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23).
-Old addresses are redirect stubs (`assets/redirect.js`, keeps `?query` and `#hash`):
-`/lts/` → the tree (`/lts/#rh` opens the RH view; the explainer video says
-"joelisjoel dot org slash L T S", so keep it) and `/projects/left-to-solve/` → the item page.
-Until Dec 23 the project lived at `/projects/learntosolve/`; stubs there send the item page
-and `tree/` (with any `#view=` link) to the new address. The card thumbnail keeps its old
-file name, `/images/home/learntosolve.jpg`, because an image can't redirect and shared
-cards point at it.
-Analytics changed name with the move: the tree's copy-link event was `learntosolve-tree#<view>`
-before Dec 23 and is `lefttosolve-tree#<view>` after, and the card's ids changed the same
-way, so a report across the date needs both names.
-
+The source's name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23). The card thumbnails keep their old
+file names, `/images/home/learntosolve.jpg` and `/images/versions/lefttosolve-math.jpg`, because an image can't redirect and
+shared cards point at them.
 
 Style: `viz/20261129a` (see `style/README.md` in `joelisjoel/Saga`). Built Dec 12, 2026, from an
 approved prototype; keep its look (dark ground `#000103`, cyan structure,
@@ -187,7 +187,7 @@ python3 -I build_db.py oma lts.db          # also writes grh_candidates.json nex
 # RH restated in other words (no zeros of zeta with 1/2 < Re s < 1) is matched by
 # hand too, in rh_confirmed.json: search the claims for riemannZeta zero-free forms.
 python3 -I export_layout.py lts.db data.js
-cp data.js <this repo>/projects/lefttosolve/tree/data.js
+cp data.js <this repo>/projects/treeofmath/tree/data.js
 ```
 
 Then bump the `?v=` on `data.js` (`DATA_URL` in `app.js`) and on `app.js`
@@ -208,5 +208,5 @@ Statuses are as the repository recorded them at the snapshot.
 (`renderMs`), `pick`, `hubScreen`, `nodeScreen`, `problemNode`, `showHit`,
 `walk`, `setMode`, `resetView`, `goTo`, `parseHash`, `hashFor`, `resolveView` and
 `viewNames` for Playwright. Serve the repo root
-statically (`python3 -m http.server`) and open `/projects/lefttosolve/tree/`; Jekyll isn't needed
+statically (`python3 -m http.server`) and open `/projects/treeofmath/tree/`; Jekyll isn't needed
 for this page.

@@ -42,9 +42,9 @@ hero:
 
 sections:
   - id: projects
-    # The Discord invite a project page shows until the project has one of its
-    # own (web style 20261229c): Joel's server invite that never expires (Dec 29).
-    discord: https://discord.gg/xpEEmRREts
+    # No section-wide Discord invite: each project has its own channel (Joel,
+    # Dec 29), so a project page shows a Discord button only from its own
+    # `discord:` line, and never another project's invite.
     title: Projects
     page_style: gallery
     blurb: Things I'm working on recently.

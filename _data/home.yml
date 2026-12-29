@@ -317,6 +317,9 @@ sections:
 
           The globe holds 362 days, from December 23, 2025 to December
           22, 2026. Each version below is a new way to read the same year.
+
+          The videos are also going up on YouTube, in
+          [the #ThoughtBalloons playlist](https://www.youtube.com/playlist?list=PLEBPdwV3Yysg).
         # Versions: newest first (see "Versions" in CLAUDE.md for the fields).
         versions:
           - id: globe

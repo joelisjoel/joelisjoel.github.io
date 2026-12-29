@@ -1,5 +1,5 @@
-// copy of style/web/20261228a/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
-// The Share menu under a video (web style 20261228a, share/). Joel's house
+// copy of style/web/20261229d/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261228c, share/). Joel's house
 // standard, Dec 27: one Share menu for every way to share. Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with
 // the #anchor of the item or version). Download and X are plain links already
@@ -12,10 +12,20 @@
 // from location; text is set with textContent, never innerHTML. Works under
 // the site's CSP (script-src 'self'); no third-party code.
 (() => {
-  // The address with ?source= set (before the #anchor, where it belongs)
-  const tagged = (url, source) => {
+  // Analytics' standard link tags for each way of sharing (web style 20261228c;
+  // Joel, Dec 28: "utm ok"; the values are Distribution's). The campaign is the
+  // video's id. They go in the query, before the #anchor, where they belong.
+  const TAGS = {
+    copy: { utm_source: 'copy_link', utm_medium: 'share' },
+    share: { utm_source: 'share_sheet', utm_medium: 'share' },
+  };
+  const tagged = (url, method, id) => {
     const u = new URL(url, location.href);
-    u.searchParams.set('source', source);
+    for (const k of [...u.searchParams.keys()]) {
+      if (k === 'source' || k.startsWith('utm_')) u.searchParams.delete(k);
+    }
+    Object.entries(TAGS[method]).forEach(([k, v]) => u.searchParams.set(k, v));
+    if (id) u.searchParams.set('utm_campaign', id);
     return u.toString();
   };
 
@@ -88,7 +98,7 @@
           await navigator.share({
             title: box.dataset.shareTitle || document.title,
             text: box.dataset.shareText || '',
-            url: tagged(url, 'share'),
+            url: tagged(url, 'share', box.dataset.shareId),
           });
           count(box, 'share');
           box.open = false;
@@ -104,7 +114,7 @@
       const idle = label ? label.textContent : '';
       copyBtn.addEventListener('click', async () => {
         try {
-          await copyText(tagged(url, 'copy'));
+          await copyText(tagged(url, 'copy', box.dataset.shareId));
           count(box, 'copy');
           if (label) label.textContent = 'Copied';
           copyBtn.classList.add('is-done');

@@ -1703,14 +1703,19 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-28T19:14:53.992Z",
+ "generated_at": "2026-12-29T07:13:51.806Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-28T19:00:39.539Z",
+  "at": "2026-12-29T07:10:07.423Z",
   "seat": "lead-equal",
-  "headline": "Two-term Pfaffian sum refutes doubled Hadamard floor on six vertices"
+  "headline": "Entropy equation H_2(alpha)=(1+alpha)/2 fixes odd-distance limit as rho^Haf(8) confirms four"
  },
  "latest_news": [
+  {
+   "id": "A-456",
+   "title": "Simple six-switch formulas get divisibility by three wrong at least 10 times in 64",
+   "published_at": "2026-12-28T20:04:21.396Z"
+  },
   {
    "id": "A-455",
    "title": "We proved simple polynomial reasoning can't show an eleven-point graph needs four colours",
@@ -1720,23 +1725,18 @@
    "id": "A-454",
    "title": "Multiplying tables of bits the algebraic way needs nearly two products per entry",
    "published_at": "2026-12-28T12:06:26.473Z"
-  },
-  {
-   "id": "A-453",
-   "title": "We proved one shortcut to an open coloring question cannot work",
-   "published_at": "2026-12-28T08:04:28.798Z"
   }
  ],
  "record": {
-  "lemmas": 411783,
-  "checked": 301740,
-  "refuted": 44894
+  "lemmas": 415365,
+  "checked": 303861,
+  "refuted": 44947
  },
  "map": {
   "changed_at": "2026-12-13T15:16:06Z",
   "stale": true,
-  "credited_since": 110736,
-  "missing": 107976,
+  "credited_since": 112857,
+  "missing": 110097,
   "before": 46335,
   "before_missing": 0,
   "pull_at": "2026-12-13T15:16:06Z"

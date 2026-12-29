@@ -40,6 +40,95 @@ hero:
     Currently on leave from Google to take care of family business.
     This is Joel's “just for fun” page with writing, philosophy and fun projects.
 
+# What's new (Joel, Dec 28: "add a what's new section above projects. Keep
+# it short about five lines and just show the most recent dated updates with
+# links to video anchors or project pages and let the user expand that").
+# Newest first. The homepage shows the first `show` lines and folds the rest.
+# When you publish something people can watch or open, add one line at the
+# top: date (Pacific; the video's own date if it has one), what (the project,
+# as people know it), title (the video's or page's title), url (the item page
+# with the version's #anchor, or the page itself).
+whats_new:
+  title: What's new
+  show: 5
+  items:
+    - date: 2026-12-28
+      what: P vs NP tour
+      title: Three colors, a million dollars
+      url: /projects/pnp/tour/#start
+    - date: 2026-12-28
+      what: Thought Balloons daily
+      title: One film, three opening nights
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-28
+      what: Riemann for High School
+      title: "Episode 4: The relay (draft)"
+      url: /projects/riemann101/#ep4
+    - date: 2026-12-28
+      what: P vs NP tour
+      title: "Chapter 6, new cut: What would answer it?"
+      url: /projects/pnp/tour/#watch
+    - date: 2026-12-28
+      what: P vs NP
+      title: The tug of war gets a live rope
+      url: /projects/pnp/#tug
+    - date: 2026-12-27
+      what: Thought Balloons daily
+      title: Bigger isn’t higher
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-27
+      what: Left to Solve
+      title: The tree of math, drawn from data only
+      url: /projects/lefttosolve/#math
+    - date: 2026-12-27
+      what: P vs NP tour
+      title: Is OpenGoat getting closer?
+      url: /projects/pnp/tour/#review
+    - date: 2026-12-27
+      what: P vs NP tour
+      title: New cuts of chapters 0 to 5
+      url: /projects/pnp/tour/
+    - date: 2026-12-26
+      what: Thought Balloons daily
+      title: Many Christmases
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-26
+      what: Left to Solve
+      title: What does green mean?
+      url: /projects/lefttosolve/#math
+    - date: 2026-12-26
+      what: Riemann for High School
+      title: Episodes 1 to 3
+      url: /projects/riemann101/
+    - date: 2026-12-26
+      what: P vs NP
+      title: The guided tour
+      url: /projects/pnp/tour/
+    - date: 2026-12-25
+      what: Thought Balloons daily
+      title: Visualizing the Noosphere
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-25
+      what: Left to Solve
+      title: "The tree of math: grey, gold and green"
+      url: /projects/lefttosolve/#math
+    - date: 2026-12-24
+      what: Thought Balloons
+      title: "The new globe: top 5 a day"
+      url: /projects/thought-balloons/#globe
+    - date: 2026-12-23
+      what: Thought Balloons
+      title: A year of Wikipedia reading on a globe
+      url: /projects/thought-balloons/#globe1
+    - date: 2026-12-17
+      what: Data Arts Working Group
+      title: The pitch video and essay
+      url: /projects/data_arts/
+    - date: 2026-12-13
+      what: Riemann Proof Viz
+      title: Knowledge tree 2
+      url: /projects/riemann/#knowtree2
+
 sections:
   - id: projects
     title: Projects

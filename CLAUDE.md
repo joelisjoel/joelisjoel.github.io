@@ -9,12 +9,13 @@ Pushing to `main` publishes within about a minute.
 | Path | What |
 |---|---|
 | `_data/home.yml` | **All homepage content**: hero, sections, items, articles, social links. The copy comes from Joel's "Joel Is Joel Visual Resume" deck (Google Slides); keep the deck's order |
-| `index.html` | Homepage template (hero + one block per section) |
+| `index.html` | Homepage template (hero, What's new, then one block per section) |
 | `about/`, `thoughts/`, `projects/`, `archive/` | Section pages; each just names its section |
 | `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer |
 | `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline) that open each item's page instead |
 | `_layouts/item.html` | One item on its own page, `/<section>/<id>/` (stub files hold only front matter); an item with `versions:` lists them below its article, newest first (`_includes/versions.html`) |
 | `_includes/card.html` | One homepage card; `home-section.html` is one homepage section; `thumb.html` is the shared thumbnail (image, letter mark or icon) |
+| `_includes/whats-new.html` | "What's new" at the top of the homepage, above Projects: the first lines of `whats_new` in `home.yml`, the rest folded (one line is `news-line.html`) |
 | `_includes/entry.html` | One item on a section page: thumbnail, tagline, full article (`more`, Markdown) and its link button (`cta`); its Older videos row is `older-videos.html` (shared with versions) |
 | `_includes/versions.html` | An item's versions on its own page: an index, then one section per version (see Versions below) |
 | `_includes/icons/*.svg` | Brand icons (Simple Icons, CC0) |
@@ -53,6 +54,16 @@ Pushing to `main` publishes within about a minute.
   build, and folds the rest. **When you publish to a project, bump its
   `updated:`.** A card with no `updated:` folds; if none is recent, the
   first 3 show.
+- **What's new** (Joel, Dec 28: "Keep it short about five lines and just
+  show the most recent dated updates"): `whats_new:` in `_data/home.yml` is
+  a newest-first list of `{date, what, title, url}`. The homepage shows the
+  first `show` (5) above Projects and folds the rest under "Show all N
+  updates". **When you publish something people can watch or open, add one
+  line at the top** (with the `updated:` bump): `date` in Pacific (the
+  video's own date if it has one), `what` the project as people know it,
+  `title` the video's or page's title, `url` the item page with the
+  version's `#anchor`, or the page itself. Leave out fixes and corrections
+  that change nothing people can see.
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a

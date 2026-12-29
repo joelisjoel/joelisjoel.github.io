@@ -579,6 +579,20 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 
 .more[open] summary { margin-bottom: 12px; }
 
+/* "What's new" on the homepage: one dated line per update (like .vindex) */
+.news { max-width: 62ch; margin: 0; padding: 0; list-style: none; }
+.news li {
+  display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; align-items: baseline;
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.news li:first-child { border-top: 0; }
+.news time { color: var(--muted); font: 0.85rem/1.4 var(--mono); white-space: nowrap; }
+.news a { font-weight: 700; text-decoration: none; }
+.news a:hover { color: var(--accent); text-decoration: underline; }
+.news-what { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.whats-new .more ul { margin-top: 4px; }
+@media (max-width: 599px) { .news-what { display: block; } }
+
 /* ---------- Section pages ---------- */
 
 .page { padding: 28px 16px 40px; }

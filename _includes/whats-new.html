@@ -1,0 +1,31 @@
+{%- comment -%}
+  "What's new" on the homepage, above Projects (Joel, Dec 28): the newest
+  dated updates from site.data.home.whats_new, the first `show` of them
+  (default 5), the rest folded under "Show all N updates".
+  Newest first; add new lines at the top of the list in _data/home.yml.
+{%- endcomment -%}
+{%- assign w = site.data.home.whats_new -%}
+{%- if w.items and w.items.size > 0 -%}
+{%- assign n = w.show | default: 5 -%}
+{%- assign extra = w.items.size | minus: n -%}
+<section class="section whats-new" id="new" aria-labelledby="new-h">
+  <div class="section-head">
+    <h2 id="new-h">{{ w.title | default: "What's new" }}</h2>
+  </div>
+  <ul class="news">
+    {%- for e in w.items limit: n %}
+    {% include news-line.html e=e %}
+    {%- endfor %}
+  </ul>
+  {%- if extra > 0 %}
+  <details class="more">
+    <summary>Show all {{ w.items.size }} updates</summary>
+    <ul class="news">
+      {%- for e in w.items offset: n %}
+      {% include news-line.html e=e %}
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endif %}
+</section>
+{%- endif -%}

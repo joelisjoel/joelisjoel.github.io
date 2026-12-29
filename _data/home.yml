@@ -179,8 +179,7 @@ sections:
     items:
       # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129), at /projects/data_arts/. First at
       # Joel's request (Dec 17): Data Arts becomes a main project. The article
-      # is Joel's essay ("Data Arts Working Group: essay for the page", Sagan
-      # Drive folder), published as written; the figures are key frames of v3.
+      # is Joel's essay, published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
         meta: Pitch · video and essay · 2026

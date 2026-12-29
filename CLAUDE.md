@@ -146,7 +146,12 @@ Pushing to `main` publishes within about a minute.
      `discord.com/channels/…` link opens only for members; else the Projects
      section's `discord:`); then **#Tag on YouTube** (`hashtag:` without the
      #, opening `playlist:` or else the hashtag's page) and **Live code on
-     GitHub** (`code:`) when set;
+     GitHub** (`code:`) when set. **`code:` must point at a public
+     repository only** (Ops, Dec 29), on its default branch: never
+     `joelisjoel/Saga` or another private repository (`dendroslabs`
+     included), never a link with a token or any query, never a `claude/…`
+     working branch. Check it opens signed out. The layout refuses the
+     obvious cases as a backstop;
   3. **Start here**: `intro:`, the file of the intro video, which must be
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then

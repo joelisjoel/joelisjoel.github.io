@@ -13,7 +13,9 @@ layout: default
   version's; a page at <project>/vis/ comes first), discord (its Discord
   invite; else the section's), hashtag (its YouTube hashtag, without #),
   playlist (its YouTube playlist, view-only: a link with "jct=" is an invite
-  to add videos and is never shown), code (its live code on GitHub), intro (the file of the intro video, one of its videos), videos
+  to add videos and is never shown), code (its live code in a public GitHub
+  repository; Saga, dendroslabs, queries and claude/ branches are refused),
+  intro (the file of the intro video, one of its videos), videos
   and versions (their videos, newest first, make Latest and Past videos;
   their url, image, blurb, stats, more and source make the viz cards) and
   more (the article).
@@ -40,8 +42,18 @@ layout: default
 {%- assign vishit = site.static_files | where: "path", visfile | first -%}
 {%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
 {%- if vishit %}{% assign cta_url = vis %}{% endif -%}
-{%- assign discord = it.discord | default: s.discord -%}
-{%- assign tag = it.hashtag | remove: '#' | strip -%}
+{%- comment -%} Discord: an invite or a channel on discord.com, else nothing; no second button when the call to action is the invite {%- endcomment -%}
+{%- assign discord = it.discord | default: s.discord | strip -%}
+{%- assign dlc = discord | downcase -%}
+{%- assign d19 = dlc | slice: 0, 19 -%}{%- assign d20 = dlc | slice: 0, 20 -%}
+{%- unless d19 == 'https://discord.gg/' or d20 == 'https://discord.com/' %}{% assign discord = nil %}{% endunless -%}
+{%- if discord == cta_url %}{% assign discord = nil %}{% endif -%}
+{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29) {%- endcomment -%}
+{%- assign code = it.code | strip -%}
+{%- assign clc = code | downcase -%}
+{%- assign c19 = clc | slice: 0, 19 -%}
+{%- if c19 != 'https://github.com/' or clc contains '?' or clc contains '@' or clc contains 'github.com/joelisjoel/saga' or clc contains 'github.com/dendroslabs/' or clc contains '/claude/' %}{% assign code = nil %}{% endif -%}
+{%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip -%}
 {%- assign playlist = it.playlist -%}
 {%- assign plc = playlist | downcase -%}
 {%- if plc contains 'jct=' or plc contains 'jct%3d' %}{% assign playlist = nil %}{% endif -%}
@@ -61,12 +73,12 @@ layout: default
     {%- if it.meta %}<p class="meta">{{ it.meta }}</p>{% endif %}
     <h1 class="project-title">{{ it.title }}</h1>
     {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
-    {%- if cta_url or discord or yt or it.code %}
+    {%- if cta_url or discord or yt or code %}
     <p class="project-ctas">
       {%- if cta_url %}<a class="entry-cta entry-cta-primary" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">→</span></a>{% endif %}
       {%- if discord %}<a class="entry-cta project-follow" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Talk on Discord</span></a>{% endif %}
       {%- if yt %}<a class="entry-cta project-follow" href="{{ yt }}" rel="noopener">{% include icon.html name="youtube" %}<span>{% if tag != '' %}#{{ tag | escape }} on YouTube{% else %}Videos on YouTube{% endif %}</span></a>{% endif %}
-      {%- if it.code %}<a class="entry-cta project-follow" href="{{ it.code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
+      {%- if code %}<a class="entry-cta project-follow" href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
     </p>
     {%- endif %}
   </header>

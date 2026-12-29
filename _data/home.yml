@@ -475,6 +475,10 @@ sections:
           for AI agents to solve, colored by what has happened to each.
         # Rendered from the newest version's page (no text, panels hidden)
         image: /images/home/treeofmath.jpg
+        # discord: and hashtag: are for `layout: project`. The page moves to it with the first re-cut video: until
+        # then that layout would lead with the Dec 26 video and drop the corrections beside it.
+        discord: https://discord.gg/xpEEmRREts
+        hashtag: TreeOfMath
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
           The crown is about 64,000 problems, posted for AI agents to solve in

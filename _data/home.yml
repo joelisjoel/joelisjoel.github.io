@@ -65,6 +65,10 @@ whats_new:
     dawg: { name: Data Arts }
   items:
     - date: 2026-12-29
+      series: riemann
+      title: "The proof in four whys: down its knowledge tree, from the theorem to Pascal’s triangle"
+      url: /projects/riemann/#whys
+    - date: 2026-12-29
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states
@@ -607,19 +611,21 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 3 versions · 2026
-        updated: 2026-12-13
+        meta: Visualization · 4 versions · 2026
+        updated: 2026-12-29
         # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
         # the credit), with the first sentence brought up to date for the versions (Dec 12)
         blurb: >-
-          Three views of the Lean proof of the Riemann Hypothesis, from
-          jellyfish to knowledge trees. AI is going to 100x the complexity of
+          The Lean proof of the Riemann Hypothesis in four whys, and three
+          views of all of it, from jellyfish to knowledge trees. AI is going to 100x the complexity of
           systems we are working with, and we'll need better visualization
           tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
         # Card: the three views, oldest to newest (jellyfish, stack, lemma tree)
         image: /images/home/riemann-versions.jpg
         poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
+          New here? Start with [the proof in four whys](#whys), a 3½-minute video.
+
           On November 20, 2026, Levent Alpöge released a Lean proof of the
           Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
           files. Lean is a language for writing mathematics so that a computer
@@ -643,8 +649,9 @@ sections:
           shape the proof has and how it shrank. [Knowledge tree 1](#knowtree1)
           asks how much mathematics each file takes to read. [Knowledge tree
           2](#knowtree2) asks whether the file is the right unit at all, and
-          looks inside at the statements. The newest view is at the top; scroll
-          down for the earlier ones.
+          looks inside at the statements. [The proof in four whys](#whys) goes
+          down that tree to show the main idea. The newest view is at the top;
+          scroll down for the earlier ones.
 
           The proof keeps changing in the community repository,
           [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
@@ -658,6 +665,48 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: whys
+            title: "The proof in four whys"
+            dates: Dec 29, 2026
+            blurb: >-
+              You can understand the Riemann proof: start at the theorem, and go
+              down the knowledge tree by asking why four times.
+            videos:
+              - file: /projects/riemann/videos/riemann-whys.mp4
+                date: Dec 29, 2026
+                note: "you can understand the Riemann proof, 3½ min: four whys, from the theorem down to Pascal's triangle and back up"
+            source:
+              - repo: leanprover-community/riemann-hypothesis
+                commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
+                path: src
+                note: the community's main branch, Dec 12
+            more: |
+              Each answer is a statement in the proof, and each link opens it in
+              [Knowledge tree 2](/projects/riemann/knowtree2/).
+
+              1. **Why are all the zeros on one line?** Every zero makes a wave
+                 in the count of primes. A zero off the line would make too
+                 many primes, and there are never too many. [Edmund Landau's
+                 idea](/projects/riemann/knowtree2/#sel=New.IsPolar.landau), 1905.
+              2. **Why are there never too many primes?** There's no room for
+                 them. That is the [main
+                 inequality](/projects/riemann/knowtree2/#sel=New.star_inequality),
+                 by Levent Alpöge, with Claude. Pafnuty Chebyshev limited the
+                 primes in a similar way in 1852.
+              3. **Why is there so little room?** Two statements squeeze one
+                 number. [It isn't
+                 big](/projects/riemann/knowtree2/#sel=New.Data.span_short_integralRamified_eq_top),
+                 and with the primes taken out [it's never less than
+                 one](/projects/riemann/knowtree2/#sel=New.Data.integral_forms_long).
+                 The second takes almost half of the tree.
+              4. **Why isn't the number big?** One of many steps is the bound
+                 from Pascal's triangle: the primes up to n multiply to at most
+                 4ⁿ. [The proof uses it by
+                 name](/projects/riemann/knowtree2/#sel=New.Data.log_invGainFactor_le).
+
+              This is the main idea in plain words, with details left out. The
+              proof's "number" is really the length of a modular form, and only
+              some of the primes count.
           - id: knowtree2
             title: "Knowledge tree 2 · statements"
             dates: Dec 12–13, 2026
@@ -713,10 +762,8 @@ sections:
 
               The video *Riemann Knowledge Tree 2* opens with what the
               proof is and how Mirza's Jellyfish and knowledge tree 1 got here, then
-              goes from the files to their statements and through the tree. Music: "Lantern Grand", written in code by
-              Claude; piano: Salamander Grand Piano by Alexander Holm (CC BY
-              3.0); strings, horns, harp and timpani: VSCO 2 Community Edition
-              by Versilian Studios (CC0).
+              goes from the files to their statements and through the tree.
+              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
 
               **Corrected December 28:** the video says that no person has read
               all of the proof (at 0:11). That goes further than we can show.
@@ -768,10 +815,8 @@ sections:
               grow into new trunks, the proof rises to one theorem.
 
               The video *From jellyfish to knowledge tree* shows the files
-              moving from the map onto those floors. Music: "Lantern", written in code by Claude;
-              piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0);
-              strings and harp: VSCO 2 Community Edition by Versilian Studios
-              (CC0).
+              moving from the map onto those floors. Piano: Salamander Grand
+              Piano by Alexander Holm (CC BY 3.0).
 
           - id: jellyfish
             title: "Mirza's Jellyfish"
@@ -853,9 +898,7 @@ sections:
 
               Then it follows three of the cuts up close. The first cut shows the whole
               slim-down in one sweep.
-              Music for the tour: "Lantern", written in code by Claude; piano:
-              Salamander Grand Piano by Alexander Holm (CC BY 3.0); strings and
-              harp: VSCO 2 Community Edition by Versilian Studios (CC0).
+              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
 
               **Corrected December 28:** both videos say that no mathematician has
               read the proof through yet (the tour at 2:12, the first cut at

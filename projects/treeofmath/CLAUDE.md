@@ -4,13 +4,13 @@
 
 Joel, desk, Dec 28: "Let's rename this project "The Tree of Math" with LTS as just one source of data", and Dec 29,
 "yes" to the new address. The page is `/projects/treeofmath/` (item `treeofmath` in `_data/home.yml`, with a `versions:`
-list), the interactive tree is `/projects/treeofmath/vis/` (his layout for every project: page at `/projects/<project>`,
-alias `/<project>`, viz at `<project>/vis`), and the first tree is `/projects/treeofmath/tree/` (`index.html`, `app.js`,
-`data.js`). `/treeofmath/` is the short link.
+list), the interactive tree is `/projects/treeofmath/viz/` (his layout for every project: page at `/projects/<project>`,
+alias `/<project>`, viz at `<project>/viz`: "/viz or /vis? Leaning toward z", desk, Dec 29), and the first tree is `/projects/treeofmath/tree/` (`index.html`, `app.js`,
+`data.js`). `/treeofmath/` is the short link, and `/mathtree/` a second one.
 
 **Old addresses are redirect stubs; never delete one** (`assets/redirect.js` keeps `?query` and `#hash`). They point straight at
 the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-to-solve/` and `/projects/learntosolve/` → the page;
-`/projects/lefttosolve/math/` → `vis/`; `/projects/lefttosolve/tree/`, `/projects/learntosolve/tree/` and `/lts/` → `tree/`
+`/projects/lefttosolve/math/` and `/projects/treeofmath/vis/` (the address for its first half hour) → `viz/`; `vis/levels/` → `viz/levels/`; `/projects/lefttosolve/tree/`, `/projects/learntosolve/tree/` and `/lts/` → `tree/`
 (`/lts/#rh` opens the RH view; the explainer video says "joelisjoel dot org slash L T S"). The version ids `math` and
 `tree` are kept, so old `#math` and `#tree` links still open a section; the newest version is `states` (Dec 29).
 
@@ -38,12 +38,12 @@ Don't post either video until it is re-cut; keep the corrections on the page as 
 **Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
 main product).
 
-**The interactive tree (`vis/`) and its phone view (`vis/levels/`) are exported, not written here.** Their source is the staging repo's
+**The interactive tree (`viz/`) and its phone view (`viz/levels/`) are exported, not written here.** Their source is the staging repo's
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
-`to_site.py <this repo>/projects/treeofmath/vis <version stamp>`. Its README has the five states
+`to_site.py <this repo>/projects/treeofmath/viz <version stamp>`. Its README has the five states
 (Joel, Dec 28 and 29: light blue known math and solved before, dark green solved and vetted, light green solved but not vetted, red flagged,
 gold open), the views and the counts. The word is **"solved"**, not "proved" or "closed" (Joel, Dec 29: "prefer solved. Disproof is also a
-solution"). On its own, in a count or a share, it means solved before plus solved and vetted; "solved, not vetted" is always written in full. Screens up to 760 px wide go from `vis/` to `vis/levels/` with the same address
+solution"). On its own, in a count or a share, it means solved before plus solved and vetted; "solved, not vetted" is always written in full. Screens up to 760 px wide go from `viz/` to `viz/levels/` with the same address
 (`route.js`), unless it says `?tree=whole`. Its
 look since the evening of Dec 27 is data only, after Joel's desk note ("keep the image faithful to the data"): fields split into branches
 made from the sources' own topic tags, a ring shows each problem's state, and a line goes out only for recorded work. The staging folder's
@@ -53,7 +53,7 @@ update version `states` in `_data/home.yml` (stats, the five counts, `source:` c
 `images/versions/treeofmath-states.jpg` (also its social card) and `images/home/treeofmath.jpg` (the staging folder's `pictures.cjs` draws both).
 Version `math` holds the Dec 25 and 26 videos and their corrections; its own tree isn't kept as a page (git has it at `f4451f9`). Style: `viz/20261228a`, with
 the two-corner credits; `to_site.py` sets the corner date from the version stamp.
-The phone view's share and copy events are `treeofmath-levels#<level>`. The whole tree's are `treeofmath-vis#<view>` (`lefttosolve-math#<view>` before Dec 29), and the first tree's are
+The phone view's share and copy events are `treeofmath-levels#<level>`. The whole tree's are `treeofmath-viz#<view>` (`lefttosolve-math#<view>` before Dec 29, `treeofmath-vis` for an hour on Dec 29), and the first tree's are
 `treeofmath-tree#<view>` (`lefttosolve-tree` before Dec 29, `learntosolve-tree` before Dec 23), so a report across those dates needs every name.
 
 The rest of this file is about the first tree, `tree/`.

@@ -3,7 +3,7 @@
 // Every mark is data: a node is a field, topic or problem; its number is how many problems it holds; its ring shows their states; a branch is
 // as thick as the square root of what it carries; a problem's stalk is one step longer for each doubling of its recorded pieces.
 // The view itself (levels, path, rows, Find, back) is Visual's kit, phone.js, copied unchanged; this file is the tree and what it says.
-import { phoneView, reviewStates, dot } from './phone.js?v=20261229b';
+import { phoneView, reviewStates, dot } from './phone.js?v=20261229c';
 const D = window.TOPICAL, $ = (id) => document.getElementById(id), fmt = (n) => n.toLocaleString('en-US'), states = reviewStates();
 ['open', 'flagged', 'solved, not vetted', 'solved and vetted', 'solved before'].forEach((label, q) => { states[q].label = label; });   // Joel, Dec 29: "prefer solved. Disproof is also a solution."; the kit's tints and marks
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

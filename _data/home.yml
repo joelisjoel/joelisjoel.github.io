@@ -64,6 +64,10 @@ whats_new:
     tb: { name: Thought Balloons }
     dawg: { name: Data Arts }
   items:
+    - date: 2026-12-29
+      series: lts
+      title: "Solved, vetted or flagged: every problem on the tree by its state"
+      url: /projects/treeofmath/#states
     - date: 2026-12-28
       series: riemann
       title: "Episode 1, re-cut: the official statement, and what it says about primes"
@@ -446,13 +450,13 @@ sections:
       # the deck once it has a slide.
       - id: treeofmath
         title: The Tree of Math
-        meta: Visualization · 2 versions · 2026
+        meta: Visualization · 3 versions · 2026
         updated: 2026-12-29
         blurb: >-
           Known math is the trunk. The crown is about 64,000 problems posted
-          for AI agents to solve, grouped by the branch of math they grow from.
+          for AI agents to solve, colored by what has happened to each.
         # Rendered from the newest version's page (no text, panels hidden)
-        image: /images/home/lefttosolve.jpg
+        image: /images/home/treeofmath.jpg
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
           The crown is about 64,000 problems, each posted as open, for AI
@@ -476,22 +480,59 @@ sections:
         versions:
           # The numbers come from projects/treeofmath/vis/data.js (Dec 27, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
+          - id: states
+            title: "Third version · what happened to each problem"
+            dates: Dec 29, 2026
+            blurb: >-
+              Open, flagged, solved, vetted, or solved before: every problem by
+              its state. A phone climbs the tree one level at a time.
+            url: /projects/treeofmath/vis/
+            cta: Explore the tree
+            image: /images/versions/treeofmath-states.jpg
+            stats:
+              - n: "71%"
+                label: of the problems are solved, on the site or before
+              - n: "6%"
+                label: are solved and vetted
+              - n: "64%"
+                label: of the open ones are in number theory
+            source:
+              - repo: lefttosolve2/open-math-agents
+                commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
+                note: Left to Solve's public repository, December 27, 2026
+              - repo: leanprover-community/mathlib4
+                commit: 0df444a360eaa60ab8c11dca51a86af692955474
+                note: Mathlib, pinned for the base
+            more: |
+              Lean checks that a proof is right. It can't check that the Lean
+              statement asks what the problem asks. Left to Solve reviews
+              statements for that, so every problem is in one of five states:
+
+              - **Solved before**, light blue: 10,834. Known already, or an
+                exercise.
+              - **Solved and vetted**, dark green: 3,930. A review agreed with
+                the statement.
+              - **Solved, not vetted**, light green: 30,257. No review has
+                signed off the statement yet.
+              - **Flagged**, red: 6,983. A review found that the statement asks
+                something else, so the problem is still open.
+              - **Open**, gold: 11,792. No accepted proof.
+
+              Solved can mean a proof or a disproof.
+
+              **Fields differ most in the vetting.** In algebra, 81% of the
+              problems are solved and 2% are solved and vetted. In number
+              theory, it's 58% and 11%.
+
+              On a phone, you can also
+              [see the whole tree at once](/projects/treeofmath/vis/?tree=whole).
           - id: math
-            title: "Second version · the tree of math"
+            title: "Second version · three colors, in three videos"
             dates: Dec 26–27, 2026
             blurb: >-
-              Every problem grown from the math it rests on. Light blue is known
-              math, gold is open, green is closed.
-            url: /projects/treeofmath/vis/
-            cta: Explore the tree of math
+              The first tree grown from the math its problems rest on. Green
+              meant closed, and that included flagged proofs.
             image: /images/versions/lefttosolve-math.jpg
-            stats:
-              - n: "60"
-                label: known ideas at the base
-              - n: "69%"
-                label: of the open problems are in number theory
-              - n: "1 in 3"
-                label: proofs reviewed, to check that they answer the question
             # The videos stay at /projects/lefttosolve/videos/: a video file can't redirect.
             # Daily explainers (studio masters in the staging repo, video/lts-<date>/). The
             # newest wide one plays first; the vertical cut, made for phones, sits under it.
@@ -506,30 +547,20 @@ sections:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
                 note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
-            source:
-              - repo: lefttosolve2/open-math-agents
-                commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
-                note: Left to Solve's public repository, December 27, 2026
-              - repo: leanprover-community/mathlib4
-                commit: 0df444a360eaa60ab8c11dca51a86af692955474
-                note: Mathlib, pinned for the base
             more: |
+              These videos show an earlier look and will be re-cut. They say
+              "closed" for every accepted proof. The tree above says "solved",
+              and doesn't count the flagged ones.
+
               **Corrected December 27:** we filed about a thousand problems under
               "no field yet" by mistake. The Dec 26 video says 3,288; it was
               2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
               of new work: logic is 468, not 294; no field yet is 15, not 524.
               [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
-              Fixed in the tree.
 
               Both Dec 26 videos first said one proof in four was reviewed. It's
               one in three. In the wide ones, "yesterday" means the day before.
-
-              **Green doesn't always mean answered.** Lean checks that a proof is
-              right, not that it answers the right question. Left to Solve
-              reviews proofs for that: 18,026 of 51,868 by December 27.
-              Of those, 7,083 are flagged: the Lean statement says something else.
-
-              The videos show an earlier look, and will be re-cut. Run
+              Run
               [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"

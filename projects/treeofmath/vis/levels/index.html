@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="vz-phone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>The Tree of Math · Joel is Joel</title>
+<meta name="description" content="Known math is the trunk. The crown is every problem on Left to Solve, where AI agents prove open math problems in Lean, on the branch it grows from, colored by its state: open, flagged, solved, vetted, or solved before.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="The Tree of Math">
+<meta property="og:description" content="Known math is the trunk. The crown is every problem on Left to Solve, where AI agents prove open math problems in Lean, on the branch it grows from, colored by its state: open, flagged, solved, vetted, or solved before.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/treeofmath/vis/levels/">
+<meta property="og:image" content="https://joelisjoel.org/images/versions/treeofmath-states.jpg">
+<link rel="stylesheet" href="viz-kit.css?v=20261229b">
+<link rel="stylesheet" href="phone.css?v=20261229b">
+<style>.rests { color: var(--vz-state-known) !important; } .vz-act { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin: 8px 8px 0 0; text-decoration: none; } .vz-phone .key { grid-template-columns: 1.12fr 1fr; gap: 4px 6px; letter-spacing: -0.01em; } footer a { display: inline-block; padding: 8px 0; }</style>
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body class="vz-phone">
+<header>
+  <p class="vz-corner"><span>#DataArtsWG · <time datetime="2026-12-29" aria-label="Published Dec 29, 2026">2026-12-29</time></span><a href="/projects/treeofmath/">About this project</a></p>
+  <nav aria-label="Where you are"><ol class="vz-path" id="path"></ol></nav>
+</header>
+<svg class="vz-stage" id="stage" viewBox="0 0 390 372" role="group" aria-label="This level of the tree: tap a node to go in"></svg>
+<main>
+  <div id="about" aria-live="polite"></div>
+  <input class="vz-find" id="find" type="search" placeholder="Find a topic or a problem" aria-label="Find a topic or a problem" autocomplete="off">
+  <ul class="vz-rows" id="rows"></ul>
+  <button type="button" class="vz-btn" id="more" hidden></button>
+</main>
+<footer><p><a id="whole" href="../?tree=whole">See the whole tree at once ›</a></p>
+<p>Each problem’s state follows Left to Solve’s own labels and reviews. Solved means that Lean accepted a proof or a disproof, or that it was solved before. An independent visualization, not made or endorsed by Left to Solve.</p>
+<p class="vz-corner vz-credits">data by <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">Left to Solve</a> · art by @joelisjoel + Claude</p></footer>
+<nav class="vz-thumb" aria-label="Move around"><button type="button" class="vz-btn" id="up" hidden></button><button type="button" class="vz-btn" id="top" hidden>Top</button><button type="button" class="vz-btn vz-find-btn" id="seek">Find</button></nav>
+<noscript><style>.vz-thumb, #find { display: none; }</style><p style="padding: 0 16px">This tree needs JavaScript, which is turned off here. Turn it on to see the tree, or go to the <a href="/projects/treeofmath/">project page</a> for the videos and the numbers.</p></noscript>
+<script src="../data.js?v=20261229b"></script>
+<script type="module" src="tree.js?v=20261229b"></script>
+</body>
+</html>

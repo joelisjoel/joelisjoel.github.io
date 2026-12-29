@@ -110,7 +110,12 @@ Pushing to `main` publishes within about a minute.
   wherever the clip plays; the date is left out when the version's `dates:`
   already say it. **Don't mention the narration's synthetic voice or the
   music** in a note, a tagline, an article or a `share_post:`: they are named
-  only in the video's own credits (Joel's house rule, Dec 28). The Share title and text
+  only in the video's credits, which are its end card and a "Credits" block
+  at the end of a YouTube description (Joel's house rule, Dec 28). Two
+  exceptions:
+  - a video with no credits of its own yet keeps one line naming the
+    synthetic voice in its `note:`, until it is re-cut;
+  - a CC BY recording stays credited wherever its licence needs it. The Share title and text
   name the playing video as well (a version: the item and the clip's date,
   then its note; an episode: the series and episode, then its tagline), and
   `assets/videos.js` swaps all of it when an older video plays.

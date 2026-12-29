@@ -1331,10 +1331,10 @@ sections:
               Below it is the field of December 12. An open lemma stands nearer
               the middle the more proved work is under it and the more open
               work builds on it, and it is brighter the stronger we judge it.
-              Proved lemmas that open work still rests on hold the end zones.
-              The rest stand in rows behind: proved in the side's color,
-              refuted in white, withdrawn in gray. Truth's record fills the
-              block below.
+              Proved lemmas close under a strong open one hold the end zones.
+              The rest stand in rows behind: other proved ones in the side's
+              color, refuted in white, withdrawn in gray. Truth's record fills
+              the block below.
 
               The field stays at that date because it needs OpenGoat's map of
               which lemma is on which side, and that file last changed on

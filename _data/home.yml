@@ -66,6 +66,10 @@ whats_new:
   items:
     - date: 2026-12-29
       series: pnp
+      title: "The case for each side, re-cut: what experts say, how attempts fail, and each side’s best shot"
+      url: /projects/pnp/tour/#neq
+    - date: 2026-12-29
+      series: pnp
       title: "Daily update: where the new work went, traced task by task to its side"
       url: /projects/pnp/#daily
     - date: 2026-12-29

@@ -580,8 +580,7 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 .more[open] summary { margin-bottom: 12px; }
 
 /* "What's new" on the homepage: one compact line per update: date, series
-   chip, plug (Joel, Dec 28: "Three lines exposed. Date, series (maybe as a
-   color coded chip) and plug"). Chip tints are the dataviz palette's first
+   chip, plug (Joel, Dec 28). Chip tints are the dataviz palette's first
    three slots, stepped per theme and checked all-pairs for colour-blind
    readers; the chip's text stays in the ink colour, so the name, not the
    colour, carries the series. */
@@ -592,7 +591,8 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 }
 .news li:first-child { border-top: 0; }
 .news time { color: var(--muted); font: 0.8rem/1.4 var(--mono); white-space: nowrap; }
-.news a { font-weight: 600; text-decoration: none; line-height: 1.4; }
+.news a { font-weight: 400; font-size: 0.9rem; text-decoration: none; line-height: 1.4; }
+.news .sub { color: var(--muted); }
 .news a:hover { color: var(--accent); text-decoration: underline; }
 .chip {
   justify-self: start; display: inline-flex; align-items: center; gap: 6px;
@@ -608,9 +608,20 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 :root[data-theme="light"] .chip-3 { --chip: #00b894; }
 .chip-1, .chip-2, .chip-3 { border-color: var(--chip); background: color-mix(in srgb, var(--chip) 14%, transparent); }
 .whats-new .more ul { margin-top: 4px; }
+/* "more": small and grey (Joel, Dec 29) */
+.news-more { margin-top: 2px; }
+.news-more summary { padding: 2px 0; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: 400; gap: 6px; }
+.news-more summary:hover { color: var(--ink); }
+.news-more summary::after { width: 5px; height: 5px; border-width: 0 1.5px 1.5px 0; }
+.news-more .l, .news-more[open] .m { display: none; }
+.news-more[open] .l { display: inline; }
+.news-more[open] summary { margin-bottom: 4px; }
+/* Phone: one line per update, date, chip and title side by side, the rest
+   cut with an ellipsis, so three updates take three lines. */
 @media (max-width: 599px) {
-  .news li { grid-template-columns: 3.6em 1fr; row-gap: 2px; }
-  .news li a { grid-column: 2; }
+  .news li { display: flex; gap: 8px; align-items: baseline; min-width: 0; padding: 5px 0; }
+  .news time, .news .chip { flex: none; }
+  .news li a { flex: 1; min-width: 0; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* ---------- Section pages ---------- */

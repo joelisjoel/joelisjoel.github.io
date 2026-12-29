@@ -1,8 +1,11 @@
 {%- comment -%}
   "What's new" on the homepage, above Projects (Joel, Dec 28): the newest
   dated updates from site.data.home.whats_new, the first `show` of them
-  (default 3; Joel, Dec 28: "Three lines exposed"), the rest folded under
-  "Show all N updates". Each line is date, series chip, plug (news-line.html).
+  (default 3; Joel, Dec 28), the rest folded under
+  a small grey "more" ("less" when open; no aria-label, so the spoken name
+  matches the visible word for voice control, WCAG 2.5.3). Each line is date,
+  series chip, the video's title and subtitle (news-line.html), plain and
+  small, one line on a phone (Joel, Dec 29).
   Newest first; add new lines at the top of the list in _data/home.yml.
 {%- endcomment -%}
 {%- assign w = site.data.home.whats_new -%}
@@ -19,8 +22,8 @@
     {%- endfor %}
   </ul>
   {%- if extra > 0 %}
-  <details class="more">
-    <summary>Show all {{ w.items.size }} updates</summary>
+  <details class="more news-more">
+    <summary><span class="m">more</span><span class="l">less</span></summary>
     <ul class="news">
       {%- for e in w.items offset: n %}
       {% include news-line.html e=e %}

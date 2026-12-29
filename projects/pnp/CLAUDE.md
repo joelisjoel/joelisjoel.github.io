@@ -12,7 +12,7 @@ full-screen view of its own:
   add or replace a video here first, then rebuild. The videos are the product (Joel, Dec 26): the page is one video per
   chapter with 100 to 300 words beside it, one Share menu (Download is inside it) and its line-by-line sources, and no
   interactions. The menu's script is `tour/share.js`, a pinned copy of the studio's component (web style 20261228a, `share/`).
-  `site_tour.py` stops outside that range. A follow-on that isn't a chapter (the review of Dec 27, `#review`) is named by
+  `site_tour.py` stops outside that range. A video that isn't a chapter (the two-minute start of Dec 28, `#start`, and the review of Dec 27, `#review`) is named by
   date, `videos/pnp-<yyyy-mm-dd>.mp4`, and its section in `pages/tour.html` names its own file. In `_data/home.yml` only
   the newest follow-on and chapter 0 are listed.
 - `tug/`: version 2, the tug of war (`index.html`, `live.json` for the live rope, `tug_v2.json` for the field of Dec 12, and

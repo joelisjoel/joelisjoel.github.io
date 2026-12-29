@@ -173,7 +173,7 @@ sections:
           - file: /projects/data_arts/videos/dawg_pitch.mp4?v=3.2.1
             date: 2026-12-17
             note: "The pitch, v3.2 (8:11)."
-        url: https://discord.gg/Mxv8BWKXj
+        url: https://discord.gg/xpEEmRREts
         cta: Join us on Discord
         more: |
           🔗 [Direct link to the video file](/projects/data_arts/videos/dawg_pitch.mp4) (plays full screen, for displays)
@@ -211,7 +211,7 @@ sections:
 
           ### 2. Riemann: understanding
 
-          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been [machine-checked in Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), and no mathematician has read all of it yet.
+          The Riemann Hypothesis is a question more than 160 years old about how the prime numbers are spread out. Humans couldn't solve it alone. Now [a proof by Levent Alpöge](https://github.com/leanprover-community/riemann-hypothesis), with Claude, has been [machine-checked in Lean](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/). Few mathematicians understand it. We're working towards a view of the proof that anyone can understand. Our hypothesis: Data Arts can expose the steps, so people can climb the tree of knowledge at their own pace.
 
           This is a perfect example of AI expanding the sphere of knowledge into the heavens, where we cannot reach. The proof started as more than 175,000 Lean files, and in five days of cleanup it was simplified to about 800.
 
@@ -282,7 +282,7 @@ sections:
 
           ## Join us
 
-          Talk data and art with us on [the Data Arts Discord](https://discord.gg/Mxv8BWKXj).
+          Talk data and art with us on [the Data Arts Discord](https://discord.gg/xpEEmRREts).
 
       # Thought Balloons (Saga series thought-balloons), at Joel's request on
       # Dec 23, 2026 ("an interactive tool published on Joel is Joel"). Not in

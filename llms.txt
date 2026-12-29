@@ -13,7 +13,7 @@ what is on the site; placeholders are left out.
 
 ## {{ w.title | default: "What's new" }}
 {% for e in w.items limit: w.show %}
-- {{ e.date | date: "%Y-%m-%d" }}: [{{ e.what }}: {{ e.title }}]({{ e.url | absolute_url }}){% endfor %}
+- {{ e.date | date: "%Y-%m-%d" }}: [{{ w.series[e.series].name | default: e.series }}: {{ e.title }}]({{ e.url | absolute_url }}){% endfor %}
 {% endif %}
 {% for s in site.data.home.sections %}
 ## {{ s.title }}

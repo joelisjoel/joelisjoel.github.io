@@ -55,15 +55,23 @@ Pushing to `main` publishes within about a minute.
   `updated:`.** A card with no `updated:` folds; if none is recent, the
   first 3 show.
 - **What's new** (Joel, Dec 28: "Keep it short about five lines and just
-  show the most recent dated updates"): `whats_new:` in `_data/home.yml` is
-  a newest-first list of `{date, what, title, url}`. The homepage shows the
-  first `show` (5) above Projects and folds the rest under "Show all N
+  show the most recent dated updates"; then "Three lines exposed. Date,
+  series (maybe as a color coded chip) and plug … Aim for a grad school
+  audience without over selling"): `whats_new:` in `_data/home.yml` is a
+  newest-first list of `{date, series, title, url}`. The homepage shows the
+  first `show` (3) above Projects and folds the rest under "Show all N
   updates". **When you publish something people can watch or open, add one
   line at the top** (with the `updated:` bump): `date` in Pacific (the
-  video's own date if it has one), `what` the project as people know it,
-  `title` the video's or page's title, `url` the item page with the
+  video's own date if it has one); `series` a key of `whats_new.series` (add
+  a new series there with a grey chip: no `tint`); `title` the plug, one
+  plain line for a graduate reader that says what the piece shows, not why
+  it's exciting (no puns, no superlatives); `url` the item page with the
   version's `#anchor`, or the page itself. Leave out fixes and corrections
-  that change nothing people can see.
+  that change nothing people can see. **Chip colours:** only three tints
+  exist (the dataviz palette's first three slots, the only colours that
+  stay apart for colour-blind readers on both themes), and they belong to
+  Joel's hot series: Riemann, P vs NP and Left to Solve. Don't add a fourth
+  or move one to another series without running the validator.
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a

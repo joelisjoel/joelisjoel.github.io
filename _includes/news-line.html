@@ -1,2 +1,3 @@
-{%- comment -%} One line of "What's new". Params: e (date, what, title, url). {%- endcomment -%}
-<li><time datetime="{{ include.e.date | date: '%Y-%m-%d' }}">{{ include.e.date | date: '%b %-d' }}</time><span class="news-body"><a href="{{ include.e.url }}">{{ include.e.title | escape }}</a> <span class="news-what">{{ include.e.what | escape }}</span></span></li>
+{%- comment -%} One line of "What's new": date, series chip, plug. Params: e (date, series, title, url); the chip's name and tint come from whats_new.series. {%- endcomment -%}
+{%- assign s = site.data.home.whats_new.series[include.e.series] -%}
+<li><time datetime="{{ include.e.date | date: '%Y-%m-%d' }}">{{ include.e.date | date: '%b %-d' }}</time><span class="chip{% if s.tint %} chip-{{ s.tint }}{% endif %}">{{ s.name | default: include.e.series | escape }}</span><a href="{{ include.e.url }}">{{ include.e.title | escape }}</a></li>

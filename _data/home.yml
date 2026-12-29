@@ -66,6 +66,10 @@ whats_new:
   items:
     - date: 2026-12-29
       series: riemann
+      title: "The proof in three leaps: a flight through its 3D tree, from what was known to the theorem"
+      url: /projects/riemann/#leaps
+    - date: 2026-12-29
+      series: riemann
       title: "The proof in four whys: down its knowledge tree, from the theorem to Pascal’s triangle"
       url: /projects/riemann/#whys
     - date: 2026-12-29
@@ -612,12 +616,12 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 4 versions · 2026
+        meta: Visualization · 5 versions · 2026
         updated: 2026-12-29
         # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
         # the credit), with the first sentence brought up to date for the versions (Dec 12)
         blurb: >-
-          The Lean proof of the Riemann Hypothesis in four whys, and three
+          The Lean proof of the Riemann Hypothesis in three leaps, and three
           views of all of it, from jellyfish to knowledge trees. AI is going to 100x the complexity of
           systems we are working with, and we'll need better visualization
           tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
@@ -625,7 +629,8 @@ sections:
         image: /images/home/riemann-versions.jpg
         poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
-          New here? Start with [the proof in four whys](#whys), a 3½-minute video.
+          New here? Start with [the proof in three leaps](#leaps), a 3-minute
+          flight through its tree. Then ask [four whys](#whys).
 
           On November 20, 2026, Levent Alpöge released a Lean proof of the
           Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
@@ -666,6 +671,52 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: leaps
+            title: "Exploring the Riemann Proof: three leaps"
+            dates: Dec 29, 2026
+            blurb: >-
+              Fly through the proof in 3D: four key lemmas near the top, the
+              crown jewels at the bottom, and the gap in between.
+            videos:
+              - file: /projects/riemann/videos/riemann-leaps.mp4
+                date: Dec 29, 2026
+                note: "the whole proof in 3 min, in its 3D tree: four key lemmas, the crown jewels, and three leaps across the gap"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: the readable edition, Nov 25
+            more: |
+              Every ball is one file of the proof, and every thread means that one
+              file uses another. Blue is what people already knew, orange is the new
+              argument, and the theorem is at the top.
+
+              **Four key lemmas add up to the proof.** Never too many primes puts
+              every zero on the line (Edmund Landau's idea, 1905). One number leaves
+              no room for extra primes. That number isn't too big, and with the
+              primes taken out, what's left is never less than one.
+
+              **The crown jewels are near the bottom:** Hermann Minkowski (1896),
+              Emil Artin (1927), André Weil (1964), and Richard Taylor and Andrew
+              Wiles (1995).
+
+              **Three leaps cross the gap,** by Levent Alpöge, with Claude:
+
+              1. **A chain.** One lift, which turns one symmetric pattern into
+                 another, was understood. To count primes up to x, the proof links
+                 about √x of them.
+              2. **Still small.** The number stays under its limit while the chain
+                 grows.
+              3. **Never below one.** 228 of the 803 files are there only for this.
+
+              [Fly the same tree yourself](/projects/riemann/knowtree1/#tree): pick a
+              ball to see what it's for.
+
+              Colors come from each file's own notes, as we read them. This is the
+              main idea in plain words, with details left out, and only some of the
+              primes count.
+
+              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
           - id: whys
             title: "Exploring the Riemann Proof: four whys"
             dates: Dec 29, 2026

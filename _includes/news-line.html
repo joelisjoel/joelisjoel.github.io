@@ -1,0 +1,2 @@
+{%- comment -%} One line of "What's new". Params: e (date, what, title, url). {%- endcomment -%}
+<li><time datetime="{{ include.e.date | date: '%Y-%m-%d' }}">{{ include.e.date | date: '%b %-d' }}</time><span class="news-body"><a href="{{ include.e.url }}">{{ include.e.title | escape }}</a> <span class="news-what">{{ include.e.what | escape }}</span></span></li>

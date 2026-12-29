@@ -37,6 +37,11 @@ community votes (`content/community_review.json`), merged by its own `lib/outcom
 the first cuts of both Dec 26 videos said "about one in four" where it is one in three (re-cut the same day, same file names). After every rebuild run the staging repo's
 `research/topical-tree/check_reviews.mjs`, which runs the site's own code against our data.
 
+**A corrected statement is the same problem** (since the Dec 29 data). Left to Solve corrects a Lean statement by adding an edition,
+`<id>-c2`. The tree keeps one mark for the problem, under its first id, in the state of its newest statement, and links with either id open
+it. The rule and its counts are in the staging repo's `research/topical-tree/README.md`, *Corrected statements*. The two Dec 29 videos use the
+Dec 27 counts, from before any correction, and the project page says so.
+
 **Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
 didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
 right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.

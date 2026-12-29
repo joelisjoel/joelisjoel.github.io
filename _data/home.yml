@@ -538,7 +538,7 @@ sections:
             thousand:
             [run the test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
         versions:
-          # The numbers come from projects/treeofmath/viz/data.js (Dec 27, 2026
+          # The numbers come from projects/treeofmath/viz/data.js (Dec 29, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
           - id: states
             title: "Third version · what happened to each problem"
@@ -559,7 +559,7 @@ sections:
                 poster: /projects/treeofmath/videos/treeofmath-2026-12-29-open-poster.jpg   # Start here needs it named
                 note: "Where is the open math? (2:10)."
             stats:
-              - n: "23%"
+              - n: "24%"
                 label: of the problems are solved, before or on the site
               - n: "47%"
                 label: have an accepted proof that isn't vetted yet
@@ -567,8 +567,8 @@ sections:
                 label: are open
             source:
               - repo: lefttosolve2/open-math-agents
-                commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
-                note: Left to Solve's public repository, December 27, 2026
+                commit: a74eded11052131fba9681aeb9f07fbc0541e908
+                note: Left to Solve's public repository, December 29, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, pinned for the base
@@ -577,22 +577,29 @@ sections:
               statement asks what the problem asks. Left to Solve reviews
               statements for that, so every problem is in one of five states:
 
-              - **Solved before**, light blue: 10,931. Known results and
+              - **Solved before**, light blue: 11,483. Known results and
                 exercises.
               - **Solved and vetted**, dark green: 3,930. A maintainer agreed
                 that the statement is right.
-              - **Solved, not vetted**, light green: 30,257. No maintainer has
+              - **Solved, not vetted**, light green: 30,352. No maintainer has
                 signed off the statement yet.
-              - **Flagged**, red: 6,983. A review found that the statement asks
+              - **Flagged**, red: 6,957. A review found that the statement asks
                 something else, so the problem is still open.
-              - **Open**, gold: 11,695. No accepted proof.
+              - **Open**, gold: 11,184. No accepted proof.
 
-              Our "23% solved" is the first two. A solution can be a proof or a
-              disproof.
+              Our "24% solved" is the first two. A solution can be a proof or a
+              disproof. The counts are from December 29. The two videos above
+              use December 27: 23% solved, 11,695 open.
 
               **The vetting matters.** Reviews of new solutions have confirmed
-              3,930 and flagged 6,983. In algebra, 70% of the problems are solved
+              3,930 and flagged 6,957. In algebra, 70% of the problems are solved
               but not vetted; in number theory, 22%.
+
+              **A flag isn't the end.** Left to Solve has rewritten the Lean
+              statements of 814 problems. 388 of those had been flagged, and
+              349 of the 388 already have an accepted proof of the new
+              statement. Nobody has vetted those yet. Each keeps its place on
+              the tree, and its card says the statement was corrected.
 
               **To go around**, tap any branch, on a phone too. The tree turns
               to it and makes room for it, with what it grows from and what

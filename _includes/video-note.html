@@ -1,0 +1,21 @@
+{%- comment -%}
+  Copy of style/web/20261229a/share/video-note.html in joelisjoel/Saga, pinned
+  to that version. Unchanged below this comment.
+{%- endcomment -%}
+{%- comment -%}
+  The playing video's date and note, under the Share menu of an item's or a
+  version's main player. A videos: entry's note is its own title and length,
+  so it shows wherever the video plays. It doesn't mention the narration or
+  the music, which nothing has to name (web style 20261229a). assets/videos.js
+  swaps both
+  when an older video plays, and points the Share menu's title and text at it.
+  Used by entry.html and versions.html. Params: date, show_date (false when
+  the version's dates already say it), note, base (the Share title before
+  " · <date>" for an older video) and blurb (the Share text for a video with
+  no note).
+{%- endcomment -%}
+{%- assign vn_has = false -%}{%- if include.show_date or include.note %}{% assign vn_has = true %}{% endif -%}
+<div class="video-note" data-video-note data-share-base="{{ include.base | escape }}" data-share-blurb="{{ include.blurb | escape }}"{% unless vn_has %} hidden{% endunless %}>
+  <p class="video-note-date"{% unless include.show_date %} hidden{% endunless %}>{{ include.date }}</p>
+  <p class="video-note-text"{% unless include.note %} hidden{% endunless %}>{{ include.note }}</p>
+</div>

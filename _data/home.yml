@@ -163,6 +163,9 @@ whats_new:
 
 sections:
   - id: projects
+    # No section-wide Discord invite: each project has its own channel (Joel,
+    # Dec 29), so a project page shows a Discord button only from its own
+    # `discord:` line, and never another project's invite.
     title: Projects
     page_style: gallery
     blurb: Things I'm working on recently.

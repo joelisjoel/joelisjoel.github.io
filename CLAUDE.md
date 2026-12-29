@@ -110,13 +110,33 @@ Pushing to `main` publishes within about a minute.
   ones (a vertical cut, say), set `videos_title: More videos` next to `videos:`
   to change that heading. A version
   (see Versions) takes the same `videos:` list, and its section plays them
-  the same way. Under each player is a share row (`_includes/share.html`,
-  web style 20261213a: Share, Copy link, X, Email, each tagged `?source=`);
-  `share: false` on the first video (or on an item) leaves it out, for a cut
-  that shouldn't be passed around yet. Under every hosted video, drafts
-  included, is a direct **Download the video** link (`_includes/download.html`,
-  Joel, Dec 26: so he can save videos on his phone); `assets/videos.js`
-  points it at whichever video the player shows.
+  the same way. Under each player is **one Share menu** (`_includes/share.html`,
+  web style 20261228a, Joel's house standard of Dec 27: "Collapse into a
+  single "share" menu"): Share… (the phone's share sheet), Copy link,
+  **Download video (MP4)** for a video hosted here (Joel, Dec 26: so he can
+  save videos on his phone), and **Post on X** only when the item or version
+  has `share_post:`, a sentence or two that explains the video. Links carry
+  Analytics' standard tags (web style 20261228c; Joel, Dec 28: "utm ok"):
+  `utm_medium=share`, `utm_source` `x`, `copy_link` or `share_sheet`, and
+  `utm_campaign` the video's id: its file's name without `.mp4`
+  (`thought-balloons-2026-12-28`), or the item's id for a YouTube embed
+  (web style 20261228d). An older video that plays takes its own name.
+  `utm_medium=social` is kept for Joel's own posts (Distribution's values). Nothing else on the page may copy, download, post or
+  email that video (Quality checks it). `share: false` on the first video (or
+  on an item) keeps only Download, for a cut that shouldn't be passed around
+  yet. `assets/videos.js` points Download at whichever video the player
+  shows. **Under the menu, the playing video's date and note**
+  (`_includes/video-note.html`, web style 20261229a): a clip's `note:` is its
+  own title and length, so write it for the newest clip too and it shows
+  wherever the clip plays; the date is left out when the version's `dates:`
+  already say it. **The narration's voice and the music need no
+  mention** in a note, a tagline, an article or a `share_post:`. Nothing has to
+  name them anywhere, credits included (Joel, Dec 28: "It's OK to identify
+  things as artificial, but I think people will figure it out easily
+  enough"); only a CC BY recording stays credited where its licence needs
+  it. The Share title and text name the playing video as well (a version: the item and the clip's date,
+  then its note; an episode: the series and episode, then its tagline), and
+  `assets/videos.js` swaps all of it when an older video plays.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the
@@ -133,6 +153,45 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
+- **Project page** (web style 20261229d; Joel's "Anatomy of a project",
+  Dec 28, and his site standard): a project's landing page can use
+  `layout: project` in place of `layout: item` (`_layouts/project.html`, a
+  pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
+  `/<project>/` is a redirect stub at the root (copy
+  `riemann/stack/index.html`), and the interactive viz is
+  `/projects/<project>/viz/`, its own page or a stub to the newest version's
+  (Joel leaned to `viz` over `vis`, and Ops answered `viz`, Dec 29). A `vis/` made before then stays
+  as a redirect stub to `viz/`, so no published link breaks.
+  In Joel's order it shows:
+  1. the page: meta, title, tagline;
+  2. the **call to action**: `<project>/viz/` when it exists (or the older
+     `vis/`), else `cta` and
+     `url`, else the newest version's; then **Talk on Discord**
+     (`discord:`, an invite, `https://discord.gg/<code>`: a
+     `discord.com/channels/…` link opens only for members). Each project has
+     its own channel (Joel, Dec 29), so there's no section-wide fallback:
+     with no `discord:` line, no Discord button; then **#Tag on YouTube** (`hashtag:` without the
+     #, opening `playlist:` or else the hashtag's page) and **Live code on
+     GitHub** (`code:`) when set. **`code:` must point at a public
+     repository only** (Ops, Dec 29), on its default branch: never
+     `joelisjoel/Saga` or another private repository (`dendroslabs`
+     included), never a link with a token or any query, never a `claude/…`
+     working branch. Check it opens signed out. The layout refuses the
+     obvious cases as a backstop;
+  3. **Start here**: `intro:`, the file of the intro video, which must be
+     one of its videos;
+  4. **Latest**: the newest of the other videos, the item's `videos` then
+     each version's;
+  5. **Past videos**: the rest, which play in the Latest player;
+  6. **Explore**: one card per version with a `url`, its "More about this
+     version" holding `stats`, `more` and `source`;
+  7. **About this project**: `more`.
+
+  A part with nothing to show is left out. **`playlist:` must be the
+  view-only link**, `https://www.youtube.com/playlist?list=<id>`: a link with
+  `jct=` is an invite that lets anyone add videos. **Never commit one**, since
+  `home.yml` is public; Quality's privacy check fails it. The layout's drop
+  (any case) is only a backstop. Each team switches its own page.
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the
@@ -159,8 +218,8 @@ Pushing to `main` publishes within about a minute.
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item and section
-  pages) and `assets/share.js` (Copy link and the share sheet in the share
-  row under videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
+  pages) and `assets/share.js` (Share… and Copy link in the Share menu under
+  videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Analytics: Google Tag Manager container `GTM-NVN5TL52` (added 2026-12-03
   at Joel's request) loads on every page that uses the default layout, via

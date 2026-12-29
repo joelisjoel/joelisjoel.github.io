@@ -13,7 +13,7 @@
 // the site's CSP (script-src 'self'); no third-party code.
 (() => {
   // Analytics' standard link tags for each way of sharing (web style 20261228c;
-  // Joel, Dec 28: "utm ok"; the values are Distribution's). The campaign is the
+  // Joel, Dec 28; the values are Distribution's). The campaign is the
   // video's id. They go in the query, before the #anchor, where they belong.
   const TAGS = {
     copy: { utm_source: 'copy_link', utm_medium: 'share' },

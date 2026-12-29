@@ -14,6 +14,14 @@ the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-
 (`/lts/#rh` opens the RH view; the explainer video says "joelisjoel dot org slash L T S"). The version ids `math` and
 `tree` are kept, so old `#math` and `#tree` links still open a section; the newest version is `states` (Dec 29).
 
+**The page uses `layout: project`** (since the first videos on the tree itself, Dec 29): `intro:` is the video under Start here, the newest of the others is Latest,
+and the rest are Past videos. That layout shows no card for a version without a `url`, so version `math` appears only through its videos; its corrections are in the item's
+`more:`, under `{: #math}`, which keeps old links to `#math` working. A clip under Start here needs its `poster:` named.
+
+**The videos on the tree itself:** `treeofmath-2026-12-29-open.mp4` ("Where is the open math?", staging repo `video/tree-where-open/`) and
+`treeofmath-2026-12-29-solved.mp4` ("What does solved mean?", `video/tree-what-solved/`), CRF 25 copies of the masters with metadata stripped. They film `viz/` with the
+Dec 27 data and replace the two wide videos below. Their numbers and sources are in each folder's `SOURCES.md`.
+
 **The posted videos stay in `projects/lefttosolve/videos/`**, because a video file can't redirect. New ones go in
 `projects/treeofmath/videos/`, with a `<name>-poster.jpg` beside each. Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
 1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24). `lefttosolve-2026-12-26.mp4` is day three (`video/lts-2026-12-26/`), without its
@@ -32,7 +40,7 @@ the first cuts of both Dec 26 videos said "about one in four" where it is one in
 **Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
 didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
 right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
-Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
+Don't post either of these old cuts; keep the corrections on the page as long as they are up.
 
 **Keep the page short** (Joel, Dec 27: 100 to 300 words per video; the explainers are the
 main product).

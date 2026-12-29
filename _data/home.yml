@@ -63,6 +63,16 @@ whats_new:
     dawg: { name: Data Arts }
   items:
     - date: 2026-12-29
+      series: lts
+      title: "What does “solved” mean?"
+      subtitle: "Five states on the tree, a 118-digit counterexample, and a proof that answered a different question."
+      url: /projects/treeofmath/#latest
+    - date: 2026-12-29
+      series: lts
+      title: "Where is the open math?"
+      subtitle: "Almost half of the open problems sit on one branch: conjectures about number sequences."
+      url: /projects/treeofmath/#start
+    - date: 2026-12-29
       series: pnp
       title: "The tug of war"
       subtitle: "P vs NP in two minutes: 25,556 claims on one field, and the researchers they cite."
@@ -123,7 +133,7 @@ whats_new:
     - date: 2026-12-27
       series: lts
       title: The tree of math redrawn from the data alone, using the sources’ own topic tags
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-27
       series: pnp
       title: "OpenGoat’s approach reviewed: eight lines of attack, four tests, three blind spots"
@@ -139,7 +149,7 @@ whats_new:
     - date: 2026-12-26
       series: lts
       title: What counts as closed, field by field
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-26
       series: riemann
       title: "Episodes 1 to 3: the prime staircase, size against divisibility, multiplicity"
@@ -155,7 +165,7 @@ whats_new:
     - date: 2026-12-25
       series: lts
       title: "Left to Solve’s problems on the tree of known math: open or closed"
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-24
       series: tb
       title: "Version 2: each day’s five largest jumps above baseline, automated traffic hidden"
@@ -486,10 +496,9 @@ sections:
           for AI agents to solve, colored by what has happened to each.
         # Rendered from the newest version's page (no text, panels hidden)
         image: /images/home/treeofmath.jpg
-        # discord: and hashtag: are for `layout: project`. The page moves to it with the first re-cut video: until
-        # then that layout would lead with the Dec 26 video and drop the corrections beside it.
         discord: https://discord.gg/xpEEmRREts
         hashtag: TreeOfMath
+        intro: /projects/treeofmath/videos/treeofmath-2026-12-29-open.mp4
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
           The crown is about 64,000 problems, posted for AI agents to solve in
@@ -510,6 +519,24 @@ sections:
           - The Common Core State Standards for Mathematics (24 ideas) and the
             College Board's AP Calculus course (5), for the school levels. We
             placed the other 15 ideas ourselves.
+
+          **Corrections to the past videos**
+          {: #math}
+
+          - The videos of December 25 and 26 say "closed" for every accepted
+            proof, flagged ones included. The tree and the newer videos tell
+            them apart.
+          - They filed about a thousand problems under "no field yet" by
+            mistake. The December 26 video says 3,288; it was 2,316. Logic went
+            from 64% closed to 77%, not 73% to 86%. In the bars of new work,
+            logic is 468, not 294, and no field yet is 15, not 524.
+            [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
+          - Both December 26 videos first said one proof in four was reviewed.
+            It's one in three. In the wide videos, "yesterday" means the day
+            before.
+          - The December 26 video tests a claim about triangles up to a
+            thousand:
+            [run the test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
         versions:
           # The numbers come from projects/treeofmath/viz/data.js (Dec 27, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
@@ -522,6 +549,15 @@ sections:
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
+            # Studio masters in the staging repo: video/tree-where-open/ and video/tree-what-solved/
+            videos:
+              - file: /projects/treeofmath/videos/treeofmath-2026-12-29-solved.mp4
+                date: 2026-12-29
+                note: "What does “solved” mean? (2:08)."
+              - file: /projects/treeofmath/videos/treeofmath-2026-12-29-open.mp4
+                date: 2026-12-29
+                poster: /projects/treeofmath/videos/treeofmath-2026-12-29-open-poster.jpg   # Start here needs it named
+                note: "Where is the open math? (2:10)."
             stats:
               - n: "23%"
                 label: of the problems are solved, before or on the site
@@ -576,17 +612,17 @@ sections:
             videos:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26.mp4
                 date: 2026-12-26
-                note: "Day three: what does green mean? (3:37)."
+                note: "An earlier look: what does green mean? (3:37). It counts flagged proofs as closed; corrected numbers are under About this project."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27."
+                note: "An earlier look, vertical: are the problems answered? (0:54). Corrected Dec 27."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
+                note: "An earlier look: Left to Solve on the tree of math, in grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
             more: |
-              These videos show an earlier look and will be re-cut. They say
-              "closed" for every accepted proof, flagged ones included. The tree
-              above tells them apart.
+              These videos show an earlier look; two newer ones replace them. They
+              say "closed" for every accepted proof, flagged ones included. The
+              tree above tells them apart.
 
               **Corrected December 27:** we filed about a thousand problems under
               "no field yet" by mistake. The Dec 26 video says 3,288; it was

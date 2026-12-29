@@ -1,16 +1,16 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261229c/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261229d/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in the order Joel set on Dec 28 ("Anatomy of a
   project", and his site standard on the Direction tab): the page, its call
   to action, Discord, the intro video, the latest update, past videos, the
-  interactive viz; then the article. Web style 20261229c, project/. The page's front matter sets `section:`, `item:` (ids
+  interactive viz; then the article. Web style 20261229d, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   From the item in home.yml: title, blurb, cta and url (else the newest
-  version's; a page at <project>/vis/ comes first), discord (its Discord
+  version's; a page at <project>/viz/ comes first, or at the older vis/), discord (its Discord
   invite; else the section's), hashtag (its YouTube hashtag, without #),
   playlist (its YouTube playlist, view-only: a link with "jct=" is an invite
   to add videos and is never shown), code (its live code in a public GitHub
@@ -32,27 +32,36 @@ layout: default
 {%- if it.intro %}{% assign intro = all | where: "file", it.intro | first %}{% endif -%}
 {%- if intro %}{% assign rest = all | where_exp: "v", "v.file != it.intro" %}{% else %}{% assign rest = all %}{% endif -%}
 {%- assign latest = rest.first -%}
-{%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/vis/ (Joel's site standard): a page or a stub there wins {%- endcomment -%}
+{%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/viz/ (Joel's site standard; "viz", Dec 29): a page or a stub there wins; the older <project>/vis/ still counts while a project moves {%- endcomment -%}
 {%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}
 {%- unless cta_url -%}
   {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% break %}{% endif %}{% endfor -%}
 {%- endunless -%}
-{%- capture vis %}{{ page.url }}vis/{% endcapture -%}
-{%- capture visfile %}{{ vis }}index.html{% endcapture -%}
-{%- assign vishit = site.static_files | where: "path", visfile | first -%}
-{%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
-{%- if vishit %}{% assign cta_url = vis %}{% endif -%}
+{%- assign subs = "viz,vis" | split: "," -%}
+{%- for sub in subs -%}
+  {%- capture vis %}{{ page.url }}{{ sub }}/{% endcapture -%}
+  {%- capture visfile %}{{ vis }}index.html{% endcapture -%}
+  {%- assign vishit = site.static_files | where: "path", visfile | first -%}
+  {%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
+  {%- if vishit %}{% assign cta_url = vis %}{% break %}{% endif -%}
+{%- endfor -%}
 {%- comment -%} Discord: an invite or a channel on discord.com, else nothing; no second button when the call to action is the invite {%- endcomment -%}
 {%- assign discord = it.discord | default: s.discord | strip -%}
 {%- assign dlc = discord | downcase -%}
 {%- assign d19 = dlc | slice: 0, 19 -%}{%- assign d20 = dlc | slice: 0, 20 -%}
 {%- unless d19 == 'https://discord.gg/' or d20 == 'https://discord.com/' %}{% assign discord = nil %}{% endunless -%}
 {%- if discord == cta_url %}{% assign discord = nil %}{% endif -%}
-{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29) {%- endcomment -%}
+{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29). The path after the host may not hold "//", "/./", "/../", a backslash or an encoded slash or dot, which a browser would fold into another address (Ops' note, 20261229d) {%- endcomment -%}
 {%- assign code = it.code | strip -%}
 {%- assign clc = code | downcase -%}
 {%- assign c19 = clc | slice: 0, 19 -%}
-{%- if c19 != 'https://github.com/' or clc contains '?' or clc contains '@' or clc contains 'github.com/joelisjoel/saga' or clc contains 'github.com/dendroslabs/' or clc contains '/claude/' %}{% assign code = nil %}{% endif -%}
+{%- assign cpath = clc | slice: 18, 2000 -%}
+{%- if cpath contains '//' or cpath contains '/./' or cpath contains '/../' or cpath contains '\' or cpath contains '%2f' or cpath contains '%2e' or cpath contains '%5c' %}{% assign code = nil %}{% endif -%}
+{%- assign seg = cpath | split: '/' -%}
+{%- assign owner = seg[1] -%}{%- assign repo = seg[2] -%}
+{%- if owner == 'dendroslabs' %}{% assign code = nil %}{% endif -%}
+{%- if owner == 'joelisjoel' %}{% if repo == 'saga' or repo == 'saga.git' %}{% assign code = nil %}{% endif %}{% endif -%}
+{%- if c19 != 'https://github.com/' or clc contains '?' or clc contains '@' or clc contains '/claude/' %}{% assign code = nil %}{% endif -%}
 {%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip -%}
 {%- assign playlist = it.playlist -%}
 {%- assign plc = playlist | downcase -%}

@@ -131,16 +131,19 @@ Pushing to `main` publishes within about a minute.
   Markdown). The site menu and `llms.txt` list each version under the item.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example.
-- **Project page** (web style 20261229c; Joel's "Anatomy of a project",
+- **Project page** (web style 20261229d; Joel's "Anatomy of a project",
   Dec 28, and his site standard): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
   `/<project>/` is a redirect stub at the root (copy
   `riemann/stack/index.html`), and the interactive viz is
-  `/projects/<project>/vis/`, its own page or a stub to the newest version's.
+  `/projects/<project>/viz/`, its own page or a stub to the newest version's
+  (Joel's pick of `viz` over `vis`, Dec 29). A `vis/` made before then stays
+  as a redirect stub to `viz/`, so no published link breaks.
   In Joel's order it shows:
   1. the page: meta, title, tagline;
-  2. the **call to action**: `<project>/vis/` when it exists, else `cta` and
+  2. the **call to action**: `<project>/viz/` when it exists (or the older
+     `vis/`), else `cta` and
      `url`, else the newest version's; then **Talk on Discord**
      (`discord:`, an invite, `https://discord.gg/<code>`: a
      `discord.com/channels/…` link opens only for members; else the Projects

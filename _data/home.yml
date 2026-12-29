@@ -1295,6 +1295,12 @@ sections:
               keeping, a Share menu with the download, and the source of every
               line.
 
+              **Correction, Dec 29.** The first video and chapters 0, 4 and 5
+              count too many claims as open, so their pull scores and shares
+              are off. The right numbers are
+              [beside each video in the tour](/projects/pnp/tour/), and new
+              cuts of the first video and chapters 4 and 5 are on the way.
+
               No number of lemmas proves either side. The counts show where
               the work is, not who is right.
 
@@ -1313,8 +1319,8 @@ sections:
             stats:
               - n: "8,095"
                 label: "tasks the two sides settled on Dec 27, the rope's first day: Equal 4,059 and Not equal 4,036, as the log stood at 5:08am PT on Dec 28"
-              - n: "265 to 168"
-                label: Not equal's pull against Equal's on the field of Dec 12, by our own score
+              - n: "170 to 38"
+                label: "Not equal's pull against Equal's on the field of Dec 12, by our own score. Corrected Dec 29; it said 265 to 168"
               - n: "20,231"
                 label: results Truth had re-checked by Dec 12, supporting neither side
             more: |
@@ -1335,6 +1341,13 @@ sections:
               The rest stand in rows behind: other proved ones in the side's
               color, refuted in white, withdrawn in gray. Truth's record fills
               the block below.
+
+              **Correction, Dec 29.** The field shows too much open work, and is
+              being redrawn. OpenGoat's map ran behind its own task pages, and
+              called claims open that had already closed. Going by each
+              claim's own page, the pull was 170 to 38. For 198 of the claims
+              we count as open, the page gives no closing date. If all of them
+              had closed by then, it would be 115 to 32.
 
               The field stays at that date because it needs OpenGoat's map of
               which lemma is on which side, and that file last changed on

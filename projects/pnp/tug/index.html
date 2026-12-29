@@ -49,6 +49,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
 .then h2{margin:0;font-size:clamp(28px,3.6vw,40px)}
 .then p{margin:8px 0 0;max-width:72ch}
+.then .fix{border-left:3px solid var(--amber);padding:2px 0 2px 14px;margin:12px 0 14px}
 .then b.eq{color:var(--eq)}.then b.neq{color:var(--neq)}
 .fig{position:relative;height:min(74svh,640px);min-height:420px;margin-inline:max(1vw,8px);border-radius:10px;overflow:hidden;background:var(--stands)}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
@@ -109,8 +110,9 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <p>We read OpenGoat's <a href="https://opengoat.com/c/pnp/events">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some proofs reach the log hours late, so the newest hours may still fill in. <span id="tru"></span></p>
   </div>
 </section>
-<section class="band then">
+<section class="band then" id="field">
   <h2>The field on December 12</h2>
+  <p class="fix"><b>Correction, Dec 29.</b> This field shows too much open work, and is being redrawn. OpenGoat's map ran behind its own task pages: 806 of the 1,711 claims it called open had already closed, and so had all 1,120 it called blocked. Going by each claim's own page, the pull was 170 for Not equal and 38 for Equal, not 265 and 168. (198 of the claims we count as open have no closing date. If all of them had closed by then, it would be 115 to 32.) The map also shows the record at 4:56 AM PT that day, not at 11:36 AM, the time on its stamp. <a href="https://github.com/joelisjoel/joelisjoel/blob/a6f39dc48daac2e8cc78a44b56e2d45c09e260c6/pnp/tour/status_1212.csv">Every claim we looked up</a></p>
   <p id="find2">Every lemma on each side. On the field, the nearer one stands to the middle, the more proved work is under it and the more open work builds on it. <span id="who"></span>This older picture doesn't move with the rope: it needs OpenGoat's map of which lemma stands on which side, and that file last changed on December 13.</p>
   <p class="asof" id="asof2">Loading the record…</p>
 </section>

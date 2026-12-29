@@ -1,5 +1,5 @@
-/* copy of style/viz/20261228a/viz-kit.css in joelisjoel/Saga (main d96e3e3), pinned */
-/* Viz kit · 20261228a (the one Share menu; otherwise as 20261226a). Shared frame for full-screen visualizations:
+/* copy of style/viz/20261229a/viz-kit.css in joelisjoel/Saga (main baf6722), pinned */
+/* Viz kit · 20261229a (the review-state colours for phone/; otherwise as 20261228a, the one Share menu). Shared frame for full-screen visualizations:
    HUD panel, breadcrumb, control bar, hint line, popover, loading box,
    (20261213a) the Views menu and Share panel that viewlink.js opens, and
    (20261226a) the quiet corner credits, as in the videos: two corners
@@ -20,6 +20,14 @@
   --vz-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --vz-corner: rgba(238, 240, 255, 0.55);
   --vz-top: max(8px, env(safe-area-inset-top));
+  /* Review states (20261229a): a shape as well as a colour. Flagged is drawn
+     hollow, vetted with the light rim. See README.md, "Phone-first". */
+  --vz-state-known: #b3c4ff;
+  --vz-state-open: #e8b35a;
+  --vz-state-flag: #ff5f64;
+  --vz-state-proved: #7fe0a6;
+  --vz-state-vetted: #1f8f57;
+  --vz-state-rim: #c8f5d8;
 }
 
 html, body { margin: 0; height: 100%; background: var(--vz-bg); color: var(--vz-fg);

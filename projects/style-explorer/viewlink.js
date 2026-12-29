@@ -1,5 +1,5 @@
-// copy of style/viz/20261228a/viewlink.js in joelisjoel/Saga (main d96e3e3), pinned
-// Viz view links · 20261228a (style/viz/20261228a/viewlink.js)
+// copy of style/viz/20261229a/viewlink.js in joelisjoel/Saga (main baf6722), pinned
+// Viz view links · 20261229a (style/viz/20261229a/viewlink.js)
 //
 // Gives every view of a visualization an address (#view=…&at=…&sel=…), keeps
 // the address bar on the view as the reader moves, and wires the Views menu
@@ -138,29 +138,44 @@ export function formatView(s) {
   return '#' + parts.join('&');
 }
 
+// The tags a shared link carries (20261229a; ?source= until 20261228a), with
+// the web style's values (Distribution, Dec 28): utm_medium=share for every
+// entry in the Share menu, utm_source by entry, utm_campaign the piece's id.
+const TAGS = {
+  copy: { utm_source: 'copy_link', utm_medium: 'share' },
+  share: { utm_source: 'share_sheet', utm_medium: 'share' },
+  x: { utm_source: 'x', utm_medium: 'share' },
+};
+
 /**
  * The query with the visit's tags taken out (?source=, utm_*, click ids),
- * and, if given, the new ?source= tag added.
+ * and, if given, the share's own utm tags added.
  * @param {string} href
- * @param {string} [source]
+ * @param {string} [method]  copy, share or x
+ * @param {string} [campaign]  the piece's id, e.g. "riemann-knowtree2"
  */
-function untagged(href, source) {
+function untagged(href, method, campaign) {
   const u = new URL(href);
   for (const k of [...u.searchParams.keys()]) if (isVisitTag(k)) u.searchParams.delete(k);
-  if (source) u.searchParams.set('source', source);
+  if (method && own(TAGS, method)) {
+    for (const [k, v] of Object.entries(TAGS[method])) u.searchParams.set(k, v);
+    if (campaign) u.searchParams.set('utm_campaign', campaign);
+  }
   return u;
 }
 
 /**
- * The full link to a view, tagged with where it is being shared. It never
+ * The full link to a view, tagged with how it is being shared. It never
  * carries the visit's own tags: not the ?source= or utm_* it arrived with,
- * and not an ad network's click id. ?source= goes in the query, before the
- * #, as on site pages.
+ * and not an ad network's click id. The tags go in the query, before the #,
+ * as on site pages.
  * @param {ViewState} s
- * @param {string} [source]  copy, share or x (email until 20261228a)
+ * @param {string} [method]  copy, share or x (20261229a: these become
+ *   utm_source copy_link, share_sheet or x, with utm_medium=share)
+ * @param {string} [campaign]  the piece's id, for utm_campaign
  */
-export function viewUrl(s, source) {
-  const u = untagged(location.href, source);
+export function viewUrl(s, method, campaign) {
+  const u = untagged(location.href, method, campaign);
   u.hash = formatView(s);
   return u.toString();
 }
@@ -379,7 +394,8 @@ function count(piece, s, method) {
  * Email: the share sheet covers it, and Copy link does on a desktop.
  * @param {HTMLButtonElement} button  "Share" in the control bar
  * @param {object} o
- * @param {string} o.piece  short id for the share count, e.g. "riemann-knowtree2"
+ * @param {string} o.piece  short id for the share count and the link's
+ *   utm_campaign (20261229a), e.g. "riemann-knowtree2"
  * @param {string} o.title  the piece's title, for the share sheet
  * @param {string} [o.text]  one line, for the share sheet
  * @param {string} [o.post]  the written post for X: a sentence or two that
@@ -401,7 +417,7 @@ export function sharePanel(button, { piece, title, text = '', post = '', downloa
     state = getState();
     what.textContent = describe(state);
     if (xLink) xLink.href = 'https://x.com/intent/post?' +
-      new URLSearchParams({ text: post, url: viewUrl(state, 'x') }).toString();
+      new URLSearchParams({ text: post, url: viewUrl(state, 'x', piece) }).toString();
     if (!body.firstChild) body.append(what, list, status);
   });
 
@@ -433,7 +449,7 @@ export function sharePanel(button, { piece, title, text = '', post = '', downloa
   if (native) {
     item('share', 'Share…').addEventListener('click', async () => {
       try {
-        await navigator.share({ title, text: post || text, url: viewUrl(state, 'share') });
+        await navigator.share({ title, text: post || text, url: viewUrl(state, 'share', piece) });
         count(piece, state, 'share');
         s.close(false);
       } catch (e) {
@@ -446,7 +462,7 @@ export function sharePanel(button, { piece, title, text = '', post = '', downloa
   const copyLabel = copy.querySelector('.vz-share-label');
   copy.addEventListener('click', async () => {
     try {
-      await copyText(viewUrl(state, 'copy'));
+      await copyText(viewUrl(state, 'copy', piece));
       count(piece, state, 'copy');
       copyLabel.textContent = 'Copied';
       copy.classList.add('is-done');

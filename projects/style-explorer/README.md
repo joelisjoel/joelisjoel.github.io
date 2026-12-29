@@ -72,7 +72,7 @@ Euler gave the formula in 1772.
 |---|---|
 | `index.html` | the page, its CSP and its words |
 | `app.js` | the data, the drawing, the test |
-| `viewlink.js`, `viz-kit.css` | pinned copies of the house viz style 20261228a (origin in line 1) |
+| `viewlink.js`, `viz-kit.css` | pinned copies of the house viz style 20261229a (origin in line 1): shared links carry Analytics' tags, `utm_source` the way it was shared, `utm_medium=share` and `utm_campaign=style-explorer` |
 | `fonts/` | Unbounded 800 (from the house video kit), Bricolage Grotesque 800 and Zilla Slab 700 (from Fontsource), each with its SIL Open Font License |
 | `card.jpg` | the social card: today's look, frame one |
 

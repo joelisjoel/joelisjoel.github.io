@@ -6,7 +6,7 @@
    Drawing: the full scene goes into an offscreen layer. While a finger, the wheel or a camera flight
    moves the view, the page only shows that bitmap transformed (with a whole-tree layer behind it, so
    nothing is ever blank) and draws the full scene again ~150 ms after the motion ends. Labels and the
-   selection are cheap and drawn live on top. Gestures follow style/viz/20261129a/controls.ts (joelisjoel/sagan)
+   selection are cheap and drawn live on top. Gestures follow style/viz/20261129a/controls.ts (joelisjoel/Saga)
    (2D: a one-finger drag pans). Data: data.js (window.LTS), built by export_layout.py (see CLAUDE.md). */
 (() => {
   'use strict';
@@ -18,7 +18,7 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Gesture constants from style/viz/20261129a/controls.ts in joelisjoel/sagan (2D pages pick with 16px).
+  // Gesture constants from style/viz/20261129a/controls.ts in joelisjoel/Saga (2D pages pick with 16px).
   const TAP_MOVE_PX = 8, TAP_MS = 500, DOUBLE_TAP_MS = 320, PICK_PX = 16;
   const RENDER_AFTER_MS = 150;
   const DATA_URL = 'data.js?v=20261213a';
@@ -642,7 +642,7 @@
     const h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null, name = `${stepName(j)} for ${SHORT[D.problems.id[PK[PR[j]]]] || shortTitle(t)}`;
     return h && h.n ? [h.n, name] : name;
   }
-  // Step and reduction names (Joel, Dec 23: "step N for <problem>"). Steps are numbered within their
+  // Step and reduction names (at Joel's request, Dec 23). Steps are numbered within their
   // reduction, from 1, and a dot goes one level down: step 2.1 is step 1 of the reduction of step 2.
   // Where a problem or step has more than one reduction they get letters, a, b, c…, and a step of
   // reduction b or later carries the letter: step b2 is step 2 of reduction b, and step 2 is step 2 of

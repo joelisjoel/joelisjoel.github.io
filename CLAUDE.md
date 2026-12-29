@@ -105,18 +105,15 @@ Pushing to `main` publishes within about a minute.
   on an item) keeps only Download, for a cut that shouldn't be passed around
   yet. `assets/videos.js` points Download at whichever video the player
   shows. **Under the menu, the playing video's date and note**
-  (`_includes/video-note.html`, web style 20261228e): a clip's `note:` is its
+  (`_includes/video-note.html`, web style 20261229a): a clip's `note:` is its
   own title and length, so write it for the newest clip too and it shows
   wherever the clip plays; the date is left out when the version's `dates:`
   already say it. **Don't mention the narration's synthetic voice or the
-  music** in a note, a tagline, an article or a `share_post:`: they are named
-  only in the video's credits, which are its end card and a "Credits" block
-  at the end of a YouTube description (Joel's house rule, Dec 28). Two
-  exceptions:
-  - a video with no credits of its own yet keeps one line naming the
-    synthetic voice in its `note:`, until it is re-cut;
-  - a CC BY recording stays credited wherever its licence needs it. The Share title and text
-  name the playing video as well (a version: the item and the clip's date,
+  music** in a note, a tagline, an article or a `share_post:`. Nothing has to
+  name them anywhere, credits included (Joel, Dec 29: "It's OK to identify
+  things as artificial, but I think people will figure it out easily
+  enough"); only a CC BY recording stays credited where its licence needs
+  it. The Share title and text name the playing video as well (a version: the item and the clip's date,
   then its note; an episode: the series and episode, then its tagline), and
   `assets/videos.js` swaps all of it when an older video plays.
 - **Versions**: when a project is shown in successive versions (new

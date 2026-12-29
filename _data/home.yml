@@ -1451,26 +1451,26 @@ sections:
           Exploring how tree based visualizations can make data science like a
           “walk in the park”.
         image: /images/home/dendros.jpg
-        url: https://dendroslabs.com/
-        cta: Open Dendros Labs
+        url: https://dendroslabs.com/knowledge/
+        cta: Explore the Tree of Knowledge
         more: |
           [Dendros Labs](https://dendroslabs.com/) draws data as living trees
-          in 3D. Three trees are up so far.
+          in 3D.
 
-          [Data Tree](https://dendroslabs.com/datatree/) is the first: a scene
-          built by hand from a drawing of a tree.
-
-          [Data Tree 2](https://dendroslabs.com/datatree2/) grows the same kind
-          of tree from data, so that any hierarchy can have one. Its demo
-          replays a tree growing in stages. On the Dendros Labs front page, a
-          second tree grows from the history of the site's own code.
-
-          [Tree of Knowledge](https://dendroslabs.com/knowledge/) (December
-          2026) grows 10,000 concepts from
+          Its newest, the [Tree of Knowledge](https://dendroslabs.com/knowledge/)
+          (December 2026), grows 10,000 concepts from
           [Wikipedia's vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level/5)
           as one tree you can fly through, with the slots shared out across
           its topics. You can mark the concepts you know onto it; the marks
           stay on your device. The list is an April 2022 snapshot.
+
+          Two earlier trees show where it came from.
+          [Data Tree](https://dendroslabs.com/datatree/) is a scene built by
+          hand from a drawing of a tree.
+          [Data Tree 2](https://dendroslabs.com/datatree2/) grows the same kind
+          of tree from data, so that any hierarchy can have one. Its demo
+          replays a tree growing in stages. On the Dendros Labs front page, a
+          second tree grows from the history of the site's own code.
 
       - id: skywyrm
         title: Skywyrm

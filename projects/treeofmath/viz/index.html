@@ -12,8 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joelisjoel.org/projects/treeofmath/viz/">
 <meta property="og:image" content="https://joelisjoel.org/images/versions/treeofmath-states.jpg">
-<script src="route.js?v=20261229c"></script>
-<link rel="stylesheet" href="viz-kit.css?v=20261229c">
+<link rel="stylesheet" href="viz-kit.css?v=20261229d">
 <style>
   /* Joel's colour code (Dec 24 to 29), one colour for each state (../STATES.md): light blue = known math and solved before, gold = open,
      red = flagged, light green = solved but not vetted, dark green = solved and vetted. Close in, flagged is hollow and vetted has a light
@@ -43,11 +42,11 @@
   .vz-hud details { margin-top: 8px; font-size: 12.5px; color: var(--vz-muted); }
   .vz-hud details summary { cursor: pointer; font: 600 11.5px/1.8 var(--vz-mono); color: var(--vz-main); }
   .vz-hud details p { margin: 6px 0 0; }
-  #newto, #levels { display: block; } #levels { color: var(--vz-main); text-decoration: underline; text-underline-offset: 3px; }
+  #newto { display: block; }
   #more { display: none; }
   #pop .verdict { margin: 8px 0 0; padding: 7px 10px; border-left: 3px solid var(--vz-emph); border-radius: 0 6px 6px 0; background: rgba(185, 168, 255, 0.08); font-size: 13px; }
   #pop .acts { display: flex; flex-wrap: wrap; gap: 0 8px; }
-  #pop .acts .vz-act { min-height: 40px; margin-right: 0; }
+  #pop .acts .vz-act { display: inline-flex; align-items: center; min-height: 40px; margin: 6px 0 0; }
   #pop .steps { position: sticky; bottom: -12px; margin: 6px -14px -12px; padding: 2px 14px 8px; background: #0b0a14; box-shadow: 0 -10px 10px -2px #0b0a14; }   /* the walk's Back and Next stay in sight on short screens */
   #pop { top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); max-height: calc(100vh - 150px); overflow: auto; }
   #pop .kind { margin: 0 24px 2px 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-emph); }
@@ -68,7 +67,20 @@
   .dot.s3 { box-shadow: inset 0 0 0 1.5px var(--vetted-rim); }            /* vetted: a light rim */
   #pop .bar { display: flex; margin: 10px 0 0; }
   #pop ul.fl.st li { min-height: 22px; } #pop ul.fl.st li span { color: var(--vz-muted); }
-  #pop .path { margin: 0 30px 6px 0; line-height: 1.7; }
+  /* the path: a row for each level, joined by a line, from the whole tree down to what is open */
+  .rows { margin: 0 26px 6px 0; padding: 0; list-style: none; }
+  .rows li { position: relative; } .rows li + li::before { content: ""; position: absolute; left: 6px; top: -50%; height: 100%; border-left: 2px solid #55639a; }
+  .rows button, .rows .gap { display: grid; grid-template-columns: 14px 56px 1fr auto; gap: 0 8px; align-items: center; width: 100%; min-height: 30px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: 13.5px/1.25 var(--vz-sans); text-align: left; }
+  .rows button { cursor: pointer; } .rows button:hover, .rows button:focus-visible { background: rgba(185, 168, 255, 0.1); }
+  .rows i { position: relative; z-index: 1; width: 10px; height: 10px; box-sizing: border-box; justify-self: center; border: 2px solid var(--known); border-radius: 50%; background: #1a2346; }
+  .rows .here i { width: 14px; height: 14px; background: #fff; border-color: #fff; } .rows .gap i { width: 4px; height: 4px; border: 0; background: #55639a; }
+  .rows small { font: 600 10.5px/1.2 var(--vz-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--vz-dim); } .rows .here small { color: var(--vz-emph); }
+  .rows span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rows button span { color: var(--vz-main); } .rows .gap span { color: var(--vz-dim); }
+  .rows em { font: 12px var(--vz-mono); color: var(--vz-muted); font-variant-numeric: tabular-nums; }
+  #pop .rows h2 { margin: 3px 0; font: 700 16px/1.22 var(--vz-sans); overflow-wrap: anywhere; }
+  #pop .sum { margin: 2px 0 6px; font-size: 13px; color: var(--vz-muted); } #pop .sum b { color: var(--vz-fg, #eef0ff); } #pop .sum .dot { margin-right: 3px; vertical-align: -1px; }
+  #pop .sum + .bar { margin: 0; }
+  #pop .acts #details { display: none; }
   #pop ul.fl li span { margin-left: auto; font: 12px var(--vz-mono); color: var(--vz-dim); white-space: nowrap; }
   .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 4px 9px; font-size: 12.5px; letter-spacing: -0.015em; color: var(--vz-muted); }
   .vz-hud .keyline i { margin-right: 4px; vertical-align: -1px; }
@@ -82,17 +94,23 @@
     .vz-hud.open .keyline { display: none; }
     .vz-hud .lede, .vz-hud .key, .vz-hud .sec, .vz-hud .trunks, .vz-hud .finds, .vz-hud details { display: none; }
     .vz-hud.open .lede, .vz-hud.open .key, .vz-hud.open .sec, .vz-hud.open .trunks, .vz-hud.open .finds, .vz-hud.open details { display: block; }
-    #newto, #more, #levels { display: inline-block; margin-right: 16px; padding: 6px 0; margin-top: 2px; }
+    #newto, #more { display: inline-block; margin-right: 16px; padding: 6px 0; margin-top: 2px; }
     body:has(#pop:not([hidden])) #hud:not(.open) :is(.keyline, .vz-newto) { display: none; }   /* a card is open: more room for the tree */
-    #pop { top: auto; bottom: 126px; left: 10px; right: 10px; max-width: none; max-height: 44vh; }
+    #pop { top: auto; bottom: 108px; left: 10px; right: 10px; max-width: none; max-height: 48vh; }
+    #pop.full { max-height: calc(100vh - 170px); }
+    #pop .acts #details { display: inline-flex; } #pop:not(.full) .deep { display: none; }   /* the tree stays in sight; the rest of the card is one tap away */
+    #pop .acts { margin: 4px 0 -6px; } #pop.full .acts { margin-bottom: 10px; } #pop:not(.full) #sharethis { display: none; }   /* Share is in the bar below */
+    .rows button, .rows .gap { min-height: 34px; } .rows.long button, .rows.long .gap { min-height: 27px; }
+    body:has(#pop:not([hidden])) .vz-hint { display: none; }
+    body:has(#pop:not([hidden])) #hud:not(.open) { display: none; }   /* the card says where you are */
   }
   @media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) {   /* a small phone: an open card also hides the title */
     body:has(#pop:not([hidden])) #hud:not(.open) :is(.vz-eyebrow, h1) { display: none; }
-    #pop { max-height: 40vh; }
+    #pop { max-height: 48vh; }
   }
   @media (max-height: 520px) and (orientation: landscape) {   /* a phone on its side: the panel left, the card right */
     .vz-hud { width: 236px; max-height: calc(100vh - 130px); } h1.vz-title { font-size: 17px; }
-    #pop { top: 12px; bottom: auto; left: auto; right: 10px; width: 270px; max-height: calc(100vh - 104px); }
+    #pop, #pop.full { top: 12px; bottom: auto; left: auto; right: 10px; width: 290px; max-height: calc(100vh - 104px); }
   }
   /* until the tree is drawn, nothing that needs it shows; "visibility" keeps the layout the script measures */
   body:has(#loading:not([hidden])) :is(.vz-row, .vz-hint, .vz-newto, .sec, #hud details) { visibility: hidden; }
@@ -104,7 +122,7 @@
 </head>
 <body>
 <canvas class="vz-canvas" id="cv" aria-label="Left to Solve's problems grown on the tree of math: known math branches from the trunk in light blue; then into topics; on the ring, each problem has the color of its state: solved before, solved and vetted, solved but not vetted, flagged, or open; lines beyond the ring show the work recorded on it"></canvas>
-<p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-29" aria-label="Published Dec 29, 2026" title="Published Dec 29, 2026">2026-12-29</time></p>
+<p class="vz-corner vz-stamp" id="stamp">#DataArtsWG · <time datetime="2026-12-29" aria-label="Published Dec 29, 2026" title="Published Dec 29, 2026">2026-12-29</time></p>
 <div class="vz-hud" id="hud">
   <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/treeofmath/">The Tree of Math</a><span aria-hidden="true"> / </span>Explore</nav>
   <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
@@ -112,8 +130,7 @@
   <p class="keyline"><span><i class="dot" style="--c: var(--known)"></i>known</span><span><i class="dot s3" style="--c: var(--vetted)"></i>vetted</span><span><i class="dot" style="--c: var(--solved)"></i>not vetted</span><span><i class="dot s1" style="--c: var(--flag)"></i>flagged</span><span><i class="dot" style="--c: var(--gold)"></i>open</span></p>
   <p class="lede">The trunk is known math. The ring holds every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, on the branch of math it grows from. The lines beyond it are the pieces AI agents have split a problem into: more pieces, longer line.</p>
   <ul class="key" id="key"></ul>
-  <a class="vz-newto" id="levels" href="levels/">Go one level at a time ›</a>
-  <button type="button" class="vz-newto" id="newto">New here? How to read this tree ›</button>
+  <button type="button" class="vz-newto" id="newto">New here? How to read this tree&nbsp;›</button>
   <button type="button" class="vz-newto" id="more" aria-expanded="false" aria-label="More about this tree">More ›</button>
   <h3 class="sec">The fields <span class="unit">problems · solved</span></h3>
   <ul class="trunks" id="trunks"></ul>
@@ -132,11 +149,11 @@
     <button class="vz-btn" type="button" id="reset" aria-label="Reset view">Reset<span class="wide"> view</span></button>
   </div>
   <div class="vz-foot">
-    <p class="vz-hint"><span class="wide">Tap a round node or any branch · zoom in for smaller topics and single problems · drag to pan · Esc closes</span><span class="slim">Tap anything · drag to pan · pinch to zoom</span></p>
+    <p class="vz-hint"><span class="wide">Tap a round node or any branch to go there · scroll to zoom · drag to pan · Esc goes back</span><span class="slim">Tap a branch to go there · pinch to zoom</span></p>
     <p class="vz-corner vz-credits"><span>data by <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">Left to Solve</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
   </div>
 </div>
-<script src="data.js?v=20261229c"></script>
-<script type="module" src="app.js?v=20261229c"></script>
+<script src="data.js?v=20261229d"></script>
+<script type="module" src="app.js?v=20261229d"></script>
 </body>
 </html>

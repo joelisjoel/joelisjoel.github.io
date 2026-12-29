@@ -497,7 +497,7 @@ sections:
             dates: Dec 29, 2026
             blurb: >-
               Open, flagged, solved, vetted, or solved before: every problem by
-              its state. A phone climbs the tree one level at a time.
+              its state. Tap a branch and the view glides to it.
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
@@ -537,8 +537,10 @@ sections:
               3,930 and flagged 6,983. In algebra, 70% of the problems are solved
               but not vetted; in number theory, 22%.
 
-              On a phone, you can also
-              [see the whole tree at once](/projects/treeofmath/viz/?tree=whole).
+              **To go around**, tap any branch, on a phone too. The tree turns
+              to it and makes room for it, with what it grows from and what
+              grows from it. The rows on its card lead back down to the
+              [whole tree](/projects/treeofmath/viz/).
           - id: math
             title: "Second version · three colors, in three videos"
             dates: Dec 26–27, 2026

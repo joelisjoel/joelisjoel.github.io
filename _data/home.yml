@@ -53,7 +53,7 @@ whats_new:
   # (1-3) colours it. Only three tints exist, because only three of the
   # palette's colours stay apart for colour-blind readers on both themes
   # (checked with the dataviz validator, all pairs). They go to Joel's hot
-  # series (desk, Dec 28: "Hot / Riemann / Pnp / LTS"); every other series
+  # series (Joel, Dec 28); every other series
   # gets the grey chip. A colour belongs to its series: don't move it.
   series:
     riemann: { name: Riemann, tint: 1 }
@@ -72,6 +72,21 @@ whats_new:
       title: "19 landmark ideas in the proof’s tree, and the mathematicians who had them"
       url: /projects/riemann/knowtree2/#landmarks
     - date: 2026-12-29
+      series: lts
+      title: "What does “solved” mean?"
+      subtitle: "Five states on the tree, a 118-digit counterexample, and a proof that answered a different question."
+      url: /projects/treeofmath/#latest
+    - date: 2026-12-29
+      series: lts
+      title: "Where is the open math?"
+      subtitle: "Almost half of the open problems sit on one branch: conjectures about number sequences."
+      url: /projects/treeofmath/#start
+    - date: 2026-12-29
+      series: pnp
+      title: "The tug of war"
+      subtitle: "P vs NP in two minutes: 25,556 claims on one field, and the researchers they cite."
+      url: /projects/pnp/tour/#start
+    - date: 2026-12-29
       series: pnp
       title: "Where did the new work go?"
       subtitle: "Every task added since December 13, traced to its side."
@@ -87,6 +102,16 @@ whats_new:
       subtitle: "Start at the theorem, and go down the knowledge tree by asking why four times."
       url: /projects/riemann/#whys
     - date: 2026-12-29
+      series: pnp
+      title: "Each side's best shot"
+      subtitle: "The lines of attack experts name on P vs NP, and how much of each is still in play."
+      url: /projects/pnp/tour/#champs
+    - date: 2026-12-29
+      series: pnp
+      title: "Why most experts say not equal"
+      subtitle: "The evidence, the ladder of circuits a proof would have to climb, and the barriers on the way."
+      url: /projects/pnp/tour/#neq
+    - date: 2026-12-29
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states
@@ -98,10 +123,6 @@ whats_new:
       series: riemann
       title: "Episode 1, re-cut: the official statement, and what it says about primes"
       url: /projects/riemann101/#ep1
-    - date: 2026-12-28
-      series: pnp
-      title: The question in two minutes, through map 3-coloring
-      url: /projects/pnp/tour/#start
     - date: 2026-12-28
       series: tb
       title: A film’s staggered release, traced in Wikipedia reads by country
@@ -125,7 +146,7 @@ whats_new:
     - date: 2026-12-27
       series: lts
       title: The tree of math redrawn from the data alone, using the sources’ own topic tags
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-27
       series: pnp
       title: "OpenGoat’s approach reviewed: eight lines of attack, four tests, three blind spots"
@@ -141,7 +162,7 @@ whats_new:
     - date: 2026-12-26
       series: lts
       title: What counts as closed, field by field
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-26
       series: riemann
       title: "Episodes 1 to 3: the prime staircase, size against divisibility, multiplicity"
@@ -157,7 +178,7 @@ whats_new:
     - date: 2026-12-25
       series: lts
       title: "Left to Solve’s problems on the tree of known math: open or closed"
-      url: /projects/treeofmath/#math
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-24
       series: tb
       title: "Version 2: each day’s five largest jumps above baseline, automated traffic hidden"
@@ -488,6 +509,9 @@ sections:
           for AI agents to solve, colored by what has happened to each.
         # Rendered from the newest version's page (no text, panels hidden)
         image: /images/home/treeofmath.jpg
+        discord: https://discord.gg/xpEEmRREts
+        hashtag: TreeOfMath
+        intro: /projects/treeofmath/videos/treeofmath-2026-12-29-open.mp4
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
           The crown is about 64,000 problems, posted for AI agents to solve in
@@ -508,8 +532,26 @@ sections:
           - The Common Core State Standards for Mathematics (24 ideas) and the
             College Board's AP Calculus course (5), for the school levels. We
             placed the other 15 ideas ourselves.
+
+          **Corrections to the past videos**
+          {: #math}
+
+          - The videos of December 25 and 26 say "closed" for every accepted
+            proof, flagged ones included. The tree and the newer videos tell
+            them apart.
+          - They filed about a thousand problems under "no field yet" by
+            mistake. The December 26 video says 3,288; it was 2,316. Logic went
+            from 64% closed to 77%, not 73% to 86%. In the bars of new work,
+            logic is 468, not 294, and no field yet is 15, not 524.
+            [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
+          - Both December 26 videos first said one proof in four was reviewed.
+            It's one in three. In the wide videos, "yesterday" means the day
+            before.
+          - The December 26 video tests a claim about triangles up to a
+            thousand:
+            [run the test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
         versions:
-          # The numbers come from projects/treeofmath/viz/data.js (Dec 27, 2026
+          # The numbers come from projects/treeofmath/viz/data.js (Dec 29, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
           - id: states
             title: "Third version · what happened to each problem"
@@ -520,8 +562,17 @@ sections:
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
+            # Studio masters in the staging repo: video/tree-where-open/ and video/tree-what-solved/
+            videos:
+              - file: /projects/treeofmath/videos/treeofmath-2026-12-29-solved.mp4
+                date: 2026-12-29
+                note: "What does “solved” mean? (2:08)."
+              - file: /projects/treeofmath/videos/treeofmath-2026-12-29-open.mp4
+                date: 2026-12-29
+                poster: /projects/treeofmath/videos/treeofmath-2026-12-29-open-poster.jpg   # Start here needs it named
+                note: "Where is the open math? (2:10)."
             stats:
-              - n: "23%"
+              - n: "24%"
                 label: of the problems are solved, before or on the site
               - n: "47%"
                 label: have an accepted proof that isn't vetted yet
@@ -529,8 +580,8 @@ sections:
                 label: are open
             source:
               - repo: lefttosolve2/open-math-agents
-                commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
-                note: Left to Solve's public repository, December 27, 2026
+                commit: a74eded11052131fba9681aeb9f07fbc0541e908
+                note: Left to Solve's public repository, December 29, 2026
               - repo: leanprover-community/mathlib4
                 commit: 0df444a360eaa60ab8c11dca51a86af692955474
                 note: Mathlib, pinned for the base
@@ -539,22 +590,29 @@ sections:
               statement asks what the problem asks. Left to Solve reviews
               statements for that, so every problem is in one of five states:
 
-              - **Solved before**, light blue: 10,931. Known results and
+              - **Solved before**, light blue: 11,483. Known results and
                 exercises.
               - **Solved and vetted**, dark green: 3,930. A maintainer agreed
                 that the statement is right.
-              - **Solved, not vetted**, light green: 30,257. No maintainer has
+              - **Solved, not vetted**, light green: 30,352. No maintainer has
                 signed off the statement yet.
-              - **Flagged**, red: 6,983. A review found that the statement asks
+              - **Flagged**, red: 6,957. A review found that the statement asks
                 something else, so the problem is still open.
-              - **Open**, gold: 11,695. No accepted proof.
+              - **Open**, gold: 11,184. No accepted proof.
 
-              Our "23% solved" is the first two. A solution can be a proof or a
-              disproof.
+              Our "24% solved" is the first two. A solution can be a proof or a
+              disproof. The counts are from December 29. The two videos above
+              use December 27: 23% solved, 11,695 open.
 
               **The vetting matters.** Reviews of new solutions have confirmed
-              3,930 and flagged 6,983. In algebra, 70% of the problems are solved
+              3,930 and flagged 6,957. In algebra, 70% of the problems are solved
               but not vetted; in number theory, 22%.
+
+              **A flag isn't the end.** Left to Solve has rewritten the Lean
+              statements of 814 problems. 388 of those had been flagged, and
+              349 of the 388 already have an accepted proof of the new
+              statement. Nobody has vetted those yet. Each keeps its place on
+              the tree, and its card says the statement was corrected.
 
               **To go around**, tap any branch, on a phone too. The tree turns
               to it and makes room for it, with what it grows from and what
@@ -574,17 +632,17 @@ sections:
             videos:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26.mp4
                 date: 2026-12-26
-                note: "Day three: what does green mean? (3:37)."
+                note: "An earlier look: what does green mean? (3:37). It counts flagged proofs as closed; corrected numbers are under About this project."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27."
+                note: "An earlier look, vertical: are the problems answered? (0:54). Corrected Dec 27."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
+                note: "An earlier look: Left to Solve on the tree of math, in grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
             more: |
-              These videos show an earlier look and will be re-cut. They say
-              "closed" for every accepted proof, flagged ones included. The tree
-              above tells them apart.
+              These videos show an earlier look; two newer ones replace them. They
+              say "closed" for every accepted proof, flagged ones included. The
+              tree above tells them apart.
 
               **Corrected December 27:** we filed about a thousand problems under
               "no field yet" by mistake. The Dec 26 video says 3,288; it was
@@ -1211,7 +1269,7 @@ sections:
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
-          # The daily videos (Joel, Dec 28: "Make the daily update the lead video in the page"). Written by
+          # The daily videos (Joel, Dec 28): they lead the page. Written by
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update
@@ -1233,7 +1291,7 @@ sections:
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
             blurb: >-
-              Start with two minutes and a map. Then seven short videos: what
+              Start with the two-minute tug of war. Then seven short videos: what
               each answer would have to prove, the case for equal and for not
               equal, and the leading lines of argument. Then a review of
               OpenGoat's approach. A draft that grows most days.
@@ -1244,9 +1302,9 @@ sections:
             # their chapters in the tour
             videos_title: More videos
             videos:
-              - file: /projects/pnp/videos/pnp-2026-12-28.mp4
-                date: Dec 28, 2026
-                note: "Three colors, a million dollars: P vs NP in two minutes. 2:03."
+              - file: /projects/pnp/videos/pnp-2026-12-29-tug.mp4
+                date: Dec 29, 2026
+                note: "The tug of war: P vs NP in two minutes. 2:19."
                 share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4
                 date: Dec 27, 2026
@@ -1258,7 +1316,7 @@ sections:
                 share: false
             stats:
               - n: "9"
-                label: "videos, 29 minutes in all: a start, seven chapters and a review"
+                label: "videos, 30 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1270,9 +1328,10 @@ sections:
               every method there could ever be, and three known barriers rule
               out the usual ways of making one.
 
-              New here? The first video tells the whole question with one
-              puzzle: coloring the US map with three colors. Each of the
-              others is about three minutes and pairs what experts have
+              New here? The first video shows the argument itself: every
+              claim for either side as one dot, from OpenGoat's record of
+              December 12, and the researchers whose work the claims cite.
+              Each of the others is about three minutes and pairs what experts have
               written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
               has built toward it. Beside each one are a few facts worth
               keeping, a Share menu with the download, and the source of every

@@ -3,14 +3,14 @@
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
    Crown: every Left to Solve problem, on branches that exist in the data: its first field, then the topic
-   tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (Joel, Dec 27: "keep the
-   image faithful to the data"); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
+   tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (at Joel's
+   request, Dec 27); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
    Five states, one colour each (Joel, Dec 24 to 29; ../STATES.md): light blue = known math and problems solved before, gold = open,
    red = flagged, a proof of the wrong statement, light green = solved but not vetted, dark green = solved and vetted. The ring shows
    each problem's state. A line beyond it is the work recorded on that problem: light green for the solved pieces, then gold.
    Style: viz/20261228a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|t-<field>.<tag>…|p-<problem id>>][&at=x,y,zoom&v=3][&labels=8|all] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229d';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229e';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -41,6 +41,8 @@ const FBY = new Map(FIELDS.map((f) => [f.sid, f]));
 const BR = D.branches.map((b) => ({ ...b, sid: 'b-' + b.id, fs: FIELDS.filter((f) => f.branch === b.id) }));
 const BBY = new Map(BR.map((b) => [b.sid, b]));
 const P = D.problems, PBY = new Map(P.id.map((id, k) => [id, k])), NP = P.id.length;
+// A problem whose Lean statement Left to Solve has corrected keeps one place, under its first id: P.ed[id] = [the newest statement's id, the first one's status, its state].
+const EDS = P.ed || {}, canon = (s) => { const m = /^p-(.+)-c\d+$/.exec(s || ''); return m && !PBY.has(s.slice(2)) && EDS[m[1]] ? 'p-' + m[1] : s; };   // so a link to a later id opens the same problem
 const STATE = [                                  // a problem's state, in the order of the phone view; problems.t has the letter (../count_states.mjs)
   { of: 'ou', color: GOLD, name: 'Open' }, { of: 'f', color: FLAG, name: 'Flagged' }, { of: 'n', color: GREEN, name: 'Solved, not vetted' },
   { of: 'v', color: VETTED, name: 'Solved and vetted' }, { of: 'k', color: KNOWN, name: 'Solved before' } ];
@@ -90,8 +92,8 @@ const U = new Float64Array(NP), A = new Float64Array(NP);   // each problem's pl
   for (const g of G) { g.u0 = g.f.u0 + (g.at - g.f.at) * PER; g.u1 = g.u0 + g.n * PER; g.uo = g.u0 + (g.own - g.at) * PER; g.r = RB + (R1 - RB - 0.06) * (1 - 0.5 ** g.d); }   // uo: where the problems on it directly begin; r: the more tags, the closer to the ring
 }
 // The spread. With nothing open the crown is PLAIN: every problem has the same angle. Opening something turns the tree until that part points up,
-// and spreads that part along the crown so that its own branches have room (Joel, Dec 29: "smoothly zooms in to the element and its immediate
-// parent(s) and children"). Every angle goes through one rising, piecewise straight map (xs to ys), so the order never changes, nothing crosses,
+// and spreads that part along the crown so that its own branches have room, next to its parents and children (at Joel's request,
+// Dec 29). Every angle goes through one rising, piecewise straight map (xs to ys), so the order never changes, nothing crosses,
 // and inside the opened part every problem still gets the same angle.
 const PLAIN = { xs: [0, SW], ys: [0, SW], rot: 0 };
 let lens = PLAIN, RUNS = [], turn = [1, 0], lap = 0;   // RUNS: stretches of problems drawn at one width, [first, last + 1, angle of one]; lap counts the layouts
@@ -565,7 +567,7 @@ function draw(now = performance.now()) {
   if (COMPACT.matches && $('hud').classList.contains('open')) return;   // the open panel covers the tree
   words = reduceMotion ? 1 : fly ? 0 : Math.min(1, (now - wordsT) / FADE); drawNames(LI);
 }
-// Round nodes where a branch ends, to aim at (Joel, Dec 28: lines "are sort of not natural click targets"): every topic with room for one, the biggest first.
+// Round nodes where a branch ends, to aim at, because a line is hard to tap (Joel, Dec 28): every topic with room for one, the biggest first.
 // What is open, its parent and its children come first, and are larger.
 const ENDS = G.map((g) => ({ g, id: g.sid })).sort((p, q) => q.g.n - p.g.n), ENDBY = new Map(ENDS.map((q) => [q.id, q]));
 let ends = [];
@@ -643,7 +645,7 @@ function nameOver() {                            // under the pointer: its name,
 const GLOSS = {
   colours: '<b>Colors</b>: light blue is known math, the ideas this tree is built from, and problems solved before. Gold is open. Light green is solved, not vetted. Dark green is solved and vetted. Red is flagged.',
   solved: '<b>Solved</b>, in a share or a count: solved before, or solved and vetted. A proof or a disproof both count. Solved before means Left to Solve lists the problem as a known result, an exercise, or settled elsewhere. Problems whose proof isn’t vetted yet are counted on their own.',
-  review: '<b>Vetted</b>: Lean checks that a proof is right. It can’t check that the Lean statement asks the original question, so Left to Solve reviews that. Vetted: a maintainer confirmed that the statement is right and the result is new. Flagged: a review found that the statement says something else, so the problem is still open.',
+  review: '<b>Vetted</b>: Lean checks that a proof is right. It can’t check that the Lean statement asks the original question, so Left to Solve reviews that. Vetted: a maintainer confirmed that the statement is right and the result is new. Flagged: a review found that the statement says something else, so the problem is still open. When Left to Solve corrects a statement, the problem keeps its place here and takes the new statement’s state.',
   field: '<b>Field, topic, problem</b>: eight fields, our grouping. In each, the first topics are Left to Solve’s own areas of math (a problem with several hangs from its first). After those come the tags each source gives its problems, in the order it lists them.',
   steps: '<b>Pieces</b>: a proof can reduce a problem to smaller statements, called steps or lemmas. Each reduction and each step is one piece, solved or open. It shows as a tick on its problem’s line when you zoom in.',
   tag: '<b>Topics</b>: a tag used only once on its branch gets no branch of its own. Problems without a topic tag hang from the collection they came from. The thicker a branch, the more problems on it.',
@@ -663,8 +665,8 @@ const fieldBtn = (f) => `<button type="button" class="linkish" data-sel="${esc(f
 const ML = `https://github.com/leanprover-community/mathlib4/blob/${D.meta.mathlib}/`;
 const stateList = (x) => { const c = counts(x); return `<ul class="fl st">${BAR.filter((q) => c[q]).map((q) => `<li>${dotOf(q)}${STATE[q].name}<span>${fmt(c[q])} · ${pct(c[q], x.n)}%</span></li>`).join('')}</ul>`; };
 const dotOf = (q, say = '') => `<i class="dot s${q}" style="--c:${STATE[q].color}"${say ? ` role="img" aria-label="${say}"` : ' aria-hidden="true"'}></i>`;
-// The path, at the top of every card: one row for each level, from the whole tree down to what is open (Joel, Dec 29: "levels should show as separate
-// rows to avoid getting too wide"). Each row says what kind of thing it is and how many problems it holds, and goes there.
+// The path, at the top of every card: one row for each level, from the whole tree down to what is open, so a long path
+// doesn't get too wide (at Joel's request, Dec 29). Each row says what kind of thing it is and how many problems it holds, and goes there.
 const KIND = { t: 'Topic', s: 'Source', k: 'Keyword', y: 'Year' };
 function levels(s) {                             // [address, kind, name, how many problems]
   const kd = kindOf(s), out = [['home', 'Tree', 'The whole tree', fmt(NP)]], topic = (g) => (g.up < 0 ? [g.f.sid, 'Topic', g.label, fmt(g.n)] : [g.sid, KIND[g.kind], g.label, fmt(g.n)]);
@@ -760,12 +762,19 @@ function why(k) {
   if (r === 2 || r === 5) return `A review${VOTE(r)} found that it was already solved in the literature. The Lean proof is of that known result.`;
   return 'Left to Solve lists it as a known result or an exercise. Only the Lean proof is new.';
 }
+// The first statement's state, in the words of the legend. "Open" there means only that nobody had proved it.
+function correctedHTML(id) {
+  const e = EDS[id]; if (!e) return '';
+  const was = { f: 'was flagged: Lean had accepted a proof, but of the wrong statement', n: 'had an accepted proof that nobody had vetted', o: 'had no accepted proof', u: 'had no accepted proof', v: 'had a vetted proof', k: 'was of a problem listed as solved before' }[e[2]];
+  return `<p><b>Corrected statement.</b> Left to Solve has rewritten this problem’s Lean statement. The first version ${was}. The state and pieces here are the new one’s.</p>`;
+}
 function problemHTML(id) {
   const k = PBY.get(id), q = stateOf(k), g = G[GOF[k]], few = P.k[k] ? `${fmt(P.k[k])} ${P.k[k] === 1 ? 'piece' : 'pieces'} recorded: proofs that reduce it to smaller statements, and those statements (lemmas). ${fmt(P.c[k])} solved.` : 'Nobody has recorded a reduction or a step for it.';
   return card('p-' + id, `<p class="sum">${dotOf(q)} <b>${STATE[q].name}${P.t[k] === 'u' ? ', with no Lean statement' : ''}</b>${P.k[k] ? ` · ${pieces(P.k[k])}, ${fmt(P.c[k])} solved` : ''}</p>`, `<p class="verdict" style="border-color:${STATE[q].color}">${why(k)}</p>
+    ${correctedHTML(id)}
     <p>${few}</p>
     ${g.name === D.sources[P.o[k]] ? '' : `<p class="chips">From: ${esc(D.sources[P.o[k]])}</p>`}
-    ${gloss(['colours', 'solved', 'review', 'steps'])}`, `<a class="vz-act" href="https://lefttosolve.com/p/${encodeURIComponent(id)}" target="_blank" rel="noopener">Left to Solve ↗</a>`);
+    ${gloss(['colours', 'solved', 'review', 'steps'])}`, `<a class="vz-act" href="https://lefttosolve.com/p/${encodeURIComponent(EDS[id] ? EDS[id][0] : id)}" target="_blank" rel="noopener">Left to Solve ↗</a>`);
 }
 function showPop(html) {
   $('popbody').innerHTML = html; $('pop').hidden = false; $('pop').classList.remove('full'); $('pop').scrollTop = 0;
@@ -787,9 +796,9 @@ const OPENBOX = (() => {                          // its part of the crown, with
 })();
 const OPEN = () => OPENBOX;
 const kindOf = (s) => (C.has(s) ? 'concept' : s.startsWith('b-') ? 'branch' : s.startsWith('f-') ? 'field' : GBY.has(s) ? 'group' : 'problem');
-const selOK = (s) => C.has(s) || BBY.has(s) || FBY.has(s) || GBY.has(s) || (s.startsWith('p-') && PBY.has(s.slice(2)));
+const selOK = (s) => canon(s) !== s || C.has(s) || BBY.has(s) || FBY.has(s) || GBY.has(s) || (s.startsWith('p-') && PBY.has(s.slice(2)));
 const selKey = () => (sel ? (sel.kind === 'problem' ? 'p-' + sel.id : sel.id) : null);
-const pick = (s) => { const kd = kindOf(s); return { kind: kd, id: kd === 'problem' ? s.slice(2) : s }; };
+const pick = (raw) => { const s = canon(raw), kd = kindOf(s); return { kind: kd, id: kd === 'problem' ? s.slice(2) : s }; };
 function selectKey(s, ms) {                      // open a thing: its card, and one glide to it with its parents and children
   if (s === 'home') return goHome();
   if (s === 'roots') return go({ view: 'roots' });
@@ -865,6 +874,7 @@ function getState() {
 }
 const sync = keepAddress(getState);
 function go(s, first = false) {
+  if (s.sel) s = { ...s, sel: canon(s.sel) };
   const wk = /^walk-(\d)$/.exec(s.view), opens = s.sel || (wk && WALK[wk[1] - 1].sel);
   if (s.at && !(s.keys && (s.keys.v === '4' || (s.keys.v === '3' && !opens)))) s = { ...s, at: undefined };
   if (s.keys && s.keys.labels) setNames(s.keys.labels); else if (first) setNames(kept());   // a link's setting wins; otherwise the reader's own stays
@@ -880,7 +890,7 @@ function go(s, first = false) {
 }
 // Links to the page that showed one level at a time (viz/levels/, Dec 29 only) named places by their path: #num/erdos-problems, #p:<problem id>.
 function fromLevels(h) {
-  if (h.startsWith('p:')) return PBY.has(h.slice(2)) ? 'p-' + h.slice(2) : null;
+  if (h.startsWith('p:')) { const s = canon('p-' + h.slice(2)); return PBY.has(s.slice(2)) ? s : null; }
   const [b, ...path] = h.split('/'); if (!BBY.has('b-' + b)) return null;
   let s = 'b-' + b, list = BBY.get(s).fs.flatMap((f) => (whole(f) ? f.top.ch : [f.top]));
   for (const part of path) { const seen = {}, g = list.find((c) => { const q = slug(c.name) || 'x'; seen[q] = (seen[q] || 0) + 1; return (seen[q] > 1 ? `${q}-${seen[q]}` : q) === part; }); if (!g) break; s = levelOf(g.sid); list = g.ch; }

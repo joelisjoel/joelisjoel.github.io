@@ -2,10 +2,10 @@
 
 ## Where things are
 
-Joel, desk, Dec 28: "Let's rename this project "The Tree of Math" with LTS as just one source of data", and Dec 29,
-"yes" to the new address. The page is `/projects/treeofmath/` (item `treeofmath` in `_data/home.yml`, with a `versions:`
-list), the interactive tree is `/projects/treeofmath/viz/` (his layout for every project: page at `/projects/<project>`,
-alias `/<project>`, viz at `<project>/viz`: "/viz or /vis? Leaning toward z", desk, Dec 29), and the first tree is `/projects/treeofmath/tree/` (`index.html`, `app.js`,
+The project was renamed from Left to Solve at Joel's request, Dec 28, and moved here on Dec 29; Left to Solve is now one of its
+sources. The page is `/projects/treeofmath/` (item `treeofmath` in `_data/home.yml`, with a `versions:`
+list), the interactive tree is `/projects/treeofmath/viz/` (the layout Joel set for every project, Dec 28 and 29: page at
+`/projects/<project>`, alias `/<project>`, viz at `<project>/viz`), and the first tree is `/projects/treeofmath/tree/` (`index.html`, `app.js`,
 `data.js`). `/treeofmath/` is the short link, and `/mathtree/` a second one.
 
 **Old addresses are redirect stubs; never delete one** (`assets/redirect.js` keeps `?query` and `#hash`). They point straight at
@@ -14,12 +14,19 @@ the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-
 (`/lts/#rh` opens the RH view; the explainer video says "joelisjoel dot org slash L T S"). The version ids `math` and
 `tree` are kept, so old `#math` and `#tree` links still open a section; the newest version is `states` (Dec 29).
 
+**The page uses `layout: project`** (since the first videos on the tree itself, Dec 29): `intro:` is the video under Start here, the newest of the others is Latest,
+and the rest are Past videos. That layout shows no card for a version without a `url`, so version `math` appears only through its videos; its corrections are in the item's
+`more:`, under `{: #math}`, which keeps old links to `#math` working. A clip under Start here needs its `poster:` named.
+
+**The videos on the tree itself:** `treeofmath-2026-12-29-open.mp4` ("Where is the open math?", staging repo `video/tree-where-open/`) and
+`treeofmath-2026-12-29-solved.mp4` ("What does solved mean?", `video/tree-what-solved/`), CRF 25 copies of the masters with metadata stripped. They film `viz/` with the
+Dec 27 data and replace the two wide videos below. Their numbers and sources are in each folder's `SOURCES.md`.
+
 **The posted videos stay in `projects/lefttosolve/videos/`**, because a video file can't redirect. New ones go in
 `projects/treeofmath/videos/`, with a `<name>-poster.jpg` beside each. Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
-1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24:
-"I'm not posting this edition"). `lefttosolve-2026-12-26.mp4` is day three (`video/lts-2026-12-26/`), without its
-first cut's claim that the OEIS marks A400474 as proved: Joel opened that page on Dec 27 and didn't see
-it. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
+1280x720 copy of the staging repo's `video/lts-2026-12-25/`. Day one isn't published (Joel, Dec 24). `lefttosolve-2026-12-26.mp4` is day three (`video/lts-2026-12-26/`), without its
+first cut's claim that the OEIS marks A400474 as proved: a check of that page on Dec 27 didn't
+find it. `lefttosolve-2026-12-26-short.mp4` is day three's vertical cut for phones
 (`video/lts-2026-12-26-short/`), which doesn't use that example.
 
 `triangle-check.py` is the test behind that video's "We tested it up to a thousand", a copy of the staging
@@ -30,23 +37,27 @@ community votes (`content/community_review.json`), merged by its own `lib/outcom
 the first cuts of both Dec 26 videos said "about one in four" where it is one in three (re-cut the same day, same file names). After every rebuild run the staging repo's
 `research/topical-tree/check_reviews.mjs`, which runs the site's own code against our data.
 
+**A corrected statement is the same problem** (since the Dec 29 data). Left to Solve corrects a Lean statement by adding an edition,
+`<id>-c2`. The tree keeps one mark for the problem, under its first id, in the state of its newest statement, and links with either id open
+it. The rule and its counts are in the staging repo's `research/topical-tree/README.md`, *Corrected statements*. The two Dec 29 videos use the
+Dec 27 counts, from before any correction, and the project page says so.
+
 **Topic numbers in the Dec 25 and Dec 26 wide videos are wrong**, and the project page says so (corrected Dec 27). Until then our build
 didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
 right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
-Don't post either video until it is re-cut; keep the corrections on the page as long as these cuts are up.
+Don't post either of these old cuts; keep the corrections on the page as long as they are up.
 
-**Keep the page short** (Joel, Dec 27: "a rule of 100-300 words per video"; the explainers are the
+**Keep the page short** (Joel, Dec 27: 100 to 300 words per video; the explainers are the
 main product).
 
 **The interactive tree (`viz/`) is exported, not written here.** Its source is the staging repo's
 `research/topical-tree/` (dendroslabs, private): change it there, run `build.py` for new data, then
 `to_site.py <this repo>/projects/treeofmath/viz <version stamp>`. Its README has the five states
 (Joel, Dec 28 and 29: light blue known math and solved before, dark green solved and vetted, light green solved but not vetted, red flagged,
-gold open), the views and the counts. The word is **"solved"**, not "proved" or "closed" (Joel, Dec 29: "prefer solved. Disproof is also a
-solution"). On its own, in a count or a share, it means solved before plus solved and vetted; "solved, not vetted" is always written in full. Every screen gets the
-whole tree (Joel, Dec 29: "return to the previous full tree viz. use breadcrumb and click to navigate. Navigation smoothly zooms in to the
-element and its immediate parent(s) and children"); the staging README's *Going around* says how that works, and its `check_nav.cjs` tests it. Its
-look since the evening of Dec 27 is data only, after Joel's desk note ("keep the image faithful to the data"): fields split into branches
+gold open), the views and the counts. The word is **"solved"**, not "proved" or "closed" (Joel, Dec 29; a disproof
+is a solution too). On its own, in a count or a share, it means solved before plus solved and vetted; "solved, not vetted" is always written in full. Every screen gets the
+whole tree (at Joel's request, Dec 29), with the path as rows on the card and a smooth zoom to whatever is tapped, its parents and its children; the staging README's *Going around* says how that works, and its `check_nav.cjs` tests it. Its
+look since the evening of Dec 27 is data only, at Joel's request: fields split into branches
 made from the sources' own topic tags, a ring shows each problem's state, and a line goes out only for recorded work. The staging folder's
 `SOURCES.md` lists what each mark shows; its `check_marks.cjs` tests that every mark is real and can be tapped, so run it after a
 rebuild. Links made before that with an `at=` position open the right view without it. After a rebuild,
@@ -56,6 +67,9 @@ Version `math` holds the Dec 25 and 26 videos and their corrections; its own tre
 the two-corner credits; `to_site.py` sets the corner date from the version stamp.
 The tree's share and copy events are `treeofmath-viz#<view>` (`treeofmath-levels#<level>` for the phone view of Dec 29; `lefttosolve-math#<view>` before Dec 29, `treeofmath-vis` for an hour on Dec 29), and the first tree's are
 `treeofmath-tree#<view>` (`lefttosolve-tree` before Dec 29, `learntosolve-tree` before Dec 23), so a report across those dates needs every name.
+
+**This repository is public.** Cite direction as "Joel, <date>" or "at Joel's request, <date>", never in Joel's own words
+(Ops, Dec 29). Quotes go in the private studio repository.
 
 The rest of this file is about the first tree, `tree/`.
 The source's name is "Left to Solve" (lefttosolve.com), never "learn to solve" (Joel, Dec 23). The card thumbnails keep their old
@@ -141,7 +155,7 @@ so old links keep working. An unknown name leaves the page on the whole tree.
 
 ## Step names
 
-Joel, Dec 23: a node should say "step N for <problem>", not just "a step in …".
+A node names its step by its place, not just as a step in some problem (at Joel's request, Dec 23).
 So a step's panel title and its label on the canvas read **Step 2.1 for abc
 conjecture** (`stepName()`, `stepPath()` in `app.js`), and a reduction's read
 **Reduction b of step 2 for …**. Steps are numbered within their reduction,

@@ -65,6 +65,10 @@ whats_new:
     dawg: { name: Data Arts }
   items:
     - date: 2026-12-28
+      series: riemann
+      title: "Episode 1, re-cut: the official statement, and what it says about primes"
+      url: /projects/riemann101/#ep1
+    - date: 2026-12-28
       series: pnp
       title: The question in two minutes, through map 3-coloring
       url: /projects/pnp/tour/#start
@@ -830,26 +834,24 @@ sections:
           written with Claude. [Lean](https://lean-lang.org/), a program that
           checks every step, accepted it (the Lean FRO and Mathlib Initiative's
           [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
-          People are still reading it: one group's file-by-file review, the
+
+          You can understand how it works. These videos start from high-school
+          math and climb toward the part that's new. Start with Episode 1, and
+          keep the [knowledge tree](/projects/riemann/knowtree2/) at hand: it's
+          our map of the proof, with one bar for every statement in its code.
+
+          Clearer cuts of Episodes 2 and 3 are on the way, and Episode 4 is a
+          draft. Next comes a new series with the knowledge tree as its
+          backbone: a flight down the proof, one named step at a time.
+
+          **Corrected December 28:** Episodes 2 and 3 say that no mathematician
+          has read the proof all the way through yet. That goes further than we
+          can show, so their new cuts won't say it. People are still reading the
+          proof: one group's file-by-file review, the
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
-          wasn't finished on December 28.
-
-          **Corrected December 28:** Episodes 1 to 3 say that no mathematician
-          has read the proof all the way through yet, and so did this page. That
-          goes further than we can show. The mathematician William D. Banks has
-          posted [a 39-page account of the proof](https://arxiv.org/abs/2612.09198).
-          Its abstract says that it explains the proof rather than certifying it,
-          and we haven't been able to open the paper itself yet. New versions of
-          the three videos will say what we can show: "People are still reading the proof,
-          and one group's file-by-file review isn't finished."
-
-          This series explains the guess first, then the idea that carries the
-          proof: a whole number that isn't zero is at least one. Start with
-          Episode 1. Each episode is four or five minutes long.
-
-          Episode 4 is a draft. One more episode is planned: how people are
-          reading the proof. The others may still get clearer versions as the
-          series grows.
+          wasn't finished on December 28. William D. Banks has posted
+          [a 39-page account of it](https://arxiv.org/abs/2612.09198), which we
+          haven't been able to open yet.
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
           community keeps it now. The
@@ -869,27 +871,35 @@ sections:
         versions:
           - id: ep1
             title: "The prime staircase"
-            dates: Dec 26, 2026
+            dates: Dec 26, 2026; new cut Dec 28
             blurb: >-
-              What the Riemann hypothesis says about the primes, and why the
-              square root matters.
+              What the Riemann hypothesis says, officially and in terms of the
+              primes, and why the square root matters.
             videos:
-              - file: /projects/riemann101/videos/riemann101-ep1.mp4
-                date: Dec 26, 2026
-                note: "3½ min"
+              - file: /projects/riemann101/videos/riemann101-ep1.mp4?v=20261228
+                poster: /projects/riemann101/videos/riemann101-ep1-poster.jpg?v=20261228
+                date: Dec 28, 2026
+                note: "4¾ min"
             more: |
+              Officially, the Riemann hypothesis says that every nontrivial zero
+              of the zeta function has real part one half. This episode says what
+              each of those words means, and what they have to do with primes.
+
               Take one step up at every prime and you get a staircase. Up close
-              it looks random; from far away it follows a smooth curve. The
-              hypothesis is a promise about the gap between the two: it never
-              grows much faster than a square root.
+              it looks random; from far away it follows a smooth curve. In terms
+              of primes, the hypothesis is a promise about the gap between the
+              two: it never grows much faster than a square root. At a million,
+              the curve says 78,627 and the real count is 78,498. If the
+              hypothesis is true, the gap there can be at most about 550.
 
-              At a million, the curve says 78,627 and the real count is 78,498.
-              If the hypothesis is true, the gap there can be at most about 550.
+              The proof counts the primes with weights: each one counts as its
+              natural log, so the total up to x aims at x itself. It shows that
+              a count like this never gets more than about √x above its target.
+              [Open that step in the knowledge tree](/projects/riemann/knowtree2/#sel=New.eventually_primeRemainder_le_mul_rpow).
 
-              **Corrected December 28:** this video says that no mathematician
-              has read the whole proof yet. That goes further than we can show.
-              People are still reading it, and one group's file-by-file review
-              isn't finished. More at the top of this page.
+              **New cut, December 28:** it starts from the official statement,
+              shows the waves one at a time before they add up, and explains the
+              weights.
           - id: ep2
             title: "Size against divisibility"
             dates: Dec 26, 2026

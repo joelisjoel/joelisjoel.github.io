@@ -676,7 +676,7 @@ sections:
             dates: Dec 29, 2026
             blurb: >-
               Fly through the proof in 3D: four key lemmas near the top, the
-              crown jewels at the bottom, and the gap in between.
+              crown jewels it stands on, and the gap in between.
             videos:
               - file: /projects/riemann/videos/riemann-leaps.mp4
                 date: Dec 29, 2026
@@ -694,9 +694,10 @@ sections:
               **Four key lemmas add up to the proof.** Never too many primes puts
               every zero on the line (Edmund Landau's idea, 1905). One number leaves
               no room for extra primes. That number isn't too big, and with the
-              primes taken out, what's left is never less than one.
+              primes taken out, what's left is never less than one (strictly, not
+              much less).
 
-              **The crown jewels are near the bottom:** Hermann Minkowski (1896),
+              **The crown jewels it stands on:** Hermann Minkowski (1896),
               Emil Artin (1927), André Weil (1964), and Richard Taylor and Andrew
               Wiles (1995).
 

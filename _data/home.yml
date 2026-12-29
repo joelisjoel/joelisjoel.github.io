@@ -123,7 +123,7 @@ whats_new:
     - date: 2026-12-27
       series: lts
       title: The tree of math redrawn from the data alone, using the sources’ own topic tags
-      url: /projects/treeofmath/#past
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-27
       series: pnp
       title: "OpenGoat’s approach reviewed: eight lines of attack, four tests, three blind spots"
@@ -139,7 +139,7 @@ whats_new:
     - date: 2026-12-26
       series: lts
       title: What counts as closed, field by field
-      url: /projects/treeofmath/#past
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-26
       series: riemann
       title: "Episodes 1 to 3: the prime staircase, size against divisibility, multiplicity"
@@ -155,7 +155,7 @@ whats_new:
     - date: 2026-12-25
       series: lts
       title: "Left to Solve’s problems on the tree of known math: open or closed"
-      url: /projects/treeofmath/#past
+      url: /projects/treeofmath/#older-past
     - date: 2026-12-24
       series: tb
       title: "Version 2: each day’s five largest jumps above baseline, automated traffic hidden"

@@ -478,7 +478,7 @@ sections:
             College Board's AP Calculus course (5), for the school levels. We
             placed the other 15 ideas ourselves.
         versions:
-          # The numbers come from projects/treeofmath/vis/data.js (Dec 27, 2026
+          # The numbers come from projects/treeofmath/viz/data.js (Dec 27, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
           - id: states
             title: "Third version · what happened to each problem"
@@ -486,7 +486,7 @@ sections:
             blurb: >-
               Open, flagged, solved, vetted, or solved before: every problem by
               its state. A phone climbs the tree one level at a time.
-            url: /projects/treeofmath/vis/
+            url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
             stats:
@@ -526,7 +526,7 @@ sections:
               but not vetted; in number theory, 22%.
 
               On a phone, you can also
-              [see the whole tree at once](/projects/treeofmath/vis/?tree=whole).
+              [see the whole tree at once](/projects/treeofmath/viz/?tree=whole).
           - id: math
             title: "Second version · three colors, in three videos"
             dates: Dec 26–27, 2026

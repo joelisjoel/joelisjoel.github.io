@@ -1,4 +1,4 @@
-/* The Tree of Math (joelisjoel.org/projects/treeofmath/vis/). Exported from the studio's
+/* The Tree of Math (joelisjoel.org/projects/treeofmath/viz/). Exported from the studio's
    research/topical-tree by to_site.py: change it there, not here.
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
@@ -10,7 +10,7 @@
    each problem's state. A line beyond it is the work recorded on that problem: light green for the solved pieces, then gold.
    Style: viz/20261228a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|t-<field>.<tag>…|p-<problem id>>][&at=x,y,zoom&v=3][&labels=8|all] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229b';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229c';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -928,7 +928,7 @@ function picture() {
   return new Promise((ok, no) => c.toBlob((q) => (q ? ok(q) : no(new Error('no picture'))), 'image/png'));
 }
 const shareMenu = sharePanel($('share'), {
-  piece: 'treeofmath-vis', title: 'The Tree of Math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
+  piece: 'treeofmath-viz', title: 'The Tree of Math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
   download: { label: 'Download picture', name: (s) => `treeofmath-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
 });
 followAddress(spec, (s) => go(s));

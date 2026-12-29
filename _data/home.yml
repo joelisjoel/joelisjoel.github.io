@@ -1072,8 +1072,7 @@ sections:
           proof: one group's file-by-file review, the
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
           wasn't finished on December 29. William D. Banks has posted
-          [a 39-page account](https://arxiv.org/abs/2612.09198) (December 5) of how
-          the proof is organized; for most details it points to the Lean files.
+          [a 39-page account of it](https://arxiv.org/abs/2612.09198) (December 5).
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
           community keeps it now. The

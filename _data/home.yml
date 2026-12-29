@@ -103,6 +103,11 @@ whats_new:
       subtitle: "The evidence, the ladder of circuits a proof would have to climb, and the barriers on the way."
       url: /projects/pnp/tour/#neq
     - date: 2026-12-29
+      series: pnp
+      title: "Why take equal seriously?"
+      subtitle: "Three reasons to consider P = NP, one of them a program described in 1973, and the catch."
+      url: /projects/pnp/tour/#eq
+    - date: 2026-12-29
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states

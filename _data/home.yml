@@ -108,6 +108,11 @@ whats_new:
       subtitle: "Three reasons to consider P = NP, one of them a program described in 1973, and the catch."
       url: /projects/pnp/tour/#eq
     - date: 2026-12-29
+      series: pnp
+      title: "Overnight, or the long haul?"
+      subtitle: "Equal needs one program, not equal has to rule out every one, and a theorem of 2010 ties the two together."
+      url: /projects/pnp/tour/#styles
+    - date: 2026-12-29
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states

@@ -108,8 +108,8 @@ Pushing to `main` publishes within about a minute.
   (`_includes/video-note.html`, web style 20261229a): a clip's `note:` is its
   own title and length, so write it for the newest clip too and it shows
   wherever the clip plays; the date is left out when the version's `dates:`
-  already say it. **Don't mention the narration's synthetic voice or the
-  music** in a note, a tagline, an article or a `share_post:`. Nothing has to
+  already say it. **The narration's voice and the music need no
+  mention** in a note, a tagline, an article or a `share_post:`. Nothing has to
   name them anywhere, credits included (Joel, Dec 28: "It's OK to identify
   things as artificial, but I think people will figure it out easily
   enough"); only a CC BY recording stays credited where its licence needs

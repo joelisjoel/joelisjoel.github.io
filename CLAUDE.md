@@ -138,7 +138,8 @@ Pushing to `main` publishes within about a minute.
   1. the page: meta, title, tagline;
   2. the **call to action**: `cta` and `url`, else the newest version's, then
      **Videos on YouTube** (`playlist:`) and **Talk on Discord**
-     (`discord:`) when set;
+     (`discord:`, an invite, `https://discord.gg/<code>`: a
+     `discord.com/channels/…` link opens only for members) when set;
   3. **Start here**: `intro:`, the file of the intro video, which must be
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then

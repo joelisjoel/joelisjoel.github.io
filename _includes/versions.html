@@ -8,10 +8,13 @@
   (source:) and its older videos. Params: item.
   With versions_as: episodes on the item, the list is a series instead: listed
   first episode first, numbered from the top, with no Latest badge.
+  With versions_index: after on the item, the index comes after the first
+  version, so that version's video leads the page (P vs NP's daily video).
 {%- endcomment -%}
 {%- assign it = include.item -%}
 {%- assign vn = it.versions.size -%}
 {%- assign eps = false -%}{%- if it.versions_as == 'episodes' %}{% assign eps = true %}{% endif -%}
+{%- capture vindex %}
 <nav class="vindex" aria-labelledby="vindex-h">
   <h2 class="vindex-title" id="vindex-h">{% if eps %}{{ vn }} episode{% if vn != 1 %}s{% endif %} · start with the first{% else %}{{ vn }} versions · newest first{% endif %}</h2>
   <ol>
@@ -20,7 +23,8 @@
     {%- endfor %}
   </ol>
 </nav>
-<div class="versions">
+{%- endcapture -%}
+{%- unless it.versions_index == 'after' %}{{ vindex }}{% endunless %}<div class="versions">
   {%- for v in it.versions %}
   {%- assign num = vn | minus: forloop.index0 %}
   {%- assign vfile = v.videos.first.file %}
@@ -83,5 +87,8 @@
     {% include older-videos.html videos=v.videos id=v.id level='h3' title=v.videos_title %}
     {%- endif %}
   </section>
+  {%- if forloop.first and it.versions_index == 'after' %}
+  {{ vindex }}
+  {%- endif %}
   {%- endfor %}
 </div>

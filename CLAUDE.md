@@ -129,7 +129,8 @@ Pushing to `main` publishes within about a minute.
   `{repo, commit, path, note}`, linked on GitHub) and `more` (its explainer,
   Markdown). The site menu and `llms.txt` list each version under the item.
   Add a new version at the top of the list; keep the old ones and their pages.
-  Riemann Proof Viz is the worked example.
+  Riemann Proof Viz is the worked example. `versions_index: after` on the item
+  puts the index after the first version, so its video leads the page (P vs NP).
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the

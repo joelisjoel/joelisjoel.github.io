@@ -168,9 +168,9 @@ sections:
         videos:
           - file: /projects/data_arts/videos/dawg_pitch.mp4?v=3.2.1
             date: 2026-12-17
-            note: "The pitch, v3.2 (8:11). Narration is a synthetic voice; music is “Starfield”, written in code."
-        url: /linkme/
-        cta: Collaborators wanted · Contact Joel
+            note: "The pitch, v3.2 (8:11)."
+        url: https://discord.gg/Mxv8BWKXj
+        cta: Join us on Discord
         more: |
           🔗 [Direct link to the video file](/projects/data_arts/videos/dawg_pitch.mp4) (plays full screen, for displays)
 
@@ -276,7 +276,9 @@ sections:
 
           1. The "Ship of the Imagination" is from Carl Sagan's *Cosmos: A Personal Voyage* (PBS, 1980), the series that carried a generation across the universe and inspired this one.
 
-          ## Collaborators wanted
+          ## Join us
+
+          Talk data and art with us on [the Data Arts Discord](https://discord.gg/Mxv8BWKXj).
 
       # Thought Balloons (Saga series thought-balloons), at Joel's request on
       # Dec 23, 2026 ("an interactive tool published on Joel is Joel"). Not in

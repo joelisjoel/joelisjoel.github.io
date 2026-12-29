@@ -1,0 +1,185 @@
+---
+layout: default
+---
+{%- comment -%} Copy of style/web/20261229d/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%}
+  A project's own page, in the order Joel set on Dec 28 ("Anatomy of a
+  project", and his site standard on the Direction tab): the page, its call
+  to action, Discord, the intro video, the latest update, past videos, the
+  interactive viz; then the article. Web style 20261229d, project/. The page's front matter sets `section:`, `item:` (ids
+  from _data/home.yml) and `title:`, as for layout: item.
+
+  From the item in home.yml: title, blurb, cta and url (else the newest
+  version's; a page at <project>/viz/ comes first, or at the older vis/), discord (its Discord
+  invite; else the section's), hashtag (its YouTube hashtag, without #),
+  playlist (its YouTube playlist, view-only: a link with "jct=" is an invite
+  to add videos and is never shown), code (its live code in a public GitHub
+  repository; Saga, dendroslabs, queries and claude/ branches are refused),
+  intro (the file of the intro video, one of its videos), videos
+  and versions (their videos, newest first, make Latest and Past videos;
+  their url, image, blurb, stats, more and source make the viz cards) and
+  more (the article).
+{%- endcomment -%}
+{%- assign s = site.data.home.sections | where: "id", page.section | first -%}
+{%- assign it = s.items | where: "id", page.item | first -%}
+{%- comment -%} Every video, newest first: the item's, then each version's (versions are newest first; a series lists its first episode first, so it is turned round) {%- endcomment -%}
+{%- assign all = "" | split: "" -%}
+{%- if it.videos %}{% assign all = all | concat: it.videos %}{% endif -%}
+{%- assign none = "" | split: "" -%}{%- assign vlist = it.versions | default: none -%}
+{%- if it.versions_as == 'episodes' %}{% assign vlist = it.versions | reverse %}{% endif -%}
+{%- for v in vlist %}{% if v.videos %}{% assign all = all | concat: v.videos %}{% endif %}{% endfor -%}
+{%- assign intro = nil -%}
+{%- if it.intro %}{% assign intro = all | where: "file", it.intro | first %}{% endif -%}
+{%- if intro %}{% assign rest = all | where_exp: "v", "v.file != it.intro" %}{% else %}{% assign rest = all %}{% endif -%}
+{%- assign latest = rest.first -%}
+{%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/viz/ (Joel's site standard; "viz", Dec 29): a page or a stub there wins; the older <project>/vis/ still counts while a project moves {%- endcomment -%}
+{%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}
+{%- unless cta_url -%}
+  {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% break %}{% endif %}{% endfor -%}
+{%- endunless -%}
+{%- assign subs = "viz,vis" | split: "," -%}
+{%- for sub in subs -%}
+  {%- capture vis %}{{ page.url }}{{ sub }}/{% endcapture -%}
+  {%- capture visfile %}{{ vis }}index.html{% endcapture -%}
+  {%- assign vishit = site.static_files | where: "path", visfile | first -%}
+  {%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
+  {%- if vishit %}{% assign cta_url = vis %}{% break %}{% endif -%}
+{%- endfor -%}
+{%- comment -%} Discord: an invite or a channel on discord.com, else nothing; no second button when the call to action is the invite {%- endcomment -%}
+{%- assign discord = it.discord | default: s.discord | strip -%}
+{%- assign dlc = discord | downcase -%}
+{%- assign d19 = dlc | slice: 0, 19 -%}{%- assign d20 = dlc | slice: 0, 20 -%}
+{%- unless d19 == 'https://discord.gg/' or d20 == 'https://discord.com/' %}{% assign discord = nil %}{% endunless -%}
+{%- if discord == cta_url %}{% assign discord = nil %}{% endif -%}
+{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29). The path after the host may not hold "//", "/./", "/../", a backslash, any "%" or a "#", which a browser would fold into another address; owner and repo are compared by prefix, so a suffix can't slip past (Ops' and Quality's notes, 20261229d) {%- endcomment -%}
+{%- assign code = it.code | strip -%}
+{%- assign clc = code | downcase -%}
+{%- assign c19 = clc | slice: 0, 19 -%}
+{%- assign cpath = clc | slice: 18, 2000 -%}
+{%- if cpath contains '//' or cpath contains '/./' or cpath contains '/../' or cpath contains '\' or cpath contains '%' or cpath contains '#' %}{% assign code = nil %}{% endif -%}
+{%- assign seg = cpath | split: '/' -%}
+{%- assign owner = seg[1] | slice: 0, 11 -%}{%- assign repo4 = seg[2] | slice: 0, 4 -%}
+{%- if owner == 'dendroslabs' %}{% assign code = nil %}{% endif -%}
+{%- assign owner10 = seg[1] | slice: 0, 10 -%}
+{%- if owner10 == 'joelisjoel' and repo4 == 'saga' %}{% assign code = nil %}{% endif -%}
+{%- if c19 != 'https://github.com/' or clc contains '?' or clc contains '@' or clc contains '/claude/' %}{% assign code = nil %}{% endif -%}
+{%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip -%}
+{%- assign playlist = it.playlist -%}
+{%- assign plc = playlist | downcase -%}
+{%- if plc contains 'jct=' or plc contains 'jct%3d' %}{% assign playlist = nil %}{% endif -%}
+{%- comment -%} YouTube: the playlist, else the hashtag's page {%- endcomment -%}
+{%- assign yt = playlist -%}
+{%- if yt == nil and tag != '' %}{% capture yt %}https://www.youtube.com/hashtag/{{ tag | downcase | url_encode }}{% endcapture %}{% endif -%}
+<div class="wrap page project-page">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="{{ s.page }}">{{ s.title }}</a></li>
+      <li><span aria-current="page">{{ it.title }}</span></li>
+    </ol>
+  </nav>
+
+  <header class="project-head">
+    {%- if it.meta %}<p class="meta">{{ it.meta }}</p>{% endif %}
+    <h1 class="project-title">{{ it.title }}</h1>
+    {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
+    {%- if cta_url or discord or yt or code %}
+    <p class="project-ctas">
+      {%- if cta_url %}<a class="entry-cta entry-cta-primary" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">→</span></a>{% endif %}
+      {%- if discord %}<a class="entry-cta project-follow" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Talk on Discord</span></a>{% endif %}
+      {%- if yt %}<a class="entry-cta project-follow" href="{{ yt }}" rel="noopener">{% include icon.html name="youtube" %}<span>{% if tag != '' %}#{{ tag | escape }} on YouTube{% else %}Videos on YouTube{% endif %}</span></a>{% endif %}
+      {%- if code %}<a class="entry-cta project-follow" href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
+    </p>
+    {%- endif %}
+  </header>
+
+  {%- if intro %}
+  {%- assign sid = intro.file | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
+  {%- capture stitle %}{{ it.title }}: start here{% endcapture %}
+  {%- if intro.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
+  <section class="version project-intro" id="start" aria-labelledby="start-h">
+    <h2 class="project-h" id="start-h">Start here</h2>
+    <div class="version-media">
+      <video class="player player-file" src="{{ intro.file }}"{% if intro.poster %} poster="{{ intro.poster }}"{% elsif it.poster %} poster="{{ it.poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }}: start here (video)"></video>
+      {% include share.html url=page.url anchor='start' id=sid title=stitle text=intro.note post=it.share_post file=intro.file links=slinks %}
+      {% include video-note.html show_date=false note=intro.note base=stitle blurb=it.blurb %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if latest %}
+  {%- assign vdate = latest.date | append: '' %}
+  {%- assign sid = latest.file | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
+  {%- capture stitle %}{{ it.title }}{% if vdate != '' %} · {{ vdate }}{% endif %}{% endcapture %}
+  {%- if latest.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
+  {%- assign lposter = latest.poster %}
+  {%- unless lposter %}{% assign guess = latest.file | replace: '.mp4', '-poster.jpg' %}{% assign hit = site.static_files | where: 'path', guess | first %}{% if hit %}{% assign lposter = guess %}{% endif %}{% endunless %}
+  <section class="version project-latest" id="latest" aria-labelledby="latest-h">
+    <h2 class="project-h" id="latest-h">Latest</h2>
+    <div class="version-media">
+      <video class="player player-file" src="{{ latest.file }}"{% if lposter %} poster="{{ lposter }}"{% endif %} controls preload="none" playsinline title="{{ it.title }}, latest (video)"></video>
+      {% include share.html url=page.url anchor='latest' id=sid title=stitle text=latest.note post=it.share_post file=latest.file links=slinks %}
+      {% include video-note.html date=vdate show_date=true note=latest.note base=it.title blurb=it.blurb %}
+    </div>
+    {%- if rest.size > 1 %}
+    {% include older-videos.html videos=rest id='past' level='h2' title='Past videos' %}
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {%- assign vizzes = it.versions | where_exp: "v", "v.url" %}
+  {%- if vizzes.size > 0 or it.url %}
+  <section class="project-viz" id="explore" aria-labelledby="explore-h">
+    <h2 class="project-h" id="explore-h">{% if vizzes.size > 1 %}Explore the visualizations{% else %}Explore the visualization{% endif %}</h2>
+    <ul class="vcards">
+      {%- if vizzes.size == 0 %}
+      <li class="vcard">
+        {%- if it.image %}<a class="vcard-pic" href="{{ it.url }}" tabindex="-1" aria-hidden="true"><img src="{{ it.image }}" alt="" width="640" height="360" loading="lazy" decoding="async"></a>{% endif %}
+        <a class="entry-cta entry-cta-primary" href="{{ it.url }}">{{ it.cta | default: 'Open' }} <span aria-hidden="true">→</span></a>
+      </li>
+      {%- endif %}
+      {%- for v in vizzes %}
+      <li class="vcard" id="{{ v.id }}">
+        {%- if v.image %}<a class="vcard-pic" href="{{ v.url }}" tabindex="-1" aria-hidden="true"><img src="{{ v.image }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>{% endif %}
+        <p class="meta">{{ v.dates }}{% if forloop.first and vizzes.size > 1 %} <span class="badge">Newest</span>{% endif %}</p>
+        <h3 class="vcard-title">{{ v.title }}</h3>
+        {%- if v.blurb %}<p class="vcard-blurb">{{ v.blurb }}</p>{% endif %}
+        <a class="entry-cta entry-cta-primary" href="{{ v.url }}">{{ v.cta | default: 'Open' }} <span aria-hidden="true">→</span></a>
+        {%- if v.stats or v.more or v.source %}
+        <details class="vcard-more">
+          <summary>More about this version</summary>
+          {%- if v.stats %}
+          <dl class="vstats">
+            {%- for st in v.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}
+          </dl>
+          {%- endif %}
+          {%- if v.more %}<div class="article">{{ v.more | markdownify }}</div>{% endif %}
+          {%- if v.source %}
+          <div class="vsource">
+            <p class="vsource-title">Built from</p>
+            <ul>
+              {%- for src in v.source %}
+              {%- capture shref %}https://github.com/{{ src.repo }}/tree/{{ src.commit }}{% if src.path %}/{{ src.path }}{% endif %}{% endcapture %}
+              <li><a href="{{ shref }}" rel="noopener">{{ src.repo }} @ <code>{{ src.commit | slice: 0, 7 }}</code></a>{% if src.note %} · {{ src.note }}{% endif %}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+        </details>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if it.more %}
+  <section class="project-about" id="about" aria-labelledby="about-h">
+    <h2 class="project-h" id="about-h">About this project</h2>
+    <div class="article">{{ it.more | markdownify }}</div>
+  </section>
+  {%- endif %}
+
+  <p class="item-back"><a href="{{ s.page }}">{{ s.see_all | default: s.title }} <span aria-hidden="true">→</span></a></p>
+  {{ content }}
+</div>

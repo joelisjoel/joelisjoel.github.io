@@ -25,13 +25,26 @@
     <video class="player player-file{% if it.video_square %} player-square{% endif %}" src="{{ vfile }}"{% if poster %} poster="{{ poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }} (video)"></video>
     {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}
-    {%- if it.youtube or vfile %}{% unless it.share == false or it.videos.first.share == false %}
-    {%- comment -%} Share row (web style 20261213a): the item's own page, or its #anchor when it has no page; share: false leaves it out {%- endcomment %}
+    {%- if it.youtube or vfile %}
+    {%- comment -%} One Share menu (web style 20261228c): the item's own page, or its #anchor when it has no page. share: false keeps only Download, for a video hosted here; share_post: is the written post that brings Post on X {%- endcomment %}
     {%- if ihref == include.section.page %}{% assign sanchor = it.id %}{% else %}{% assign sanchor = nil %}{% endif %}
-    {% include share.html url=ihref anchor=sanchor id=it.id title=it.title text=it.blurb %}
-    {%- endunless %}{% endif %}
-    {%- if vfile and it.youtube == nil %}
-    {% include download.html file=vfile %}
+    {%- if it.share == false or it.videos.first.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
+    {%- if it.youtube %}{% assign sfile = nil %}{% else %}{% assign sfile = vfile %}{% endif %}
+    {%- comment -%} With a videos: list, the Share title and text name the video that plays (the item and its date; its note, else the tagline), and its date and note show under the menu {%- endcomment %}
+    {%- assign stitle = it.title %}{% assign stext = it.blurb %}{% assign vdate = '' %}{% assign vlist = false %}
+    {%- if it.videos and it.youtube == nil %}{% assign vlist = true %}{% endif %}
+    {%- if vlist %}
+    {%- assign vdate = it.videos.first.date | append: '' %}
+    {%- if vdate != '' %}{% capture stitle %}{{ it.title }} · {{ vdate }}{% endcapture %}{% endif %}
+    {%- assign stext = it.videos.first.note | default: it.blurb %}
+    {%- endif %}
+    {%- comment -%} The video's id (share count and utm_campaign): a hosted file's name without .mp4, else the item's id (web style 20261228d) {%- endcomment %}
+    {%- if sfile %}{% assign sid = sfile | split: '?' | first | split: '/' | last | split: '.mp4' | first %}{% else %}{% assign sid = it.id %}{% endif %}
+    {% include share.html url=ihref anchor=sanchor id=sid title=stitle text=stext post=it.share_post file=sfile links=slinks %}
+    {%- if vlist %}
+    {%- if vdate != '' %}{% assign showdate = true %}{% else %}{% assign showdate = false %}{% endif %}
+    {% include video-note.html date=vdate show_date=showdate note=it.videos.first.note base=it.title blurb=it.blurb %}
+    {%- endif %}
     {%- endif %}
   </div>
   {%- endunless %}

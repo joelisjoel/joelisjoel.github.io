@@ -37,12 +37,10 @@ hero:
   headline_em: "superintelligence"
   # One line per line on the page
   intro: |-
-    Currently on leave from Google to take care of family business.
     This is Joel's “just for fun” page with writing, philosophy and fun projects.
 
-# What's new (Joel, Dec 28: "add a what's new section above projects. Keep
-# it short about five lines and just show the most recent dated updates with
-# links to video anchors or project pages and let the user expand that").
+# What's new (Joel, Dec 28): a short list of the newest dated updates above
+# Projects, each linking to a video anchor or project page, the rest folded.
 # Newest first. The homepage shows the first `show` lines and folds the rest.
 # When you publish something people can watch or open, add one line at the
 # top: date (Pacific; the video's own date if it has one), what (the project,
@@ -70,15 +68,18 @@ whats_new:
       url: /projects/riemann/knowtree2/#landmarks
     - date: 2026-12-29
       series: pnp
-      title: "Daily update: where the new work went, traced task by task to its side"
+      title: "Where did the new work go?"
+      subtitle: "Every task added since December 13, traced to its side."
       url: /projects/pnp/#daily
     - date: 2026-12-29
       series: riemann
-      title: "The proof in three leaps: a flight through its 3D tree, from what was known to the theorem"
+      title: "Three leaps"
+      subtitle: "Fly through the proof in 3D: four key lemmas near the top, the crown jewels it stands on, and the gap in between."
       url: /projects/riemann/#leaps
     - date: 2026-12-29
       series: riemann
-      title: "The proof in four whys: down its knowledge tree, from the theorem to Pascal’s triangle"
+      title: "Four whys"
+      subtitle: "Start at the theorem, and go down the knowledge tree by asking why four times."
       url: /projects/riemann/#whys
     - date: 2026-12-29
       series: lts
@@ -167,6 +168,9 @@ whats_new:
 
 sections:
   - id: projects
+    # No section-wide Discord invite: each project has its own channel (Joel,
+    # Dec 29), so a project page shows a Discord button only from its own
+    # `discord:` line, and never another project's invite.
     title: Projects
     page_style: gallery
     blurb: Things I'm working on recently.
@@ -179,8 +183,7 @@ sections:
     items:
       # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129), at /projects/data_arts/. First at
       # Joel's request (Dec 17): Data Arts becomes a main project. The article
-      # is Joel's essay ("Data Arts Working Group: essay for the page", Sagan
-      # Drive folder), published as written; the figures are key frames of v3.
+      # is Joel's essay, published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
         meta: Pitch · video and essay · 2026
@@ -323,6 +326,9 @@ sections:
         # Rendered from the page itself (panels hidden)
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
+        # For the project-page layout's YouTube button; the playlist link is view-only
+        hashtag: ThoughtBalloons
+        playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
         more: |
           What is the world thinking about today? Thought Balloons is a cartoon
           answer, drawn from what people read on [Wikipedia](https://www.wikipedia.org/).
@@ -360,7 +366,7 @@ sections:
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-28.mp4
                 date: 2026-12-28
-                note: "Daily · One film, three opening nights: a flat top on a graph, and the balloon that follows a film’s release round the world (1:22)."
+                note: "Daily · What does Earth think of Doomsday? On a graph, the new Avengers film has a flat top. On the globe, its balloon swings across the Arctic as the film opens in one country after another (1:22)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-27.mp4
                 date: 2026-12-27
                 note: "Daily · Bigger isn’t higher: two days that look the same on a graph, and the balloons that tell them apart (1:19)."
@@ -501,7 +507,7 @@ sections:
             dates: Dec 29, 2026
             blurb: >-
               Open, flagged, solved, vetted, or solved before: every problem by
-              its state. A phone climbs the tree one level at a time.
+              its state. Tap a branch and the view glides to it.
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
@@ -541,8 +547,10 @@ sections:
               3,930 and flagged 6,983. In algebra, 70% of the problems are solved
               but not vetted; in number theory, 22%.
 
-              On a phone, you can also
-              [see the whole tree at once](/projects/treeofmath/viz/?tree=whole).
+              **To go around**, tap any branch, on a phone too. The tree turns
+              to it and makes room for it, with what it grows from and what
+              grows from it. The rows on its card lead back down to the
+              [whole tree](/projects/treeofmath/viz/).
           - id: math
             title: "Second version · three colors, in three videos"
             dates: Dec 26–27, 2026

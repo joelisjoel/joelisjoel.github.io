@@ -1,7 +1,9 @@
 // Older videos (the row of thumbnails under an item or one of its versions,
 // from its videos: list).
 // A card plays in the item's main player, which scrolls into view; a line under
-// the player says which video it is and leads back to the latest. The arrows
+// the player says which video it is and leads back to the latest. The video's
+// date and note under the Share menu (_includes/video-note.html), and the
+// menu's title and text, follow the video that plays. The arrows
 // show only when the row is wider than the screen. Without this script each
 // card simply opens its video file.
 (() => {
@@ -35,12 +37,45 @@
 
     if (!player) return;
     const latest = { src: player.getAttribute('src'), poster: player.getAttribute('poster') };
-    // The Download link under the player follows the video it shows
-    const dl = player.parentElement.querySelector('.download a');
+    // The Share menu's Download entry follows the video the player shows
+    const dl = player.parentElement.querySelector('[data-share-menu] [data-method="download"]');
     const point = (src) => {
       if (!dl) return;
       dl.setAttribute('href', src);
       dl.setAttribute('download', src.split('?')[0].split('/').pop());
+    };
+    // The playing video's date and note, and the Share menu's title and text
+    const menu = player.parentElement.querySelector('[data-share-menu]');
+    const cap = player.parentElement.querySelector('[data-video-note]');
+    const capDate = cap && cap.querySelector('.video-note-date');
+    const capText = cap && cap.querySelector('.video-note-text');
+    const keep = (el) => (el ? { text: el.textContent, hidden: el.hidden } : null);
+    const put = (el, k) => { if (el && k) { el.textContent = k.text; el.hidden = k.hidden; } };
+    const first = {
+      cap: cap ? cap.hidden : true, date: keep(capDate), text: keep(capText),
+      title: menu ? menu.dataset.shareTitle : '', stext: menu ? menu.dataset.shareText : '',
+      id: menu ? menu.dataset.shareId : '',
+    };
+    // A video's id for the share count and the links' utm_campaign: its file's name without .mp4
+    const fileId = (src) => src.split('?')[0].split('/').pop().replace(/\.mp4$/i, '');
+    const describe = (date, words, src) => {
+      if (cap) {
+        put(capDate, { text: date, hidden: !date });
+        put(capText, { text: words, hidden: !words });
+        cap.hidden = !date && !words;
+      }
+      if (menu && cap) {
+        const base = cap.dataset.shareBase || '';
+        menu.dataset.shareTitle = date ? `${base} · ${date}` : base;
+        menu.dataset.shareText = words || cap.dataset.shareBlurb || '';
+      }
+      // Copy link and Share… name the video that plays; Post on X keeps the first video's,
+      // since its written post describes that one
+      if (menu && src) menu.dataset.shareId = fileId(src);
+    };
+    const describeLatest = () => {
+      if (cap) { cap.hidden = first.cap; put(capDate, first.date); put(capText, first.text); }
+      if (menu) { menu.dataset.shareTitle = first.title; menu.dataset.shareText = first.stext; menu.dataset.shareId = first.id; }
     };
     let note = null;
 
@@ -52,6 +87,7 @@
       if (latest.poster) player.setAttribute('poster', latest.poster); else player.removeAttribute('poster');
       player.load();
       point(latest.src);
+      describeLatest();
       mark(null);
       if (note) { note.remove(); note = null; }
     };
@@ -67,12 +103,14 @@
       const p = player.play();
       if (p && p.catch) p.catch(() => {});
       mark(a.closest('.older-card'));
+      describe(a.dataset.date || '', a.dataset.note || '', a.getAttribute('href'));
 
       if (!note) {
         note = document.createElement('p');
         note.className = 'now-playing';
         note.setAttribute('aria-live', 'polite');
-        player.insertAdjacentElement('afterend', note);
+        // After the date and note (or the Share menu), so the menu stays right under the player
+        (cap || menu || player).insertAdjacentElement('afterend', note);
       }
       note.textContent = `Playing the video of ${a.dataset.date}.`;
       const btn = document.createElement('button');

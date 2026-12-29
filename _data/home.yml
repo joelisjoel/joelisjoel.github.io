@@ -1161,7 +1161,7 @@ sections:
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
-          # The daily videos (Joel, Dec 28: "Make the daily update the lead video in the page"). Written by
+          # The daily videos (Joel, Dec 28): they lead the page. Written by
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update

@@ -83,6 +83,11 @@ whats_new:
       subtitle: "Start at the theorem, and go down the knowledge tree by asking why four times."
       url: /projects/riemann/#whys
     - date: 2026-12-29
+      series: pnp
+      title: "Each side's best shot"
+      subtitle: "The lines of attack experts name on P vs NP, and how much of each is still in play."
+      url: /projects/pnp/tour/#champs
+    - date: 2026-12-29
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states

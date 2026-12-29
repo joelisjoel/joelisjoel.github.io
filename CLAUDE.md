@@ -105,10 +105,12 @@ Pushing to `main` publishes within about a minute.
   on an item) keeps only Download, for a cut that shouldn't be passed around
   yet. `assets/videos.js` points Download at whichever video the player
   shows. **Under the menu, the playing video's date and note**
-  (`_includes/video-note.html`, web style 20261228b): a clip's `note:` is its
-  own title, length and disclosures (synthetic voice, music), so write it for
-  the newest clip too and it shows wherever the clip plays; the date is left
-  out when the version's `dates:` already say it. The Share title and text
+  (`_includes/video-note.html`, web style 20261228e): a clip's `note:` is its
+  own title and length, so write it for the newest clip too and it shows
+  wherever the clip plays; the date is left out when the version's `dates:`
+  already say it. **Don't mention the narration's synthetic voice or the
+  music** in a note, a tagline, an article or a `share_post:`: they are named
+  only in the video's own credits (Joel's house rule, Dec 28). The Share title and text
   name the playing video as well (a version: the item and the clip's date,
   then its note; an episode: the series and episode, then its tagline), and
   `assets/videos.js` swaps all of it when an older video plays.

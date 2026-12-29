@@ -76,7 +76,7 @@ function beads(g, n, { x, y }) {                 // a problem's own level: its r
 const WHY = {                                    // what its state rests on
   o: 'It has a Lean statement, and no proof of it has been accepted yet.', u: 'Nobody has written it in Lean yet.',
   f: 'Lean accepted a proof, but a review found that the Lean statement does not say what the problem says. So the problem itself is still open.',
-  n: 'Lean accepted a proof. The Lean statement has not been signed off yet as asking the original question.',
+  n: 'Lean accepted a proof. No maintainer has signed off yet that the Lean statement asks the original question.',
   v: 'Lean accepted a proof. A review confirmed that the Lean statement says what the problem says, and that the result is new.',
   k: 'It was solved before: Left to Solve lists it as a known result, an exercise, or settled elsewhere.',
 };

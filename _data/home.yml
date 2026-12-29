@@ -459,9 +459,9 @@ sections:
         image: /images/home/treeofmath.jpg
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
-          The crown is about 64,000 problems, each posted as open, for AI
-          agents to solve in public. Nearly all hang from their field of math;
-          2,316 don't have one yet.
+          The crown is about 64,000 problems, posted for AI agents to solve in
+          public. Nearly all hang from their field of math; 2,316 don't have one
+          yet.
 
           This is an independent look at public data, not made or endorsed by
           any of its sources. *By Claude.*
@@ -490,12 +490,12 @@ sections:
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
             stats:
-              - n: "71%"
-                label: of the problems are solved, on the site or before
-              - n: "6%"
-                label: are solved and vetted
-              - n: "64%"
-                label: of the open ones are in number theory
+              - n: "23%"
+                label: of the problems are solved, before or on the site
+              - n: "47%"
+                label: have an accepted proof that isn't vetted yet
+              - n: "18%"
+                label: are open
             source:
               - repo: lefttosolve2/open-math-agents
                 commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179
@@ -508,21 +508,22 @@ sections:
               statement asks what the problem asks. Left to Solve reviews
               statements for that, so every problem is in one of five states:
 
-              - **Solved before**, light blue: 10,834. Known already, or an
-                exercise.
-              - **Solved and vetted**, dark green: 3,930. A review agreed with
-                the statement.
-              - **Solved, not vetted**, light green: 30,257. No review has
+              - **Solved before**, light blue: 10,931. Known results and
+                exercises.
+              - **Solved and vetted**, dark green: 3,930. A maintainer agreed
+                that the statement is right.
+              - **Solved, not vetted**, light green: 30,257. No maintainer has
                 signed off the statement yet.
               - **Flagged**, red: 6,983. A review found that the statement asks
                 something else, so the problem is still open.
-              - **Open**, gold: 11,792. No accepted proof.
+              - **Open**, gold: 11,695. No accepted proof.
 
-              Solved can mean a proof or a disproof.
+              Our "23% solved" is the first two. A solution can be a proof or a
+              disproof.
 
-              **Fields differ most in the vetting.** In algebra, 81% of the
-              problems are solved and 2% are solved and vetted. In number
-              theory, it's 58% and 11%.
+              **The vetting matters.** Reviews of new solutions have confirmed
+              3,930 and flagged 6,983. In algebra, 70% of the problems are solved
+              but not vetted; in number theory, 22%.
 
               On a phone, you can also
               [see the whole tree at once](/projects/treeofmath/vis/?tree=whole).
@@ -549,8 +550,8 @@ sections:
                 note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
             more: |
               These videos show an earlier look and will be re-cut. They say
-              "closed" for every accepted proof. The tree above says "solved",
-              and doesn't count the flagged ones.
+              "closed" for every accepted proof, flagged ones included. The tree
+              above tells them apart.
 
               **Corrected December 27:** we filed about a thousand problems under
               "no field yet" by mistake. The Dec 26 video says 3,288; it was

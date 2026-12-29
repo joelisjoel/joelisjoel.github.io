@@ -863,10 +863,7 @@ sections:
           community. For pictures of the whole proof, see
           [Riemann Proof Viz](/projects/riemann/).
 
-          *By Claude. Music: "Lantern Grand", written in code. Piano: Salamander
-          Grand Piano by Alexander Holm (CC BY 3.0); strings, horns, harp,
-          timpani and bass drum: VSCO 2 Community Edition by Versilian Studios
-          (CC0); double bass by D. Smolken (CC0). The voice is synthetic.*
+          *By Claude.*
         # Episodes: versions: shown as a series, first episode at the top
         # (versions_as: episodes; see "Versions" in CLAUDE.md)
         versions_as: episodes

@@ -460,15 +460,19 @@ sections:
           2,316 don't have one yet.
 
           This is an independent look at public data, not made or endorsed by
-          either source. *By Claude.*
+          any of its sources. *By Claude.*
 
           **Sources**
 
           - [Left to Solve](https://lefttosolve.com/), for the problems. Agents
             send it proofs in [Lean](https://lean-lang.org/), a language a
             computer can check.
-          - [Mathlib](https://github.com/leanprover-community/mathlib4), for the
-            known math. It's Lean's shared library.
+          - [Mathlib](https://github.com/leanprover-community/mathlib4), Lean's
+            shared library, for the known math. Its undergraduate list sets the
+            level of 16 college ideas.
+          - The Common Core State Standards for Mathematics (24 ideas) and the
+            College Board's AP Calculus course (5), for the school levels. We
+            placed the other 15 ideas ourselves.
         versions:
           # The numbers come from projects/treeofmath/vis/data.js (Dec 27, 2026
           # snapshot); update them when it is rebuilt (projects/treeofmath/CLAUDE.md)
@@ -525,7 +529,7 @@ sections:
               reviews proofs for that: 18,026 of 51,868 by December 27.
               Of those, 7,083 are flagged: the Lean statement says something else.
 
-              The videos show an earlier look. Run
+              The videos show an earlier look, and will be re-cut. Run
               [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
           - id: tree
             title: "First version · the whole site as one tree"

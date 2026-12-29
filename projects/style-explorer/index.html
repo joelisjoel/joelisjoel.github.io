@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- No analytics and nothing from another site: the picks stay in the address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pick a look · style explorer · Joel is Joel</title>
+<meta name="description" content="Ten this-or-that picks of how our data videos look: ground, palette, title face, captions, glow, pace, focus, mark size, camera and title card. The picture is the primes to 10,000, drawn exactly; your picks stay in the link.">
+<meta name="theme-color" content="#000306">
+<meta property="og:title" content="Pick a look: the style explorer">
+<meta property="og:description" content="Ten this-or-that picks of how a data video looks. Every dial changes the look, never the data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/style-explorer/">
+<meta property="og:image" content="https://joelisjoel.org/projects/style-explorer/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="viz-kit.css?v=20261229a">
+<style>
+  @font-face { font-family: 'Unbounded'; font-weight: 800; font-display: swap; src: url('fonts/unbounded-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url('fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: swap; src: url('fonts/zilla-slab-latin-700-normal.woff2') format('woff2'); }
+  :root { --vz-bg: #000306; --vz-emph: #ff9d1a; }
+  html, body { margin: 0; background: var(--vz-bg); color: var(--vz-fg); font: 15px/1.45 var(--vz-sans); }
+  body { min-height: 100vh; padding-bottom: 96px; }
+  main { box-sizing: border-box; max-width: 1100px; margin: 0 auto; padding: calc(var(--vz-top) + 22px) 14px 0; }
+  h1 { margin: 0; font: 800 19px/1.15 Unbounded, var(--vz-sans); letter-spacing: 0.01em; }
+  .lede { margin: 0 0 4px; color: var(--vz-muted); font-size: 13px; line-height: 1.35; }
+  .step { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 6px 0 0; }
+  .step .vz-eyebrow { color: var(--vz-emph); }
+  .meter { height: 3px; margin: 6px 0 6px; background: var(--vz-rule); border-radius: 2px; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: var(--vz-emph); transition: width 0.3s; }
+  #ask { margin: 0 0 8px; color: var(--vz-muted); font-size: 13.5px; line-height: 1.35; }
+  #ask b { color: var(--vz-fg); font-weight: 700; }
+  .pair { display: grid; gap: 8px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .pair { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; }
+  canvas.pv { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; cursor: pointer;
+    outline: 1px solid var(--vz-rule); }
+  canvas.pv:hover, canvas.pv:focus-visible { outline: 2px solid var(--vz-emph); }
+  figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  figcaption span { font-size: 14px; }
+  .pick { min-height: 40px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255, 157, 26, 0.6);
+    background: rgba(255, 157, 26, 0.12); color: var(--vz-fg); font: 600 14px var(--vz-sans); cursor: pointer; }
+  .pick:hover, .pick:focus-visible { background: rgba(255, 157, 26, 0.26); }
+  #round { font: 12px var(--vz-mono); color: var(--vz-dim); }
+  .result, body[data-view="result"] .picking { display: none; }
+  body[data-view="result"] section.result { display: block; }
+  body[data-view="result"] button.result { display: inline-block; }
+  #summary { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 4px 14px; grid-template-columns: max-content 1fr; }
+  #summary li { display: contents; }
+  #summary b { font: 600 13px/1.5 var(--vz-mono); color: var(--vz-muted); }
+  #summary span { font-size: 14px; }
+  .about { margin: 22px 0 8px; font-size: 13.5px; color: var(--vz-muted); }
+  .about summary { cursor: pointer; font: 600 12px/2 var(--vz-mono); color: var(--vz-main); }
+  .about p, .about li { margin: 6px 0; }
+  .about a { color: var(--vz-fg); }
+  .vz-controls .vz-row { justify-content: space-between; }
+  .credits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 18px 0 0; }
+  .credits .vz-corner { margin: 0; }
+  @media (max-width: 760px) { .lede { display: none; } }
+  /* Phones: both clips and their buttons fit above the bar. Two 16:9 clips are
+     9/8 of their width tall; the rest of the screen holds about 290px. */
+  @media (max-width: 819px) {
+    .picking canvas.pv { width: min(100%, calc((100vh - 290px) * 8 / 9)); margin: 0 auto; }
+    @supports (height: 100svh) { .picking canvas.pv { width: min(100%, calc((100svh - 290px) * 8 / 9)); } }
+  }
+  .vz-stamp { position: absolute; }   /* this page scrolls: the stamp stays at the top of it */
+  .vz-controls .grow { flex: 1; }
+  .vz-credits a { color: inherit; }
+</style>
+<script type="module" src="app.js?v=20261229a"></script>
+</head>
+<body data-view="pick">
+<p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-28" aria-label="Made Dec 28, 2026" title="Made Dec 28, 2026">2026-12-28</time></p>
+<main>
+  <div class="step">
+    <h1>Pick a look</h1>
+    <p class="vz-eyebrow" id="count">1 of 10</p>
+  </div>
+  <div class="meter"><div id="bar"></div></div>
+  <p class="lede picking">Ten quick choices about how our data videos look. Tap the clip you'd rather watch. The look changes, never the data.</p>
+  <p id="ask"><b id="dim">Ground</b> <span id="asktext"></span></p>
+
+  <section class="picking" aria-label="This or that">
+    <div class="pair">
+      <figure>
+        <canvas class="pv" id="a" tabindex="0" aria-describedby="la" role="button" aria-label="Pick this one"></canvas>
+        <figcaption><span id="la"></span><button class="pick" id="pa" type="button">This one</button></figcaption>
+      </figure>
+      <figure>
+        <canvas class="pv" id="b" tabindex="0" aria-describedby="lb" role="button" aria-label="Pick that one"></canvas>
+        <figcaption><span id="lb"></span><button class="pick" id="pb" type="button">That one</button></figcaption>
+      </figure>
+    </div>
+    <p id="round"></p>
+  </section>
+
+  <section class="result" aria-label="Your look">
+    <canvas class="pv" id="r" aria-label="Your look, playing"></canvas>
+    <ul id="summary"></ul>
+  </section>
+
+  <details class="about">
+    <summary>What the picture shows</summary>
+    <p>Every whole number from 1 to 10,000 sits on a spiral: number <i>n</i> is √<i>n</i> from the centre, turned 2π√<i>n</i>, so each full turn ends on a square (1, 4, 9 …). The dots are the 1,229 primes in that range.</p>
+    <p>The gold dots are the numbers <i>n</i>² + <i>n</i> + 41 that are prime, Euler's formula from 1772: it gives a prime for every <i>n</i> from 0 to 39. On this spiral they line up along one curve.</p>
+    <p>All the primes are drawn. The plain ones are all the same size; the gold ones are a quarter bigger, so they stand out, and with Neon glow on a dark ground they get a white core. The choices change only how it looks. They set the ground, the colours, the glow and the dot size. They also set how bright the other primes are beside the gold, and the type, the captions, the pace, the camera and the title card. With "Everything", the faint dots are the numbers that aren't prime. The spiral grows outward in number order.</p>
+    <p>Your picks are kept only in this page's address. Nothing is sent anywhere, and nothing is counted. To send them, share or copy the link. <a href="README.md">What each mark shows</a>. Back to <a href="/">joelisjoel</a>.</p>
+  </details>
+  <div class="credits">
+    <p class="vz-corner vz-data">data by <a href="https://oeis.org/A000040" target="_blank" rel="noopener">the primes</a>, computed on this page</p>
+    <p class="vz-corner vz-credits">art by @joelisjoel + Claude</p>
+  </div>
+</main>
+
+<div class="vz-controls">
+  <div class="vz-row">
+    <button class="vz-btn" id="back" type="button">Back</button>
+    <button class="vz-btn picking" id="same" type="button">Same to me</button>
+    <button class="vz-btn result" id="again" type="button">Start again</button>
+    <span class="grow"></span>
+    <button class="vz-btn" id="share" type="button">Share</button>
+  </div>
+</div>
+</body>
+</html>

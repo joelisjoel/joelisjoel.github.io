@@ -65,6 +65,10 @@ whats_new:
     dawg: { name: Data Arts }
   items:
     - date: 2026-12-29
+      series: riemann
+      title: "19 landmark ideas in the proof’s tree, and the mathematicians who had them"
+      url: /projects/riemann/knowtree2/#landmarks
+    - date: 2026-12-29
       series: pnp
       title: "Daily update: where the new work went, traced task by task to its side"
       url: /projects/pnp/#daily
@@ -774,10 +778,10 @@ sections:
               Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
           - id: knowtree2
             title: "Knowledge tree 2 · statements"
-            dates: Dec 12–13, 2026
+            dates: Dec 12–29, 2026
             blurb: >-
               Inside the files: every theorem and definition, hung under the
-              result it exists to prove.
+              result it exists to prove, with 19 landmarks and who had the idea.
             url: /projects/riemann/knowtree2/
             cta: Open knowledge tree 2
             # Shown until the version has a video (its poster then shows instead)
@@ -819,6 +823,12 @@ sections:
               argument, a result plus everything that exists only to prove it.
               The rest of the proof is the trunk and the shared tools, which
               hang high because many results use them.
+
+              **Landmarks, since December 29:** white rings mark [19 statements
+              named for a person or their
+              theorem](/projects/riemann/knowtree2/#landmarks), from Carl Jacobi
+              to the new argument's own. Each has the idea in plain words and a
+              source.
 
               The uses are read from the source text, not from Lean's own
               record, so the counts are close, not exact. The colours are each

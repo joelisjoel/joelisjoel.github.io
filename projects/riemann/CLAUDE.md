@@ -149,7 +149,17 @@ a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
 for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
 e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
 `#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
-the page keeps the hash in step with what is open. "Copy link to this view" (in each popup, and "Link" in
+the page keeps the hash in step with what is open. Landmarks (Dec 29; Joel: "mark the landmark
+lemmas and feature the mathematician who had the idea"): `landmarks.js` lists
+19 statements by year, each with the person, the idea in plain words and a
+source. The page draws a white ring at each one's true place, joins rings that
+would touch into one with a count, and opens the list with `#landmarks`. Add
+one only when the statement's own name or note names the person or theorem, and
+only with a source for the credit and the year (the checks are in dendroslabs
+`video/riemann-hs/research/LANDMARKS.md`). Rings hide during the walk. The
+trail above the tree follows the open statement, and on a phone the panel at
+the top shrinks while a popup is open, so the tree stays in view.
+"Copy link to this view" (in each popup, and "Link" in
 the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from

@@ -1,4 +1,4 @@
-/* Left to Solve on the tree of math (joelisjoel.org/projects/lefttosolve/math/). Exported from the studio's
+/* The Tree of Math (joelisjoel.org/projects/treeofmath/vis/). Exported from the studio's
    research/topical-tree by to_site.py: change it there, not here.
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
@@ -9,7 +9,7 @@
    state. A line beyond it is the work recorded on that problem, green for the closed share, then gold.
    Style: viz/20261228a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|t-<field>.<tag>…|p-<problem id>>][&at=x,y,zoom&v=3][&labels=8|all] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261227f';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229a';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -896,13 +896,13 @@ function picture() {
   c.width = Math.max(r - l, 340 * u); c.height = b - t + pad * 2 + 18 * u; g.fillStyle = BG; g.fillRect(0, 0, c.width, c.height);
   g.drawImage(cv, l, t, r - l, b - t, (c.width - (r - l)) / 2, pad + 6 * u, r - l, b - t);
   g.textBaseline = 'alphabetic'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText(document.querySelector('.vz-stamp').textContent.trim(), 14 * u, 20 * u);
-  g.fillStyle = FG; g.font = `700 ${14 * u}px ${SANS}`; g.fillText((st.sel ? nameOf(st.sel) + ' · ' : '') + 'Left to Solve on the tree of math', 14 * u, 39 * u, c.width - 28 * u);
+  g.fillStyle = FG; g.font = `700 ${14 * u}px ${SANS}`; g.fillText((st.sel ? nameOf(st.sel) + ' · ' : '') + 'The Tree of Math', 14 * u, 39 * u, c.width - 28 * u);
   g.textAlign = 'right'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText('data by Left to Solve · art by @joelisjoel + Claude', c.width - 14 * u, c.height - 14 * u, c.width - 28 * u);
   return new Promise((ok, no) => c.toBlob((q) => (q ? ok(q) : no(new Error('no picture'))), 'image/png'));
 }
 const shareMenu = sharePanel($('share'), {
-  piece: 'lefttosolve-math', title: 'Left to Solve on the tree of math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
-  download: { label: 'Download picture', name: (s) => `lefttosolve-math-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
+  piece: 'treeofmath-vis', title: 'The Tree of Math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
+  download: { label: 'Download picture', name: (s) => `treeofmath-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
 });
 followAddress(spec, (s) => go(s));
 $('loading').hidden = true;

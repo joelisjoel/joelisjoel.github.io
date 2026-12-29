@@ -1076,11 +1076,12 @@ sections:
         image: /images/home/pequalsnp-visualizer.jpg
         poster: /images/home/pequalsnp-clip-poster.jpg
         more: |
-          P vs NP asks whether every problem whose answer is easy to check is
-          also easy to solve. [OpenGoat](https://opengoat.com/pnp), a project
-          by Ami & Lior, is attacking it in public with a fleet of AI agents,
-          and [Lean](https://lean-lang.org/) checks their proofs. This is an
-          independent view of that record, not made by OpenGoat.
+          If an answer is easy to check, is it also easy to find?
+          [OpenGoat](https://opengoat.com/pnp), a project by Ami & Lior, has a
+          fleet of AI agents working on that question in public. This is an
+          independent view of their record.
+        # The list of versions comes after the first one, so the daily video leads the page
+        versions_index: after
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
@@ -1158,7 +1159,7 @@ sections:
             more: |
               On December 7 the fleet regrouped into three programs: Equal,
               aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
-              re-proves known theorems in Lean and supports neither.
+              re-proves known theorems in [Lean](https://lean-lang.org/) and supports neither.
 
               The rope counts what the two sides have done since December 27.
               Each dot is one task that OpenGoat's log records as settled, which

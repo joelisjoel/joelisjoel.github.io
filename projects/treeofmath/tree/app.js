@@ -642,7 +642,7 @@
     const h = HUBOF[j] >= 0 ? D.hubs[HUBOF[j]] : null, name = `${stepName(j)} for ${SHORT[D.problems.id[PK[PR[j]]]] || shortTitle(t)}`;
     return h && h.n ? [h.n, name] : name;
   }
-  // Step and reduction names (Joel, Dec 23: "step N for <problem>"). Steps are numbered within their
+  // Step and reduction names (at Joel's request, Dec 23). Steps are numbered within their
   // reduction, from 1, and a dot goes one level down: step 2.1 is step 1 of the reduction of step 2.
   // Where a problem or step has more than one reduction they get letters, a, b, c…, and a step of
   // reduction b or later carries the letter: step b2 is step 2 of reduction b, and step 2 is step 2 of

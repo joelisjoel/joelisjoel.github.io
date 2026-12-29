@@ -35,7 +35,8 @@ layout: default
   {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% break %}{% endif %}{% endfor -%}
 {%- endunless -%}
 {%- assign playlist = it.playlist -%}
-{%- if playlist contains 'jct=' or playlist contains 'jct%3D' %}{% assign playlist = nil %}{% endif -%}
+{%- assign plc = playlist | downcase -%}
+{%- if plc contains 'jct=' or plc contains 'jct%3d' %}{% assign playlist = nil %}{% endif -%}
 <div class="wrap page project-page">
   <nav class="crumb" aria-label="Breadcrumb">
     <ol>

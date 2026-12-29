@@ -150,8 +150,9 @@ Pushing to `main` publishes within about a minute.
 
   A part with nothing to show is left out. **`playlist:` must be the
   view-only link**, `https://www.youtube.com/playlist?list=<id>`: a link with
-  `jct=` is an invite that lets anyone add videos, and the layout drops it.
-  Each team switches its own page.
+  `jct=` is an invite that lets anyone add videos. **Never commit one**, since
+  `home.yml` is public; Quality's privacy check fails it. The layout's drop
+  (any case) is only a backstop. Each team switches its own page.
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the

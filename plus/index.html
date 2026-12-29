@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Plus · Joel is Joel</title>
+<meta name="description" content="A quick adding game: ten sums against the clock. Scores stay on your device.">
+<meta name="theme-color" content="#060b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b1a'/%3E%3Cpath d='M27 12h10v15h15v10H37v15H27V37H12V27h15z' fill='%235FD3D6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="plus.css">
+<script src="plus.js" defer></script>
+</head>
+<body>
+<main id="app">
+
+  <section id="home" class="screen">
+    <h1 class="logo" aria-label="Plus"><span class="ca">1</span><span class="op">+</span><span class="cb">1</span></h1>
+    <div id="who" class="who" role="radiogroup" aria-label="Who is playing?"></div>
+    <div class="me">
+      <span id="meName" class="me-name"></span>
+      <span id="meBest" class="me-best"></span>
+    </div>
+    <div id="shelf" class="shelf" aria-label="Badges"></div>
+    <button id="go" class="go" type="button" aria-label="Play">&#9654;</button>
+    <div class="tools">
+      <button id="toBoard" class="tool" type="button" aria-label="Scores" title="Scores">&#127942;</button>
+      <button id="sound" class="tool" type="button" aria-label="Sound on" title="Sound">&#128266;</button>
+      <button id="rename" class="tool" type="button" aria-label="Name this player" title="Name">&#9999;&#65039;</button>
+    </div>
+  </section>
+
+  <section id="count" class="screen" hidden>
+    <div id="countNum" class="countdown" aria-live="assertive"></div>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="bar">
+      <ol id="dots" class="dots" aria-label="Progress"></ol>
+      <div id="clock" class="clock" aria-label="Seconds">0</div>
+      <button id="quit" class="quit" type="button" aria-label="Stop">&#10005;</button>
+    </div>
+    <div class="ask">
+      <div class="sum" aria-live="polite">
+        <span id="a" class="ca">3</span><span class="op">+</span><span id="b" class="cb">4</span><span class="op">=</span><span id="ans" class="ans">?</span>
+      </div>
+      <div id="hint" class="hint" hidden aria-hidden="true">
+        <div id="ha" class="frame fa"></div><div class="hplus">+</div><div id="hb" class="frame fb"></div>
+      </div>
+    </div>
+    <div id="pad" class="pad" aria-label="Number pad"></div>
+  </section>
+
+  <section id="done" class="screen" hidden>
+    <div id="doneWho" class="done-who"></div>
+    <div id="time" class="time"></div>
+    <div id="stars" class="stars" aria-label="Stars"></div>
+    <div id="newBest" class="new-best" hidden>&#127942;</div>
+    <div id="earned" class="earned" aria-label="New badges"></div>
+    <div class="tools">
+      <button id="again" class="go small" type="button" aria-label="Play again">&#8635;</button>
+      <button id="doneHome" class="tool" type="button" aria-label="Home">&#127968;</button>
+      <button id="doneBoard" class="tool" type="button" aria-label="Scores">&#127942;</button>
+    </div>
+  </section>
+
+  <section id="board" class="screen" hidden>
+    <h2 class="board-title" aria-label="Scores">&#127942;</h2>
+    <ol id="boardList" class="board-list"></ol>
+    <p id="boardEmpty" class="board-empty" hidden>&#9654;</p>
+    <div class="tools">
+      <button id="boardHome" class="tool" type="button" aria-label="Home">&#127968;</button>
+    </div>
+    <button id="reset" class="reset" type="button">Clear scores on this device</button>
+  </section>
+
+  <div id="nameBox" class="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Name this player">
+      <div id="nameAvatar" class="sheet-avatar"></div>
+      <input id="nameInput" class="name-input" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name" aria-label="Name">
+      <p class="sheet-note">Stays on this device.</p>
+      <div class="tools">
+        <button id="nameOk" class="tool ok" type="button" aria-label="Save">&#10003;</button>
+        <button id="nameCancel" class="tool" type="button" aria-label="Cancel">&#10005;</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

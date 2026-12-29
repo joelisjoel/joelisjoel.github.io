@@ -579,19 +579,39 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 
 .more[open] summary { margin-bottom: 12px; }
 
-/* "What's new" on the homepage: one dated line per update (like .vindex) */
-.news { max-width: 62ch; margin: 0; padding: 0; list-style: none; }
+/* "What's new" on the homepage: one compact line per update: date, series
+   chip, plug (Joel, Dec 28: "Three lines exposed. Date, series (maybe as a
+   color coded chip) and plug"). Chip tints are the dataviz palette's first
+   three slots, stepped per theme and checked all-pairs for colour-blind
+   readers; the chip's text stays in the ink colour, so the name, not the
+   colour, carries the series. */
+.news { max-width: 76ch; margin: 0; padding: 0; list-style: none; }
 .news li {
-  display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; align-items: baseline;
-  padding: 10px 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 3.6em 9.2em 1fr; gap: 10px; align-items: baseline;
+  padding: 6px 0; border-top: 1px solid var(--line);
 }
 .news li:first-child { border-top: 0; }
-.news time { color: var(--muted); font: 0.85rem/1.4 var(--mono); white-space: nowrap; }
-.news a { font-weight: 700; text-decoration: none; }
+.news time { color: var(--muted); font: 0.8rem/1.4 var(--mono); white-space: nowrap; }
+.news a { font-weight: 600; text-decoration: none; line-height: 1.4; }
 .news a:hover { color: var(--accent); text-decoration: underline; }
-.news-what { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.chip {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--ink); font-size: 0.72rem; font-weight: 600; line-height: 1.6; white-space: nowrap;
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--chip, var(--muted)); flex: none; }
+.chip-1 { --chip: #338ced; }
+.chip-2 { --chip: #e76624; }
+.chip-3 { --chip: #00a888; }
+:root[data-theme="light"] .chip-1 { --chip: #257de0; }
+:root[data-theme="light"] .chip-2 { --chip: #f47230; }
+:root[data-theme="light"] .chip-3 { --chip: #00b894; }
+.chip-1, .chip-2, .chip-3 { border-color: var(--chip); background: color-mix(in srgb, var(--chip) 14%, transparent); }
 .whats-new .more ul { margin-top: 4px; }
-@media (max-width: 599px) { .news-what { display: block; } }
+@media (max-width: 599px) {
+  .news li { grid-template-columns: 3.6em 1fr; row-gap: 2px; }
+  .news li a { grid-column: 2; }
+}
 
 /* ---------- Section pages ---------- */
 

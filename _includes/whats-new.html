@@ -1,12 +1,13 @@
 {%- comment -%}
   "What's new" on the homepage, above Projects (Joel, Dec 28): the newest
   dated updates from site.data.home.whats_new, the first `show` of them
-  (default 5), the rest folded under "Show all N updates".
+  (default 3; Joel, Dec 28: "Three lines exposed"), the rest folded under
+  "Show all N updates". Each line is date, series chip, plug (news-line.html).
   Newest first; add new lines at the top of the list in _data/home.yml.
 {%- endcomment -%}
 {%- assign w = site.data.home.whats_new -%}
 {%- if w.items and w.items.size > 0 -%}
-{%- assign n = w.show | default: 5 -%}
+{%- assign n = w.show | default: 3 -%}
 {%- assign extra = w.items.size | minus: n -%}
 <section class="section whats-new" id="new" aria-labelledby="new-h">
   <div class="section-head">

@@ -131,6 +131,28 @@ Pushing to `main` publishes within about a minute.
   Markdown). The site menu and `llms.txt` list each version under the item.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example.
+- **Project page** (web style 20261229b; Joel's "Anatomy of a project",
+  Dec 28): a project's landing page can use `layout: project` in place of
+  `layout: item` (`_layouts/project.html`, a pinned copy). In Joel's order it
+  shows:
+  1. the page: meta, title, tagline;
+  2. the **call to action**: `cta` and `url`, else the newest version's, then
+     **Videos on YouTube** (`playlist:`) and **Talk on Discord**
+     (`discord:`) when set;
+  3. **Start here**: `intro:`, the file of the intro video, which must be
+     one of its videos;
+  4. **Latest**: the newest of the other videos, the item's `videos` then
+     each version's;
+  5. **Past videos**: the rest, which play in the Latest player;
+  6. **Explore**: one card per version with a `url`, its "More about this
+     version" holding `stats`, `more` and `source`;
+  7. **About this project**: `more`.
+
+  A part with nothing to show is left out. **`playlist:` must be the
+  view-only link**, `https://www.youtube.com/playlist?list=<id>`: a link with
+  `jct=` is an invite that lets anyone add videos. **Never commit one**, since
+  `home.yml` is public; Quality's privacy check fails it. The layout's drop
+  (any case) is only a backstop. Each team switches its own page.
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the

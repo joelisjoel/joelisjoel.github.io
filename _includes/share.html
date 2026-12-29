@@ -1,9 +1,9 @@
 {%- comment -%}
-  Copy of style/web/20261228a/share/share.html in joelisjoel/sagan, pinned to
+  Copy of style/web/20261228c/share/share.html in joelisjoel/Saga, pinned to
   that version. Unchanged below this comment.
 {%- endcomment -%}
 {%- comment -%}
-  The Share menu under a video (web style 20261228a, share/; copy this file to
+  The Share menu under a video (web style 20261228c, share/; copy this file to
   the site's _includes/share.html). Joel's house standard, Dec 27: "Share, copy
   link, x download are all modes of sharing. Collapse into a single "share"
   menu." It replaces both the share row and download.html: one Share button
@@ -12,7 +12,8 @@
   Params:
     url     the page the link opens
     anchor  optional: the #anchor of the video on that page
-    id      the video's id, for the share count
+    id      the video's id: the share count's item_id and the links'
+            utm_campaign (20261228c)
     title   the item's title
     text    one line: the tagline
     file    optional: the video file, for "Download video (MP4)"
@@ -29,7 +30,8 @@
 {%- endcomment -%}
 {%- assign base = include.url | absolute_url -%}
 {%- if include.anchor %}{% capture hash %}#{{ include.anchor }}{% endcapture %}{% else %}{% assign hash = '' %}{% endif -%}
-{%- capture xurl %}{{ base }}?source=x{{ hash }}{% endcapture -%}
+{%- comment -%} Analytics' standard tags (20261228c): the X post's link says utm_source=x, utm_medium=share (social is Joel's own posts) and the video's id as the campaign {%- endcomment -%}
+{%- capture xurl %}{{ base }}?utm_source=x&utm_medium=share&utm_campaign={{ include.id | url_encode }}{{ hash }}{% endcapture -%}
 {%- if include.file %}{% assign dl_name = include.file | split: '?' | first | split: '/' | last %}{% endif -%}
 {%- if include.links == false %}{% assign sharing = false %}{% else %}{% assign sharing = true %}{% endif -%}
 {%- if sharing or include.file -%}

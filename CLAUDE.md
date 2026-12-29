@@ -94,8 +94,11 @@ Pushing to `main` publishes within about a minute.
   single "share" menu"): Share… (the phone's share sheet), Copy link,
   **Download video (MP4)** for a video hosted here (Joel, Dec 26: so he can
   save videos on his phone), and **Post on X** only when the item or version
-  has `share_post:`, a sentence or two that explains the video. Links are
-  tagged `?source=`. Nothing else on the page may copy, download, post or
+  has `share_post:`, a sentence or two that explains the video. Links carry
+  Analytics' standard tags (web style 20261228c; Joel, Dec 28: "utm ok"):
+  `utm_medium=share`, `utm_source` `x`, `copy_link` or `share_sheet`, and
+  `utm_campaign` the video's id (`<item>-<version>`, or the item's id).
+  `utm_medium=social` is kept for Joel's own posts (Distribution's values). Nothing else on the page may copy, download, post or
   email that video (Quality checks it). `share: false` on the first video (or
   on an item) keeps only Download, for a cut that shouldn't be passed around
   yet. `assets/videos.js` points Download at whichever video the player

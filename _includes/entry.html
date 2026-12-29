@@ -26,7 +26,7 @@
     {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}
     {%- if it.youtube or vfile %}
-    {%- comment -%} One Share menu (web style 20261228a): the item's own page, or its #anchor when it has no page. share: false keeps only Download, for a video hosted here; share_post: is the written post that brings Post on X {%- endcomment %}
+    {%- comment -%} One Share menu (web style 20261228c): the item's own page, or its #anchor when it has no page. share: false keeps only Download, for a video hosted here; share_post: is the written post that brings Post on X {%- endcomment %}
     {%- if ihref == include.section.page %}{% assign sanchor = it.id %}{% else %}{% assign sanchor = nil %}{% endif %}
     {%- if it.share == false or it.videos.first.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
     {%- if it.youtube %}{% assign sfile = nil %}{% else %}{% assign sfile = vfile %}{% endif %}

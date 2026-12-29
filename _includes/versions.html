@@ -41,14 +41,15 @@
     <div class="version-media">
       {%- if vfile %}
       <video class="player player-file" src="{{ vfile }}"{% if vposter %} poster="{{ vposter }}"{% endif %} controls preload="none" playsinline title="{{ v.title }} (video)"></video>
-      {%- comment -%} One Share menu (web style 20261228a). share: false keeps only Download; share_post: brings Post on X. The Share title and text name the video that plays: an episode is its video, so its title names the series and the episode and its text is its tagline; a version's title names the item and the video's date, and its text is the video's note (else the tagline) {%- endcomment %}
+      {%- comment -%} One Share menu (web style 20261228c). share: false keeps only Download; share_post: brings Post on X. The Share title and text name the video that plays: an episode is its video, so its title names the series and the episode and its text is its tagline; a version's title names the item and the video's date, and its text is the video's note (else the tagline) {%- endcomment %}
       {%- assign vfirst = v.videos.first %}
       {%- if vfirst.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
       {%- assign vdate = vfirst.date | append: '' %}
-      {%- assign sid = v.id %}
+      {%- comment -%} The video's id: the share count's item_id and its links' utm_campaign, <item>-<version> (web style 20261228c) {%- endcomment %}
+      {%- capture sid %}{{ include.item.id }}-{{ v.id }}{% endcapture %}
       {%- comment -%} include.item, not it: thumb.html assigns it, and Liquid's assign is page-wide {%- endcomment %}
       {%- if eps %}
-      {%- capture sbase %}{{ include.item.title }}, {{ forloop.index }}: {{ v.title }}{% endcapture %}{% capture sid %}{{ include.item.id }}-{{ v.id }}{% endcapture %}
+      {%- capture sbase %}{{ include.item.title }}, {{ forloop.index }}: {{ v.title }}{% endcapture %}
       {%- assign stitle = sbase %}
       {%- else %}
       {%- assign sbase = include.item.title %}

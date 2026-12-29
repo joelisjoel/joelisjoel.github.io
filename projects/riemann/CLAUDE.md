@@ -31,6 +31,18 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
+- **`#leaps`, "Exploring the Riemann Proof: three leaps"** (Dec 29; Joel: "I
+  would like to see the proof work down from the tree of knowledge using the
+  three dimensional version, not the flame chart version") is a video only, and
+  the one to start with: it stays above `#whys`. It draws Knowledge tree 1's 3D
+  tree (the Nov 25 readable edition). Script, scenes and `sources.md` are in
+  dendroslabs `video/riemann-gap/`.
+- **`#whys`, "Exploring the Riemann Proof: four whys"** (Dec 29; it carries the
+  series name of `/projects/riemann101/`) is a video only, with no page
+  of its own: its links open statements in Knowledge tree 2 (`#sel=<name>`).
+  Script, scenes and `sources.md` are in dendroslabs `video/riemann-whys/`.
+  When the page moves to `layout: project`, set
+  `intro: /projects/riemann/videos/riemann-leaps.mp4` on the item.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and

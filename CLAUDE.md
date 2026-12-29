@@ -9,31 +9,32 @@ Pushing to `main` publishes within about a minute.
 | Path | What |
 |---|---|
 | `_data/home.yml` | **All homepage content**: hero, sections, items, articles, social links. The copy comes from Joel's "Joel Is Joel Visual Resume" deck (Google Slides); keep the deck's order |
-| `index.html` | Homepage template (hero + one block per section) |
+| `index.html` | Homepage template (hero, What's new, then one block per section) |
 | `about/`, `thoughts/`, `projects/`, `archive/` | Section pages; each just names its section |
 | `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer |
 | `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline) that open each item's page instead |
 | `_layouts/item.html` | One item on its own page, `/<section>/<id>/` (stub files hold only front matter); an item with `versions:` lists them below its article, newest first (`_includes/versions.html`) |
 | `_includes/card.html` | One homepage card; `home-section.html` is one homepage section; `thumb.html` is the shared thumbnail (image, letter mark or icon) |
+| `_includes/whats-new.html` | "What's new" at the top of the homepage, above Projects: the first lines of `whats_new` in `home.yml`, the rest folded (one line is `news-line.html`) |
 | `_includes/entry.html` | One item on a section page: thumbnail, tagline, full article (`more`, Markdown) and its link button (`cta`); its Older videos row is `older-videos.html` (shared with versions) |
 | `_includes/versions.html` | An item's versions on its own page: an index, then one section per version (see Versions below) |
 | `_includes/icons/*.svg` | Brand icons (Simple Icons, CC0) |
 | `assets/site.css` | All styles; dark by default (a light palette is kept for a future switch) |
-| (house style) | **Not in this repo.** The versioned house style (`web/ viz/ video/ audio/ voice/`, dated folders like `20261128a`) lives in `style/` of `joelisjoel/Saga` (private), moved there 2026-12-12. Start new visualizations, videos and sound from the current version in its `style/README.md`. A page that needs the shared code carries a pinned copy next to itself (e.g. `projects/lefttosolve/tree/viz-kit.css`) |
+| (house style) | **Not in this repo.** The versioned house style (`web/ viz/ video/ audio/ voice/`, dated folders like `20261128a`) lives in `style/` of `joelisjoel/Saga` (private), moved there 2026-12-12. Start new visualizations, videos and sound from the current version in its `style/README.md`. A page that needs the shared code carries a pinned copy next to itself (e.g. `projects/treeofmath/tree/viz-kit.css`) |
 | `images/home/` | Card thumbnails, 640x360 JPEG |
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
-| `projects/riemann101/` | Riemann for High School (item `riemann101`): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
+| `projects/riemann101/` | Exploring the Riemann Proof (item `riemann101`; "Riemann for High School" until Dec 29, when Joel renamed it; the address stays): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
-| `projects/lefttosolve/` | Left to Solve tree (LTS is "Left to Solve", lefttosolve.com): the item page plus one full-screen view per version, `math/` (the tree of math, exported from the staging repo) and `tree/` (the first tree) (notes: `projects/lefttosolve/CLAUDE.md`); `/lts/`, `/projects/left-to-solve/` and the old `/projects/learntosolve/` (and its `tree/`) are redirect stubs |
+| `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `viz/` (the interactive tree) and `viz/levels/` (its phone view, one level at a time), both exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link, and `/mathtree/` a second one. Redirect stubs: `/projects/treeofmath/vis/` (and its `levels/`), `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
 | `swarm/` | Standalone page: "Eleven agents, one desk", the diagram of Joel's agent studio (Joel, Dec 26: "publish all links on jisj"); plain HTML, its own strict CSP, no analytics, not linked from the homepage. Keep the studio's codename, Joel's whereabouts and pronouns off it |
-| `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links |
-| `data_arts/` | Data Arts issues, generated by `data_arts/_tools/build.mjs` (see the README and `.claude/skills/data-arts-weekly/`). Since Dec 17 the section home is a redirect to `/projects/data_arts/` (section.json `redirect`); issue pages, the feed and `videos/dawg_pitch.mp4` (kept for direct links) stay |
+| `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links, and `/dawg/` is the short link for sharing |
+| `data_arts/` | Data Arts issues, generated by `data_arts/_tools/build.mjs` (see the README and `.claude/skills/data-arts-weekly/`). Since Dec 17 the section home is a redirect to `/projects/data_arts/` (section.json `redirect`); issue pages, the feed and `videos/dawg_pitch.mp4` (kept for direct links; a 720p copy since Dec 29, to save space: the page plays the full one at `/projects/data_arts/videos/`) stay |
 | `cube/ metacube/ snake/ snake3/ worldview/ globe2/` | Older browser toys; plain HTML, leave as is |
 
 ## Common edits
@@ -53,6 +54,24 @@ Pushing to `main` publishes within about a minute.
   build, and folds the rest. **When you publish to a project, bump its
   `updated:`.** A card with no `updated:` folds; if none is recent, the
   first 3 show.
+- **What's new** (Joel, Dec 28: "Keep it short about five lines and just
+  show the most recent dated updates"; then "Three lines exposed. Date,
+  series (maybe as a color coded chip) and plug … Aim for a grad school
+  audience without over selling"): `whats_new:` in `_data/home.yml` is a
+  newest-first list of `{date, series, title, url}`. The homepage shows the
+  first `show` (3) above Projects and folds the rest under "Show all N
+  updates". **When you publish something people can watch or open, add one
+  line at the top** (with the `updated:` bump): `date` in Pacific (the
+  video's own date if it has one); `series` a key of `whats_new.series` (add
+  a new series there with a grey chip: no `tint`); `title` the plug, one
+  plain line for a graduate reader that says what the piece shows, not why
+  it's exciting (no puns, no superlatives); `url` the item page with the
+  version's `#anchor`, or the page itself. Leave out fixes and corrections
+  that change nothing people can see. **Chip colours:** only three tints
+  exist (the dataviz palette's first three slots, the only colours that
+  stay apart for colour-blind readers on both themes), and they belong to
+  Joel's hot series: Riemann, P vs NP and the Tree of Math (key `lts`). Don't add a fourth
+  or move one to another series without running the validator.
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a
@@ -130,7 +149,8 @@ Pushing to `main` publishes within about a minute.
   `{repo, commit, path, note}`, linked on GitHub) and `more` (its explainer,
   Markdown). The site menu and `llms.txt` list each version under the item.
   Add a new version at the top of the list; keep the old ones and their pages.
-  Riemann Proof Viz is the worked example.
+  Riemann Proof Viz is the worked example. `versions_index: after` on the item
+  puts the index after the first version, so its video leads the page (P vs NP).
 - **Project page** (web style 20261229d; Joel's "Anatomy of a project",
   Dec 28, and his site standard): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
@@ -138,7 +158,7 @@ Pushing to `main` publishes within about a minute.
   `/<project>/` is a redirect stub at the root (copy
   `riemann/stack/index.html`), and the interactive viz is
   `/projects/<project>/viz/`, its own page or a stub to the newest version's
-  (Joel's pick of `viz` over `vis`, Dec 29). A `vis/` made before then stays
+  (Joel leaned to `viz` over `vis`, and Ops answered `viz`, Dec 29). A `vis/` made before then stays
   as a redirect stub to `viz/`, so no published link breaks.
   In Joel's order it shows:
   1. the page: meta, title, tagline;
@@ -146,8 +166,9 @@ Pushing to `main` publishes within about a minute.
      `vis/`), else `cta` and
      `url`, else the newest version's; then **Talk on Discord**
      (`discord:`, an invite, `https://discord.gg/<code>`: a
-     `discord.com/channels/…` link opens only for members; else the Projects
-     section's `discord:`); then **#Tag on YouTube** (`hashtag:` without the
+     `discord.com/channels/…` link opens only for members). Each project has
+     its own channel (Joel, Dec 29), so there's no section-wide fallback:
+     with no `discord:` line, no Discord button; then **#Tag on YouTube** (`hashtag:` without the
      #, opening `playlist:` or else the hashtag's page) and **Live code on
      GitHub** (`code:`) when set. **`code:` must point at a public
      repository only** (Ops, Dec 29), on its default branch: never
@@ -172,8 +193,8 @@ Pushing to `main` publishes within about a minute.
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the
-  menu and `llms.txt` link to its section, `/section/item/#id`. Riemann for
-  High School (`projects/riemann101/`) is the worked example.
+  menu and `llms.txt` link to its section, `/section/item/#id`. Exploring
+  the Riemann Proof (`projects/riemann101/`) is the worked example.
 - **Moving a page**: leave a redirect stub at the old address (copy
   `riemann/stack/index.html`: `assets/redirect.js` plus a meta refresh), and
   point every link at the new address. Published videos and posts use old
@@ -202,9 +223,9 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. The eight full-screen visualizations (the Riemann views in
-  `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Left to
-  Solve trees in `projects/lefttosolve/math/` and `tree/`, and the P vs NP views in
+  more. The nine full-screen visualizations (the Riemann views in
+  `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Tree of
+  Math's in `projects/treeofmath/viz/`, `viz/levels/` and `tree/`, and the P vs NP views in
   `projects/pnp/tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
   measurement, Saga #20 and #37): the same two script tags before `</head>`,
   and the same Google hosts added to their own CSP's `img-src`, `script-src`

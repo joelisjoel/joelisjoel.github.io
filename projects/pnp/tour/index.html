@@ -61,7 +61,7 @@ footer a{color:inherit}
 @media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.lede{margin-top:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .share,.share-menu{--line:var(--rule);--surface:var(--card);--ink:var(--fg);--accent:var(--amber);--radius:10px;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
-/* copy of style/web/20261228a/share/share.css in joelisjoel/Saga, pinned to that version. Unchanged below this line. */
+/* copy of style/web/20261229d/share/share.css in joelisjoel/Saga, pinned to that version. Unchanged below this line. */
 /* The Share menu under a video (web style 20261228a, share/). Uses the site's
    tokens (tokens.css here, assets/site.css on the site). One pill in the
    "Link me" shape opens a small card of entries, one to a line. Teal only on
@@ -174,7 +174,7 @@ footer a{color:inherit}
 }
 </style>
 <script src="tour.js?v=d5df97c1a8" defer></script>
-<script src="share.js?v=e0bd6fecc0" defer></script>
+<script src="share.js?v=d60b270799" defer></script>
 <script src="/assets/gtm.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
@@ -182,11 +182,12 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 28, 11:14 AM PT · a draft</p>
+  <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with two minutes and a map</a>.</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 28, 11:13 PM PT · a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
+  <li><a href="#start"><b>&#9656;</b>Start here</a></li>
   <li><a href="#where"><b>0</b>Where it stands</a></li>
   <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
   <li><a href="#neq"><b>2</b>The case for not equal</a></li>
@@ -198,6 +199,34 @@ footer a{color:inherit}
 </ol></nav>
 
 <main>
+<section class="band" id="start"><div class="wrap">
+  <p class="num">Start here: P vs NP in two minutes</p>
+  <h2>Three colors, a million dollars</h2>
+  <div class="ch">
+  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-2026-12-28-poster.jpg?v=afb856ab3f" src="/projects/pnp/videos/pnp-2026-12-28.mp4?v=2a8972a6bf" aria-label="Video: Three colors, a million dollars"></video>
+  <details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#start" data-share-id="pnp-2026-12-28" data-share-title="P vs NP: Three colors, a million dollars" data-share-text="Can you color a map so that no two neighbors match? That puzzle holds the whole question.">
+    <summary class="share-btn share-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share</span></summary>
+    <ul class="share-menu">
+      <li hidden><button type="button" class="share-item" data-method="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-label">Share…</span></button></li>
+      <li hidden><button type="button" class="share-item" data-method="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="share-label">Copy link</span></button></li>
+      <li><a class="share-item" data-method="download" href="/projects/pnp/videos/pnp-2026-12-28.mp4?v=2a8972a6bf" download="pnp-2026-12-28.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="share-label">Download video (MP4)</span></a></li>
+    </ul>
+    <span class="share-status" role="status" aria-live="polite"></span>
+  </details>
+    <figcaption><p>2:03, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/f7a8b16ce568d7f9477270562aeeccc266d90317/pnp/tourvid/v7/sources.md" aria-label="Sources, line by line: Three colors, a million dollars">Sources, line by line</a></p></figcaption></figure>
+  <div class="txt">
+  <p class="lede">Can you color a map so that no two neighbors match? That puzzle holds the whole question.</p>
+  <ul class="pts">
+    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map where each place is in one piece. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
+    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is 46 of the 48 contiguous states.</li>
+    <li><b>Other maps can be done.</b> Three colors are enough for the county maps of seven of those states: Connecticut, Delaware, Maryland, Massachusetts, Nevada, New Hampshire and Rhode Island.</li>
+    <li><b>Telling them apart is P vs NP.</b> Checking a finished map is quick. A method that is quick for every map, however big, would prove P = NP. A proof that there is none would prove P ≠ NP. <span class="src"><a href="https://mathworld.wolfram.com/Three-ColoringProblem.html">Why this puzzle stands in for the rest</a></span></li>
+    <li>We worked out every coloring from the Census Bureau's map shapes, and a second solver agreed.</li>
+  </ul>
+  </div>
+  </div>
+</div></section>
+
 <section class="band" id="where"><div class="wrap">
   <p class="num">Chapter 0</p>
   <h2>Where it stands</h2>
@@ -212,12 +241,12 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:29, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v0/sources.md" aria-label="Sources, line by line: Where it stands">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:29, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v0/sources.md" aria-label="Sources, line by line: Where it stands">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, open since 1971.</p>
   <ul class="pts">
     <li>This autumn, AI systems posted proofs of old problems right next to it. Not this one: "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
-    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 28 the record held 411,783 lemmas, 301,740 of them checked.</li>
+    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 28 the record held 415,365 lemmas, 303,861 of them checked.</li>
     <li>On Dec 13, the last day our field covers, Not equal pulled 1.2 times as hard as Equal, by our own score of effort and promise. It isn't a probability. By Dec 27, OpenGoat's live site listed a different count, 84,555 tasks for Equal and 83,689 for Not equal: lemmas, and also questions, computations and papers to read.</li>
     <li><a href="/projects/pnp/tug/">Open the tug of war</a> to see how many tasks each side has settled since Dec 27, and every lemma on the field of Dec 12.</li>
   </ul>
@@ -239,7 +268,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v1/sources.md" aria-label="Sources, line by line: Two kinds of proof">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:31, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v1/sources.md" aria-label="Sources, line by line: Two kinds of proof">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Proving Equal means building one fast method. Proving Not equal means ruling out every method there could ever be.</p>
   <ul class="pts">
@@ -265,7 +294,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:27, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v2/sources.md" aria-label="Sources, line by line: The case for not equal">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:27, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v2/sources.md" aria-label="Sources, line by line: The case for not equal">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.</p>
   <ul class="pts">
@@ -292,7 +321,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v3/sources.md" aria-label="Sources, line by line: The case for equal">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:31, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v3/sources.md" aria-label="Sources, line by line: The case for equal">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">In the 2018 poll, 12% said P = NP. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.</p>
   <ul class="pts">
@@ -318,7 +347,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:30, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v4/sources.md" aria-label="Sources, line by line: How the styles differ">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:30, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v4/sources.md" aria-label="Sources, line by line: How the styles differ">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers.</p>
   <ul class="pts">
@@ -344,7 +373,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:16, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v5/sources.md" aria-label="Sources, line by line: The champion lines">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:16, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v5/sources.md" aria-label="Sources, line by line: The champion lines">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Eight lines come up most in expert writing and polls: six for P ≠ NP, two for P = NP. None has a proof, or a known route to one.</p>
   <ul class="pts">
@@ -371,7 +400,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:01, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/bd84fe86047bf10cac14d95ced18b9416ced252f/pnp/tourvid/v6/sources.md" aria-label="Sources, line by line: What would answer it?">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:01, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/bd84fe86047bf10cac14d95ced18b9416ced252f/pnp/tourvid/v6/sources.md" aria-label="Sources, line by line: What would answer it?">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">Few results would answer the question. Some famous ones wouldn't.</p>
   <ul class="pts">
@@ -399,7 +428,7 @@ footer a{color:inherit}
     </ul>
     <span class="share-status" role="status" aria-live="polite"></span>
   </details>
-    <figcaption><p>3:31, with captions and a synthetic voice</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v8/sources.md" aria-label="Sources, line by line: Is OpenGoat getting closer?">Sources, line by line</a></p></figcaption></figure>
+    <figcaption><p>3:31, with captions</p><p><a href="https://github.com/joelisjoel/joelisjoel/blob/9579d9d36ce04d53ef532e023cb2e538024c537c/pnp/tourvid/v8/sources.md" aria-label="Sources, line by line: Is OpenGoat getting closer?">Sources, line by line</a></p></figcaption></figure>
   <div class="txt">
   <p class="lede">OpenGoat's record nearly doubled in three weeks. Four tests of whether that brings an answer closer.</p>
   <ul class="pts">

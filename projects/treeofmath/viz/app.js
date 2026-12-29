@@ -1,15 +1,16 @@
-/* Left to Solve on the tree of math (joelisjoel.org/projects/lefttosolve/math/). Exported from the studio's
+/* The Tree of Math (joelisjoel.org/projects/treeofmath/viz/). Exported from the studio's
    research/topical-tree by to_site.py: change it there, not here.
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
    Crown: every Left to Solve problem, on branches that exist in the data: its first field, then the topic
    tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (Joel, Dec 27: "keep the
    image faithful to the data"); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
-   Colour code (Joel, Dec 24 and 27): light blue = known foundations, gold = open, green = closed. The ring shows each problem's
-   state. A line beyond it is the work recorded on that problem, green for the closed share, then gold.
+   Five states, one colour each (Joel, Dec 24 to 29; ../STATES.md): light blue = known math and problems solved before, gold = open,
+   red = flagged, a proof of the wrong statement, light green = solved but not vetted, dark green = solved and vetted. The ring shows
+   each problem's state. A line beyond it is the work recorded on that problem: light green for the solved pieces, then gold.
    Style: viz/20261228a (viz-kit.css and viewlink.js, pinned copies next to this file). Data: data.js, from ../build.py.
    Addresses: #view=<whole|open|roots>[&sel=<idea id|b-<topic>|f-<field>|t-<field>.<tag>…|p-<problem id>>][&at=x,y,zoom&v=3][&labels=8|all] */
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261227f';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261229c';
 
 const D = window.TOPICAL;
 const $ = (id) => document.getElementById(id);
@@ -21,10 +22,10 @@ const clip = (t, m) => (t.length <= m ? t : t.slice(0, m - 1).replace(/\s+\S*$/,
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = getComputedStyle(document.documentElement);
 const v = (name) => css.getPropertyValue(name).trim();
-const KNOWN = v('--known'), GOLD = v('--gold'), GREEN = v('--green'), TWIG = v('--twig'), RIM = v('--rim');
+const KNOWN = v('--known'), GOLD = v('--gold'), GREEN = v('--solved'), TWIG = v('--twig'), RIM = v('--rim');
 const mix = (p, q, u) => '#' + [1, 3, 5].map((i) => { const a = parseInt(p.slice(i, i + 2), 16), b = parseInt(q.slice(i, i + 2), 16); return Math.round(a + (b - a) * u).toString(16).padStart(2, '0'); }).join('');
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-const UNF_A = 0.62;  // dim gold, for no Lean statement yet
+const VETTED = v('--vetted'), FLAG = v('--flag'), LIGHT = v('--vetted-rim');
 const BG = '#000103', FG = '#eef0ff', MUTED = '#a3a9c6', DIM = 'rgba(238,240,255,0.5)', SELC = '#ffffff';
 const SANS = v('--vz-sans') || 'system-ui, sans-serif';
 
@@ -41,7 +42,12 @@ const FBY = new Map(FIELDS.map((f) => [f.sid, f]));
 const BR = D.branches.map((b) => ({ ...b, sid: 'b-' + b.id, fs: FIELDS.filter((f) => f.branch === b.id) }));
 const BBY = new Map(BR.map((b) => [b.sid, b]));
 const P = D.problems, PBY = new Map(P.id.map((id, k) => [id, k])), NP = P.id.length;
-const isClosed = (k) => P.s[k] >= 2, share = (k) => (isClosed(k) ? 1 : P.k[k] ? P.c[k] / P.k[k] : 0);   // how much of a line is green
+const STATE = [                                  // a problem's state, in the order of the phone view; problems.t has the letter (../count_states.mjs)
+  { of: 'ou', color: GOLD, name: 'Open' }, { of: 'f', color: FLAG, name: 'Flagged' }, { of: 'n', color: GREEN, name: 'Solved, not vetted' },
+  { of: 'v', color: VETTED, name: 'Solved and vetted' }, { of: 'k', color: KNOWN, name: 'Solved before' } ];
+const stateOf = (k) => STATE.findIndex((q) => q.of.includes(P.t[k]));
+const share = (k) => (P.k[k] ? P.c[k] / P.k[k] : 0);   // how much of a problem's line is green: its solved pieces
+const counts = (x) => STATE.map((q) => [...q.of].reduce((n, c) => n + x.st[c], 0)), solved = (x) => x.st.k + x.st.v, open = (x) => x.st.o + x.st.u;
 // The branches between a field and its problems, in the order they are drawn. A branch holds the problems at .. at + n - 1:
 // first those of its own sub-branches, then those that hang from it directly.
 const G = D.groups.f.map((f, i) => ({ i, f: FIELDS[f], up: D.groups.p[i], n: D.groups.n[i], name: D.groups.t[i], kind: D.groups.k[i], ch: [] }));
@@ -168,12 +174,12 @@ const GOF = new Uint16Array(NP); for (const g of G) for (let k = g.own; k < g.at
 const onHair = (k, t) => pol(A[k], RL + lenOf(k) * t);
 const LAYERS = 8;                               // neighbours go to different layers, so where many lines share a pixel its colour is a fair mix
 function linesOf(lo, hi) {
-  const out = Array.from({ length: LAYERS }, () => ({ g: new Path2D(), o: new Path2D(), u: new Path2D() }));
+  const out = Array.from({ length: LAYERS }, () => STATE.map(() => new Path2D()));   // one path for each colour
   for (let k = lo; k < hi; k++) {
-    const L = out[k % LAYERS], c = Math.cos(A[k]), s = Math.sin(A[k]), len = lenOf(k), m = RL + len * share(k), e = RL + len, t = R1 + BAND, open = L[P.s[k] ? 'o' : 'u'], ring = isClosed(k) ? L.g : open;
+    const L = out[k % LAYERS], c = Math.cos(A[k]), s = Math.sin(A[k]), len = lenOf(k), m = RL + len * share(k), e = RL + len, t = R1 + BAND, ring = L[stateOf(k)];
     ring.moveTo(R1 * c, R1 * s); ring.lineTo(t * c, t * s);
-    if (m > RL) { L.g.moveTo(RL * c, RL * s); L.g.lineTo(m * c, m * s); }
-    if (m < e) { open.moveTo(m * c, m * s); open.lineTo(e * c, e * s); }
+    if (m > RL) { L[2].moveTo(RL * c, RL * s); L[2].lineTo(m * c, m * s); }
+    if (m < e) { L[0].moveTo(m * c, m * s); L[0].lineTo(e * c, e * s); }
   }
   return out;
 }
@@ -293,7 +299,7 @@ function label(text, cands, { size = 12, weight = 500, color = FG, tries = 1, fo
 const around = (X, Y, r, sd) => [[X + sd * r, Y, sd], [X - sd * r, Y, -sd], [X, Y - r - 5, 0], [X, Y + r + 5, 0]];
 // A topic's name stands just outside the crown, clear of the longest line there and on the screen.
 function topicLabel(b, on) {
-  const size = small ? 12 : 13.5, sub = small ? `${pct(b.closed, b.n)}% closed` : `${fmt(b.n)} · ${pct(b.closed, b.n)}% closed`, ss = small ? 11 : 11.5;
+  const size = small ? 12 : 13.5, sub = small ? `${pct(solved(b), b.n)}% solved` : `${fmt(b.n)} · ${pct(solved(b), b.n)}% solved, ${pct(b.st.n, b.n)}% not vetted`, ss = small ? 11 : 11.5;
   const w = Math.max(wide(SHORT_B[b.id], size, 650), wide(sub, ss, 500)), h = size + ss + 9, cx = sx(0), cy = sy(0);
   const mid = (b.a0 + b.a1) / 2, spots = [0, 0.2, -0.2, 0.36, -0.36, 0.48, -0.48].map((q) => mid + q * (b.a0 - b.a1));
   for (const a of spots) for (const lift of [0, 14, 30, 48]) {
@@ -309,7 +315,7 @@ function topicLabel(b, on) {
     return true;
   }
   if (names === '3' && !on) return false;        // no room outside: one line just inside the crown
-  const text = `${SHORT_B[b.id]} · ${pct(b.closed, b.n)}%`, all = placed;
+  const text = `${SHORT_B[b.id]} · ${pct(solved(b), b.n)}% solved`, all = placed;
   let box = null;
   for (const strict of [true, false]) {          // clear of the ideas' lights if it can be
     if (!strict) placed = placed.filter((q) => !q.dot);
@@ -336,11 +342,16 @@ function piecesOf(ranges) {                     // the parts of the crown on the
 function drawCrown(ranges, px) {                // world transform set
   const sp = ROW * cam.s, al = Math.max(0.3, Math.min(0.95, 0.3 + 0.2 * Math.log(sp / 0.04))), lw = px * Math.max(0.45, Math.min(sp * 0.62, 3));
   ctx.lineCap = 'butt'; ctx.lineWidth = lw;
-  const styles = { g: rgba(GREEN, al), o: rgba(GOLD, al), u: rgba(GOLD, al * UNF_A) };
-  for (const c of piecesOf(ranges)) c.lines.forEach((L, i) => { for (const w of i % 2 ? 'gou' : 'oug') { ctx.strokeStyle = styles[w]; ctx.stroke(L[w]); } });
-  if (sp >= 5) for (const c of CH) if (inView(c.box, 4)) for (let k = c.lo; k < c.hi; k++) if (P.k[k] && (!ranges || ranges.some(([lo, hi]) => k >= lo && k < hi))) ticks(k, lw * 0.6, 0.8, ROW * 0.36);
+  const styles = STATE.map((q) => rgba(q.color, al));
+  for (const c of piecesOf(ranges)) c.lines.forEach((L, i) => { for (let j = 0; j < 5; j++) { const q = (i + j) % 5; ctx.strokeStyle = styles[q]; ctx.stroke(L[q]); } });   // each layer starts on another colour, so none is always on top
+  if (sp >= 5) for (const c of CH) if (inView(c.box, 4)) for (let k = c.lo; k < c.hi; k++) if (!ranges || ranges.some(([lo, hi]) => k >= lo && k < hi)) { if (P.k[k]) ticks(k, lw * 0.6, 0.8, ROW * 0.36); place(k, Math.min(ROW * 0.62, 9 / cam.s)); }
 }
-function ticks(k, lw, a, half) {                // close in: a problem's reductions and steps as ticks across its line, closed ones first, as many as fit
+function place(k, w) {                          // close in: a problem's place on the ring, marked as in the phone view: flagged hollow, vetted with a light rim
+  const q = stateOf(k), bit = (d) => { const p = new Path2D(); p.moveTo(...pol(A[k], R1 + d)); p.lineTo(...pol(A[k], R1 + BAND - d)); return p; }, d = w * 0.22;
+  ctx.lineCap = 'butt'; ctx.strokeStyle = q === 3 ? LIGHT : STATE[q].color; ctx.lineWidth = w; ctx.stroke(bit(0));
+  if (q === 1 || q === 3) { ctx.strokeStyle = q === 1 ? BG : VETTED; ctx.lineWidth = w - 2 * d; ctx.stroke(bit(d)); }
+}
+function ticks(k, lw, a, half) {                // close in: a problem's reductions and steps as ticks across its line, solved ones first, as many as fit
   const L = lenOf(k), c = Math.cos(A[k]), s = Math.sin(A[k]), p0 = pol(A[k], RL), p1 = pol(A[k], RL + L);
   if (!inView([Math.min(p0[0], p1[0]), Math.min(p0[1], p1[1]), Math.max(p0[0], p1[0]), Math.max(p0[1], p1[1])], 20)) return;
   const all = P.k[k], m = Math.min(all, Math.floor(L * cam.s / 3.4)), done = P.c[k] / all, ps = [new Path2D(), new Path2D()];
@@ -415,22 +426,36 @@ function draw() {
     ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fillStyle = FG; ctx.globalAlpha = LI && !LI.has(c.id) ? 0.3 : 1; ctx.fill(); ctx.globalAlpha = 1;
     placed.push(Object.assign([X - r - 1, Y - r - 1, X + r + 1, Y + r + 1], { dot: true }));
   }
+  drawEnds(LI);
   if (sel && sel.kind === 'problem') {           // a selected problem: its state and its line, bright on a dark halo
-    const k = PBY.get(sel.id), s = share(k), L = lenOf(k), bit = (r0, r1) => { const p = new Path2D(); p.moveTo(...pol(A[k], r0)); p.lineTo(...pol(A[k], r1)); return p; }, gold = rgba(GOLD, P.s[k] ? 1 : 0.8);
+    const k = PBY.get(sel.id), s = share(k), L = lenOf(k), bit = (r0, r1) => { const p = new Path2D(); p.moveTo(...pol(A[k], r0)); p.lineTo(...pol(A[k], r1)); return p; };
     worldT(); ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(0,1,3,0.92)'; ctx.lineWidth = Math.max(15 / cam.s, ROW); ctx.stroke(bit(R1, RL + L));
     if (P.k[k]) ticks(k, 1.2 / cam.s, 0.95, Math.max(5 / cam.s, ROW * 0.36));
-    ctx.lineWidth = 4 / cam.s; ctx.strokeStyle = isClosed(k) ? GREEN : gold; ctx.stroke(bit(R1, R1 + BAND));
-    ctx.lineWidth = 2.6 / cam.s; if (L && s > 0) { ctx.strokeStyle = GREEN; ctx.stroke(bit(RL, RL + L * s)); } if (L && s < 1) { ctx.strokeStyle = gold; ctx.stroke(bit(RL + L * s, RL + L)); }
+    place(k, Math.max(ROW * 0.62, 7 / cam.s));
+    ctx.lineWidth = 2.6 / cam.s; if (L && s > 0) { ctx.strokeStyle = GREEN; ctx.stroke(bit(RL, RL + L * s)); } if (L && s < 1) { ctx.strokeStyle = GOLD; ctx.stroke(bit(RL + L * s, RL + L)); }
     const [x0, y0] = pol(A[k], R1 + BAND / 2); screenT(); ctx.strokeStyle = SELC; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx(x0), sy(y0), Math.max(5.5, BAND * 0.62 * cam.s), 0, 7); ctx.stroke();
   }
   if (COMPACT.matches && $('hud').classList.contains('open')) return;   // the open panel covers the tree
   drawNames(LI);
 }
+// Round nodes where a branch ends, to aim at (Joel, Dec 28: lines "are sort of not natural click targets"): every topic with room for one, the biggest first.
+const ENDS = G.map((g) => ({ g, at: pol(g.a, g.r) })).sort((p, q) => q.g.n - p.g.n);
+let ends = [];
+function drawEnds(LI) {
+  ends = []; const lit = litRanges();
+  for (const { g, at } of ENDS) {
+    const room = g.n * ROW * cam.s; if (room < 15) break;
+    const X = sx(at[0]), Y = sy(at[1]), r = Math.max(4, Math.min(8, room * 0.12)); if (X < -r || X > W + r || Y < -r || Y > H + r || ends.some((q) => Math.hypot(q.X - X, q.Y - Y) < q.r + r + 5)) continue;
+    const mine = sel && sel.id === g.sid, dim = (lit || LI) && !(lit && lit.some(([lo, hi]) => g.at < hi && g.at + g.n > lo));
+    ctx.globalAlpha = dim ? 0.35 : 1; ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fillStyle = mine ? SELC : '#1a2346'; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = mine ? SELC : KNOWN; ctx.stroke(); ctx.globalAlpha = 1;
+    ends.push({ id: g.sid, X, Y, r }); placed.push(Object.assign([X - r - 1, Y - r - 1, X + r + 1, Y + r + 1], { dot: true }));
+  }
+}
 // Names. The setting is how many: three at a time (the default), the topics, or everything that fits.
 let names = '3';
 const ideaSpots = (c, r = 9) => { const [x, y] = posC(c); return around(sx(x), sy(y), r, x < -0.5 ? -1 : 1); };
 const fieldSpot = (f) => { const a = (f.a0 + f.a1) / 2, [x, y] = crownAt(a, -0.45), sd = Math.cos(a) > 0.4 ? -1 : Math.cos(a) < -0.4 ? 1 : 0; return [[sx(x), sy(y), sd]]; };   // just inside the crown, clear of the branches
-const groupSpot = (g) => { const [x, y] = pol(g.a, g.r), X = sx(x), Y = sy(y), sd = x < 0 ? 1 : -1; return [[X + sd * 9, Y, sd], [X - sd * 9, Y, -sd], [X, Y - 12, 0], [X, Y + 12, 0]]; };   // beside the end of its branch, inward first
+const groupSpot = (g) => { const [x, y] = pol(g.a, g.r), X = sx(x), Y = sy(y), sd = x < 0 ? 1 : -1; return [[X + sd * 14, Y, sd], [X - sd * 14, Y, -sd], [X, Y - 17, 0], [X, Y + 17, 0]]; };   // beside the end of its branch, inward first
 const BIG = G.filter((g) => g.up >= 0).sort((p, q) => q.n - p.n);
 const rootLabel = (o) => label('Logic', [[sx(0), sy(GROUND) + 12, 0], [sx(0) + 22, sy((GROUND + posC(C.get('logic'))[1]) / 2), 1]], { weight: 650, tries: 0, ...o });
 const inFree = (xy) => { const X = sx(xy[0]), Y = sy(xy[1]), r = freeRect(); return X > r[0] && X < r[2] && Y > r[1] && Y < r[3]; };
@@ -475,118 +500,117 @@ function nameOver() {                            // under the pointer: its name,
 
 // ---------------------------------------------------------------- popovers --
 const GLOSS = {
-  colours: '<b>Colours</b>: light blue is known math, the ideas this tree is built from. Gold is open: a problem, reduction or step not yet closed (dim gold: a problem with no Lean statement yet). Green is closed.',
-  closed: '<b>Closed</b>: on Left to Solve, a problem with a Lean proof, or with a reduction whose every step is closed (proved), or one the site lists as settled elsewhere.',
-  review: '<b>Review</b>: Left to Solve’s own check, after Lean’s, that a Lean statement says what the problem says. Confirmed: it does. Already known: it was settled in the literature before. Flagged: it says something else. The site’s maintainers review, and so does the community, by vote; only a maintainer can confirm.',
-  field: '<b>Field</b>: Left to Solve’s label for a problem’s area of math. Most follow the Mathematics Subject Classification (MSC 2020); MathOverflow questions get one from their tags. A problem with several fields hangs from its first.',
-  steps: '<b>Reductions and steps</b>: a reduction splits a problem into smaller claims, its steps. Each counts as its own open or closed piece of work, and shows as a tick on its problem’s line when you zoom in.',
-  tag: '<b>Topic branches</b>: the tags each source gives its own problems, in the order it lists them. The first tag is the branch, the next one a smaller branch on it. A tag used only once on its branch gets no branch of its own. Problems without a topic tag hang from the collection they came from. The thicker a branch, the more problems on it.',
+  colours: '<b>Colors</b>: light blue is known math, the ideas this tree is built from, and problems solved before. Gold is open. Light green is solved, not vetted. Dark green is solved and vetted. Red is flagged.',
+  solved: '<b>Solved</b>, in a share or a count: solved before, or solved and vetted. A proof or a disproof both count. Solved before means Left to Solve lists the problem as a known result, an exercise, or settled elsewhere. Problems whose proof isn’t vetted yet are counted on their own.',
+  review: '<b>Vetted</b>: Lean checks that a proof is right. It can’t check that the Lean statement asks the original question, so Left to Solve reviews that. Vetted: a maintainer confirmed that the statement is right and the result is new. Flagged: a review found that the statement says something else, so the problem is still open.',
+  field: '<b>Field, topic, problem</b>: eight fields, our grouping. In each, the first topics are Left to Solve’s own areas of math (a problem with several hangs from its first). After those come the tags each source gives its problems, in the order it lists them.',
+  steps: '<b>Pieces</b>: a proof can reduce a problem to smaller statements, called steps or lemmas. Each reduction and each step is one piece, solved or open. It shows as a tick on its problem’s line when you zoom in.',
+  tag: '<b>Topics</b>: a tag used only once on its branch gets no branch of its own. Problems without a topic tag hang from the collection they came from. The thicker a branch, the more problems on it.',
   rests: '<b>Ideas resting on it</b>: how many of the ideas on this tree depend on this one, directly or through others. The more there are, the thicker its branch.',
   layers: '<b>Layers under it</b>: the longest chain of Mathlib files under this idea’s file, each importing the next, down to Lean itself.',
   mathlib: '<b>Mathlib</b>: Lean’s shared library of mathematics. Every proof on Left to Solve may use it, and nothing else.',
 };
 const gloss = (keys) => `<details class="vz-gloss"><summary>What do these words mean?</summary>${keys.map((k) => `<p>${GLOSS[k]}</p>`).join('')}</details>`;
 const facts = (rows) => `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const BAR = [4, 3, 2, 1, 0];                      // solved before, vetted, not vetted, flagged, open
 const bar = (x, max) => {
   const w = (v) => (100 * v / max).toFixed(2) + '%';
-  return `<span class="bar" aria-hidden="true"><span style="width:${w(x.closed)};background:${GREEN}"></span><span style="width:${w(x.open)};background:${GOLD}"></span><span style="width:${w(x.unf)};background:${rgba(GOLD, UNF_A)}"></span></span>`;
+  const c = counts(x); return `<span class="bar" aria-hidden="true">${BAR.map((q) => (c[q] ? `<span style="width:${w(c[q])};background:${STATE[q].color}"></span>` : '')).join('')}</span>`;
 };
 const ideaBtn = (id) => `<button type="button" class="linkish" data-sel="${esc(id)}">${esc(C.get(id).label)}</button>`;
 const fieldBtn = (f) => `<button type="button" class="linkish" data-sel="${esc(f.sid)}">${esc(f.field)}</button>`;
 const ML = `https://github.com/leanprover-community/mathlib4/blob/${D.meta.mathlib}/`;
 const acts = (extra = '') => `<p>${extra}<button type="button" class="vz-act" id="flyhere">Fly here</button> <button type="button" class="vz-act" id="sharethis">Share</button></p>`;
-const closedLine = (x) => `${pct(x.closed, x.n)}% closed (${fmt(x.proved)} proved${x.settled ? `, ${fmt(x.settled)} settled elsewhere` : ''}); ${fmt(x.open)} open${x.unf ? `, and ${fmt(x.unf)} with no Lean statement yet` : ''}.`;
-const reviewed = (x) => x.confirmed + x.known + x.flagged;
-const reviewLine = (x) => (x.proved ? `<p class="verdict">${reviewed(x) ? `<b>${fmt(reviewed(x))} of the ${fmt(x.proved)} proofs reviewed</b>: ${fmt(x.confirmed)} confirmed, ${fmt(x.known)} already known, ${fmt(x.flagged)} flagged because the Lean statement says something else.` : `<b>None of the ${fmt(x.proved)} proofs has been reviewed yet.</b>`}</p>` : '');
+const stateList = (x) => { const c = counts(x); return `${bar(x, x.n)}<ul class="fl st">${BAR.filter((q) => c[q]).map((q) => `<li>${dotOf(q)}${STATE[q].name}<span>${fmt(c[q])} · ${pct(c[q], x.n)}%</span></li>`).join('')}</ul>`; };
+const dotOf = (q, say = '') => `<i class="dot s${q}" style="--c:${STATE[q].color}"${say ? ` role="img" aria-label="${say}"` : ' aria-hidden="true"'}></i>`;
+// The path, at the top of every card: field › topic › … › problem. Each part opens that level.
+const crumbs = (b, gs, last) => `<nav class="sub path" aria-label="Where this is">${[b && !(gs.length === 0 && !last) ? `<button type="button" class="linkish" data-sel="${b.sid}">${esc(b.id === 'none' ? 'No field yet' : SHORT_B[b.id])}</button>` : '', ...gs.map((g) => (g.up < 0 ? fieldBtn(g.f) : groupBtn(g))), last || ''].filter(Boolean).join(' › ')}</nav>`;
+const pathTo = (g) => lineage(g).filter((q) => !(q.up < 0 && q.ch.length && q.n >= 0.9 * BBY.get('b-' + q.f.branch).n));   // an area that is nearly the whole field (Number Theory) isn't a level of its own, as in the phone view
+// Who says an idea belongs at its school level: the source build.py carries for it (../../foundations-tree/concepts.py).
+const levelBy = (c) => (/^Common Core/.test(c.source) ? 'set by the ' + esc(c.source.replace(/,? domain.*$/, '')) : /^College Board/.test(c.source) ? 'set by the College Board’s AP Calculus course' : /undergrad\.yaml/.test(c.source) ? 'set by Mathlib’s list of undergraduate math' : 'chosen by us');
 function conceptHTML(c) {
   const ks = kids.get(c.id), fs = FIELDS.filter((f) => f.grows_from === c.id);
   const above = FIELDS.filter((f) => f.grows_from && ancestors(f.grows_from).has(c.id)), probs = above.reduce((s, f) => s + f.n, 0);
   const where = c.file === 'Lean core' ? `In Lean it is <code>${esc(c.anchor)}</code>, part of Lean’s own core library, under Mathlib.`
     : `In Mathlib it is <code>${esc(c.anchor)}</code>, in <a href="${ML}${esc(c.file.replace(/\./g, '/'))}.lean" target="_blank" rel="noopener">${esc(c.file)}</a>.`;
   return `<p class="kind">Known math · ${esc(LNAME[c.level])}</p><h2>${esc(c.label)}</h2>
-    <p class="sub">${esc(BNAME[c.branch])}</p>
+    <p class="sub">${esc(BNAME[c.branch])} · level ${levelBy(c)}</p>
     ${c.note ? `<p>${esc(c.note)}</p>` : ''}
     ${facts([['Ideas resting on it', fmt(c.rests)], ['Problems above it', fmt(probs)], ['Layers under it', fmt(c.depth)]])}
     ${c.parents.length ? `<p class="chips">Builds on: ${c.parents.map(ideaBtn).join(', ')}</p>` : ''}
-    ${ks.length || fs.length ? `<p class="chips">Leads to: ${[...ks.map(ideaBtn), ...fs.map((f) => fieldBtn(f) + ' (field)')].join(', ')}</p>` : ''}
+    ${ks.length || fs.length ? `<p class="chips">Leads to: ${[...ks.map(ideaBtn), ...fs.map((f) => fieldBtn(f) + ' (topic)')].join(', ')}</p>` : ''}
     <p>${where}</p>
     ${acts()}${gloss(['colours', 'rests', 'layers', 'mathlib'])}`;
 }
-function stat(lo, hi) {      // the same counts as a field's, for any run of problems
-  const x = { n: hi - lo, closed: 0, proved: 0, settled: 0, open: 0, unf: 0, work: 0, work_closed: 0, confirmed: 0, known: 0, flagged: 0 };
-  for (let k = lo; k < hi; k++) {
-    const st = P.s[k], r = P.r[k]; x.work += P.k[k]; x.work_closed += P.c[k];
-    if (st >= 2) x.closed++; if (st === 2) x.proved++; else if (st === 3) x.settled++; else if (st === 1) x.open++; else x.unf++;
-    if (r === 1) x.confirmed++; else if (r === 2 || r === 5) x.known++; else if (r === 3 || r === 6) x.flagged++;
-  }
+function stat(lo, hi) {      // the same counts as a topic's, for any run of problems
+  const x = { n: hi - lo, st: { k: 0, v: 0, n: 0, f: 0, o: 0, u: 0 }, work: 0, work_closed: 0 };
+  for (let k = lo; k < hi; k++) { x.st[P.t[k]]++; x.work += P.k[k]; x.work_closed += P.c[k]; }
   return x;
 }
 const groupBtn = (g) => `<button type="button" class="linkish" data-sel="${esc(g.sid)}">${esc(g.name)}</button>`;
-const row = (g) => { const x = stat(g.at, g.at + g.n); return `<li>${groupBtn(g)}<span>${fmt(x.n)} · ${pct(x.closed, x.n)}%</span></li>`; };
+const row = (g) => { const x = stat(g.at, g.at + g.n); return `<li>${groupBtn(g)}<span>${fmt(x.n)} · ${pct(solved(x), x.n)}%</span></li>`; };
 function subHTML(g) {        // a branch's own branches, the biggest first
   const xs = [...g.ch].sort((p, q) => q.n - p.n); if (!xs.length) return '';
-  return `<p class="chips"><b>${fmt(xs.length)} ${xs.length === 1 ? 'branch' : 'branches'}</b> on it, with problems and share closed:</p><ul class="fl">${xs.slice(0, 6).map(row).join('')}</ul>${xs.length > 6 ? `<details class="vz-gloss" data-rest="${g.i}"><summary>Show the other ${fmt(xs.length - 6)}</summary></details>` : ''}`;
+  return `<p class="chips"><b>${fmt(xs.length)} ${xs.length === 1 ? 'part' : 'parts'}</b> on it, with problems and share solved:</p><ul class="fl">${xs.slice(0, 6).map(row).join('')}</ul>${xs.length > 6 ? `<details class="vz-gloss" data-rest="${g.i}"><summary>Show the other ${fmt(xs.length - 6)}</summary></details>` : ''}`;
 }
 $('popbody').addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.rest && d.open && !d.querySelector('ul')) d.insertAdjacentHTML('beforeend', `<ul class="fl">${[...G[d.dataset.rest].ch].sort((p, q) => q.n - p.n).slice(6).map(row).join('')}</ul>`); }, true);
 function listHTML(lo, hi) {  // the problems themselves: all of a small branch, or the ones with the most work
   const few = hi - lo <= 12, ks = Array.from({ length: hi - lo }, (_, i) => lo + i).sort((p, q) => P.k[q] - P.k[p] || p - q).slice(0, few ? 12 : 6);
-  return `<p class="chips"><b>${few ? 'Its problems' : 'The most reductions and steps'}</b></p><ul class="fl">${ks.map((k) => `<li><i class="dot" style="background:${isClosed(k) ? GREEN : GOLD}" role="img" aria-label="${isClosed(k) ? 'closed' : 'open'}"></i><button type="button" class="linkish" data-sel="p-${esc(P.id[k])}">${esc(clip(P.ti[k], 44))}</button><span>${fmt(P.k[k])}</span></li>`).join('')}</ul>`;
+  return `<p class="chips"><b>${few ? 'Its problems' : 'The most pieces'}</b></p><ul class="fl">${ks.map((k) => `<li>${dotOf(stateOf(k), STATE[stateOf(k)].name)}<button type="button" class="linkish" data-sel="p-${esc(P.id[k])}">${esc(clip(P.ti[k], 44))}</button><span>${fmt(P.k[k])}</span></li>`).join('')}</ul>`;
 }
-const KIND = { t: 'A topic tag', s: 'A collection', k: 'An OEIS keyword', y: 'A year' };
+const KIND = { t: 'Topic', s: 'Collection', k: 'OEIS keyword', y: 'Year' };
 const OEIS_SAYS = { core: 'one of its core sequences', easy: 'it is easy to produce terms', hard: 'more terms are hard to find', more: 'more terms are wanted', nice: 'an exceptionally nice sequence' };
 function groupHTML(g) {
   const x = stat(g.at, g.at + g.n), from = new Map(); for (let k = g.at; k < g.at + g.n; k++) from.set(P.o[k], (from.get(P.o[k]) || 0) + 1);
   const src = [...from].sort((p, q) => q[1] - p[1]).map(([o, n]) => `${esc(D.sources[o])}${from.size > 1 ? ` (${fmt(n)})` : ''}`), shown = src.slice(0, 4).join(', ') + (src.length > 4 ? ` and ${src.length - 4} more` : '');
-  const up = lineage(g).slice(1, -1), where = `<button type="button" class="linkish" data-sel="${esc(g.f.sid)}">${esc(g.f.field)}</button>${up.map((u) => ' › ' + groupBtn(u)).join('')}`;
+  const up = lineage(g).slice(1, -1);
   const why = g.kind === 't' ? `The ${up.length ? 'next' : 'first'} topic tag these problems carry${up.length ? '' : ` in ${esc(g.f.field)}`}, as given by ${shown}.`
     : g.kind === 'k' ? `OEIS’s own label for a sequence: ${OEIS_SAYS[g.name]}.` : g.kind === 'y' ? `Papers first posted on arXiv in ${esc(g.name)}.`
     : g.name === 'OEIS' ? 'Conjectures from the On-Line Encyclopedia of Integer Sequences. It gives keywords, not topics, so its branches are those.' : g.name === 'arXiv papers' ? 'Open questions stated in arXiv abstracts. Left to Solve lists the year of each, so its branches are years.' : 'These problems carry no topic tag, so they hang from the collection they came from.';
-  return `<p class="kind">${KIND[g.kind]} · ${esc(g.f.field)}</p><h2>${esc(g.name)}</h2><p class="sub">${where} › ${esc(g.name)}</p>
-    <p>${why}</p><p>${fmt(x.n)} problems: ${closedLine(x)}</p>
-    ${facts([['Problems', fmt(x.n)], ['Closed', pct(x.closed, x.n) + '%'], ['Open', fmt(x.open + x.unf)], ['Reductions + steps', fmt(x.work)]])}
-    ${subHTML(g)}${listHTML(g.at, g.at + g.n)}${reviewLine(x)}
-    ${acts()}${gloss(['colours', 'closed', 'tag', 'review', 'steps'])}`;
+  return `${crumbs(BBY.get('b-' + g.f.branch), pathTo(G[g.up]), esc(g.name))}<p class="kind">${KIND[g.kind]}</p><h2>${esc(g.name)}</h2>
+    <p>${why}</p>${facts([['Problems', fmt(x.n)], ['Solved', pct(solved(x), x.n) + '%'], ['Pieces', fmt(x.work)]])}${stateList(x)}
+    ${subHTML(g)}${listHTML(g.at, g.at + g.n)}
+    ${acts()}${gloss(['colours', 'solved', 'review', 'field', 'tag', 'steps'])}`;
 }
 function branchHTML(b) {
-  const fs = FIELDS.filter((f) => f.branch === b.id).sort((p, q) => q.n - p.n), maxn = Math.max(...fs.map((f) => f.n));
-  return `<p class="kind">${b.id === 'none' ? 'Problems with no field' : 'A topic'}</p><h2>${esc(b.id === 'none' ? 'No field yet' : BNAME[b.id])}</h2>
-    <p>${fmt(b.n)} problems, ${pct(b.n, T.n)}% of Left to Solve’s ${fmt(T.n)}: ${closedLine(b)}</p>
-    ${facts([['Problems', fmt(b.n)], ['Closed', pct(b.closed, b.n) + '%'], ['Open', fmt(b.open)], ['Reductions + steps', fmt(b.work)]])}
-    <p>It holds ${pct(b.open, T.open)}% of the site’s open problems and ${pct(b.work, T.work)}% of its reductions and steps (${pct(b.work_closed, b.work)}% of them closed).</p>
-    <ul class="fl">${fs.map((f) => `<li>${fieldBtn(f)}<span>${fmt(f.n)} · ${pct(f.closed, f.n)}%</span></li>`).join('')}</ul>
-    ${reviewLine(b)}
-    ${acts()}${gloss(['colours', 'closed', 'review', 'field', 'steps'])}`;
+  const fs = FIELDS.filter((f) => f.branch === b.id).sort((p, q) => q.n - p.n);
+  return `<p class="kind">${b.id === 'none' ? 'Problems with no field' : 'Field'}</p><h2>${esc(b.id === 'none' ? 'No field yet' : BNAME[b.id])}</h2>
+    ${facts([['Problems', fmt(b.n)], ['Solved', pct(solved(b), b.n) + '%'], ['Pieces', fmt(b.work)]])}${stateList(b)}
+    <p>It holds ${pct(b.n, T.n)}% of all ${fmt(T.n)} problems, ${pct(open(b), open(T))}% of the open ones and ${pct(b.work, T.work)}% of the pieces (${pct(b.work_closed, b.work)}% of them solved).</p>
+    <p class="chips"><b>${fs.length} ${fs.length === 1 ? 'topic' : 'topics'}</b> on it, with problems and share solved:</p>
+    <ul class="fl">${fs.map((f) => `<li>${fieldBtn(f)}<span>${fmt(f.n)} · ${pct(solved(f), f.n)}%</span></li>`).join('')}</ul>
+    ${acts()}${gloss(['colours', 'solved', 'review', 'field', 'steps'])}`;
 }
 function fieldHTML(f) {
   const g = f.grows_from && C.get(f.grows_from);
-  return `<p class="kind">A field · ${esc(f.branch === 'none' ? 'No field yet' : BNAME[f.branch])}</p><h2>${esc(f.field)}</h2>
+  return `${crumbs(BBY.get('b-' + f.branch), [], esc(f.field))}<p class="kind">Topic</p><h2>${esc(f.field)}</h2>
     ${g ? `<p class="sub">Grows from ${ideaBtn(g.id)}, which stands on ${fmt(g.depth)} layers of Mathlib.</p>` : '<p class="sub">Left to Solve has not given these problems a field yet.</p>'}
-    <p>${fmt(f.n)} problems list this as their main field: ${closedLine(f)}</p>
-    ${facts([['Problems', fmt(f.n)], ['Closed', pct(f.closed, f.n) + '%'], ['Open', fmt(f.open)], ['Reductions + steps', fmt(f.work)]])}
-    <p class="chips">Topic: <button type="button" class="linkish" data-sel="b-${esc(f.branch)}">${esc(f.branch === 'none' ? 'No field yet' : BNAME[f.branch])}</button></p>
-    ${subHTML(f.top)}${reviewLine(f)}
-    ${acts()}${gloss(['colours', 'closed', 'tag', 'review', 'field', 'steps'])}`;
+    ${facts([['Problems', fmt(f.n)], ['Solved', pct(solved(f), f.n) + '%'], ['Pieces', fmt(f.work)]])}${stateList(f)}
+    ${subHTML(f.top)}
+    ${acts()}${gloss(['colours', 'solved', 'review', 'field', 'tag', 'steps'])}`;
 }
-// Left to Solve's own review of a proof: does the Lean statement say what the problem says?
-const VERDICT = [
-  '<b>Not reviewed yet.</b> The proof passed Left to Solve’s Lean check. No review has checked that the Lean statement asks the original question.',
-  '<b>Reviewed: confirmed.</b> The Lean statement says what the problem says.',
-  '<b>Reviewed: already known.</b> The problem was settled in the literature before, and the Lean proof is of that known result.',
-  '<b>Reviewed: flagged.</b> The Lean statement does not say what the problem says, so the original question is not answered.',
-  '<b>Checked by a community vote.</b> It found that the Lean statement says what the problem says and that the result is new. The site’s maintainers haven’t signed it off yet.',
-  '<b>Reviewed: already known</b>, by a community vote. It found that the problem was settled in the literature before, and that the Lean proof is of that known result.',
-  '<b>Reviewed: flagged</b>, by a community vote. It found that the Lean statement does not say what the problem says, so Left to Solve doesn’t count the question as answered.',
-];   // codes 0-6, as build.py writes them
-const PSTATUS = ['Open: no Lean statement yet', 'Open: stated in Lean, not yet closed', 'Closed: proved on the site', 'Closed: settled elsewhere'];
+// What a problem's state rests on: Left to Solve's label for it, and its review of the Lean statement (codes 0-6, as build.py writes them).
+const VOTE = (r) => (r > 4 ? ', by a community vote' : '');
+function why(k) {
+  const t = P.t[k], r = P.r[k];
+  if (t === 'u') return 'Nobody has written it in Lean yet, so there is nothing to prove there.';
+  if (t === 'o') return 'It has a Lean statement, and no proof of it has been accepted yet.';
+  if (t === 'f') return `Lean accepted a proof, but a review${VOTE(r)} found that the Lean statement does not say what the problem says. So the problem itself is still open.`;
+  if (t === 'v') return 'Lean accepted a proof. A review confirmed that the Lean statement says what the problem says, and that the result is new.';
+  if (t === 'n') return r === 4 ? 'Lean accepted a proof. A community vote found that the Lean statement is right and the result is new. The site’s maintainers haven’t signed it off yet.' : 'Lean accepted a proof. Nobody has recorded a check that the Lean statement asks the original question.';
+  if (P.s[k] === 3) return 'Left to Solve lists it as settled elsewhere. It has no accepted Lean proof here.';
+  if (P.s[k] === 1) return 'Left to Solve lists it as a known result. It has no accepted Lean proof here yet.';
+  if (r === 3 || r === 6) return `Left to Solve lists it as a known result. Lean accepted a proof here, but a review${VOTE(r)} found that the Lean statement does not say what the problem says.`;
+  if (r === 2 || r === 5) return `A review${VOTE(r)} found that it was already solved in the literature. The Lean proof is of that known result.`;
+  return 'Left to Solve lists it as a known result or an exercise. Only the Lean proof is new.';
+}
 function problemHTML(id) {
-  const k = PBY.get(id), s = P.s[k], f = fieldOf(k);
-  return `<p class="kind">A problem · ${esc(f.field)}</p><h2>${esc(P.ti[k])}</h2>
-    <p class="sub"><span style="color:${s >= 2 ? GREEN : GOLD}">●</span> ${PSTATUS[s]}</p>
-    ${s === 2 ? `<p class="verdict">${VERDICT[P.r[k]]}</p>` : ''}
-    ${facts([['Reductions + steps', fmt(P.k[k])], ...(P.k[k] ? [['Of them closed', fmt(P.c[k])]] : [])])}
-    <p class="chips">Where it hangs: ${fieldBtn(f)}${lineage(G[GOF[k]]).slice(1).map((g) => ' › ' + groupBtn(g)).join('')}</p>
-    ${G[GOF[k]].name === D.sources[P.o[k]] ? '' : `<p class="chips">From: ${esc(D.sources[P.o[k]])}</p>`}
-    ${acts(`<a class="vz-act" href="https://lefttosolve.com/p/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on Left to Solve ↗</a> `)}${gloss(['colours', 'closed', 'review', 'steps'])}`;
+  const k = PBY.get(id), q = stateOf(k), g = G[GOF[k]], few = P.k[k] ? `${fmt(P.k[k])} ${P.k[k] === 1 ? 'piece' : 'pieces'} recorded: proofs that reduce it to smaller statements, and those statements (lemmas). ${fmt(P.c[k])} solved.` : 'Nobody has recorded a reduction or a step for it.';
+  return `${crumbs(BBY.get('b-' + g.f.branch), pathTo(g), 'this problem')}<p class="kind">Problem</p><h2>${esc(P.ti[k])}</h2>
+    <p class="verdict" style="border-color:${STATE[q].color}">${dotOf(q)} <b>${STATE[q].name}${P.t[k] === 'u' ? ', with no Lean statement' : ''}.</b> ${why(k)}</p>
+    <p>${few}</p>
+    ${g.name === D.sources[P.o[k]] ? '' : `<p class="chips">From: ${esc(D.sources[P.o[k]])}</p>`}
+    ${acts(`<a class="vz-act" href="https://lefttosolve.com/p/${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on Left to Solve ↗</a> `)}${gloss(['colours', 'solved', 'review', 'steps'])}`;
 }
 function showPop(html) {
   $('popbody').innerHTML = html; $('pop').hidden = false;
@@ -601,7 +625,7 @@ function sectorBox(a, r0 = RB - 0.3) {            // a topic's, field's or branc
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
 }
-const MOST_OPEN = BR.filter((b) => b.id !== 'none').sort((p, q) => q.open - p.open)[0];
+const MOST_OPEN = BR.filter((b) => b.id !== 'none').sort((p, q) => open(q) - open(p))[0];
 const OPEN = () => sectorBox(MOST_OPEN);
 function selBox() {
   if (sel.kind === 'concept') { const [x, y] = posC(C.get(sel.id)), r = 1.6; return [x - r * 1.6, y - r, x + r * 1.6, y + r]; }
@@ -633,25 +657,26 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pop'
 let walkAt = -1;
 const EX_OPEN = 'Erdos1052.erdos_1052', EX_FLAG = 'RudinsConjecture.rudins_conjecture_unique';
 const NUM = BBY.get('b-num');
-const isOpen = (id) => PBY.has(id) && P.s[PBY.get(id)] < 2, isFlagged = (id) => PBY.has(id) && [3, 6].includes(P.r[PBY.get(id)]);
+const isOpen = (id) => PBY.has(id) && 'ou'.includes(P.t[PBY.get(id)]), isFlagged = (id) => PBY.has(id) && P.t[PBY.get(id)] === 'f';
 const WALK = [
   { title: 'Light blue: the math we know', cam: () => fitBox(ROOTS()),
     html: () => `<p>Start at the trunk. The ${D.concepts.length} small lights are ideas taught from grade school to college. Each one grows from an idea it depends on, and the thicker a branch, the more ideas rest on it.</p>
       <p>Each is pinned to its definition or theorem in Mathlib, the library of math that Lean, a proof-checking language, has already checked.</p>` },
-  { title: 'The crown: topics, then problems', sel: 'b-num', cam: () => selView(),
-    html: () => `<p>From known math the branches reach out to fields, then to the topic tags each problem’s own source gives it. The thicker a branch, the more problems on it. Tap any branch to see what it holds.</p>
-      <p>On the ring each problem has its own place: green if it is closed, gold if it is open. A line goes out where AI agents have split a problem into reductions and steps. The more of them, the longer the line. It is green for the share that is closed, then gold.</p>
-      <p>These are the ${fmt(NUM.n)} problems in <b>${esc(BNAME.num)}</b>, more than any other topic.</p>` },
+  { title: 'The crown: fields, topics, problems', sel: 'b-num', cam: () => selView(),
+    html: () => `<p>From known math the branches reach out to topics, then to smaller topics, then to problems. The thicker a branch, the more problems on it. Tap a round node, or any branch, to see what it holds.</p>
+      <p>On the ring each problem has its own place, in the color of its state. A line goes out where AI agents have split a problem into smaller pieces. The more pieces, the longer the line. It is green for the pieces that are solved, then gold.</p>
+      <p>These are the ${fmt(NUM.n)} problems in <b>${esc(BNAME.num)}</b>, more than in any other field.</p>` },
   { title: 'Gold: still open', sel: isOpen(EX_OPEN) ? 'p-' + EX_OPEN : null, cam: () => (sel ? selView() : fitBox(OPEN())),
     html: () => (isOpen(EX_OPEN) ? `<p>One gold problem, Erdős problem 1052: are there only finitely many unitary perfect numbers? Those are numbers like 60, equal to the sum of their smaller divisors that share no factor with what is left over.</p>
-      <p>The ticks along its line stand for the smaller claims AI agents have split it into. ${fmt(P.c[PBY.get(EX_OPEN)])} of the ${fmt(P.k[PBY.get(EX_OPEN)])} are closed, so that much of the line is green. The question itself is still open.</p>`
-      : `<p>Gold problems are open: no one has closed them yet. A longer gold line has been split into more, smaller claims by AI agents.</p>`) },
-  { title: 'Green: closed, but read the statement', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
-    html: () => `<p>Green means a proof passed Left to Solve’s Lean check. It doesn’t always mean the question is answered.${isFlagged(EX_FLAG) ? ' Take this Lean version of Rudin’s conjecture. A review found that it claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.' : ''}</p>
-      <p>${pct(reviewed(T), T.proved)}% of the ${fmt(T.proved)} proofs have been reviewed: ${fmt(T.confirmed)} confirmed, ${fmt(T.known)} already known and ${fmt(T.flagged)} flagged${isFlagged(EX_FLAG) ? ' like this one' : ''}. Tap a green problem to see which it is.</p>` },
+      <p>The ticks along its line stand for the smaller pieces AI agents have split it into. ${fmt(P.c[PBY.get(EX_OPEN)])} of the ${fmt(P.k[PBY.get(EX_OPEN)])} are solved, so that much of the line is green. The question itself is still open.</p>`
+      : `<p>Gold problems are open. A longer gold line has been split into more, smaller pieces by AI agents.</p>`) },
+  { title: 'Green and red: is it really solved?', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
+    html: () => `<p>Lean checks that a proof is right. It can’t check that the Lean statement asks the original question. People have to vet that.</p>
+      <ul class="fl st"><li>${dotOf(2)}Solved, not vetted: no maintainer has signed off the statement yet<span>${fmt(T.st.n)}</span></li><li>${dotOf(3)}Solved and vetted: right statement, new result<span>${fmt(T.st.v)}</span></li><li>${dotOf(1)}Flagged: a proof of the wrong statement<span>${fmt(T.st.f)}</span></li></ul>
+      ${isFlagged(EX_FLAG) ? '<p>This one is flagged. Its Lean version of Rudin’s conjecture claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.</p>' : ''}` },
   { title: 'The whole tree', cam: () => fitBox(WORLD()),
-    html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(T.closed, T.n)}% are closed, ${fmt(T.open)} are open, and ${fmt(T.unf)} have no Lean statement yet.</p>
-      <p>The gold gathers in one place: ${pct(MOST_OPEN.open, T.open)}% of the open problems are in ${esc(BNAME[MOST_OPEN.id])}. Now tap anything to see what it is.</p>` },
+    html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(solved(T), T.n)}% are solved, before or here. For ${pct(T.st.n, T.n)}% a proof is accepted but not vetted, ${pct(T.st.f, T.n)}% are flagged, and ${pct(open(T), T.n)}% are open.</p>
+      <p>The gold gathers in one place: ${pct(open(MOST_OPEN), open(T))}% of the open problems are in ${esc(BNAME[MOST_OPEN.id])}. Now tap anything to see what it is.</p>` },
 ];
 function leaveWalk() { if (walkAt >= 0) { walkAt = -1; viewName = 'whole'; baseBox = WORLD; } }
 function walk(k, ms = 1100) {
@@ -788,6 +813,7 @@ const roomy = (g) => { while (g.up >= 0 && g.n * ROW * cam.s < (touch ? 6 : 2)) 
 function hit(X, Y) {
   for (const [sid, b] of nameBoxes) if (X >= b[0] && X <= b[2] && Y >= b[1] && Y <= b[3]) return sid;
   let best = null, bd = 16;
+  for (const q of ends) { const d = Math.hypot(q.X - X, q.Y - Y); if (d < Math.min(bd, q.r + (touch ? 12 : 5))) { bd = d; best = q.id; } }
   for (const c of D.concepts) { const [x, y] = posC(c), d = Math.hypot(sx(x) - X, sy(y) - Y); if (d < bd) { bd = d; best = c.id; } }
   if (best) return best;
   const x = wx(X), y = wy(Y), r = Math.hypot(x, y), px = 1 / cam.s; let th = Math.atan2(y, x); if (th < -Math.PI / 2) th += 2 * Math.PI;
@@ -832,43 +858,44 @@ function hud() {
   $('eyebrow').textContent = `Left to Solve ${day(m.lts_date)} · Mathlib ${day(m.mathlib_date)}`;
   const sw = (c, a = 1) => `<i style="background:${rgba(c, a)}"></i>`;
   $('key').innerHTML = [
-    [sw(KNOWN), D.concepts.length, 'ideas from grade school to college: known math'],
-    [sw(GOLD), fmt(T.open), 'open problems, stated in Lean'],
-    [sw(GOLD, UNF_A), fmt(T.unf), 'open, with no Lean statement yet'],
-    [sw(GREEN), fmt(T.closed), `closed: ${fmt(T.proved)} proved, ${fmt(T.settled)} settled elsewhere`],
+    [sw(KNOWN), fmt(T.st.k), `solved before, and the ${D.concepts.length} ideas of known math below`], [dotOf(3), fmt(T.st.v), 'solved and vetted: right statement, new result'],
+    [dotOf(2), fmt(T.st.n), 'solved, not vetted: no maintainer has signed off the statement'], [dotOf(1), fmt(T.st.f), 'flagged: the proof answers a different statement'],
+    [dotOf(0), fmt(open(T)), `open, ${fmt(T.st.u)} of them with no Lean statement`],
   ].map(([i, b, s]) => `<li>${i}<b>${b}</b><span>${s}</span></li>`).join('');
   const maxn = Math.max(...BR.map((b) => b.n));
-  $('trunks').innerHTML = BR.map((b) => `<li><button type="button" data-sel="${b.sid}"><span class="nm">${esc(b.id === 'none' ? 'No field yet' : BNAME[b.id])}</span><span class="pc">${fmt(b.n)} · ${pct(b.closed, b.n)}%</span>${bar(b, maxn)}</button></li>`).join('');
+  $('trunks').innerHTML = BR.map((b) => `<li><button type="button" data-sel="${b.sid}"><span class="nm">${esc(b.id === 'none' ? 'No field yet' : BNAME[b.id])}</span><span class="pc">${fmt(b.n)} · ${pct(solved(b), b.n)}%</span>${bar(b, maxn)}</button></li>`).join('');
   // what the topics show: computed, never typed
   const real = BR.filter((b) => b.id !== 'none');
-  const most = [...real].sort((p, q) => q.open - p.open)[0];
-  const byC = [...real].sort((p, q) => q.closed / q.n - p.closed / p.n), hiC = byC[0], loC = byC[byC.length - 1];
+  const most = MOST_OPEN;
+  const byC = [...real].sort((p, q) => solved(q) / q.n - solved(p) / p.n), hiC = byC[0], loC = byC[byC.length - 1];
   const nm = (b) => BNAME[b.id];
-  let WORKED = 0, WORKED_OPEN = 0; for (let k = 0; k < NP; k++) if (P.k[k]) { WORKED++; if (!isClosed(k)) WORKED_OPEN++; }
+  let WORKED = 0, WORKED_OPEN = 0; for (let k = 0; k < NP; k++) if (P.k[k]) { WORKED++; if ('ou'.includes(P.t[k])) WORKED_OPEN++; }
   $('finds').innerHTML = [
-    `<b>${nm(most)}</b> has ${pct(most.n, T.n)}% of the problems but ${pct(most.open, T.open)}% of the open ones (${fmt(most.open)} of ${fmt(T.open)}), and ${pct(most.work, T.work)}% of all reductions and steps.`,
-    `Closed share by topic runs from ${pct(hiC.closed, hiC.n)}% in <b>${nm(hiC)}</b> to ${pct(loC.closed, loC.n)}% in <b>${nm(loC)}</b> (site: ${pct(T.closed, T.n)}%).`,
-    `<b>Green doesn’t always mean answered.</b> ${fmt(T.proved)} proofs passed Left to Solve’s Lean check. Of the ${fmt(reviewed(T))} reviewed so far (${pct(reviewed(T), T.proved)}%), ${fmt(T.confirmed)} are confirmed, ${fmt(T.known)} were already known, and ${fmt(T.flagged)} are flagged: the Lean statement says something else.`,
-    `<b>The recorded work sits in few problems.</b> Only ${pct(WORKED, NP)}% have any reductions or steps on record: ${pct(WORKED_OPEN, T.open + T.unf)}% of the open ones and ${pct(WORKED - WORKED_OPEN, T.closed)}% of the closed.`,
+    `<b>${nm(most)}</b> has ${pct(most.n, T.n)}% of the problems but ${pct(open(most), open(T))}% of the open ones (${fmt(open(most))} of ${fmt(open(T))}), and ${pct(most.work, T.work)}% of all pieces.`,
+    `The share solved runs from ${pct(solved(hiC), hiC.n)}% in <b>${nm(hiC)}</b> to ${pct(solved(loC), loC.n)}% in <b>${nm(loC)}</b> (all fields: ${pct(solved(T), T.n)}%).`,
+    `<b>Most new solutions aren’t vetted.</b> For ${fmt(T.st.n)} problems (${pct(T.st.n, T.n)}%) Lean accepted a proof, but no maintainer has signed off that the Lean statement asks the original question. Where reviews of new solutions have a verdict, they confirmed ${fmt(T.st.v)} and flagged ${fmt(T.st.f)}.`,
+    `<b>The recorded work sits in few problems.</b> Only ${pct(WORKED, NP)}% have any pieces on record, but ${pct(WORKED_OPEN, open(T))}% of the open ones do.`,
   ].map((s) => `<li>${s}</li>`).join('');
   $('trunks').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });
   $('markstext').innerHTML = [   // every mark on the tree; the same list, with the data field behind each, is in ../SOURCES.md
     ['Light-blue branch, with a point of light', `an idea, grown from one it depends on. Thicker, lighter and with a bigger light the more of the ${D.concepts.length} ideas rest on it. Farther out the longer its chain of ideas back to logic.`],
     ['Thin outline on those branches', 'marks the major trunks: stronger the more ideas rest on them.'],
     ['Faint thread', 'something else that idea depends on.'],
-    ['Blue branch beyond the ideas', 'a field, then a topic tag, then the next tag. Four times the problems, twice the thickness. Those with under a dozen problems are thinner still, so they don’t merge.'],
+    ['Blue branch beyond the ideas', 'a topic, then a smaller topic on it, then the next. Four times the problems, twice the thickness. Those with under a dozen problems are thinner still, so they don’t merge.'],
+    ['Round node', 'the end of a topic’s branch, to tap. It shows wherever there is room; zoom in for more.'],
     ['Stem and arc under the ring', 'the problems along the arc hang straight from that branch. Close in, each has its own stem.'],
-    ['The ring', 'one place for each problem, all the same width. Green: closed. Gold: open. Dimmer gold: open, with no Lean statement yet.'],
-    ['Line beyond the ring', `the reductions and steps recorded on that problem. Each doubling adds the same length. No line: none recorded, as for ${pct(NP - WORKED, NP)}% of problems.`],
-    ['Green, then gold, on a line', 'the share of them that is closed, then the rest. A closed problem’s line is all green.'],
-    ['Ticks across a line', 'its reductions and steps, as many as fit, closed ones first. They show close in.'],
-    ['Past the edge', `the opening view holds 99 lines in 100. The longest, ${esc(P.ti[TALL])}, has ${fmt(P.k[TALL])} reductions and steps.`],
-    ['No meaning', 'the ring’s thickness, the curves, the gaps, which side a topic stands on, and the opening sweep. The branch to “No field yet” starts at the ground because it rests on no idea here.'],
+    ['The ring', 'one place for each problem, all the same width, in the color of its state. Close in, flagged is hollow and vetted has a light rim.'],
+    ['Line beyond the ring', `the pieces (reductions and steps) recorded on that problem. Each doubling adds the same length. No line: none recorded, as for ${pct(NP - WORKED, NP)}% of problems.`],
+    ['Green, then gold, on a line', 'the pieces that are solved, then the rest.'],
+    ['Ticks across a line', 'its pieces, as many as fit, solved ones first. They show close in.'],
+    ['Past the edge', `the opening view holds 99 lines in 100. The longest, ${esc(P.ti[TALL])}, has ${fmt(P.k[TALL])} pieces.`],
+    ['No meaning', 'the ring’s thickness, the curves, the gaps, which side a field stands on, and the opening sweep. The branch to “No field yet” starts at the ground because it rests on no idea here.'],
   ].map(([t, d]) => `<li><b>${t}</b>: ${d}</li>`).join('');
-  $('abouttext').innerHTML = `<p><b>The base</b> is ${D.concepts.length} ideas from grade school to college, each pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each idea grows from one it depends on; faint threads show what else it depends on. It sits as far out as its longest chain of ideas back to logic.</p>
-    <p><b>The crown</b> is Left to Solve’s problems. They hang from their field, then from the topic tags their own source gives them, in the order it lists them. OEIS gives keywords instead of topics, arXiv papers go by year, and a problem with no topic tag hangs from its collection.</p>
-    <p><b>Our choices, not Left to Solve’s</b>: where things stand and how branches curve (sub-branches are in alphabetical order, problems in the order of their ids), which idea a field grows from, and which of its dependencies an idea’s branch follows. A problem’s field is the first one Left to Solve gives it.</p>
-    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Closed means proved on the site (a Lean proof, or a reduction whose every step is closed) or settled elsewhere, as the site lists it. Review verdicts are Left to Solve’s own, from the same commit: its maintainers’ and ${fmt(T.vote)} from community votes, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
+  const LV = { cc: /^Common Core/, ap: /^College Board/, ug: /undergrad\.yaml/ }; for (const q in LV) LV[q] = D.concepts.filter((c) => LV[q].test(c.source)).length;
+  $('abouttext').innerHTML = `<p><b>The base</b> is ${D.concepts.length} ideas from grade school to college, at the school levels set by the Common Core State Standards for Mathematics (${LV.cc}), the College Board’s AP Calculus course (${LV.ap}) and Mathlib’s list of undergraduate math (${LV.ug}); we placed the other ${D.concepts.length - LV.cc - LV.ap - LV.ug}. Each is pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each idea grows from one it depends on; faint threads show what else it depends on. It sits as far out as its longest chain of ideas back to logic.</p>
+    <p><b>The crown</b> is Left to Solve’s problems. They hang from Left to Solve’s own area of math for them, then from the topic tags their own source gives them, in the order it lists them. OEIS gives keywords instead of topics, arXiv papers go by year, and a problem with no topic tag hangs from its collection.</p>
+    <p><b>Our choices, not Left to Solve’s</b>: where things stand and how branches curve (sub-branches are in alphabetical order, problems in the order of their ids), which idea a topic grows from, how the topics group into eight fields, and which of its dependencies an idea’s branch follows. A problem with several areas hangs from the first one Left to Solve gives it.</p>
+    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Each problem’s state follows the site’s own rule and labels, from the same commit. A share or count of solved problems holds those solved before and those solved and vetted; the not-vetted and the flagged ones are never in it. Reviews are its maintainers’ and, for “solved before” and “flagged”, community votes too, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
 }
 hud();
 resize();
@@ -887,7 +914,7 @@ viewsMenu($('views'), {
   getState,
   groups: [{ label: 'How to read this tree', views: WALK.map((w, k) => ({ name: 'walk-' + (k + 1), title: `${k + 1}. ${w.title}` })) }, { label: 'Views', views: [
     { name: 'whole', title: 'The whole tree', line: 'Known math below, Left to Solve’s problems in the crown' },
-    { name: 'open', title: 'Where the open problems are', line: `${BNAME[MOST_OPEN.id]}: ${pct(MOST_OPEN.open, T.open)}% of the open problems` },
+    { name: 'open', title: 'Where the open problems are', line: `${BNAME[MOST_OPEN.id]}: ${pct(open(MOST_OPEN), open(T))}% of the open problems` },
     { name: 'roots', title: 'The base', line: 'Known math, branching by what depends on what' } ] }],
 });
 // The picture on screen, with its title and corner credits drawn in: the tree in the part of the screen the panels leave free.
@@ -896,17 +923,17 @@ function picture() {
   c.width = Math.max(r - l, 340 * u); c.height = b - t + pad * 2 + 18 * u; g.fillStyle = BG; g.fillRect(0, 0, c.width, c.height);
   g.drawImage(cv, l, t, r - l, b - t, (c.width - (r - l)) / 2, pad + 6 * u, r - l, b - t);
   g.textBaseline = 'alphabetic'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText(document.querySelector('.vz-stamp').textContent.trim(), 14 * u, 20 * u);
-  g.fillStyle = FG; g.font = `700 ${14 * u}px ${SANS}`; g.fillText((st.sel ? nameOf(st.sel) + ' · ' : '') + 'Left to Solve on the tree of math', 14 * u, 39 * u, c.width - 28 * u);
+  g.fillStyle = FG; g.font = `700 ${14 * u}px ${SANS}`; g.fillText((st.sel ? nameOf(st.sel) + ' · ' : '') + 'The Tree of Math', 14 * u, 39 * u, c.width - 28 * u);
   g.textAlign = 'right'; g.fillStyle = MUTED; g.font = `${11 * u}px ${mono}`; g.fillText('data by Left to Solve · art by @joelisjoel + Claude', c.width - 14 * u, c.height - 14 * u, c.width - 28 * u);
   return new Promise((ok, no) => c.toBlob((q) => (q ? ok(q) : no(new Error('no picture'))), 'image/png'));
 }
 const shareMenu = sharePanel($('share'), {
-  piece: 'lefttosolve-math', title: 'Left to Solve on the tree of math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
-  download: { label: 'Download picture', name: (s) => `lefttosolve-math-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
+  piece: 'treeofmath-viz', title: 'The Tree of Math', text: 'Every Left to Solve problem, grown from the math it rests on.', getState, describe,
+  download: { label: 'Download picture', name: (s) => `treeofmath-${(s.sel && slug(nameOf(s.sel)).slice(0, 60)) || s.view}.png`, blob: picture },
 });
 followAddress(spec, (s) => go(s));
 $('loading').hidden = true;
 go(readView(location.hash, spec), true);
 sync();
 if (!reduceMotion && !location.hash.includes('sel=') && !location.hash.includes('walk')) { grow = 0.001; growT0 = performance.now(); frame(); }   // the tree comes up from its root, once
-window.__topical = { getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, G, GBY, GOF, A, CH, LIMBS, THREADS, WAYS, FIELDS, BR, C, D, posC, onHair, crownAt, home, lenOf, share, lineage, wideOf, alongB, ROW, PER, R1, RL, VR, BAND, TALL, isClosed, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, R1 - RB + 0.2), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };
+window.__topical = { T, solved, ends: () => ends, getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, G, GBY, GOF, A, CH, LIMBS, THREADS, WAYS, FIELDS, BR, C, D, posC, onHair, crownAt, home, lenOf, share, lineage, stateOf, wideOf, alongB, ROW, PER, R1, RL, VR, BAND, TALL, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, R1 - RB + 0.2), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };

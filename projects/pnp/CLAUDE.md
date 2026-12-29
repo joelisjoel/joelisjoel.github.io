@@ -3,6 +3,10 @@
 The project page is `index.html` (item `pnp` in `_data/home.yml`, with `versions:`), and each version has a
 full-screen view of its own:
 
+- `daily` in the item's `versions:` (no page of its own): the daily video, which leads the page (Joel, Dec 28). One a day,
+  `videos/pnp-<yyyy-mm-dd>.mp4`, made in `pnp/tourvid/d<mmdd>/` in `joelisjoel/joelisjoel` and put here by
+  `pipeline/site_daily.py <this repo> d<mmdd>`: it copies the video, writes this entry, adds the What's new line and sets
+  `updated:`. The list of versions follows it (`versions_index: after`).
 - `tour/`: version 3, the guided tour (`index.html`, `tour.js`, `tour.json`, `fonts/`), written by
   `pipeline/site_tour.py <this repo>` from `pages/tour.html`, `pages/tour.js` and `tour/data/tour.json` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there and rebuild. It's a draft that is rebuilt most days, so its
@@ -11,8 +15,8 @@ full-screen view of its own:
   Each chapter's video is `videos/pnp-tour-<n>.mp4` (n = 0 to 6, with its `-poster.jpg`), made in `pnp/tourvid/` there;
   add or replace a video here first, then rebuild. The videos are the product (Joel, Dec 26): the page is one video per
   chapter with 100 to 300 words beside it, one Share menu (Download is inside it) and its line-by-line sources, and no
-  interactions. The menu's script is `tour/share.js`, a pinned copy of the studio's component (web style 20261228a, `share/`).
-  `site_tour.py` stops outside that range. A follow-on that isn't a chapter (the review of Dec 27, `#review`) is named by
+  interactions. The menu's script is `tour/share.js`, a pinned copy of the studio's component (web style 20261229d, `share/`).
+  `site_tour.py` stops outside that range. A video that isn't a chapter (the two-minute start of Dec 28, `#start`, and the review of Dec 27, `#review`) is named by
   date, `videos/pnp-<yyyy-mm-dd>.mp4`, and its section in `pages/tour.html` names its own file. In `_data/home.yml` only
   the newest follow-on and chapter 0 are listed.
 - `tug/`: version 2, the tug of war (`index.html`, `live.json` for the live rope, `tug_v2.json` for the field of Dec 12, and

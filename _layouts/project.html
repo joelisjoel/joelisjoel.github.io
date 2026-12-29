@@ -51,16 +51,17 @@ layout: default
 {%- assign d19 = dlc | slice: 0, 19 -%}{%- assign d20 = dlc | slice: 0, 20 -%}
 {%- unless d19 == 'https://discord.gg/' or d20 == 'https://discord.com/' %}{% assign discord = nil %}{% endunless -%}
 {%- if discord == cta_url %}{% assign discord = nil %}{% endif -%}
-{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29). The path after the host may not hold "//", "/./", "/../", a backslash or an encoded slash or dot, which a browser would fold into another address (Ops' note, 20261229d) {%- endcomment -%}
+{%- comment -%} Live code: a public repository on github.com only. Never Saga or dendroslabs (private), a link with a query (a token), or a claude/ working branch (Ops, Dec 29). The path after the host may not hold "//", "/./", "/../", a backslash, any "%" or a "#", which a browser would fold into another address; owner and repo are compared by prefix, so a suffix can't slip past (Ops' and Quality's notes, 20261229d) {%- endcomment -%}
 {%- assign code = it.code | strip -%}
 {%- assign clc = code | downcase -%}
 {%- assign c19 = clc | slice: 0, 19 -%}
 {%- assign cpath = clc | slice: 18, 2000 -%}
-{%- if cpath contains '//' or cpath contains '/./' or cpath contains '/../' or cpath contains '\' or cpath contains '%2f' or cpath contains '%2e' or cpath contains '%5c' %}{% assign code = nil %}{% endif -%}
+{%- if cpath contains '//' or cpath contains '/./' or cpath contains '/../' or cpath contains '\' or cpath contains '%' or cpath contains '#' %}{% assign code = nil %}{% endif -%}
 {%- assign seg = cpath | split: '/' -%}
-{%- assign owner = seg[1] -%}{%- assign repo = seg[2] -%}
+{%- assign owner = seg[1] | slice: 0, 11 -%}{%- assign repo4 = seg[2] | slice: 0, 4 -%}
 {%- if owner == 'dendroslabs' %}{% assign code = nil %}{% endif -%}
-{%- if owner == 'joelisjoel' %}{% if repo == 'saga' or repo == 'saga.git' %}{% assign code = nil %}{% endif %}{% endif -%}
+{%- assign owner10 = seg[1] | slice: 0, 10 -%}
+{%- if owner10 == 'joelisjoel' and repo4 == 'saga' %}{% assign code = nil %}{% endif -%}
 {%- if c19 != 'https://github.com/' or clc contains '?' or clc contains '@' or clc contains '/claude/' %}{% assign code = nil %}{% endif -%}
 {%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip -%}
 {%- assign playlist = it.playlist -%}

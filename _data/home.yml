@@ -481,13 +481,13 @@ sections:
             videos:
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26.mp4
                 date: 2026-12-26
-                note: "Day three: what does green mean? (3:37). Narration is a synthetic voice; music is “Lantern”, made in-house."
+                note: "Day three: what does green mean? (3:37)."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-26-short.mp4
                 date: 2026-12-26
-                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27. Synthetic voice; in-house music, “Lantern”."
+                note: "Vertical: are the problems answered? (0:54). Corrected Dec 27."
               - file: /projects/lefttosolve/videos/lefttosolve-2026-12-25.mp4
                 date: 2026-12-25
-                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%. Synthetic voice; in-house music, “Lantern”."
+                note: "Left to Solve on the tree of math: grey, gold and green (3:44). Corrected Dec 27: logic, not number theory, is the least closed, at 64%, not 73%; no field yet is 86%, not 69%."
             source:
               - repo: lefttosolve2/open-math-agents
                 commit: da1ff4c1b21efff3f69c2d94d77e8279e4279179

@@ -65,7 +65,7 @@ layout: default
     <p class="project-ctas">
       {%- if cta_url %}<a class="entry-cta entry-cta-primary" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">→</span></a>{% endif %}
       {%- if discord %}<a class="entry-cta project-follow" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Talk on Discord</span></a>{% endif %}
-      {%- if yt %}<a class="entry-cta project-follow" href="{{ yt }}" rel="noopener">{% include icon.html name="youtube" %}<span>{% if tag != '' %}#{{ tag }} on YouTube{% else %}Videos on YouTube{% endif %}</span></a>{% endif %}
+      {%- if yt %}<a class="entry-cta project-follow" href="{{ yt }}" rel="noopener">{% include icon.html name="youtube" %}<span>{% if tag != '' %}#{{ tag | escape }} on YouTube{% else %}Videos on YouTube{% endif %}</span></a>{% endif %}
       {%- if it.code %}<a class="entry-cta project-follow" href="{{ it.code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
     </p>
     {%- endif %}

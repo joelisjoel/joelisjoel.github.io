@@ -131,15 +131,22 @@ Pushing to `main` publishes within about a minute.
   Markdown). The site menu and `llms.txt` list each version under the item.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example.
-- **Project page** (web style 20261229b; Joel's "Anatomy of a project",
-  Dec 28): a project's landing page can use `layout: project` in place of
-  `layout: item` (`_layouts/project.html`, a pinned copy). In Joel's order it
-  shows:
+- **Project page** (web style 20261229c; Joel's "Anatomy of a project",
+  Dec 28, and his site standard): a project's landing page can use
+  `layout: project` in place of `layout: item` (`_layouts/project.html`, a
+  pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
+  `/<project>/` is a redirect stub at the root (copy
+  `riemann/stack/index.html`), and the interactive viz is
+  `/projects/<project>/vis/`, its own page or a stub to the newest version's.
+  In Joel's order it shows:
   1. the page: meta, title, tagline;
-  2. the **call to action**: `cta` and `url`, else the newest version's, then
-     **Videos on YouTube** (`playlist:`) and **Talk on Discord**
+  2. the **call to action**: `<project>/vis/` when it exists, else `cta` and
+     `url`, else the newest version's; then **Talk on Discord**
      (`discord:`, an invite, `https://discord.gg/<code>`: a
-     `discord.com/channels/…` link opens only for members) when set;
+     `discord.com/channels/…` link opens only for members; else the Projects
+     section's `discord:`); then **#Tag on YouTube** (`hashtag:` without the
+     #, opening `playlist:` or else the hashtag's page) and **Live code on
+     GitHub** (`code:`) when set;
   3. **Start here**: `intro:`, the file of the intro video, which must be
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then

@@ -42,6 +42,9 @@ hero:
 
 sections:
   - id: projects
+    # The Discord invite a project page shows until the project has one of its
+    # own (web style 20261229c): Joel's server invite that never expires (Dec 29).
+    discord: https://discord.gg/xpEEmRREts
     title: Projects
     page_style: gallery
     blurb: Things I'm working on recently.

@@ -47,7 +47,7 @@ const STATE = [                                  // a problem's state, in the or
   { of: 'v', color: VETTED, name: 'Solved and vetted' }, { of: 'k', color: KNOWN, name: 'Solved before' } ];
 const stateOf = (k) => STATE.findIndex((q) => q.of.includes(P.t[k]));
 const share = (k) => (P.k[k] ? P.c[k] / P.k[k] : 0);   // how much of a problem's line is green: its solved pieces
-const counts = (x) => STATE.map((q) => [...q.of].reduce((n, c) => n + x.st[c], 0)), solved = (x) => x.st.k + x.st.v + x.st.n, open = (x) => x.st.o + x.st.u;
+const counts = (x) => STATE.map((q) => [...q.of].reduce((n, c) => n + x.st[c], 0)), solved = (x) => x.st.k + x.st.v, open = (x) => x.st.o + x.st.u;
 // The branches between a field and its problems, in the order they are drawn. A branch holds the problems at .. at + n - 1:
 // first those of its own sub-branches, then those that hang from it directly.
 const G = D.groups.f.map((f, i) => ({ i, f: FIELDS[f], up: D.groups.p[i], n: D.groups.n[i], name: D.groups.t[i], kind: D.groups.k[i], ch: [] }));
@@ -299,7 +299,7 @@ function label(text, cands, { size = 12, weight = 500, color = FG, tries = 1, fo
 const around = (X, Y, r, sd) => [[X + sd * r, Y, sd], [X - sd * r, Y, -sd], [X, Y - r - 5, 0], [X, Y + r + 5, 0]];
 // A topic's name stands just outside the crown, clear of the longest line there and on the screen.
 function topicLabel(b, on) {
-  const size = small ? 12 : 13.5, sub = small ? `${pct(solved(b), b.n)}% solved` : `${fmt(b.n)} · ${pct(solved(b), b.n)}% solved`, ss = small ? 11 : 11.5;
+  const size = small ? 12 : 13.5, sub = small ? `${pct(solved(b), b.n)}% solved` : `${fmt(b.n)} · ${pct(solved(b), b.n)}% solved, ${pct(b.st.n, b.n)}% not vetted`, ss = small ? 11 : 11.5;
   const w = Math.max(wide(SHORT_B[b.id], size, 650), wide(sub, ss, 500)), h = size + ss + 9, cx = sx(0), cy = sy(0);
   const mid = (b.a0 + b.a1) / 2, spots = [0, 0.2, -0.2, 0.36, -0.36, 0.48, -0.48].map((q) => mid + q * (b.a0 - b.a1));
   for (const a of spots) for (const lift of [0, 14, 30, 48]) {
@@ -315,7 +315,7 @@ function topicLabel(b, on) {
     return true;
   }
   if (names === '3' && !on) return false;        // no room outside: one line just inside the crown
-  const text = `${SHORT_B[b.id]} · ${pct(solved(b), b.n)}%`, all = placed;
+  const text = `${SHORT_B[b.id]} · ${pct(solved(b), b.n)}% solved`, all = placed;
   let box = null;
   for (const strict of [true, false]) {          // clear of the ideas' lights if it can be
     if (!strict) placed = placed.filter((q) => !q.dot);
@@ -501,7 +501,7 @@ function nameOver() {                            // under the pointer: its name,
 // ---------------------------------------------------------------- popovers --
 const GLOSS = {
   colours: '<b>Colors</b>: light blue is known math, the ideas this tree is built from, and problems solved before. Gold is open. Light green is solved, not vetted. Dark green is solved and vetted. Red is flagged.',
-  solved: '<b>Solved</b>: Lean accepted a proof or a disproof (either one settles the question), or the problem was solved before. Solved before means Left to Solve lists it as a known result, an exercise, or settled elsewhere.',
+  solved: '<b>Solved</b>, in a share or a count: solved before, or solved and vetted. A proof or a disproof both count. Solved before means Left to Solve lists the problem as a known result, an exercise, or settled elsewhere. Problems whose proof isn’t vetted yet are counted on their own.',
   review: '<b>Vetted</b>: Lean checks that a proof is right. It can’t check that the Lean statement asks the original question, so Left to Solve reviews that. Vetted: a maintainer confirmed that the statement is right and the result is new. Flagged: a review found that the statement says something else, so the problem is still open.',
   field: '<b>Field, topic, problem</b>: eight fields, our grouping. In each, the first topics are Left to Solve’s own areas of math (a problem with several hangs from its first). After those come the tags each source gives its problems, in the order it lists them.',
   steps: '<b>Pieces</b>: a proof can reduce a problem to smaller statements, called steps or lemmas. Each reduction and each step is one piece, solved or open. It shows as a tick on its problem’s line when you zoom in.',
@@ -597,8 +597,9 @@ function why(k) {
   if (t === 'o') return 'It has a Lean statement, and no proof of it has been accepted yet.';
   if (t === 'f') return `Lean accepted a proof, but a review${VOTE(r)} found that the Lean statement does not say what the problem says. So the problem itself is still open.`;
   if (t === 'v') return 'Lean accepted a proof. A review confirmed that the Lean statement says what the problem says, and that the result is new.';
-  if (t === 'n') return r === 4 ? 'Lean accepted a proof. A community vote found that the Lean statement is right and the result is new. The site’s maintainers haven’t signed it off yet.' : 'Lean accepted a proof. Nobody has checked yet that the Lean statement asks the original question.';
+  if (t === 'n') return r === 4 ? 'Lean accepted a proof. A community vote found that the Lean statement is right and the result is new. The site’s maintainers haven’t signed it off yet.' : 'Lean accepted a proof. Nobody has recorded a check that the Lean statement asks the original question.';
   if (P.s[k] === 3) return 'Left to Solve lists it as settled elsewhere. It has no accepted Lean proof here.';
+  if (P.s[k] === 1) return 'Left to Solve lists it as a known result. It has no accepted Lean proof here yet.';
   if (r === 3 || r === 6) return `Left to Solve lists it as a known result. Lean accepted a proof here, but a review${VOTE(r)} found that the Lean statement does not say what the problem says.`;
   if (r === 2 || r === 5) return `A review${VOTE(r)} found that it was already solved in the literature. The Lean proof is of that known result.`;
   return 'Left to Solve lists it as a known result or an exercise. Only the Lean proof is new.';
@@ -671,10 +672,10 @@ const WALK = [
       : `<p>Gold problems are open. A longer gold line has been split into more, smaller pieces by AI agents.</p>`) },
   { title: 'Green and red: is it really solved?', sel: isFlagged(EX_FLAG) ? 'p-' + EX_FLAG : null, cam: () => (sel ? selView() : home()),
     html: () => `<p>Lean checks that a proof is right. It can’t check that the Lean statement asks the original question. People have to vet that.</p>
-      <ul class="fl st"><li>${dotOf(2)}Solved, not vetted: no review has signed off the statement yet<span>${fmt(T.st.n)}</span></li><li>${dotOf(3)}Solved and vetted: right statement, new result<span>${fmt(T.st.v)}</span></li><li>${dotOf(1)}Flagged: a proof of the wrong statement<span>${fmt(T.st.f)}</span></li></ul>
+      <ul class="fl st"><li>${dotOf(2)}Solved, not vetted: no maintainer has signed off the statement yet<span>${fmt(T.st.n)}</span></li><li>${dotOf(3)}Solved and vetted: right statement, new result<span>${fmt(T.st.v)}</span></li><li>${dotOf(1)}Flagged: a proof of the wrong statement<span>${fmt(T.st.f)}</span></li></ul>
       ${isFlagged(EX_FLAG) ? '<p>This one is flagged. Its Lean version of Rudin’s conjecture claims more than the conjecture does, and the proof shows that version is false. That says nothing about the conjecture itself.</p>' : ''}` },
   { title: 'The whole tree', cam: () => fitBox(WORLD()),
-    html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(solved(T), T.n)}% are solved, ${pct(open(T), T.n)}% are open, and ${pct(T.st.f, T.n)}% are flagged.</p>
+    html: () => `<p>${fmt(T.n)} problems, grown from ${D.concepts.length} ideas. ${pct(solved(T), T.n)}% are solved, before or here. For ${pct(T.st.n, T.n)}% a proof is accepted but not vetted, ${pct(T.st.f, T.n)}% are flagged, and ${pct(open(T), T.n)}% are open.</p>
       <p>The gold gathers in one place: ${pct(open(MOST_OPEN), open(T))}% of the open problems are in ${esc(BNAME[MOST_OPEN.id])}. Now tap anything to see what it is.</p>` },
 ];
 function leaveWalk() { if (walkAt >= 0) { walkAt = -1; viewName = 'whole'; baseBox = WORLD; } }
@@ -858,7 +859,7 @@ function hud() {
   const sw = (c, a = 1) => `<i style="background:${rgba(c, a)}"></i>`;
   $('key').innerHTML = [
     [sw(KNOWN), fmt(T.st.k), `solved before, and the ${D.concepts.length} ideas of known math below`], [dotOf(3), fmt(T.st.v), 'solved and vetted: right statement, new result'],
-    [dotOf(2), fmt(T.st.n), 'solved, not vetted yet'], [dotOf(1), fmt(T.st.f), 'flagged: the proof answers a different statement'],
+    [dotOf(2), fmt(T.st.n), 'solved, not vetted: no maintainer has signed off the statement'], [dotOf(1), fmt(T.st.f), 'flagged: the proof answers a different statement'],
     [dotOf(0), fmt(open(T)), `open, ${fmt(T.st.u)} of them with no Lean statement`],
   ].map(([i, b, s]) => `<li>${i}<b>${b}</b><span>${s}</span></li>`).join('');
   const maxn = Math.max(...BR.map((b) => b.n));
@@ -872,7 +873,7 @@ function hud() {
   $('finds').innerHTML = [
     `<b>${nm(most)}</b> has ${pct(most.n, T.n)}% of the problems but ${pct(open(most), open(T))}% of the open ones (${fmt(open(most))} of ${fmt(open(T))}), and ${pct(most.work, T.work)}% of all pieces.`,
     `The share solved runs from ${pct(solved(hiC), hiC.n)}% in <b>${nm(hiC)}</b> to ${pct(solved(loC), loC.n)}% in <b>${nm(loC)}</b> (all fields: ${pct(solved(T), T.n)}%).`,
-    `<b>Most solutions are waiting to be vetted.</b> Of the ${fmt(solved(T))} solved problems, ${fmt(T.st.n)} (${pct(T.st.n, solved(T))}%) have a proof Lean accepted, but no review has signed off yet that the Lean statement asks the original question.`,
+    `<b>Most new solutions aren’t vetted.</b> For ${fmt(T.st.n)} problems (${pct(T.st.n, T.n)}%) Lean accepted a proof, but no maintainer has signed off that the Lean statement asks the original question. Where reviews of new solutions have a verdict, they confirmed ${fmt(T.st.v)} and flagged ${fmt(T.st.f)}.`,
     `<b>The recorded work sits in few problems.</b> Only ${pct(WORKED, NP)}% have any pieces on record, but ${pct(WORKED_OPEN, open(T))}% of the open ones do.`,
   ].map((s) => `<li>${s}</li>`).join('');
   $('trunks').addEventListener('click', (e) => { const b = e.target.closest('[data-sel]'); if (b) selectKey(b.dataset.sel, true); });
@@ -894,7 +895,7 @@ function hud() {
   $('abouttext').innerHTML = `<p><b>The base</b> is ${D.concepts.length} ideas from grade school to college, at the school levels set by the Common Core State Standards for Mathematics (${LV.cc}), the College Board’s AP Calculus course (${LV.ap}) and Mathlib’s list of undergraduate math (${LV.ug}); we placed the other ${D.concepts.length - LV.cc - LV.ap - LV.ug}. Each is pinned to its definition or theorem in <a href="https://github.com/leanprover-community/mathlib4/tree/${m.mathlib}" target="_blank" rel="noopener">Mathlib at ${m.mathlib.slice(0, 7)}</a>, the version Left to Solve checks proofs against. Each idea grows from one it depends on; faint threads show what else it depends on. It sits as far out as its longest chain of ideas back to logic.</p>
     <p><b>The crown</b> is Left to Solve’s problems. They hang from Left to Solve’s own area of math for them, then from the topic tags their own source gives them, in the order it lists them. OEIS gives keywords instead of topics, arXiv papers go by year, and a problem with no topic tag hangs from its collection.</p>
     <p><b>Our choices, not Left to Solve’s</b>: where things stand and how branches curve (sub-branches are in alphabetical order, problems in the order of their ids), which idea a topic grows from, how the topics group into eight fields, and which of its dependencies an idea’s branch follows. A problem with several areas hangs from the first one Left to Solve gives it.</p>
-    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Each problem’s state follows the site’s own rule and labels, from the same commit. Solved means that Lean accepted a proof or a disproof here, or that the problem was solved before. The flagged ones are not counted as solved. Reviews are its maintainers’ and, for “solved before” and “flagged”, community votes too, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
+    <p><b>Data</b>: Left to Solve at commit ${esc(m.lts_commit)} (${day(m.lts_date)}), ${fmt(T.n)} problems. Each problem’s state follows the site’s own rule and labels, from the same commit. A share or count of solved problems holds those solved before and those solved and vetted; the not-vetted and the flagged ones are never in it. Reviews are its maintainers’ and, for “solved before” and “flagged”, community votes too, counted together as the site does. An independent visualization, not made or endorsed by Left to Solve.</p>`;
 }
 hud();
 resize();
@@ -935,4 +936,4 @@ $('loading').hidden = true;
 go(readView(location.hash, spec), true);
 sync();
 if (!reduceMotion && !location.hash.includes('sel=') && !location.hash.includes('walk')) { grow = 0.001; growT0 = performance.now(); frame(); }   // the tree comes up from its root, once
-window.__topical = { ends: () => ends, getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, G, GBY, GOF, A, CH, LIMBS, THREADS, WAYS, FIELDS, BR, C, D, posC, onHair, crownAt, home, lenOf, share, lineage, stateOf, wideOf, alongB, ROW, PER, R1, RL, VR, BAND, TALL, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, R1 - RB + 0.2), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };
+window.__topical = { T, solved, ends: () => ends, getState, cam, select: selectKey, draw, hit, sx, sy, P, PBY, G, GBY, GOF, A, CH, LIMBS, THREADS, WAYS, FIELDS, BR, C, D, posC, onHair, crownAt, home, lenOf, share, lineage, stateOf, wideOf, alongB, ROW, PER, R1, RL, VR, BAND, TALL, hubOf: (f) => crownAt((f.a0 + f.a1) / 2, R1 - RB + 0.2), wheel: () => { busyUntil = performance.now() + 1e4; }, still: () => !fly && grow >= 1 && !!cache, RB, RX };

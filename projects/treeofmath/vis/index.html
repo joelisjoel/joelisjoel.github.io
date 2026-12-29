@@ -18,6 +18,7 @@
   /* Joel's colour code (Dec 24 to 29), one colour for each state (../STATES.md): light blue = known math and solved before, gold = open,
      red = flagged, light green = solved but not vetted, dark green = solved and vetted. Close in, flagged is hollow and vetted has a light
      rim, so no state is told by colour alone. */
+  .unit { float: right; font-weight: 400; letter-spacing: 0; text-transform: none; }
   :root { --known: #b3c4ff; --gold: #e8b35a; --solved: #7fe0a6; --vetted: #1f8f57; --vetted-rim: #c8f5d8; --flag: #ff5f64; --twig: #55639a; --rim: #dbe3ff; --vz-emph: #b9a8ff; }   /* the state tints are viz 20261229b's; emphasis in the kit's purple: amber would read as "open" here */
   h1.vz-title { margin: 4px 0 6px; font: 700 21px/1.2 var(--vz-sans); }
   .vz-hud { width: min(392px, calc(100vw - 28px)); max-height: calc(100vh - 172px); overflow: auto; }
@@ -69,8 +70,8 @@
   #pop ul.fl.st li { min-height: 22px; } #pop ul.fl.st li span { color: var(--vz-muted); }
   #pop .path { margin: 0 30px 6px 0; line-height: 1.7; }
   #pop ul.fl li span { margin-left: auto; font: 12px var(--vz-mono); color: var(--vz-dim); white-space: nowrap; }
-  .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 4px 12px; font-size: 13px; color: var(--vz-muted); }
-  .vz-hud .keyline i { margin-right: 6px; vertical-align: -1px; }
+  .vz-hud .keyline { display: none; margin: 2px 0 6px; gap: 4px 9px; font-size: 12.5px; letter-spacing: -0.015em; color: var(--vz-muted); }
+  .vz-hud .keyline i { margin-right: 4px; vertical-align: -1px; }
   .vz-hint .slim { display: none; }
   #labels { min-width: 92px; }
   @media (max-width: 760px), (max-width: 980px) and (orientation: portrait), (max-height: 520px) {   /* app.js uses the same rule */
@@ -108,13 +109,13 @@
   <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/treeofmath/">The Tree of Math</a><span aria-hidden="true"> / </span>Explore</nav>
   <p class="vz-eyebrow" id="eyebrow">Left to Solve · Mathlib</p>
   <h1 class="vz-title">The Tree of Math</h1>
-  <p class="keyline"><span><i class="dot" style="--c: var(--known)"></i>known</span><span><i class="dot s3" style="--c: var(--vetted)"></i>vetted</span><span><i class="dot" style="--c: var(--solved)"></i>solved</span><span><i class="dot s1" style="--c: var(--flag)"></i>flagged</span><span><i class="dot" style="--c: var(--gold)"></i>open</span></p>
+  <p class="keyline"><span><i class="dot" style="--c: var(--known)"></i>known</span><span><i class="dot s3" style="--c: var(--vetted)"></i>vetted</span><span><i class="dot" style="--c: var(--solved)"></i>not vetted</span><span><i class="dot s1" style="--c: var(--flag)"></i>flagged</span><span><i class="dot" style="--c: var(--gold)"></i>open</span></p>
   <p class="lede">The trunk is known math. The ring holds every problem on <a href="https://lefttosolve.com/" target="_blank" rel="noopener">Left to Solve</a>, on the branch of math it grows from. The lines beyond it are the pieces AI agents have split a problem into: more pieces, longer line.</p>
   <ul class="key" id="key"></ul>
   <a class="vz-newto" id="levels" href="levels/">Go one level at a time ›</a>
   <button type="button" class="vz-newto" id="newto">New here? How to read this tree ›</button>
   <button type="button" class="vz-newto" id="more" aria-expanded="false" aria-label="More about this tree">More ›</button>
-  <h3 class="sec">The fields</h3>
+  <h3 class="sec">The fields <span class="unit">problems · solved</span></h3>
   <ul class="trunks" id="trunks"></ul>
   <h3 class="sec">What the fields show</h3>
   <ul class="finds" id="finds"></ul>

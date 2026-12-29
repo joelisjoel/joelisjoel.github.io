@@ -1,7 +1,6 @@
 """Thought Balloons: the five most interesting balloons of each day.
 
-Joel, Dec 25: "Filter and show the top 5 most interesting items each time".
-Interesting means news: a balloon far above its own recent level. The
+Asked for by Joel, Dec 25. Interesting means news: a balloon far above its own recent level. The
 always-on pages (search engines, ChatGPT, YouTube, "Deaths in 2026") are big
 every day and never burst, so they never make the five.
 

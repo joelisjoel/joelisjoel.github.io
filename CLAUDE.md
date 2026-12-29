@@ -25,7 +25,7 @@ Pushing to `main` publishes within about a minute.
 | `images/versions/` | Pictures for item versions that have no video yet, 1280x720 JPEG |
 | `projects/<project>/` | **One folder per project** (see Project layout): `index.html` is the landing page, `videos/` every cut of its videos, `<page>/` each sub-visualization |
 | `projects/riemann/` | Riemann Proof Viz: the item page plus one full-screen view per version, `jellyfish/`, `knowtree1/`, `knowtree2/` (notes: `projects/riemann/CLAUDE.md`) |
-| `projects/riemann101/` | Riemann for High School (item `riemann101`): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
+| `projects/riemann101/` | Exploring the Riemann Proof (item `riemann101`; "Riemann for High School" until Dec 29, when Joel renamed it; the address stays): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `vis/` (the interactive tree) and `vis/levels/` (its phone view, one level at a time), both exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link. Redirect stubs: `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
@@ -133,8 +133,8 @@ Pushing to `main` publishes within about a minute.
 - **Episodes**: for a video series, use the same `versions:` list with
   `versions_as: episodes` on the item. The list then runs first episode
   first, so add a new episode at the bottom. An episode needs no `url`: the
-  menu and `llms.txt` link to its section, `/section/item/#id`. Riemann for
-  High School (`projects/riemann101/`) is the worked example.
+  menu and `llms.txt` link to its section, `/section/item/#id`. Exploring
+  the Riemann Proof (`projects/riemann101/`) is the worked example.
 - **Moving a page**: leave a redirect stub at the old address (copy
   `riemann/stack/index.html`: `assets/redirect.js` plus a meta refresh), and
   point every link at the new address. Published videos and posts use old

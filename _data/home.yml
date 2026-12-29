@@ -666,7 +666,7 @@ sections:
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
           - id: whys
-            title: "The proof in four whys"
+            title: "Exploring the Riemann Proof: four whys"
             dates: Dec 29, 2026
             blurb: >-
               You can understand the Riemann proof: start at the theorem, and go
@@ -906,9 +906,9 @@ sections:
               it, and one group's file-by-file review isn't finished. More at the
               top of this page.
       - id: riemann101
-        title: Riemann for High School
+        title: Exploring the Riemann Proof
         meta: Video series · 4 episodes · 2026
-        updated: 2026-12-28
+        updated: 2026-12-29
         blurb: >-
           What the Riemann hypothesis says, and how the new proof works, in
           short videos that need nothing more than high-school math.
@@ -921,14 +921,16 @@ sections:
           checks every step, accepted it (the Lean FRO and Mathlib Initiative's
           [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
 
-          You can understand how it works. These videos start from high-school
-          math and climb toward the part that's new. Start with Episode 1, and
-          keep the [knowledge tree](/projects/riemann/knowtree2/) at hand: it's
-          our map of the proof, with one bar for every statement in its code.
+          You can understand how it works. For the main idea in 3½ minutes,
+          start with [the proof in four whys](/projects/riemann/#whys), which
+          goes down the [knowledge tree](/projects/riemann/knowtree2/), our map
+          of the proof with one bar for every statement in its code. The
+          episodes here take longer over each idea. They start from high-school
+          math and climb toward the part that's new.
 
           Clearer cuts of Episodes 2 and 3 are on the way, and Episode 4 is a
-          draft. Next comes a new series with the knowledge tree as its
-          backbone: a flight down the proof, one named step at a time.
+          draft. Until December 29 this series was called "Riemann for High
+          School", and the videos below still open with that name.
 
           **Corrected December 28:** Episodes 2 and 3 say that no mathematician
           has read the proof all the way through yet. So did this page, and

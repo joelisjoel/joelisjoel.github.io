@@ -31,7 +31,8 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
-- **`#whys`, "The proof in four whys"** (Dec 29) is a video only, with no page
+- **`#whys`, "Exploring the Riemann Proof: four whys"** (Dec 29; it carries the
+  series name of `/projects/riemann101/`) is a video only, with no page
   of its own: its links open statements in Knowledge tree 2 (`#sel=<name>`).
   Script, scenes and `sources.md` are in dendroslabs `video/riemann-whys/`.
   When the page moves to `layout: project`, set

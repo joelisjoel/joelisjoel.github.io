@@ -66,6 +66,10 @@ whats_new:
   items:
     - date: 2026-12-29
       series: pnp
+      title: "P vs NP in two minutes: 25,556 claims as a tug of war, and the researchers they cite"
+      url: /projects/pnp/tour/#start
+    - date: 2026-12-29
+      series: pnp
       title: "Daily update: where the new work went, traced task by task to its side"
       url: /projects/pnp/#daily
     - date: 2026-12-29
@@ -84,10 +88,6 @@ whats_new:
       series: riemann
       title: "Episode 1, re-cut: the official statement, and what it says about primes"
       url: /projects/riemann101/#ep1
-    - date: 2026-12-28
-      series: pnp
-      title: The question in two minutes, through map 3-coloring
-      url: /projects/pnp/tour/#start
     - date: 2026-12-28
       series: tb
       title: A film’s staggered release, traced in Wikipedia reads by country
@@ -1173,7 +1173,7 @@ sections:
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
             blurb: >-
-              Start with two minutes and a map. Then seven short videos: what
+              Start with the two-minute tug of war. Then seven short videos: what
               each answer would have to prove, the case for equal and for not
               equal, and the leading lines of argument. Then a review of
               OpenGoat's approach. A draft that grows most days.
@@ -1184,9 +1184,9 @@ sections:
             # their chapters in the tour
             videos_title: More videos
             videos:
-              - file: /projects/pnp/videos/pnp-2026-12-28.mp4
-                date: Dec 28, 2026
-                note: "Three colors, a million dollars: P vs NP in two minutes. 2:03."
+              - file: /projects/pnp/videos/pnp-2026-12-29-tug.mp4
+                date: Dec 29, 2026
+                note: "The tug of war: P vs NP in two minutes. 2:19."
                 share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4
                 date: Dec 27, 2026
@@ -1198,7 +1198,7 @@ sections:
                 share: false
             stats:
               - n: "9"
-                label: "videos, 29 minutes in all: a start, seven chapters and a review"
+                label: "videos, 30 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1210,9 +1210,10 @@ sections:
               every method there could ever be, and three known barriers rule
               out the usual ways of making one.
 
-              New here? The first video tells the whole question with one
-              puzzle: coloring the US map with three colors. Each of the
-              others is about three minutes and pairs what experts have
+              New here? The first video shows the argument itself: every
+              claim for either side as one dot, from OpenGoat's record of
+              December 12, and the researchers whose work the claims cite.
+              Each of the others is about three minutes and pairs what experts have
               written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
               has built toward it. Beside each one are a few facts worth
               keeping, a Share menu with the download, and the source of every

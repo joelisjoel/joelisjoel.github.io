@@ -53,6 +53,10 @@ whats_new:
   show: 5
   items:
     - date: 2026-12-28
+      what: P vs NP tour
+      title: Three colors, a million dollars
+      url: /projects/pnp/tour/#start
+    - date: 2026-12-28
       what: Thought Balloons daily
       title: One film, three opening nights
       url: /projects/thought-balloons/#globe
@@ -62,7 +66,7 @@ whats_new:
       url: /projects/riemann101/#ep4
     - date: 2026-12-28
       what: P vs NP tour
-      title: "Chapter 6: What would answer it?"
+      title: "Chapter 6, new cut: What would answer it?"
       url: /projects/pnp/tour/#watch
     - date: 2026-12-28
       what: P vs NP

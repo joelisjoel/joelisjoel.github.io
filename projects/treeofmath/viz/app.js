@@ -3,8 +3,8 @@
    Base: the foundations tree (research/foundations-tree): 60 ideas from grade school to college, each pinned to
    Mathlib, branching by what each one depends on (../branches.py).
    Crown: every Left to Solve problem, on branches that exist in the data: its first field, then the topic
-   tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (Joel, Dec 27: "keep the
-   image faithful to the data"); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
+   tags its source gives it, in the source's order (../build.py). Nothing here is drawn for looks alone (at Joel's
+   request, Dec 27); what each mark shows is listed in ../SOURCES.md, and ../check_marks.cjs tests it.
    Five states, one colour each (Joel, Dec 24 to 29; ../STATES.md): light blue = known math and problems solved before, gold = open,
    red = flagged, a proof of the wrong statement, light green = solved but not vetted, dark green = solved and vetted. The ring shows
    each problem's state. A line beyond it is the work recorded on that problem: light green for the solved pieces, then gold.
@@ -90,8 +90,8 @@ const U = new Float64Array(NP), A = new Float64Array(NP);   // each problem's pl
   for (const g of G) { g.u0 = g.f.u0 + (g.at - g.f.at) * PER; g.u1 = g.u0 + g.n * PER; g.uo = g.u0 + (g.own - g.at) * PER; g.r = RB + (R1 - RB - 0.06) * (1 - 0.5 ** g.d); }   // uo: where the problems on it directly begin; r: the more tags, the closer to the ring
 }
 // The spread. With nothing open the crown is PLAIN: every problem has the same angle. Opening something turns the tree until that part points up,
-// and spreads that part along the crown so that its own branches have room (Joel, Dec 29: "smoothly zooms in to the element and its immediate
-// parent(s) and children"). Every angle goes through one rising, piecewise straight map (xs to ys), so the order never changes, nothing crosses,
+// and spreads that part along the crown so that its own branches have room, next to its parents and children (at Joel's request,
+// Dec 29). Every angle goes through one rising, piecewise straight map (xs to ys), so the order never changes, nothing crosses,
 // and inside the opened part every problem still gets the same angle.
 const PLAIN = { xs: [0, SW], ys: [0, SW], rot: 0 };
 let lens = PLAIN, RUNS = [], turn = [1, 0], lap = 0;   // RUNS: stretches of problems drawn at one width, [first, last + 1, angle of one]; lap counts the layouts
@@ -565,7 +565,7 @@ function draw(now = performance.now()) {
   if (COMPACT.matches && $('hud').classList.contains('open')) return;   // the open panel covers the tree
   words = reduceMotion ? 1 : fly ? 0 : Math.min(1, (now - wordsT) / FADE); drawNames(LI);
 }
-// Round nodes where a branch ends, to aim at (Joel, Dec 28: lines "are sort of not natural click targets"): every topic with room for one, the biggest first.
+// Round nodes where a branch ends, to aim at, because a line is hard to tap (Joel, Dec 28): every topic with room for one, the biggest first.
 // What is open, its parent and its children come first, and are larger.
 const ENDS = G.map((g) => ({ g, id: g.sid })).sort((p, q) => q.g.n - p.g.n), ENDBY = new Map(ENDS.map((q) => [q.id, q]));
 let ends = [];
@@ -663,8 +663,8 @@ const fieldBtn = (f) => `<button type="button" class="linkish" data-sel="${esc(f
 const ML = `https://github.com/leanprover-community/mathlib4/blob/${D.meta.mathlib}/`;
 const stateList = (x) => { const c = counts(x); return `<ul class="fl st">${BAR.filter((q) => c[q]).map((q) => `<li>${dotOf(q)}${STATE[q].name}<span>${fmt(c[q])} · ${pct(c[q], x.n)}%</span></li>`).join('')}</ul>`; };
 const dotOf = (q, say = '') => `<i class="dot s${q}" style="--c:${STATE[q].color}"${say ? ` role="img" aria-label="${say}"` : ' aria-hidden="true"'}></i>`;
-// The path, at the top of every card: one row for each level, from the whole tree down to what is open (Joel, Dec 29: "levels should show as separate
-// rows to avoid getting too wide"). Each row says what kind of thing it is and how many problems it holds, and goes there.
+// The path, at the top of every card: one row for each level, from the whole tree down to what is open, so a long path
+// doesn't get too wide (at Joel's request, Dec 29). Each row says what kind of thing it is and how many problems it holds, and goes there.
 const KIND = { t: 'Topic', s: 'Source', k: 'Keyword', y: 'Year' };
 function levels(s) {                             // [address, kind, name, how many problems]
   const kd = kindOf(s), out = [['home', 'Tree', 'The whole tree', fmt(NP)]], topic = (g) => (g.up < 0 ? [g.f.sid, 'Topic', g.label, fmt(g.n)] : [g.sid, KIND[g.kind], g.label, fmt(g.n)]);

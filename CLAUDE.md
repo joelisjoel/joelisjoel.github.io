@@ -32,7 +32,7 @@ Pushing to `main` publishes within about a minute.
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
-| `swarm/` | Standalone page: "Eleven agents, one desk", the diagram of Joel's agent studio (Joel, Dec 26: "publish all links on jisj"); plain HTML, its own strict CSP, no analytics, not linked from the homepage. Keep the studio's codename, Joel's whereabouts and pronouns off it |
+| `swarm/` | Standalone page: "Ten agents, one desk", the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js` (round nodes coloured by family, a ring for the share of the last 30 days each agent ran, gold diamonds for shared places, arrows and moving dots for the flows, four views), from the roster in that file; its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
 | `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests, not linked from the homepage. Keep any child's name off it, and keep players' names on the device |
 | `projects/style-explorer/` | Standalone page: "Pick a look", ten blind this-or-that picks of how our data videos look (Joel's preference test, Dec 27); the primes to 10,000 on a spiral, computed in the page; picks only in the address, no analytics (the exception under Analytics); not linked from the homepage. Notes and the data map: its `README.md` |
 | `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links, and `/dawg/` is the short link for sharing |
@@ -111,12 +111,11 @@ Pushing to `main` publishes within about a minute.
   to change that heading. A version
   (see Versions) takes the same `videos:` list, and its section plays them
   the same way. Under each player is **one Share menu** (`_includes/share.html`,
-  web style 20261228a, Joel's house standard of Dec 27: "Collapse into a
-  single "share" menu"): Share… (the phone's share sheet), Copy link,
+  web style 20261228a, Joel's house standard, Dec 27): Share… (the phone's share sheet), Copy link,
   **Download video (MP4)** for a video hosted here (Joel, Dec 26: so he can
   save videos on his phone), and **Post on X** only when the item or version
   has `share_post:`, a sentence or two that explains the video. Links carry
-  Analytics' standard tags (web style 20261228c; Joel, Dec 28: "utm ok"):
+  Analytics' standard tags (web style 20261228c; at Joel's request, Dec 28):
   `utm_medium=share`, `utm_source` `x`, `copy_link` or `share_sheet`, and
   `utm_campaign` the video's id: its file's name without `.mp4`
   (`thought-balloons-2026-12-28`), or the item's id for a YouTube embed
@@ -153,8 +152,8 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261229d; Joel's "Anatomy of a project",
-  Dec 28, and his site standard): a project's landing page can use
+- **Project page** (web style 20261229d; Joel's project anatomy, Dec 28,
+  and his site standard): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
   `/<project>/` is a redirect stub at the root (copy

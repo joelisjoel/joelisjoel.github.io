@@ -53,7 +53,7 @@ whats_new:
   # (1-3) colours it. Only three tints exist, because only three of the
   # palette's colours stay apart for colour-blind readers on both themes
   # (checked with the dataviz validator, all pairs). They go to Joel's hot
-  # series (desk, Dec 28: "Hot / Riemann / Pnp / LTS"); every other series
+  # series (Joel, Dec 28); every other series
   # gets the grey chip. A colour belongs to its series: don't move it.
   series:
     riemann: { name: Riemann, tint: 1 }
@@ -185,8 +185,7 @@ sections:
     items:
       # Data Arts Working Group: Joel's pitch (Saga #125, #128, #129), at /projects/data_arts/. First at
       # Joel's request (Dec 17): Data Arts becomes a main project. The article
-      # is Joel's essay ("Data Arts Working Group: essay for the page", Sagan
-      # Drive folder), published as written; the figures are key frames of v3.
+      # is Joel's essay, published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
         meta: Pitch · video and essay · 2026
@@ -482,6 +481,10 @@ sections:
           for AI agents to solve, colored by what has happened to each.
         # Rendered from the newest version's page (no text, panels hidden)
         image: /images/home/treeofmath.jpg
+        # discord: and hashtag: are for `layout: project`. The page moves to it with the first re-cut video: until
+        # then that layout would lead with the Dec 26 video and drop the corrections beside it.
+        discord: https://discord.gg/xpEEmRREts
+        hashtag: TreeOfMath
         more: |
           The trunk is 60 ideas of known math, from grade school to college.
           The crown is about 64,000 problems, posted for AI agents to solve in
@@ -1166,7 +1169,7 @@ sections:
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
-          # The daily videos (Joel, Dec 28: "Make the daily update the lead video in the page"). Written by
+          # The daily videos (Joel, Dec 28): they lead the page. Written by
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update

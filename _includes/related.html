@@ -1,0 +1,16 @@
+{%- comment -%}
+  "Related" under an item's own page: the gallery cards of other items in the
+  same section, listed by id in the item's related: field (_data/home.yml).
+  Each card opens that item's page. Params: item, section.
+{%- endcomment -%}
+<section class="related" aria-labelledby="related-title">
+  <h2 id="related-title" class="related-title">Related</h2>
+  <ul class="gallery">
+    {%- for rid in include.item.related %}
+    {%- assign rit = include.section.items | where: "id", rid | first -%}
+    {%- if rit %}
+    {% include gallery-card.html item=rit section=include.section %}
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>

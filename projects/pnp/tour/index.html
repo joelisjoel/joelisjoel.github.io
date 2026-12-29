@@ -61,7 +61,7 @@ footer a{color:inherit}
 @media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.lede{margin-top:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .share,.share-menu{--line:var(--rule);--surface:var(--card);--ink:var(--fg);--accent:var(--amber);--radius:10px;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
-/* copy of style/web/20261228a/share/share.css in joelisjoel/Saga, pinned to that version. Unchanged below this line. */
+/* copy of style/web/20261229d/share/share.css in joelisjoel/Saga, pinned to that version. Unchanged below this line. */
 /* The Share menu under a video (web style 20261228a, share/). Uses the site's
    tokens (tokens.css here, assets/site.css on the site). One pill in the
    "Link me" shape opens a small card of entries, one to a line. Teal only on
@@ -174,7 +174,7 @@ footer a{color:inherit}
 }
 </style>
 <script src="tour.js?v=d5df97c1a8" defer></script>
-<script src="share.js?v=e0bd6fecc0" defer></script>
+<script src="share.js?v=d60b270799" defer></script>
 <script src="/assets/gtm.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
 </head>
@@ -183,7 +183,7 @@ footer a{color:inherit}
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. Seven short videos, 24 minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with two minutes and a map</a>.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 28, 11:14 AM PT · a draft</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of Dec 28, 11:13 PM PT · a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
@@ -217,8 +217,8 @@ footer a{color:inherit}
   <div class="txt">
   <p class="lede">Can you color a map so that no two neighbors match? That puzzle holds the whole question.</p>
   <ul class="pts">
-    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
-    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is 46 of the 48 connected states.</li>
+    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map where each place is in one piece. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
+    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is 46 of the 48 contiguous states.</li>
     <li><b>Other maps can be done.</b> Three colors are enough for the county maps of seven of those states: Connecticut, Delaware, Maryland, Massachusetts, Nevada, New Hampshire and Rhode Island.</li>
     <li><b>Telling them apart is P vs NP.</b> Checking a finished map is quick. A method that is quick for every map, however big, would prove P = NP. A proof that there is none would prove P ≠ NP. <span class="src"><a href="https://mathworld.wolfram.com/Three-ColoringProblem.html">Why this puzzle stands in for the rest</a></span></li>
     <li>We worked out every coloring from the Census Bureau's map shapes, and a second solver agreed.</li>
@@ -246,7 +246,7 @@ footer a{color:inherit}
   <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, open since 1971.</p>
   <ul class="pts">
     <li>This autumn, AI systems posted proofs of old problems right next to it. Not this one: "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
-    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 28 the record held 411,783 lemmas, 301,740 of them checked.</li>
+    <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack with AI agents. <b class="eq">Equal</b> tries to prove P = NP, <b class="neq">Not equal</b> tries to prove P ≠ NP, and the <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. By Dec 28 the record held 415,365 lemmas, 303,861 of them checked.</li>
     <li>On Dec 13, the last day our field covers, Not equal pulled 1.2 times as hard as Equal, by our own score of effort and promise. It isn't a probability. By Dec 27, OpenGoat's live site listed a different count, 84,555 tasks for Equal and 83,689 for Not equal: lemmas, and also questions, computations and papers to read.</li>
     <li><a href="/projects/pnp/tug/">Open the tug of war</a> to see how many tasks each side has settled since Dec 27, and every lemma on the field of Dec 12.</li>
   </ul>

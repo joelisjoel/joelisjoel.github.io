@@ -65,6 +65,10 @@ whats_new:
     dawg: { name: Data Arts }
   items:
     - date: 2026-12-29
+      series: pnp
+      title: "Daily update: where the new work went, traced task by task to its side"
+      url: /projects/pnp/#daily
+    - date: 2026-12-29
       series: riemann
       title: "The proof in four whys: down its knowledge tree, from the theorem to Pascal’s triangle"
       url: /projects/riemann/#whys
@@ -1067,8 +1071,8 @@ sections:
               lines out of 295,700.
       - id: pnp
         title: PequalsNP Lemma Visualizer
-        meta: Visualization · 3 versions · 2026
-        updated: 2026-12-28
+        meta: Visualization · 4 versions · 2026
+        updated: 2026-12-29
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -1085,6 +1089,24 @@ sections:
         # Versions: newest first (see "Versions" in CLAUDE.md). Pages: projects/pnp/tug/ and
         # tug1/, written by pnp/pipeline/site_tug.py and site_game.py in joelisjoel/joelisjoel.
         versions:
+          # The daily videos (Joel, Dec 28: "Make the daily update the lead video in the page"). Written by
+          # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
+          - id: daily
+            title: Daily update
+            dates: Dec 29, 2026
+            blurb: "Where did the new work go? Every task added since December 13, traced to its side."
+            videos_title: Earlier days
+            videos:
+              - file: /projects/pnp/videos/pnp-2026-12-29.mp4
+                date: Dec 29, 2026
+                note: "Where did the new work go? 1:33."
+                share: false
+            more: "OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **75,894** tasks for Equal, **73,692** for Not equal and **45,182** re-checking known results, through December 28. About three in ten read just like another task, except for the numbers, so the count shows where the work is, not who is right."
+            source:
+              - repo: joelisjoel/joelisjoel
+                commit: be95e370ec1c01ce870121769cef778614350e43
+                path: pnp/tourvid/d1229/sources.md
+                note: the source of every line
           - id: tour
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
@@ -1102,15 +1124,15 @@ sections:
             videos:
               - file: /projects/pnp/videos/pnp-2026-12-28.mp4
                 date: Dec 28, 2026
-                note: "Three colors, a million dollars: P vs NP in two minutes, on one puzzle. Four colors do the US map, three can't, and nobody knows a quick way to tell, for every map, whether three will do. A draft."
+                note: "Three colors, a million dollars: P vs NP in two minutes. 2:03."
                 share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4
                 date: Dec 27, 2026
-                note: "Is OpenGoat getting closer? A review of the approach: eight lines of attack, four tests, three blind spots. On the record of Dec 26. A draft."
+                note: "Is OpenGoat getting closer? A review. 3:31."
                 share: false
               - file: /projects/pnp/videos/pnp-tour-0.mp4
                 date: Dec 27, 2026
-                note: "Chapter 0, where it stands, on the record of Dec 26 and OpenGoat's live count of Dec 27. The other six chapters' videos play in the tour, each beside its chapter. A draft."
+                note: "Chapter 0 of the tour: where it stands. 3:29."
                 share: false
             stats:
               - n: "9"
@@ -1139,11 +1161,11 @@ sections:
 
           - id: tug
             title: "Tug of war · Equal vs Not equal"
-            dates: "Dec 12, 2026 · live since Dec 27"
+            dates: "Dec 12, 2026 · rope updated daily"
             blurb: >-
-              Which side is settling more? A rope that moves with OpenGoat's
-              public log, above the field where every lemma stood on
-              December 12.
+              Which side is settling more? A rope updated daily from
+              OpenGoat's public log, counting since Dec 27, above the field
+              where every lemma stood on December 12.
             url: /projects/pnp/tug/
             cta: Open the tug of war
             # Shown until the version has a video. Drawn by pnp/pipeline/tug_cover.cjs, dated on the picture

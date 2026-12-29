@@ -267,7 +267,7 @@ fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`);
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
   if (document.fonts) document.fonts.ready.then(rope);
-}).catch((e) => { $('#lcap').textContent = `Could not load the live rope (${e.message}).`; });
+}).catch((e) => { $('#lcap').textContent = `Could not load the rope (${e.message}).`; });
 
 function rope() {
   if (!L) return;

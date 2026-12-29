@@ -63,7 +63,6 @@ whats_new:
     lts: { name: Left to Solve, tint: 3 }
     tb: { name: Thought Balloons }
     dawg: { name: Data Arts }
-    proofviz: { name: Proof viz }
   items:
     - date: 2026-12-28
       series: pnp
@@ -83,7 +82,7 @@ whats_new:
       url: /projects/pnp/tour/#watch
     - date: 2026-12-28
       series: pnp
-      title: Equal vs. not equal, read live from OpenGoat’s public log
+      title: "Equal vs. not equal: the tasks each side settled, counted from OpenGoat’s public log"
       url: /projects/pnp/#tug
     - date: 2026-12-27
       series: tb
@@ -123,7 +122,7 @@ whats_new:
       url: /projects/thought-balloons/#globe
     - date: 2026-12-25
       series: lts
-      title: "Left to Solve’s problems on the tree of math: known, open, closed"
+      title: "Left to Solve’s problems on the tree of known math: open or closed"
       url: /projects/lefttosolve/#math
     - date: 2026-12-24
       series: tb
@@ -138,7 +137,7 @@ whats_new:
       title: The Data Arts Working Group pitch, video and essay
       url: /projects/data_arts/
     - date: 2026-12-13
-      series: proofviz
+      series: riemann
       title: "Knowledge tree 2: each statement of the Lean proof, under the result it serves"
       url: /projects/riemann/#knowtree2
 

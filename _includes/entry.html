@@ -38,7 +38,9 @@
     {%- if vdate != '' %}{% capture stitle %}{{ it.title }} · {{ vdate }}{% endcapture %}{% endif %}
     {%- assign stext = it.videos.first.note | default: it.blurb %}
     {%- endif %}
-    {% include share.html url=ihref anchor=sanchor id=it.id title=stitle text=stext post=it.share_post file=sfile links=slinks %}
+    {%- comment -%} The video's id (share count and utm_campaign): a hosted file's name without .mp4, else the item's id (web style 20261228d) {%- endcomment %}
+    {%- if sfile %}{% assign sid = sfile | split: '?' | first | split: '/' | last | split: '.mp4' | first %}{% else %}{% assign sid = it.id %}{% endif %}
+    {% include share.html url=ihref anchor=sanchor id=sid title=stitle text=stext post=it.share_post file=sfile links=slinks %}
     {%- if vlist %}
     {%- if vdate != '' %}{% assign showdate = true %}{% else %}{% assign showdate = false %}{% endif %}
     {% include video-note.html date=vdate show_date=showdate note=it.videos.first.note base=it.title blurb=it.blurb %}

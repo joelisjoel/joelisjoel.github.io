@@ -97,7 +97,9 @@ Pushing to `main` publishes within about a minute.
   has `share_post:`, a sentence or two that explains the video. Links carry
   Analytics' standard tags (web style 20261228c; Joel, Dec 28: "utm ok"):
   `utm_medium=share`, `utm_source` `x`, `copy_link` or `share_sheet`, and
-  `utm_campaign` the video's id (`<item>-<version>`, or the item's id).
+  `utm_campaign` the video's id: its file's name without `.mp4`
+  (`thought-balloons-2026-12-28`), or the item's id for a YouTube embed
+  (web style 20261228d). An older video that plays takes its own name.
   `utm_medium=social` is kept for Joel's own posts (Distribution's values). Nothing else on the page may copy, download, post or
   email that video (Quality checks it). `share: false` on the first video (or
   on an item) keeps only Download, for a cut that shouldn't be passed around

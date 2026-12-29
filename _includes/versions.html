@@ -45,8 +45,8 @@
       {%- assign vfirst = v.videos.first %}
       {%- if vfirst.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
       {%- assign vdate = vfirst.date | append: '' %}
-      {%- comment -%} The video's id: the share count's item_id and its links' utm_campaign, <item>-<version> (web style 20261228c) {%- endcomment %}
-      {%- capture sid %}{{ include.item.id }}-{{ v.id }}{% endcapture %}
+      {%- comment -%} The video's id: the share count's item_id and its links' utm_campaign. It's the file's name without .mp4, which names one video for good, where a version's slot gets a new video each day (web style 20261228d, Distribution's rule) {%- endcomment %}
+      {%- assign sid = vfile | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
       {%- comment -%} include.item, not it: thumb.html assigns it, and Liquid's assign is page-wide {%- endcomment %}
       {%- if eps %}
       {%- capture sbase %}{{ include.item.title }}, {{ forloop.index }}: {{ v.title }}{% endcapture %}

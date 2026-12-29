@@ -54,8 +54,11 @@
     const first = {
       cap: cap ? cap.hidden : true, date: keep(capDate), text: keep(capText),
       title: menu ? menu.dataset.shareTitle : '', stext: menu ? menu.dataset.shareText : '',
+      id: menu ? menu.dataset.shareId : '',
     };
-    const describe = (date, words) => {
+    // A video's id for the share count and the links' utm_campaign: its file's name without .mp4
+    const fileId = (src) => src.split('?')[0].split('/').pop().replace(/\.mp4$/i, '');
+    const describe = (date, words, src) => {
       if (cap) {
         put(capDate, { text: date, hidden: !date });
         put(capText, { text: words, hidden: !words });
@@ -66,10 +69,13 @@
         menu.dataset.shareTitle = date ? `${base} · ${date}` : base;
         menu.dataset.shareText = words || cap.dataset.shareBlurb || '';
       }
+      // Copy link and Share… name the video that plays; Post on X keeps the first video's,
+      // since its written post describes that one
+      if (menu && src) menu.dataset.shareId = fileId(src);
     };
     const describeLatest = () => {
       if (cap) { cap.hidden = first.cap; put(capDate, first.date); put(capText, first.text); }
-      if (menu) { menu.dataset.shareTitle = first.title; menu.dataset.shareText = first.stext; }
+      if (menu) { menu.dataset.shareTitle = first.title; menu.dataset.shareText = first.stext; menu.dataset.shareId = first.id; }
     };
     let note = null;
 
@@ -97,7 +103,7 @@
       const p = player.play();
       if (p && p.catch) p.catch(() => {});
       mark(a.closest('.older-card'));
-      describe(a.dataset.date || '', a.dataset.note || '');
+      describe(a.dataset.date || '', a.dataset.note || '', a.getAttribute('href'));
 
       if (!note) {
         note = document.createElement('p');

@@ -110,7 +110,7 @@ Pushing to `main` publishes within about a minute.
   wherever the clip plays; the date is left out when the version's `dates:`
   already say it. **Don't mention the narration's synthetic voice or the
   music** in a note, a tagline, an article or a `share_post:`. Nothing has to
-  name them anywhere, credits included (Joel, Dec 29: "It's OK to identify
+  name them anywhere, credits included (Joel, Dec 28: "It's OK to identify
   things as artificial, but I think people will figure it out easily
   enough"); only a CC BY recording stays credited where its licence needs
   it. The Share title and text name the playing video as well (a version: the item and the clip's date,

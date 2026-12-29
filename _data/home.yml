@@ -37,12 +37,10 @@ hero:
   headline_em: "superintelligence"
   # One line per line on the page
   intro: |-
-    Currently on leave from Google to take care of family business.
     This is Joel's “just for fun” page with writing, philosophy and fun projects.
 
-# What's new (Joel, Dec 28: "add a what's new section above projects. Keep
-# it short about five lines and just show the most recent dated updates with
-# links to video anchors or project pages and let the user expand that").
+# What's new (Joel, Dec 28): a short list of the newest dated updates above
+# Projects, each linking to a video anchor or project page, the rest folded.
 # Newest first. The homepage shows the first `show` lines and folds the rest.
 # When you publish something people can watch or open, add one line at the
 # top: date (Pacific; the video's own date if it has one), what (the project,
@@ -66,19 +64,23 @@ whats_new:
   items:
     - date: 2026-12-29
       series: pnp
-      title: "P vs NP in two minutes: 25,556 claims as a tug of war, and the researchers they cite"
+      title: "The tug of war"
+      subtitle: "P vs NP in two minutes: 25,556 claims on one field, and the researchers they cite."
       url: /projects/pnp/tour/#start
     - date: 2026-12-29
       series: pnp
-      title: "Daily update: where the new work went, traced task by task to its side"
+      title: "Where did the new work go?"
+      subtitle: "Every task added since December 13, traced to its side."
       url: /projects/pnp/#daily
     - date: 2026-12-29
       series: riemann
-      title: "The proof in three leaps: a flight through its 3D tree, from what was known to the theorem"
+      title: "Three leaps"
+      subtitle: "Fly through the proof in 3D: four key lemmas near the top, the crown jewels it stands on, and the gap in between."
       url: /projects/riemann/#leaps
     - date: 2026-12-29
       series: riemann
-      title: "The proof in four whys: down its knowledge tree, from the theorem to Pascal’s triangle"
+      title: "Four whys"
+      subtitle: "Start at the theorem, and go down the knowledge tree by asking why four times."
       url: /projects/riemann/#whys
     - date: 2026-12-29
       series: lts
@@ -163,6 +165,9 @@ whats_new:
 
 sections:
   - id: projects
+    # No section-wide Discord invite: each project has its own channel (Joel,
+    # Dec 29), so a project page shows a Discord button only from its own
+    # `discord:` line, and never another project's invite.
     title: Projects
     page_style: gallery
     blurb: Things I'm working on recently.

@@ -215,9 +215,11 @@ function frame(ctx, w, h, look, t, still = false) {
   ctx.restore();
 }
 
-// The house credits, on every frame as in the videos (video 20261228a, two
-// corners): the stamp upper left; data over art, lower right.
-const STAMP = '#DataArtsWG · 2026-12-28';
+// The house credits, on every frame as in the videos (video 20261231a, two
+// corners): the stamp upper left; data over art, lower right. The stamp is
+// the group tag alone: this page belongs to no project, so it has no
+// project tag (viz 20261230a, Corners).
+const STAMP = '#DataArts · 2026-12-28';
 const DATA_BY = 'data by the primes', ART_BY = 'art by @joelisjoel + Claude';
 function credits(ctx, w, h, light) {
   const u = h / 1080, size = Math.max(4, 24 * u);

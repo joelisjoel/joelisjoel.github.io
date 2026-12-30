@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="vz-scroll">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,17 +15,17 @@
 <meta property="og:url" content="https://joelisjoel.org/projects/style-explorer/">
 <meta property="og:image" content="https://joelisjoel.org/projects/style-explorer/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="viz-kit.css?v=20261229a">
+<link rel="stylesheet" href="viz-kit.css?v=20261230a">
 <style>
   @font-face { font-family: 'Unbounded'; font-weight: 800; font-display: swap; src: url('fonts/unbounded-latin-800-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url('fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: swap; src: url('fonts/zilla-slab-latin-700-normal.woff2') format('woff2'); }
   :root { --vz-bg: #000306; --vz-emph: #ff9d1a; }
   html, body { margin: 0; background: var(--vz-bg); color: var(--vz-fg); font: 15px/1.45 var(--vz-sans); }
-  /* The viz kit pins html and body to the screen's height (for full-screen
-     pieces); this page scrolls, so the body grows with it and the space under
-     the last line clears the bar on every phone. */
-  body { height: auto; min-height: 100vh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* This page scrolls: vz-scroll on html and body (viz kit 20261230a) lets
+     it grow and scroll past one screen, and the space under the last line
+     clears the bar on every phone. */
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   main { box-sizing: border-box; max-width: 1100px; margin: 0 auto; padding: calc(var(--vz-top) + 22px) 14px 0; }
   h1 { margin: 0; font: 800 19px/1.15 Unbounded, var(--vz-sans); letter-spacing: 0.01em; }
   .lede { margin: 0 0 4px; color: var(--vz-muted); font-size: 13px; line-height: 1.35; }
@@ -68,14 +68,13 @@
     .picking canvas.pv { width: min(100%, calc((100vh - 290px) * 8 / 9)); margin: 0 auto; }
     @supports (height: 100svh) { .picking canvas.pv { width: min(100%, calc((100svh - 290px) * 8 / 9)); } }
   }
-  .vz-stamp { position: absolute; }   /* this page scrolls: the stamp stays at the top of it */
   .vz-controls .grow { flex: 1; }
   .vz-credits a { color: inherit; }
 </style>
-<script type="module" src="app.js?v=20261229a"></script>
+<script type="module" src="app.js?v=20261230a"></script>
 </head>
-<body data-view="pick">
-<p class="vz-corner vz-stamp">#DataArtsWG · <time datetime="2026-12-28" aria-label="Made Dec 28, 2026" title="Made Dec 28, 2026">2026-12-28</time></p>
+<body class="vz-scroll" data-view="pick">
+<p class="vz-corner vz-stamp">#DataArts · <time datetime="2026-12-28" aria-label="Made Dec 28, 2026" title="Made Dec 28, 2026">2026-12-28</time></p>
 <main>
   <div class="step">
     <h1>Pick a look</h1>

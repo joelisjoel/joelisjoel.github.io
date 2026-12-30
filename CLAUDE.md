@@ -11,7 +11,7 @@ Pushing to `main` publishes within about a minute.
 | `_data/home.yml` | **All homepage content**: hero, sections, items, articles, social links. The copy comes from Joel's "Joel Is Joel Visual Resume" deck (Google Slides); keep the deck's order |
 | `index.html` | Homepage template (hero, What's new, then one block per section) |
 | `about/`, `thoughts/`, `projects/`, `archive/` | Section pages; each just names its section |
-| `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer |
+| `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer; the footer ends with a faint Edit on GitHub pencil, bottom right (`_includes/edit-link.html`, web style 20261230a; at Joel's request, Dec 29), which opens the page's file, or `_data/home.yml` for pages built from it |
 | `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline) that open each item's page instead |
 | `_layouts/item.html` | One item on its own page, `/<section>/<id>/` (stub files hold only front matter); an item with `versions:` lists them below its article, newest first (`_includes/versions.html`) |
 | `_includes/card.html` | One homepage card; `home-section.html` is one homepage section; `thumb.html` is the shared thumbnail (image, letter mark or icon) |
@@ -50,16 +50,15 @@ Pushing to `main` publishes within about a minute.
   the full section page says more than a page of their own would.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
-  **Projects is different** (Joel, Dec 26: "show all projects that have been
-  updated in the last month and zip up the rest"): it shows every card whose
+  **Projects is different** (Joel, Dec 26: every project updated in the
+  last month shows, and the rest fold): it shows every card whose
   `updated: YYYY-MM-DD` (Pacific) is within `recent_days` (31) of the site
   build, and folds the rest. **When you publish to a project, bump its
   `updated:`.** A card with no `updated:` folds; if none is recent, the
   first 3 show.
-- **What's new** (Joel, Dec 28: "Keep it short about five lines and just
-  show the most recent dated updates"; then "Three lines exposed. Date,
-  series (maybe as a color coded chip) and plug … Aim for a grad school
-  audience without over selling"): `whats_new:` in `_data/home.yml` is a
+- **What's new** (Joel, Dec 28: short, the most recent dated updates only,
+  three lines showing, each a date, a series chip and a plug, written for a
+  graduate-school reader without overselling): `whats_new:` in `_data/home.yml` is a
   newest-first list of `{date, series, title, url}`. The homepage shows the
   first `show` (3) above Projects and folds the rest under "Show all N
   updates". **When you publish something people can watch or open, add one
@@ -130,9 +129,8 @@ Pushing to `main` publishes within about a minute.
   wherever the clip plays; the date is left out when the version's `dates:`
   already say it. **The narration's voice and the music need no
   mention** in a note, a tagline, an article or a `share_post:`. Nothing has to
-  name them anywhere, credits included (Joel, Dec 28: "It's OK to identify
-  things as artificial, but I think people will figure it out easily
-  enough"); only a CC BY recording stays credited where its licence needs
+  name them anywhere, credits included (Joel, Dec 28: people can tell for
+  themselves); only a CC BY recording stays credited where its licence needs
   it. The Share title and text name the playing video as well (a version: the item and the clip's date,
   then its note; an episode: the series and episode, then its tagline), and
   `assets/videos.js` swaps all of it when an older video plays.
@@ -152,8 +150,8 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261229d; Joel's project anatomy, Dec 28,
-  and his site standard): a project's landing page can use
+- **Project page** (web style 20261230a; Joel's project anatomy, Dec 28,
+  his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
   `/<project>/` is a redirect stub at the root (copy
@@ -162,16 +160,20 @@ Pushing to `main` publishes within about a minute.
   (Joel leaned to `viz` over `vis`, and Ops answered `viz`, Dec 29). A `vis/` made before then stays
   as a redirect stub to `viz/`, so no published link breaks.
   In Joel's order it shows:
-  1. the page: meta, title, tagline;
+  1. the page: meta; the title, which is the hashtag (`#TreeOfMath`, from
+     `hashtag:` without the #, in CamelCase; the browser tab and the link
+     preview keep the name and add it, `The Tree of Math (#TreeOfMath)`)
+     with the project's name under it, or the name
+     alone without a hashtag; then a chip for each link that is set,
+     **Discord channel** (`discord:`, an invite, `https://discord.gg/<code>`:
+     a `discord.com/channels/…` link opens only for members) and **YouTube
+     playlist** (`playlist:`); then the tagline. Each project has its own
+     channel (Joel, Dec 29), so there's no section-wide fallback: with no
+     `discord:` line, no chip;
   2. the **call to action**: `<project>/viz/` when it exists (or the older
      `vis/`), else `cta` and
-     `url`, else the newest version's; then **Talk on Discord**
-     (`discord:`, an invite, `https://discord.gg/<code>`: a
-     `discord.com/channels/…` link opens only for members). Each project has
-     its own channel (Joel, Dec 29), so there's no section-wide fallback:
-     with no `discord:` line, no Discord button; then **#Tag on YouTube** (`hashtag:` without the
-     #, opening `playlist:` or else the hashtag's page) and **Live code on
-     GitHub** (`code:`) when set. **`code:` must point at a public
+     `url`, else the newest version's; then the hashtag alone, linking to
+     its page on YouTube, and **Live code on GitHub** (`code:`) when set. **`code:` must point at a public
      repository only** (Ops, Dec 29), on its default branch: never
      `joelisjoel/Saga` or another private repository (`dendroslabs`
      included), never a link with a token or any query, never a `claude/…`
@@ -181,7 +183,13 @@ Pushing to `main` publishes within about a minute.
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then
      each version's;
-  5. **Past videos**: the rest, which play in the Latest player;
+  5. **Past videos**: the rest, which play in the Latest player. A version
+     with no `url` (video only, or an episode) keeps its `#id` on its first
+     video, wherever it plays (Start here, Latest or its Past videos card),
+     so published links to it still land; don't give a version an id the
+     page uses itself (`start`, `latest`, `explore`, `about`). An id the
+     article already carries (`{: #math}`, or a heading's) stays there, and
+     the version gets none;
   6. **Explore**: one card per version with a `url`, its "More about this
      version" holding `stats`, `more` and `source`;
   7. **About this project**: `more`.
@@ -216,8 +224,8 @@ Pushing to `main` publishes within about a minute.
   layout's Content-Security-Policy blocks anything third-party. The scripts are
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
-  `assets/videos.js` (plays Older videos in the main player; item and section
-  pages) and `assets/share.js` (Share… and Copy link in the Share menu under
+  `assets/videos.js` (plays Older videos in the main player; item, project
+  and section pages) and `assets/share.js` (Share… and Copy link in the Share menu under
   videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
   loosen the CSP in `_layouts/default.html` only deliberately.
 - Analytics: Google Tag Manager container `GTM-NVN5TL52` (added 2026-12-03

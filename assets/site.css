@@ -1111,8 +1111,9 @@ main > pre { overflow-x: auto; }
 
 .issue-links a { color: var(--accent); text-decoration: none; }
 
-/* Share menu under each video: copy of style/web/20261228a/share/share.css in
-   joelisjoel/sagan, pinned to that version. Unchanged below this comment. */
+/* Share menu under each video: copy of style/web/20261230a/share/share.css in
+   joelisjoel/Saga (unchanged since 20261228a), pinned to that version.
+   Unchanged below this comment. */
 /* The Share menu under a video (web style 20261228a, share/). Uses the site's
    tokens (tokens.css here, assets/site.css on the site). One pill in the
    "Link me" shape opens a small card of entries, one to a line. Teal only on
@@ -1224,9 +1225,9 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261229d/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
-/* Project page (web style 20261229d, as 20261229b; project/): Joel's anatomy of a project,
-   Dec 28. The page and its call to action, the intro video, the latest update
+/* Copy of style/web/20261230a/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Project page (web style 20261230a, project/): Joel's project anatomy,
+   Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
 .project-head { padding: 4px 0 24px; }
 .project-head .meta { margin: 0 0 4px; }
@@ -1251,3 +1252,33 @@ main > pre { overflow-x: auto; }
 .vcard-more summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; }
 .vcard-more .article { margin-top: 12px; }
 @media (min-width: 720px) { .vcards { grid-template-columns: 1fr 1fr; } }
+
+/* 20261230a: the hashtag title, the project's name under it, the link chips,
+   the hashtag link (the hashtag alone, so it stands out), and the anchors of
+   versions with no page of their own */
+.project-tagtitle { overflow-wrap: anywhere; }
+.project-name { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
+.project-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; padding: 0; list-style: none; }
+.project-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.project-chip svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.project-chip:hover, .project-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+.project-tag { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 1.05rem; font-weight: 800; text-decoration: none; }
+.project-tag svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.project-tag:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.project-anchor { display: block; height: 0; scroll-margin-top: 56px; }
+.project-page .older-card { scroll-margin-top: 56px; }
+.project-page .article [id] { scroll-margin-top: 56px; }
+.project-page .older-card:target .older-play { box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
+
+/* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Edit on GitHub (web style 20261230a, footer/): a barely visible pencil at
+   the bottom right of the footer (at Joel's request, Dec 29). About 1.5:1 at
+   rest on purpose; grey on hover, and a teal ring on keyboard focus. The
+   footer's last line keeps clear of it. */
+.footer .wrap { position: relative; }
+.footer .wrap > p:last-of-type { padding-right: 52px; }
+.edit-link { position: absolute; right: 0; bottom: -10px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: #2a2a2e; }
+.edit-link svg { width: 18px; height: 18px; }
+.edit-link:hover, .edit-link:focus-visible { color: var(--muted); }
+.edit-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-theme="light"] .edit-link { color: #cfdcdc; }

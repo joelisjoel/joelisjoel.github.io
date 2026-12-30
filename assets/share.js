@@ -1,6 +1,7 @@
-// copy of style/web/20261228c/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
-// The Share menu under a video (web style 20261228c, share/). Joel's house
-// standard, Dec 27: one Share menu for every way to share. Each .share box is
+// copy of style/web/20261230a/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261230a, share/, unchanged in
+// code since 20261228c). Joel's house standard, Dec 27: one Share menu for
+// every way to share. Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with
 // the #anchor of the item or version). Download and X are plain links already
 // written into the page, so they work without this script. This script adds
@@ -13,7 +14,7 @@
 // the site's CSP (script-src 'self'); no third-party code.
 (() => {
   // Analytics' standard link tags for each way of sharing (web style 20261228c;
-  // Joel, Dec 28: "utm ok"; the values are Distribution's). The campaign is the
+  // at Joel's request, Dec 28; the values are Distribution's). The campaign is the
   // video's id. They go in the query, before the #anchor, where they belong.
   const TAGS = {
     copy: { utm_source: 'copy_link', utm_medium: 'share' },

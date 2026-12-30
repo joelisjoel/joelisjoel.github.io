@@ -513,84 +513,6 @@ sections:
               Some countries are missing from the data, and adult sites are
               hidden unless you choose to show them; the page explains both.
               This version is kept as it was on December 23, 2026.
-      # The Tree of Knowledge: notes in projects/knowledgetree/CLAUDE.md. Every number
-      # here comes from projects/knowledgetree/viz/data/tree.json.
-      - id: knowledgetree
-        title: The Tree of Knowledge
-        meta: Visualization · 2026
-        updated: 2026-12-30
-        blurb: >-
-          10,000 ideas from Wikipedia as one tree you can fly through. Most hang
-          from another idea by a real link between the two articles.
-        # Rendered from the page itself (panels hidden)
-        image: /images/home/knowledgetree.jpg
-        poster: /projects/knowledgetree/videos/knowledgetree-intro-poster.jpg
-        # The video under Start here
-        intro: /projects/knowledgetree/videos/knowledgetree-intro.mp4
-        videos:
-          - file: /projects/knowledgetree/videos/knowledgetree-intro.mp4
-            poster: /projects/knowledgetree/videos/knowledgetree-intro-poster.jpg
-            title: "What shape is knowledge?"
-            date: 2026-12-30
-            note: >-
-              How a list of 10,000 articles grows into a tree, and what turns up on
-              its twigs (2:56).
-        hashtag: KnowledgeTree
-        code: https://github.com/joelisjoel/joelisjoel.github.io/tree/main/projects/knowledgetree
-        more: |
-          Wikipedia's editors keep a list of its
-          [vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles),
-          the ones they most want to get right, sorted into 11 fields and 251
-          topics. This tree grows 10,000 of them.
-
-          The boughs and branches are the editors' own headings. The twigs come
-          from the articles. Each idea hangs from a better-linked idea in its
-          topic, one that it shares a link with and is most like. That's true of
-          8,832 of the 10,000. The rest grow straight from their topic.
-
-          Nobody drew the shapes that come out. One twig runs from the
-          Pleistocene back to the Precambrian,
-          [nearly in the order of geological time](/projects/knowledgetree/viz/#view=deep-time),
-          though the tree was never given a date.
-
-          You can mark what you know, and the tree lights up that part of itself.
-          Your marks stay in your browser.
-
-          **What to keep in mind**
-
-          - The list and the links are from April 2022, collected in the
-            [wikivitals](https://github.com/ToineSayan/wikivitals-lvl5-04-2022)
-            dataset.
-          - Each field gets a share of the 10,000 by its size, evened out a little
-            so that small fields stay visible. So these aren't simply the 10,000
-            most-linked articles.
-          - Many links don't mean an idea matters more. The New York Times has the
-            most, because so many articles mention it.
-
-          The descriptions are by Wikipedia's contributors, under
-          [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
-        versions:
-          - id: first
-            title: "First version · twigs from links"
-            dates: Dec 30, 2026
-            blurb: >-
-              Fly from the trunk to a single idea, see what it hangs from, and
-              where it links across the tree.
-            url: /projects/knowledgetree/viz/
-            cta: Explore the tree
-            image: /images/versions/knowledgetree-first.jpg
-            stats:
-              - n: "10,000"
-                label: ideas, each one a Wikipedia article
-              - n: "8,832"
-                label: that hang from another idea by a real link
-              - n: "9,931"
-                label: with a link to another field
-            source:
-              - repo: ToineSayan/wikivitals-lvl5-04-2022
-                commit: e88115f6bfe211c9bfae4c291a2eff713297e07f
-                note: Wikipedia's vital articles, April 2022
-
       # Not in the deck yet: first as the newest project. Move it to match
       # the deck once it has a slide.
       - id: treeofmath
@@ -1511,6 +1433,84 @@ sections:
               of the Riemann Hypothesis, it has no finished theorem at the top.
 
               The clips stopped when the fleet regrouped on December 7.
+
+      # The Tree of Knowledge: notes in projects/knowledgetree/CLAUDE.md. Every number
+      # here comes from projects/knowledgetree/viz/data/tree.json.
+      - id: knowledgetree
+        title: The Tree of Knowledge
+        meta: Visualization · 2026
+        updated: 2026-12-30
+        blurb: >-
+          10,000 ideas from Wikipedia as one tree you can fly through. Most hang
+          from another idea by a real link between the two articles.
+        # Rendered from the page itself (panels hidden)
+        image: /images/home/knowledgetree.jpg
+        poster: /projects/knowledgetree/videos/knowledgetree-intro-poster.jpg
+        # The video under Start here
+        intro: /projects/knowledgetree/videos/knowledgetree-intro.mp4
+        videos:
+          - file: /projects/knowledgetree/videos/knowledgetree-intro.mp4
+            poster: /projects/knowledgetree/videos/knowledgetree-intro-poster.jpg
+            title: "What shape is knowledge?"
+            date: 2026-12-30
+            note: >-
+              How a list of 10,000 articles grows into a tree, and what turns up on
+              its twigs (2:56).
+        hashtag: KnowledgeTree
+        code: https://github.com/joelisjoel/joelisjoel.github.io/tree/main/projects/knowledgetree
+        more: |
+          Wikipedia's editors keep a list of its
+          [vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles),
+          the ones they most want to get right, sorted into 11 fields and 251
+          topics. This tree grows 10,000 of them.
+
+          The boughs and branches are the editors' own headings. The twigs come
+          from the articles. Each idea hangs from a better-linked idea in its
+          topic, one that it shares a link with and is most like. That's true of
+          8,832 of the 10,000. The rest grow straight from their topic.
+
+          Nobody drew the shapes that come out. One twig runs from the
+          Pleistocene back to the Precambrian,
+          [nearly in the order of geological time](/projects/knowledgetree/viz/#view=deep-time),
+          though the tree was never given a date.
+
+          You can mark what you know, and the tree lights up that part of itself.
+          Your marks stay in your browser.
+
+          **What to keep in mind**
+
+          - The list and the links are from April 2022, collected in the
+            [wikivitals](https://github.com/ToineSayan/wikivitals-lvl5-04-2022)
+            dataset.
+          - Each field gets a share of the 10,000 by its size, evened out a little
+            so that small fields stay visible. So these aren't simply the 10,000
+            most-linked articles.
+          - Many links don't mean an idea matters more. The New York Times has the
+            most, because so many articles mention it.
+
+          The descriptions are by Wikipedia's contributors, under
+          [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+        versions:
+          - id: first
+            title: "First version · twigs from links"
+            dates: Dec 30, 2026
+            blurb: >-
+              Fly from the trunk to a single idea, see what it hangs from, and
+              where it links across the tree.
+            url: /projects/knowledgetree/viz/
+            cta: Explore the tree
+            image: /images/versions/knowledgetree-first.jpg
+            stats:
+              - n: "10,000"
+                label: ideas, each one a Wikipedia article
+              - n: "8,832"
+                label: that hang from another idea by a real link
+              - n: "9,931"
+                label: with a link to another field
+            source:
+              - repo: ToineSayan/wikivitals-lvl5-04-2022
+                commit: e88115f6bfe211c9bfae4c291a2eff713297e07f
+                note: Wikipedia's vital articles, April 2022
 
       - id: dendros
         title: Dendros

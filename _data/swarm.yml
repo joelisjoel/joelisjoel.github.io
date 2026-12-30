@@ -35,7 +35,7 @@ message_unit: 5              # one thin line for every this many messages (round
 messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)
 messages_to: "2026-12-30"
 messages_hours: 21           # its length: the page says how long, never a time of day
-messages_pending: [voice, tb, knowtree]   # agents whose own count hasn't come in: their bundles show only what others sent them (remove one when its count lands)
+messages_pending: [tb, knowtree]   # agents whose own count hasn't come in: their bundles show only what others sent them (remove one when its count lands)
 
 # Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
 # gold and red for the families, its teal for the inputs and outputs.
@@ -124,3 +124,6 @@ messages:
   - [quality, tree, 2]
   - [quality, music, 2]
   - [quality, tb, 1]
+  - [voice, ops, 4]
+  - [voice, quality, 4]
+  - [voice, visual, 1]

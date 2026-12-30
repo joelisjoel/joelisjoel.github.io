@@ -161,8 +161,9 @@ Pushing to `main` publishes within about a minute.
   as a redirect stub to `viz/`, so no published link breaks.
   In Joel's order it shows:
   1. the page: meta; the title, which is the hashtag (`#TreeOfMath`, from
-     `hashtag:` without the #, in CamelCase; also the browser tab's and the
-     link preview's title) with the project's name under it, or the name
+     `hashtag:` without the #, in CamelCase; the browser tab and the link
+     preview keep the name and add it, `The Tree of Math (#TreeOfMath)`)
+     with the project's name under it, or the name
      alone without a hashtag; then a chip for each link that is set,
      **Discord channel** (`discord:`, an invite, `https://discord.gg/<code>`:
      a `discord.com/channels/…` link opens only for members) and **YouTube

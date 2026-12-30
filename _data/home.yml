@@ -64,6 +64,11 @@ whats_new:
   items:
     - date: 2026-12-30
       series: pnp
+      title: "Is finding harder than checking?"
+      subtitle: "P vs NP, chapter 1: finding primes caught up with checking them. Can the hardest puzzles do the same?"
+      url: /projects/pnp/tour/#kinds
+    - date: 2026-12-30
+      series: pnp
       title: "The P vs NP agents hit pause"
       subtitle: "What OpenGoat's agents left open when they paused, lit up on the map."
       url: /projects/pnp/#daily
@@ -1290,7 +1295,7 @@ sections:
                 share: false
             stats:
               - n: "9"
-                label: "videos, 25 minutes in all: a start, seven chapters and a review"
+                label: "videos, 23 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"

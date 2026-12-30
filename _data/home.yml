@@ -233,6 +233,11 @@ sections:
       # is Joel's essay, published as written; the figures are key frames of v3.
       - id: data_arts
         title: Data Arts Working Group
+        # The Projects tab of /dawg/ (Joel, Dec 30): the Data Arts projects
+        # only, in this section's order, as the same cards as /projects/.
+        # A new Data Arts project adds its id here; an id not on the site
+        # yet is skipped. Off it: Skywyrm, Dendros and Math Games
+        dawg_projects: [thought-balloons, treeofmath, riemann, riemann101, pnp, knowledgetree, consciousness]
         meta: Pitch · video and essay · 2026
         updated: 2026-12-17
         blurb: Spark joy with data
@@ -1568,7 +1573,8 @@ sections:
           how much does your choice actually change the outcome?
 
   - id: about
-    title: About
+    # "About Joel" (Joel, Dec 30): the section tab, its heading and the page
+    title: About Joel
     page: /about/
     see_all: Full bio
     style: list

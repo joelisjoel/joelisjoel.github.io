@@ -258,11 +258,24 @@ summary:focus-visible {
   .tabs a.linkme { padding: 4px 10px; font-size: 0.85rem; }
 }
 
+/* Phones up to 410px (most iPhones are 390-393): a little tighter, so the
+   tabs and Link me fit with "About Joel" (Joel, Dec 30) */
+@media (max-width: 410px) {
+  .tabs a { padding-left: 4px; padding-right: 4px; font-size: 0.9rem; }
+}
+
 /* Smallest phones (320-380px): tighter still, so Link me stays on screen */
 @media (max-width: 380px) {
   .tabs ul { padding: 0 6px 0 2px; }
   .tabs a { padding-left: 4px; padding-right: 4px; font-size: 0.85rem; }
   .tabs a.linkme { padding: 3px 8px; font-size: 0.78rem; }
+}
+
+/* 320px: the narrowest, so the five still fit */
+@media (max-width: 340px) {
+  .tabs ul { padding: 0 4px 0 2px; }
+  .tabs a { padding-left: 3px; padding-right: 3px; font-size: 0.78rem; }
+  .tabs a.linkme { padding: 3px 6px; font-size: 0.72rem; }
 }
 
 /* ---------- Hero ---------- */
@@ -735,6 +748,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .gcard-title a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the link */
 .gcard:hover .gcard-title { color: var(--accent); }
 .gcard-tagline { margin: 6px 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+/* A project with a hashtag is titled by it, its name under it (Joel, Dec 30) */
+.gcard-name { margin: 2px 0 0; color: var(--ink); font-size: 1rem; font-weight: 600; }
 .gcard.is-todo { border-style: dashed; }
 
 /* Embedded YouTube player: full width of the text column, 16:9 */
@@ -1317,3 +1332,14 @@ main > pre { overflow-x: auto; }
 .dawg-why { margin-top: 20px; }
 .dawg-why .article, .dawg-tab-body { max-width: 68ch; }
 .dawg-tab-body { margin-top: 8px; }
+.dawg-projects { margin-top: 20px; }
+/* Three tabs on one row on a phone from 375px wide; narrower ones wrap */
+@media (max-width: 480px) {
+  .dawg-tabs ul { gap: 2px; }
+  .dawg-tabs a { padding: 0 8px; font-size: 0.95rem; }
+}
+/* Discord as a button in its own colour (Joel, Dec 30): Discord's blurple,
+   white text at 4.6:1, on both themes */
+.project-chip.dawg-discord { border-color: #5865F2; background: #5865F2; color: #FFFFFF; }
+.project-chip.dawg-discord:hover, .project-chip.dawg-discord:focus-visible { border-color: #4752C4; background: #4752C4; color: #FFFFFF; }
+.project-chip.dawg-discord:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

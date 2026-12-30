@@ -1,8 +1,8 @@
 // The Tree of Knowledge, the page: loads the tree, then shows it in 3D on a
 // wide screen (tree3d.js) or one level at a time on a phone (phone.js, the
 // house phone view). The same address opens the same thing on both.
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261230a';
-import { KnowledgeState, STATES } from './marks.js?v=20261230a';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261230b';
+import { KnowledgeState, STATES } from './marks.js?v=20261230b';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -13,7 +13,7 @@ const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-')
 const SMALL = matchMedia('(max-width: 760px), (max-height: 520px)');
 const PIECE = 'knowledgetree';
 const TITLE = 'The Tree of Knowledge';
-const POST = '10,000 ideas from Wikipedia as one tree. Every twig is a real link between two articles, and some twigs tell a story: one runs back through geological time, though the tree was never given a date.';
+const POST = '10,000 ideas from Wikipedia as one tree. Most hang from another idea by a real link between the two articles, and some twigs tell a story: one runs back through geological time, though the tree was never given a date.';
 
 const marks = new KnowledgeState();
 let T, D = null, COLORS = [];
@@ -23,7 +23,7 @@ let detailReady;
 boot().catch((e) => { $('wait').textContent = 'The tree didn’t load. Check your connection and reload the page.'; $('bar').hidden = true; console.error(e); });
 
 async function boot() {
-  T = await load('data/tree.json?v=20261230a', (share) => { $('bar').firstElementChild.style.width = `${Math.round(share * 100)}%`; });
+  T = await load('data/tree.json?v=20261230b', (share) => { $('bar').firstElementChild.style.width = `${Math.round(share * 100)}%`; });
   const n = T.name.length;
   kindOf = T.kind.map((k) => T.kinds[k]);
   kids = T.name.map(() => []);
@@ -34,7 +34,7 @@ async function boot() {
     keyOf[i] = i === 0 ? '' : kindOf[i] === 'concept' ? `idea-${T.pageid[i]}` : (keyOf[T.parent[i]] ? keyOf[T.parent[i]] + '/' : '') + slug(T.name[i]);
     byKey.set(keyOf[i], i);
   }
-  detailReady = fetch('data/detail.json?v=20261230a').then((r) => (r.ok ? r.json() : null)).then((d) => { D = d; }).catch(() => {});
+  detailReady = fetch('data/detail.json?v=20261230b').then((r) => (r.ok ? r.json() : null)).then((d) => { D = d; }).catch(() => {});
   if (SMALL.matches) phone(); else await wide();
   $('loading').hidden = true;
   SMALL.addEventListener('change', () => location.reload());
@@ -132,7 +132,7 @@ const WALK = [
   { name: 'walk-1', idea: 'Photosynthesis', dist: 9, title: 'Step 1 · One dot is one idea', line: 'Photosynthesis, one Wikipedia article',
     text: () => `This dot is the article on photosynthesis. The bigger a dot, the more of Wikipedia’s vital articles link to it: ${fmt(T.score[find('Photosynthesis')])} for this one. The color is its field, here the life sciences.` },
   { name: 'walk-2', idea: 'Photosynthesis', middle: true, dist: 9, title: 'Step 2 · A twig is a real link', line: 'Photosynthesis hangs from metabolism',
-    text: () => 'The amber line runs down to metabolism, because the two articles link and more articles link to metabolism. Every twig on the tree is made this way. 8,832 of the 10,000 ideas hang from another idea. The rest grow straight from their topic.' },
+    text: () => 'The amber line runs down to metabolism, because the two articles link and more articles link to metabolism. 8,832 of the 10,000 ideas hang from another idea. The rest grow straight from their topic.' },
   { name: 'walk-3', node: () => topicOf(find('Photosynthesis')), dist: 46, title: 'Step 3 · A crown is a topic', line: 'Biological processes and physiology',
     text: () => { const t = topicOf(find('Photosynthesis')); return `These ${some(T.mass[t], 'idea')} are one topic, “${T.name[t]}”. The topics are Wikipedia’s own. A crown’s area grows with the number of ideas in it.`; } },
   { name: 'walk-4', node: () => pathOf(find('Photosynthesis'))[0], dist: 100, title: 'Step 4 · A bough is a field', line: 'The life sciences',
@@ -152,7 +152,7 @@ const NAMED = new Map([...WALK, ...STORIES].map((v) => [v.name, v]));
 
 // ---------------------------------------------------------------- wide: the whole tree in 3D
 async function wide() {
-  const { KnowledgeTreeVis, DOMAIN_COLORS } = await import('./tree3d.js?v=20261230a');
+  const { KnowledgeTreeVis, DOMAIN_COLORS } = await import('./tree3d.js?v=20261230b');
   COLORS = DOMAIN_COLORS;
   $('wide').hidden = false;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -364,8 +364,8 @@ function readFirst(spec) {
 
 // ---------------------------------------------------------------- phone: one level at a time
 async function phone() {
-  const { phoneView } = await import('./phone.js?v=20261230a');
-  COLORS = (await import('./colors.js?v=20261230a')).DOMAIN_COLORS;
+  const { phoneView } = await import('./phone.js?v=20261230b');
+  COLORS = (await import('./colors.js?v=20261230b')).DOMAIN_COLORS;
   document.documentElement.classList.add('vz-phone'); document.body.classList.add('vz-phone');
   $('phone').hidden = false;
   // A link made on a wide screen (#view=…&sel=…) opens the same idea here

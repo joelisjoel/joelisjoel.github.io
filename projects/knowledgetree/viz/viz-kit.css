@@ -1,9 +1,10 @@
-/* copy of style/viz/20261229b/viz-kit.css (joelisjoel/Saga), pinned */
-/* Viz kit · 20261229b (as 20261229a: the review-state colours for phone/; otherwise as 20261228a, the one Share menu). Shared frame for full-screen visualizations:
+/* copy of style/viz/20261230a/viz-kit.css (joelisjoel/Saga), pinned */
+/* Viz kit · 20261230a (style/viz/20261230a/viz-kit.css in joelisjoel/Saga: the stamp names the project, and vz-scroll for a page that scrolls; otherwise as 20261229b). Shared frame for full-screen visualizations:
    HUD panel, breadcrumb, control bar, hint line, popover, loading box,
    (20261213a) the Views menu and Share panel that viewlink.js opens, and
    (20261226a) the quiet corner credits, as in the videos: two corners
-   (Joel's pick, Dec 27), with the four-corner and one-line layouts kept.
+   (Joel's pick, Dec 27), with the four-corner and one-line layouts kept,
+   and (20261230a) .vz-scroll for a page that scrolls.
    Pages set their own palette by overriding the custom properties. */
 
 :root {
@@ -32,6 +33,14 @@
 
 html, body { margin: 0; height: 100%; background: var(--vz-bg); color: var(--vz-fg);
   font: 15px/1.45 var(--vz-sans); overflow: hidden; }
+/* 20261230a: a page that scrolls (a test, a story, a list) puts vz-scroll on
+   html and body. The full-screen rule above pins both to the screen's height
+   and hides what overflows, so such a page could not be scrolled at all, by
+   finger or wheel: its last lines stayed under the fixed bar or below the
+   screen (the style explorer, Dec 30). The page grows and scrolls instead,
+   and the stamp scrolls away with the top of the page. */
+html.vz-scroll, body.vz-scroll { height: auto; min-height: 100%; overflow: visible; }
+body.vz-scroll .vz-stamp, body.vz-scroll .vz-tag, body.vz-scroll .vz-date { position: absolute; }
 [hidden] { display: none !important; }
 a { color: var(--vz-main); text-underline-offset: 2px; }
 
@@ -65,8 +74,9 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
 /* 20261226a: quiet corner credits, as in the videos (video 20261227a).
    Small monospace at half strength: there to be found, never to compete with
    the picture. Three layouts share these rules (README, Corners):
-     two  (the house layout; Joel, Dec 27: "let's try B for now")
-          .vz-stamp upper left: "#DataArtsWG · 2026-12-27";
+     two  (the house layout, Joel's pick, Dec 27)
+          .vz-stamp upper left: "#DataArts > #TreeOfMath · 2026-12-30"
+          (20261230a: the group, then the project's own tag);
           .vz-credits lower right: "data by … · art by …", two lines on phones.
      four .vz-tag, .vz-date, .vz-data, .vz-mark, one per corner.
      line .vz-credits.vz-line: everything on one line under the hint.

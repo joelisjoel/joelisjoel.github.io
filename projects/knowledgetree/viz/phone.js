@@ -1,11 +1,10 @@
-/* copy of style/viz/20261229b/phone/phone.js (joelisjoel/Saga), pinned */
-// Viz phone view · 20261229b (style/viz/20261229b/phone/phone.js)
+/* copy of style/viz/20261230a/phone/phone.js (joelisjoel/Saga), pinned */
+// Viz phone view · 20261230a, as 20261229b (style/viz/20261230a/phone/phone.js in joelisjoel/Saga)
 //
-// A tree, one level on screen at a time, for phones. Joel, Dec 28, on Left to
-// Solve's tree: thin lines aren't natural tap targets, he expects a round node
-// for each entity, the pop-up should show the nesting, and "navigating these
-// complex visualizations on a phone is taxing and difficult". The rules are in
-// README.md, "Phone-first".
+// A tree, one level on screen at a time, for phones (at Joel's request, Dec 28,
+// on Left to Solve's tree): a round node to tap for each entity, never a thin
+// line, and a pop-up that shows the nesting, because a big tree drawn whole
+// is hard work on a phone. The rules are in README.md, "Phone-first".
 //
 // Lifted from Left to Solve's phone draft of the tree of math (Dec 28, staging
 // 10d2ce3), with its data taken out: the arch of up to eight nodes, "+N more",

@@ -9,7 +9,7 @@
 // What each mark shows: ../README.md.
 
 import * as THREE from './vendor/three.module.min.js';
-import { DOMAIN_COLORS } from './colors.js?v=20261230b';
+import { DOMAIN_COLORS } from './colors.js?v=20261230c';
 
 export { DOMAIN_COLORS };
 

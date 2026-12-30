@@ -1,5 +1,5 @@
-/* copy of style/viz/20261229b/viewlink.js (joelisjoel/Saga), pinned */
-// Viz view links · 20261229b, as 20261229a (style/viz/20261229b/viewlink.js)
+/* copy of style/viz/20261230a/viewlink.js (joelisjoel/Saga), pinned */
+// Viz view links · 20261230a, as 20261229a (style/viz/20261230a/viewlink.js in joelisjoel/Saga)
 //
 // Gives every view of a visualization an address (#view=…&at=…&sel=…), keeps
 // the address bar on the view as the reader moves, and wires the Views menu
@@ -383,10 +383,10 @@ function count(piece, s, method) {
 }
 
 /**
- * The Share menu (20261228a, Joel's house standard): sharing in all its modes
- * behind one Share button. Joel, Dec 27: "Share, copy link, x download are all
- * modes of sharing. Collapse into a single "share" menu. X link is probably
- * redundant unless is has pre written explanation."
+ * The Share menu (20261228a, the house standard, at Joel's request, Dec 27):
+ * sharing in all its modes behind one Share button. Share, Copy link and
+ * Download are all ways of sharing, so they live in one menu, and Post on X
+ * only earns a place when the piece has a written post to go with it.
  *
  * Top to bottom: what will be shared, in plain words; Share… (the phone's own
  * share sheet, only where the browser has one); Copy link; Download (only if

@@ -1,8 +1,8 @@
 // The Tree of Knowledge, the page: loads the tree, then shows it in 3D on a
 // wide screen (tree3d.js) or one level at a time on a phone (phone.js, the
 // house phone view). The same address opens the same thing on both.
-import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261230b';
-import { KnowledgeState, STATES } from './marks.js?v=20261230b';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel, shareFrom } from './viewlink.js?v=20261230c';
+import { KnowledgeState, STATES } from './marks.js?v=20261230c';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -23,7 +23,7 @@ let detailReady;
 boot().catch((e) => { $('wait').textContent = 'The tree didn’t load. Check your connection and reload the page.'; $('bar').hidden = true; console.error(e); });
 
 async function boot() {
-  T = await load('data/tree.json?v=20261230b', (share) => { $('bar').firstElementChild.style.width = `${Math.round(share * 100)}%`; });
+  T = await load('data/tree.json?v=20261230c', (share) => { $('bar').firstElementChild.style.width = `${Math.round(share * 100)}%`; });
   const n = T.name.length;
   kindOf = T.kind.map((k) => T.kinds[k]);
   kids = T.name.map(() => []);
@@ -34,7 +34,7 @@ async function boot() {
     keyOf[i] = i === 0 ? '' : kindOf[i] === 'concept' ? `idea-${T.pageid[i]}` : (keyOf[T.parent[i]] ? keyOf[T.parent[i]] + '/' : '') + slug(T.name[i]);
     byKey.set(keyOf[i], i);
   }
-  detailReady = fetch('data/detail.json?v=20261230b').then((r) => (r.ok ? r.json() : null)).then((d) => { D = d; }).catch(() => {});
+  detailReady = fetch('data/detail.json?v=20261230c').then((r) => (r.ok ? r.json() : null)).then((d) => { D = d; }).catch(() => {});
   if (SMALL.matches) phone(); else await wide();
   $('loading').hidden = true;
   SMALL.addEventListener('change', () => location.reload());
@@ -152,7 +152,7 @@ const NAMED = new Map([...WALK, ...STORIES].map((v) => [v.name, v]));
 
 // ---------------------------------------------------------------- wide: the whole tree in 3D
 async function wide() {
-  const { KnowledgeTreeVis, DOMAIN_COLORS } = await import('./tree3d.js?v=20261230b');
+  const { KnowledgeTreeVis, DOMAIN_COLORS } = await import('./tree3d.js?v=20261230c');
   COLORS = DOMAIN_COLORS;
   $('wide').hidden = false;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -299,7 +299,7 @@ async function wide() {
     const g = c.getContext('2d'), k = src.width / innerWidth; g.fillStyle = '#000103'; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0); g.scale(k, k);
     g.shadowColor = '#000103'; g.shadowBlur = 5; g.textBaseline = 'middle';
     for (const l of pool) { if (l.hidden) continue; const r = l.getBoundingClientRect(), css = getComputedStyle(l); g.font = `${css.fontWeight} ${css.fontSize} system-ui, sans-serif`; g.fillStyle = css.color; g.fillText(l.textContent, r.left + 12, r.top + r.height / 2); }
-    g.font = '11px ui-monospace, monospace'; g.fillStyle = 'rgba(238,240,255,.6)'; g.fillText('#DataArtsWG · 2026-12-30', 16, 16);
+    g.font = '11px ui-monospace, monospace'; g.fillStyle = 'rgba(238,240,255,.6)'; g.fillText('#DataArts > #KnowledgeTree · 2026-12-30', 16, 16);
     g.textAlign = 'right'; g.fillText('data by Wikipedia · art by @joelisjoel + Claude', innerWidth - 16, innerHeight - 16);
     return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png'));
   }
@@ -364,8 +364,8 @@ function readFirst(spec) {
 
 // ---------------------------------------------------------------- phone: one level at a time
 async function phone() {
-  const { phoneView } = await import('./phone.js?v=20261230b');
-  COLORS = (await import('./colors.js?v=20261230b')).DOMAIN_COLORS;
+  const { phoneView } = await import('./phone.js?v=20261230c');
+  COLORS = (await import('./colors.js?v=20261230c')).DOMAIN_COLORS;
   document.documentElement.classList.add('vz-phone'); document.body.classList.add('vz-phone');
   $('phone').hidden = false;
   // A link made on a wide screen (#view=…&sel=…) opens the same idea here

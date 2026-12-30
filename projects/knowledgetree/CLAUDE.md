@@ -4,7 +4,7 @@ Not published (listed in `exclude:` in `_config.yml`, with `README.md` and `data
 
 - `index.html`: the project page (`layout: project`; the item is `knowledgetree` in `_data/home.yml`). `/knowledgetree/` at the root is its short link.
 - `viz/`: the tree. `index.html` holds a wide layout and a phone layout; `app.js` picks one by the screen. `tree3d.js` draws the 3D tree and works out no positions of its own.
-- `viz/viz-kit.css`, `viewlink.js`, `phone.js`, `phone.css`: pinned copies of the house kit (Style: viz 20261229b). Don't edit them here.
+- `viz/viz-kit.css`, `viewlink.js`, `phone.js`, `phone.css`: pinned copies of the house kit (Style: viz 20261230a). Don't edit them here.
 - `viz/vendor/`: three.js r170 (MIT).
 - `viz/data/`: `tree.json` (loaded first) and `detail.json` (descriptions and links, loaded after).
 - `README.md`: what each mark shows. Quality checks the picture against it, so change both together.

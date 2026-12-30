@@ -1,12 +1,12 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261230e/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230f/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
   update, past videos, the interactive viz; then the article. Web style
-  20261230e, project/. The page's front matter sets `section:`, `item:` (ids
+  20261230f, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   The title is the project's hashtag (#ThoughtBalloons) when it has one, the
@@ -39,6 +39,15 @@ layout: default
   section, and Copy link gives it in place of #start or #latest, so a link
   shared today lands on the video today and keeps opening that video after a
   newer one takes its place. #start and #latest stay the sections' ids.
+
+  Latest is the newest video that can be shared (20261230f, Riemann's ask,
+  Dec 30): a video with `share: false` (a draft) is passed over when a
+  shareable one comes after it, and waits in Past videos, where it offers only
+  Download. When every video is a draft, or the item has `share: false`,
+  Latest is the newest, as before. Start here's picture follows the same
+  rule as Latest's: the video's own `poster:`, else `<name>-poster.jpg` next
+  to it, else the item's `poster:`. Both now find `<name>-poster.jpg` for a
+  file with a `?v=` on it too (Latest's missed it before).
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", page.section | first -%}
 {%- assign it = s.items | where: "id", page.item | first -%}
@@ -52,6 +61,14 @@ layout: default
 {%- if it.intro %}{% assign intro = all | where: "file", it.intro | first %}{% endif -%}
 {%- if intro %}{% assign rest = all | where_exp: "v", "v.file != it.intro" %}{% else %}{% assign rest = all %}{% endif -%}
 {%- assign latest = rest.first -%}
+{%- comment -%} Latest: the newest shareable video, unless the item itself is a draft; the Past videos row then starts with it, since older-videos.html skips its first video as the one playing (20261230f) {%- endcomment -%}
+{%- unless it.share == false -%}
+  {%- for v in rest %}{% unless v.share == false %}{% assign latest = v %}{% break %}{% endunless %}{% endfor -%}
+{%- endunless -%}
+{%- if latest and latest.file != rest.first.file -%}
+  {%- assign others = rest | where_exp: "v", "v.file != latest.file" -%}
+  {%- assign rest = "" | split: "" | push: latest | concat: others -%}
+{%- endif -%}
 {%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/viz/ (Joel's site standard; viz, not vis, Dec 29): a page or a stub there wins; the older <project>/vis/ still counts while a project moves {%- endcomment -%}
 {%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}
 {%- unless cta_url -%}
@@ -165,11 +182,13 @@ layout: default
   {%- assign sid = intro.file | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
   {%- capture stitle %}{{ it.title }}: start here{% endcapture %}
   {%- if intro.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
+  {%- assign iposter = intro.poster %}
+  {%- unless iposter %}{% assign guess = intro.file | split: '?' | first | replace: '.mp4', '-poster.jpg' %}{% assign hit = site.static_files | where: 'path', guess | first %}{% if hit %}{% assign iposter = guess %}{% else %}{% assign iposter = it.poster %}{% endif %}{% endunless %}
   <section class="version project-intro" id="start" aria-labelledby="start-h">
     {%- assign ids = intro_ids | split: ' ' %}{% for a in ids %}<span class="project-anchor" id="{{ a }}"></span>{% endfor %}{% if intro_vid %}<span class="project-anchor" id="{{ intro_vid }}"></span>{% endif %}
     <h2 class="project-h" id="start-h">Start here</h2>
     <div class="version-media">
-      <video class="player player-file" src="{{ intro.file }}"{% if intro.poster %} poster="{{ intro.poster }}"{% elsif it.poster %} poster="{{ it.poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }}: start here (video)"></video>
+      <video class="player player-file" src="{{ intro.file }}"{% if iposter %} poster="{{ iposter }}"{% endif %} controls preload="none" playsinline title="{{ it.title }}: start here (video)"></video>
       {% include share.html url=page.url anchor=intro_link id=sid title=stitle text=intro.note post=it.share_post file=intro.file links=slinks %}
       {% include video-note.html show_date=false note=intro.note base=stitle blurb=it.blurb %}
     </div>
@@ -182,7 +201,7 @@ layout: default
   {%- capture stitle %}{{ it.title }}{% if vdate != '' %} · {{ vdate }}{% endif %}{% endcapture %}
   {%- if latest.share == false %}{% assign slinks = false %}{% else %}{% assign slinks = true %}{% endif %}
   {%- assign lposter = latest.poster %}
-  {%- unless lposter %}{% assign guess = latest.file | replace: '.mp4', '-poster.jpg' %}{% assign hit = site.static_files | where: 'path', guess | first %}{% if hit %}{% assign lposter = guess %}{% endif %}{% endunless %}
+  {%- unless lposter %}{% assign guess = latest.file | split: '?' | first | replace: '.mp4', '-poster.jpg' %}{% assign hit = site.static_files | where: 'path', guess | first %}{% if hit %}{% assign lposter = guess %}{% endif %}{% endunless %}
   <section class="version project-latest" id="latest" aria-labelledby="latest-h">
     {%- assign ids = latest_ids | split: ' ' %}{% for a in ids %}<span class="project-anchor" id="{{ a }}"></span>{% endfor %}{% if latest_vid %}<span class="project-anchor" id="{{ latest_vid }}"></span>{% endif %}
     <h2 class="project-h" id="latest-h">Latest</h2>

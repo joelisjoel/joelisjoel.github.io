@@ -41,8 +41,8 @@ contribution follows. It grows as we learn.
   readers, and labels, shapes or underlines carry the meaning too.
 - **Honest motion.** Animation shows real change in the data. Nothing moves
   just to look busy.
-- **Corners on every frame**: "#DataArts > #Project" upper left, the date
-  upper right, "data by …" lower left and "art by …" lower right.
+- **Two corners on every frame**: "#DataArts > #Project · date" upper
+  left, and "data by …" over "art by …" lower right.
 - **Name the people** behind the data and the ideas on the viz itself, with
   links, not only in the video.
 
@@ -74,8 +74,8 @@ contribution follows. It grows as we learn.
 
 ## Privacy
 
-- No family names, children's names, contact details or places in anything
-  public.
+- No family members' names, children's names, contact details, or home and
+  school locations in anything public.
 - Videos made for children carry no Discord link: Discord is for 13 and up.
 
 ## Join in

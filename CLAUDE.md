@@ -292,3 +292,9 @@ Pushing to `main` publishes within about a minute.
 gem install github-pages
 jekyll build -d /tmp/site && python3 -m http.server -d /tmp/site 8000
 ```
+
+GitHub Pages builds with Jekyll 3.10 and Liquid 4.0.4 (the `github-pages`
+gem), so build with that before merging, not with a newer Jekyll: a newer
+one accepts things Pages refuses, and a failed build stops every deploy
+until it's fixed. The one that bit (Dec 30): `where_exp` takes a single
+condition there, with no `and` or `or`; use a `for` loop with `if`.

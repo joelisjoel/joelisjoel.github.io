@@ -1259,7 +1259,7 @@ sections:
             more: "OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.”\n\nWe looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal.\n\nSeventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Five more had a finding sent back unfinished; like the field, we count those as closed without a result.\n\nAcross the whole project, **26,435** tasks were waiting. None of this says which side is right."
             source:
               - repo: joelisjoel/joelisjoel
-                commit: 00ee65b740491762c42678f6cab87224b6278a37
+                commit: 0692790f88a4779b04e6c0f41627c49a9ba7d1fc
                 path: pnp/tourvid/d1230/sources.md
                 note: the source of every line
           - id: tour
@@ -1423,9 +1423,9 @@ sections:
 
               By December 6, 144,691 lemmas were checked. Nothing proved
               supports P = NP, and no lemma even states P ≠ NP. The picture
-              shows effort and shape, not distance. It follows Mirza's
+              shows effort and shape, not distance. Unlike Mirza's
               [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
-              of the Riemann Hypothesis.
+              of the Riemann Hypothesis, it has no finished theorem at the top.
 
               The clips stopped when the fleet regrouped on December 7.
 

@@ -131,8 +131,7 @@ function isUnusual(v, d, ri) {
   if (!v.unusualSets) v.unusualSets = (v.unusual || []).map((a) => new Set(a));
   return !!(v.unusualSets[d] && v.unusualSets[d].has(ri));
 }
-// V4: the day's five picks (Joel, Dec 25: "show the top 5 most interesting items
-// each time"): the biggest jumps over each balloon's own usual level
+// V4: the day's five picks (Joel, Dec 25): the biggest jumps over each balloon's own usual level
 // (data-tools/picks.py). record index -> [rank, ratio x 10 or 0 for new].
 function pickMap(v, d) {
   if (!v.pickMaps) v.pickMaps = new Map();

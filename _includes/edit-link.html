@@ -1,0 +1,15 @@
+{%- comment -%} Copy of style/web/20261230a/footer/edit-link.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%}
+  Edit on GitHub (web style 20261230a, footer/; at Joel's request, Dec 29): a
+  barely visible pencil at the bottom right of the footer, on every page that
+  uses the default layout, so Joel can edit a page's source directly. Copy
+  this file to the site's _includes/edit-link.html and include it as the last
+  thing inside the footer's .wrap. It opens the page's own file in GitHub's
+  editor; pages built from _data/home.yml (the homepage, sections, items and
+  projects) open that file instead. Faint at rest; on hover and keyboard focus
+  it shows in full, with a focus ring. A 44px target. The pencil is drawn
+  here, not taken from an icon set.
+{%- endcomment -%}
+{%- assign epath = page.path -%}
+{%- if page.url == '/' or page.layout == 'section' or page.layout == 'item' or page.layout == 'project' %}{% assign epath = '_data/home.yml' %}{% endif -%}
+<a class="edit-link" href="https://github.com/joelisjoel/joelisjoel.github.io/edit/main/{{ epath | uri_escape }}" aria-label="Edit on GitHub" title="Edit on GitHub" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1.1-4.3L15.4 5.4a1.5 1.5 0 0 1 2.1 0l1.1 1.1a1.5 1.5 0 0 1 0 2.1l-9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 7.2l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>

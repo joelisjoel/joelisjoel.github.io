@@ -698,6 +698,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .entry-list .meta { order: 2; margin: 3px 0 0; }
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
+/* A list entry with a link (the About entry Data Arts Working Group, Dec 29) keeps its button under the text, not above the title */
+.entry-list .entry-cta { order: 4; align-self: flex-start; }
 
 .entry-list .entry-byline { order: 3; }
 
@@ -1111,8 +1113,9 @@ main > pre { overflow-x: auto; }
 
 .issue-links a { color: var(--accent); text-decoration: none; }
 
-/* Share menu under each video: copy of style/web/20261228a/share/share.css in
-   joelisjoel/sagan, pinned to that version. Unchanged below this comment. */
+/* Share menu under each video: copy of style/web/20261230a/share/share.css in
+   joelisjoel/Saga (unchanged since 20261228a), pinned to that version.
+   Unchanged below this comment. */
 /* The Share menu under a video (web style 20261228a, share/). Uses the site's
    tokens (tokens.css here, assets/site.css on the site). One pill in the
    "Link me" shape opens a small card of entries, one to a line. Teal only on
@@ -1224,9 +1227,9 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261229d/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
-/* Project page (web style 20261229d, as 20261229b; project/): Joel's anatomy of a project,
-   Dec 28. The page and its call to action, the intro video, the latest update
+/* Copy of style/web/20261230b/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Project page (web style 20261230b, project/): Joel's project anatomy,
+   Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
 .project-head { padding: 4px 0 24px; }
 .project-head .meta { margin: 0 0 4px; }
@@ -1238,7 +1241,7 @@ main > pre { overflow-x: auto; }
 .project-h { margin: 0; font-size: clamp(1.3rem, 4.2vw, 1.6rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
 .project-page .version { padding-top: 28px; }
 .project-page .older-title { font-family: inherit; font-weight: 800; font-size: clamp(1.15rem, 3.8vw, 1.35rem); line-height: 1.25; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
-.project-viz, .project-about { padding: 28px 0 24px; border-top: 1px solid var(--line); }
+.project-viz, .project-notes, .project-about { padding: 28px 0 24px; border-top: 1px solid var(--line); }
 .project-about .article { margin-top: 12px; max-width: 68ch; }
 .vcards { display: grid; gap: 32px; margin: 16px 0 0; padding: 0; list-style: none; }
 .vcard { min-width: 0; scroll-margin-top: 56px; }
@@ -1251,3 +1254,58 @@ main > pre { overflow-x: auto; }
 .vcard-more summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; }
 .vcard-more .article { margin-top: 12px; }
 @media (min-width: 720px) { .vcards { grid-template-columns: 1fr 1fr; } }
+
+/* 20261230a: the hashtag title, the project's name under it, the link chips,
+   the hashtag link (the hashtag alone, so it stands out), and the anchors of
+   versions with no page of their own */
+.project-tagtitle { overflow-wrap: anywhere; }
+.project-name { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
+.project-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; padding: 0; list-style: none; }
+.project-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.project-chip svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.project-chip:hover, .project-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+.project-tag { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 1.05rem; font-weight: 800; text-decoration: none; }
+.project-tag svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.project-tag:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.project-anchor { display: block; height: 0; scroll-margin-top: 56px; }
+.project-page .older-card { scroll-margin-top: 56px; }
+.project-page .article [id] { scroll-margin-top: 56px; }
+.project-page .older-card:target .older-play { box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
+
+/* 20261230b: About the videos, the text of each version with no page of its
+   own, one to a row, the same parts as a viz card without its picture */
+.vnotes { display: grid; gap: 28px; margin: 16px 0 0; padding: 0; list-style: none; }
+.vnote { min-width: 0; max-width: 68ch; }
+.vnote .meta { margin: 0 0 2px; }
+.vnote-title { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.vnote-watch { margin: 4px 0 0; }
+.vnote-watch a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.vnote-watch a:hover, .vnote-watch a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.vnote .vcard-more { margin-top: 4px; }
+.project-viz, .project-notes, .project-about { scroll-margin-top: 56px; }
+/* The Past and Older videos row (older-videos.html, in project/ since 20261230a) on every page that uses it: its #older-<id> heading clears the bar too (Thought Balloons' note, Dec 29) */
+.older-title[id] { scroll-margin-top: 56px; }
+
+/* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Edit on GitHub (web style 20261230a, footer/): a barely visible pencil at
+   the bottom right of the footer (at Joel's request, Dec 29). About 1.5:1 at
+   rest on purpose; grey on hover, and a teal ring on keyboard focus. The
+   footer's last line keeps clear of it. */
+.footer .wrap { position: relative; }
+.footer .wrap > p:last-of-type { padding-right: 52px; }
+.edit-link { position: absolute; right: 0; bottom: -10px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: #2a2a2e; }
+.edit-link svg { width: 18px; height: 18px; }
+.edit-link:hover, .edit-link:focus-visible { color: var(--muted); }
+.edit-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-theme="light"] .edit-link { color: #cfdcdc; }
+
+/* The Data Arts Working Group's pages under /dawg/ (_layouts/dawg.html;
+   Joel's site notes, Dec 29): the calls to action on top, then a tab for
+   each page. The current tab is marked by its text and a teal underline */
+.dawg-tabs ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.dawg-tabs a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; margin-bottom: -1px; padding: 0 14px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+.dawg-tabs a:hover, .dawg-tabs a:focus-visible { color: var(--ink); }
+.dawg-tabs a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); }
+.dawg-why { margin-top: 20px; }
+.dawg-why .article, .dawg-tab-body { max-width: 68ch; }
+.dawg-tab-body { margin-top: 8px; }

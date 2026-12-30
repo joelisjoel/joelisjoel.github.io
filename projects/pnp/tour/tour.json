@@ -1703,28 +1703,28 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-29T07:13:51.806Z",
+ "generated_at": "2026-12-29T10:59:10.961Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-29T07:10:07.423Z",
-  "seat": "lead-equal",
-  "headline": "Entropy equation H_2(alpha)=(1+alpha)/2 fixes odd-distance limit as rho^Haf(8) confirms four"
+  "at": "2026-12-29T08:16:00.721Z",
+  "seat": "lead-not-equal",
+  "headline": "Not-Equal checks map counting widths PSD ranks and SDP lifting bounds"
  },
  "latest_news": [
+  {
+   "id": "A-458",
+   "title": "We proved one family of networks always has a short proof when three colours fall short",
+   "published_at": "2026-12-29T12:03:17.238Z"
+  },
+  {
+   "id": "A-457",
+   "title": "Tree-like graphs that can't be three-coloured always have a short proof of it",
+   "published_at": "2026-12-29T08:03:29.731Z"
+  },
   {
    "id": "A-456",
    "title": "Simple six-switch formulas get divisibility by three wrong at least 10 times in 64",
    "published_at": "2026-12-28T20:04:21.396Z"
-  },
-  {
-   "id": "A-455",
-   "title": "We proved simple polynomial reasoning can't show an eleven-point graph needs four colours",
-   "published_at": "2026-12-28T16:07:58.608Z"
-  },
-  {
-   "id": "A-454",
-   "title": "Multiplying tables of bits the algebraic way needs nearly two products per entry",
-   "published_at": "2026-12-28T12:06:26.473Z"
   }
  ],
  "record": {

@@ -1,8 +1,10 @@
-// copy of style/web/20261228c/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
-// The Share menu under a video (web style 20261228c, share/). Joel's house
-// standard, Dec 27: one Share menu for every way to share. Each .share box is
+// copy of style/web/20261230c/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261230c, share/). One Share menu
+// for every way to share (at Joel's request, Dec 27). Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with
-// the #anchor of the item or version). Download and X are plain links already
+// the #anchor of the item or version). Share… and Copy link read it when
+// tapped, not once at load, because the page's own videos.js points it at
+// an older video while that one plays (20261230c). Download and X are plain links already
 // written into the page, so they work without this script. This script adds
 // the two that need it, Share… (the phone's own share sheet, only where the
 // browser has one) and Copy link, and closes the menu on Esc, a tap outside
@@ -13,7 +15,7 @@
 // the site's CSP (script-src 'self'); no third-party code.
 (() => {
   // Analytics' standard link tags for each way of sharing (web style 20261228c;
-  // Joel, Dec 28: "utm ok"; the values are Distribution's). The campaign is the
+  // at Joel's request, Dec 28; the values are Distribution's). The campaign is the
   // video's id. They go in the query, before the #anchor, where they belong.
   const TAGS = {
     copy: { utm_source: 'copy_link', utm_medium: 'share' },
@@ -74,7 +76,6 @@
   boxes.forEach((box) => {
     // A menu with no entry that works without this script starts hidden
     box.hidden = false;
-    const url = box.dataset.shareUrl;
     const status = box.querySelector('.share-status');
     const copyBtn = box.querySelector('[data-method="copy"]');
     const nativeBtn = box.querySelector('[data-method="share"]');
@@ -98,7 +99,7 @@
           await navigator.share({
             title: box.dataset.shareTitle || document.title,
             text: box.dataset.shareText || '',
-            url: tagged(url, 'share', box.dataset.shareId),
+            url: tagged(box.dataset.shareUrl, 'share', box.dataset.shareId),
           });
           count(box, 'share');
           box.open = false;
@@ -114,7 +115,7 @@
       const idle = label ? label.textContent : '';
       copyBtn.addEventListener('click', async () => {
         try {
-          await copyText(tagged(url, 'copy', box.dataset.shareId));
+          await copyText(tagged(box.dataset.shareUrl, 'copy', box.dataset.shareId));
           count(box, 'copy');
           if (label) label.textContent = 'Copied';
           copyBtn.classList.add('is-done');

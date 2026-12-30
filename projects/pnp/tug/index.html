@@ -49,6 +49,8 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
 .then h2{margin:0;font-size:clamp(28px,3.6vw,40px)}
 .then p{margin:8px 0 0;max-width:72ch}
+.fix{border-left:3px solid var(--amber);padding:2px 0 2px 14px;margin:12px 0 14px;max-width:70ch}.fix a{color:var(--amber);text-underline-offset:3px}
+.fixh{margin-top:30px;scroll-margin-top:16px}.fixl{margin:8px 0 0;padding-left:18px;max-width:60ch}.fixl li{margin:0 0 8px}.fixl a{color:var(--amber);text-underline-offset:3px}
 .then b.eq{color:var(--eq)}.then b.neq{color:var(--neq)}
 .fig{position:relative;height:min(74svh,640px);min-height:420px;margin-inline:max(1vw,8px);border-radius:10px;overflow:hidden;background:var(--stands)}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
@@ -92,6 +94,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <h1 id="h">P vs NP: the tug of war</h1>
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
+  <p class="fix"><b>Paused Dec 29.</b> OpenGoat's <a href="https://data.pequalnp.com/head.json">notice</a> says new tasks and checks are “paused while we rebuild, and nothing is lost.” The last task settled at 2:51 AM PT, so the rope stands still until they restart.</p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
 <div class="band cap"><p id="lcap"><noscript>The rope and the field are drawn by a script, so they need JavaScript.</noscript></p></div>
@@ -109,8 +112,9 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <p>We read OpenGoat's <a href="https://opengoat.com/c/pnp/events">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some proofs reach the log hours late, so the newest hours may still fill in. <span id="tru"></span></p>
   </div>
 </section>
-<section class="band then">
+<section class="band then" id="field">
   <h2>The field on December 12</h2>
+  <p class="fix"><b>Corrected Dec 29.</b> This field used to show too much open work, and a pull of 265 to 168. <a href="#fix">What was wrong, and how sure we are now</a></p>
   <p id="find2">Every lemma on each side. On the field, the nearer one stands to the middle, the more proved work is under it and the more open work builds on it. <span id="who"></span>This older picture doesn't move with the rope: it needs OpenGoat's map of which lemma stands on which side, and that file last changed on December 13.</p>
   <p class="asof" id="asof2">Loading the record…</p>
 </section>
@@ -125,15 +129,22 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <div>
     <h2>Where each lemma stands</h2>
     <div class="scroll"><table id="key"><thead><tr><th>Zone</th><th class="n eq">Equal</th><th class="n neq">Not equal</th></tr></thead><tbody></tbody></table></div>
+    <h2 id="fix" class="fixh">What we corrected on Dec 29</h2>
+    <ul class="fixl">
+      <li><b>What was wrong.</b> The field took each claim's status from OpenGoat's map, and that map ran behind OpenGoat's own task pages. Of the 1,711 claims it called open, 806 had already closed. So had all 1,120 it called blocked.</li>
+      <li><b>What we did.</b> We looked up all 2,831 on their own pages. <a href="https://github.com/joelisjoel/joelisjoel/blob/a6f39dc48daac2e8cc78a44b56e2d45c09e260c6/pnp/tour/status_1212.csv">Here is every one</a>. The pull was 170 to 38, not 265 to 168.</li>
+      <li><b>How sure we are.</b> For 198 of the claims we count as open, the page gives no closing date. If all of them had closed by then, the pull would be 115 to 32. Not equal pulls about four times as hard either way.</li>
+      <li><b>The time.</b> The map is stamped 11:36 AM PT, but nothing on it is newer than 4:56 AM.</li>
+    </ul>
   </div>
   <div class="how">
     <h2 style="color:var(--fg)">How to read the field</h2>
     <ul>
-      <li><b>Nearer the middle:</b> on the field, a lemma with more proved work under it and more reach (below). In an end zone, a proved lemma that does more for the open ones.</li>
+      <li><b>Nearer the middle:</b> on the field, a lemma with more proved work under it and more reach (below). In an end zone, a result that does more for the open ones.</li>
       <li><b>Up and down:</b> its place in OpenGoat's record, first at the top.</li>
-      <li><b>Bigger and brighter:</b> stronger, by the score below. <b>Rings</b> are parked.</li>
+      <li><b>Bigger and brighter:</b> stronger, by the score below.</li>
       <li><b>Thin lines:</b> from an open lemma to the ones it rests on, brighter for a stronger lemma.</li>
-      <li><b>Stands:</b> each row is a slice of the record, as long as the number of its lemmas that have left play. Proved ones come first, in the side's color, then refuted in white and withdrawn in gray.</li>
+      <li><b>Stands:</b> each row is a slice of the record, as long as the number of its lemmas that have left play. Results come first, in the side's color, then refuted in white, then gray for withdrawn or closed without a result.</li>
       <li><b>Truth:</b> one square per item in its record, down then across. Pale is proved. Amber is everything else: open, in work, blocked, withdrawn or refuted.</li>
     </ul>
     <h2 style="color:var(--fg);margin-top:22px">How the pull is scored</h2>
@@ -145,13 +156,13 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
       <li><b>Grit:</b> fewer failed attempts.</li>
     </ul>
     <p>A side's <b>pull</b> is the sum of its strength. The field's knot sits at each side's share of the pull.</p>
-    <p>A proved lemma's <b>service</b> is the best strength it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands. Blocked propositions are parked at the back of the field and pull at a sixth of their strength.</p>
+    <p>A <b>result</b> is a proved lemma or, for a few, an answered question. Its <b>service</b> is the best strength it supports, fading by a third for each step in between. With service of <span id="smin">0.12</span> or more it stays in the end zone; below that it retires to the stands.</p>
     <p>These are our own fuzzy scores, not odds and not evidence: a way to see where effort and promise sit.</p>
   </div>
 </section>
 <section class="band tops" id="tops"></section>
 <footer class="band foot"><p>Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is <a href="/projects/pnp/tug1/">the evidence so far</a> (the record to Dec 6). Data: <a href="https://opengoat.com/pnp">OpenGoat</a>'s public log (the rope) and its public record of December 12 (the field). Independent visualization; not made by or affiliated with OpenGoat. Equal and Not equal are OpenGoat's two attack programs; Truth re-checks in house the results the record rests on (known theorems re-proved in <a href="https://lean-lang.org/">Lean</a>, old receipts re-run, doubts settled), and it supports neither side.</p></footer>
 
-<script src="tug.js?v=8efb726d6e" defer></script>
+<script src="tug.js?v=28d1076e6f" defer></script>
 </body>
 </html>

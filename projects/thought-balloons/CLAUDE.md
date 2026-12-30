@@ -3,8 +3,14 @@
 Not published (listed in `exclude:` in `_config.yml`). Series profile and
 ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
 
-- `index.html`: the item page (front matter only; the item is
-  `thought-balloons` in `_data/home.yml`).
+- `index.html`: the project page (front matter only, `layout: project`; the
+  item is `thought-balloons` in `_data/home.yml`). `intro:` is the video under
+  Start here, the newest daily is Latest, the rest are Past videos.
+- `viz/`: a stub to the newest globe (`globe/`), the address to share. When a
+  new globe goes up, point the stub at it. `/thought-balloons/` at the root is
+  a stub to the project page. Never delete either.
+- When a daily goes up, its line in What's new links to `#latest`, and the
+  line before it moves from `#latest` to `#older-past`.
 - `globe/`: the full-screen globe, since Dec 25, 2026 the new one (top 5 a day,
   unusual traffic hidden, the noosphere sky), data by `data-tools/build_next.py`
   and `seasons.py`. Style viz 20261213a (pinned copies `viz-kit.css` and
@@ -24,8 +30,7 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
   the slur, vandal-title, adult and unusual-traffic filters as it builds, and
   `scrub.py` afterwards must change nothing. Don't rebuild `globe1/`.
 
-Ground rules (Joel's brief): public, external data only; no employer data of
-any kind; built on Joel's own time and accounts. Keep everything at country,
+Ground rules: public data only; nothing private. Keep everything at country,
 language and day level. Adult content is hidden by default with a switch
 (Joel, Dec 23, 2026); the one list is `data-tools/adult.py`.
 

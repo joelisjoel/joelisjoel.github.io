@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{%- comment -%}
+  The Data Arts Working Group's own pages, under /dawg/ (Joel's site notes,
+  Dec 29): tabs for the content, and the calls to action on top. Each page
+  sets `dawg_tab:` (`why` or `contributors`) and, under /dawg/, `tab_title:`.
+  The name, tagline, Discord invite, pitch video and essay all come from the
+  `data_arts` item in _data/home.yml, the same item /projects/data_arts/
+  shows, so there is one copy of each to edit.
+    /dawg/               Why Data Arts?: the pitch video and Joel's essay
+    /dawg/contributors/  Contributors: the style a contribution follows
+                         (its text is in dawg/contributors/index.md)
+  A new tab: add a page with this layout and a line to `dawg_tabs` below.
+{%- endcomment -%}
+{%- assign s = site.data.home.sections | where: "id", "projects" | first -%}
+{%- assign it = s.items | where: "id", "data_arts" | first -%}
+{%- assign dawg_tabs = "why|/dawg/|Why Data Arts?;contributors|/dawg/contributors/|Contributors" | split: ";" -%}
+<div class="wrap page dawg-page">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      {%- if page.dawg_tab == "why" %}
+      <li><span aria-current="page">{{ it.title }}</span></li>
+      {%- else %}
+      <li><a href="/dawg/">{{ it.title }}</a></li>
+      <li><span aria-current="page">{{ page.tab_title }}</span></li>
+      {%- endif %}
+    </ol>
+  </nav>
+
+  <header class="project-head dawg-head">
+    <h1 class="project-title">{{ it.title }}</h1>
+    <p class="entry-tagline">{{ it.blurb }}</p>
+    {%- comment -%} The calls to action, on every tab. A "Follow on X" chip joins Discord once Joel confirms the account's handle {%- endcomment %}
+    <ul class="project-chips" aria-label="{{ it.title | escape }} elsewhere">
+      <li><a class="project-chip" href="{{ it.url }}" rel="noopener">{% include icon.html name="discord" %}<span>{{ it.cta | default: "Discord" }}</span></a></li>
+    </ul>
+    <nav class="dawg-tabs" aria-label="{{ it.title | escape }} pages">
+      <ul>
+        {%- for t in dawg_tabs %}
+        {%- assign tp = t | split: "|" %}
+        <li><a href="{{ tp[1] }}"{% if page.dawg_tab == tp[0] %} aria-current="page"{% endif %}>{{ tp[2] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  {%- if page.dawg_tab == "why" %}
+  {%- comment -%} Why Data Arts?: the pitch, then the essay. The Share menu sends people to this page {%- endcomment %}
+  {%- assign v = it.videos.first %}
+  {%- assign sid = v.file | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
+  {%- capture stitle %}{{ it.title }} · {{ v.date }}{% endcapture %}
+  <section class="dawg-why" aria-label="Why Data Arts?">
+    <div class="entry-media">
+      <video class="player player-file" src="{{ v.file }}" poster="{{ it.poster | default: it.image }}" controls preload="none" playsinline title="{{ it.title }} (video)"></video>
+      {% include share.html url=page.url id=sid title=stitle text=v.note post=it.share_post file=v.file links=true %}
+      {% include video-note.html date=v.date show_date=true note=v.note base=it.title blurb=it.blurb %}
+    </div>
+    {%- if it.byline %}
+    <p class="entry-byline">{{ it.byline }}</p>
+    {%- endif %}
+    <div class="article">{{ it.more | markdownify }}</div>
+  </section>
+  {%- else %}
+  <div class="article dawg-tab-body">
+    {{ content }}
+  </div>
+  {%- endif %}
+</div>

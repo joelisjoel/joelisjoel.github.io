@@ -1,12 +1,9 @@
+{%- comment -%} Copy of style/web/20261230a/share/share.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
-  Copy of style/web/20261228c/share/share.html in joelisjoel/Saga, pinned to
-  that version. Unchanged below this comment.
-{%- endcomment -%}
-{%- comment -%}
-  The Share menu under a video (web style 20261228c, share/; copy this file to
-  the site's _includes/share.html). Joel's house standard, Dec 27: "Share, copy
-  link, x download are all modes of sharing. Collapse into a single "share"
-  menu." It replaces both the share row and download.html: one Share button
+  The Share menu under a video (web style 20261230a, share/, unchanged in
+  code since 20261228c; copy this file to the site's _includes/share.html).
+  Joel's house standard, Dec 27: every way of sharing a video (the share
+  sheet, Copy link, Download, X) sits in one Share menu. It replaces both the share row and download.html: one Share button
   per video, directly under the player, inside .entry-media or .version-media.
 
   Params:
@@ -20,8 +17,7 @@
     post    optional: the written post for X, a sentence or two that explains
             the video to someone who hasn't seen it. Without it, no X entry.
     links   false for a draft: the menu holds only Download (Joel, Dec 26:
-            "videos in jisj need the direct link so I can download on a
-            phone"), and no link to share
+            so a video can be saved on a phone), and no link to share
 
   Without JavaScript the menu still opens (it's a <details>) and Download and
   X work as plain links; Share… and Copy link appear when assets/share.js runs.

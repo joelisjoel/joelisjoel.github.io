@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const fig = $('#fig'), cv = $('#cv'), ctx = cv.getContext('2d'), card = $('#card');
 const COL = { '-1': '#4da3ff', '1': '#ff5f64', '0': '#d6ddd9' };
 const CAT = ['field', 'parked', 'endzone', 'stands', 'refuted', 'withdrawn', 'truth'];
-const CATW = { field: 'Open, pulling', parked: 'Parked (blocked)', endzone: 'Proved, in service', stands: 'Proved, retired to the stands', refuted: 'Refuted', withdrawn: 'Withdrawn', truth: 'Truth: neutral, supports neither side' };
+const CATW = { field: 'Open, pulling', parked: 'Parked (blocked)', endzone: 'Results, in service', stands: 'Results, retired to the stands', refuted: 'Refuted', withdrawn: 'Withdrawn, or closed without a result', truth: 'Truth: neutral, supports neither side' };
 const STW = ['proved', 'conjecture', 'in work', 'refuted', 'blocked', 'withdrawn'];
 const n = (x) => Math.round(x).toLocaleString('en-US');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,11 +33,11 @@ function init(d) {
   const lead = N.pull >= E.pull ? ['neq', 'Not equal', N, 'Equal', E] : ['eq', 'Equal', E, 'Not equal', N];
   $('#who').innerHTML = (`<b class="${lead[0]}">${lead[1]} pulled harder that day</b>: ${n(lead[2].count.field)} open lemmas with a pull of ${n(lead[2].pull)}, against ${lead[3]}'s ${n(lead[4].count.field)} and ${n(lead[4].pull)}. `);
   const t = new Date(d.generated_at);
-  $('#asof2').textContent = `OpenGoat's record of ${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · ${n(d.counters.lemmas)} lemmas in the whole record`;
+  $('#asof2').textContent = `OpenGoat's record of ${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT`;
   $('#smin').textContent = d.service_min;
   $('#clock').textContent = `${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · the snapshot`;
   const duo = 'linear-gradient(90deg,#4da3ff 50%,#ff5f64 50%)', row = (c, sw) => `<tr><td><span class="sw" style="background:${sw}"></span>${CATW[c]}</td><td class="n">${n(E.count[c])}</td><td class="n">${n(N.count[c])}</td></tr>`;
-  $('#key tbody').innerHTML = row('field', duo) + row('parked', 'transparent;box-shadow:inset 0 0 0 1.5px #98a59e') + row('endzone', duo) + row('stands', duo) + row('refuted', '#fff') + row('withdrawn', '#6d7771') +
+  $('#key tbody').innerHTML = row('field', duo) + row('endzone', duo) + row('stands', duo) + row('refuted', '#fff') + row('withdrawn', '#6d7771') +
     `<tr><th>Pull</th><td class="n" style="color:var(--eq)">${n(E.pull)}</td><td class="n" style="color:var(--neq)">${n(N.pull)}</td></tr>` +
     `<tr><td colspan="3"><span class="sw" style="background:var(--tru)"></span>Truth, in the stands below: ${n(T.count.truth)} items. ${n(T.rows.filter((r) => r[1] === 0).length)} are proved (pale); the rest are open, in work, blocked, withdrawn or refuted (amber)</td></tr>`;
   const top = (s, name, cls) => { const sd = d.sides[s];

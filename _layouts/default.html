@@ -10,15 +10,20 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <script src="/assets/gtm.js"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
-  {%- if page.title %}
-  <title>{{ page.title }} · {{ site.title }}</title>
-  {%- else %}
-  <title>{{ site.title }}</title>
-  {%- endif %}
-  {%- comment -%} An item's own page (layout: item) describes itself: its tagline and picture {%- endcomment -%}
+  {%- comment -%} An item's own page (layout: item or project) describes itself: its tagline and picture. A project page's tab and preview title add its hashtag to its name, "The Tree of Math (#TreeOfMath)" (web style 20261230a; Joel, Dec 29) {%- endcomment -%}
   {%- if page.item %}
   {%- assign psec = site.data.home.sections | where: "id", page.section | first %}
   {%- assign pit = psec.items | where: "id", page.item | first %}
+  {%- endif %}
+  {%- assign ptitle = page.title %}
+  {%- if page.layout == "project" and pit.hashtag %}
+  {%- assign ptag = pit.hashtag | remove: "#" | remove: " " | strip %}
+  {%- if ptag != "" %}{% capture ptitle %}{{ page.title }} (#{{ ptag }}){% endcapture %}{% endif %}
+  {%- endif %}
+  {%- if ptitle %}
+  <title>{{ ptitle }} · {{ site.title }}</title>
+  {%- else %}
+  <title>{{ site.title }}</title>
   {%- endif %}
   {%- assign desc = page.description | default: pit.blurb | default: site.description | strip_newlines %}
   {%- assign ogimg = pit.poster | default: pit.image %}
@@ -26,7 +31,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:title" content="{{ ptitle | default: site.title }}">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {%- if ogimg %}
@@ -92,12 +97,13 @@
         {%- endfor %}
       </ul>
       <p><a href="/linkme/">All my links</a> · <a href="/archive/">Archive</a> · © {{ site.time | date: "%Y" }} Joel</p>
+      {% include edit-link.html %}
     </div>
   </footer>
   <script src="/assets/nav.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.url == "/" %}
   <script src="/assets/tabs.js?v={{ site.time | date: '%s' }}" defer></script>
-  {%- elsif page.layout == "item" or page.layout == "section" or page.layout == "project" %}
+  {%- elsif page.layout == "item" or page.layout == "section" or page.layout == "project" or page.layout == "dawg" %}
   <script src="/assets/videos.js?v={{ site.time | date: '%s' }}" defer></script>
   <script src="/assets/share.js?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}

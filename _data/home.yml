@@ -1539,6 +1539,15 @@ sections:
     see_all: Full bio
     style: list
     items:
+      # Data Arts Working Group (Joel, Dec 29): the Tree of Math picture stands
+      # in as its icon for now. Its own pages are /dawg/ (_layouts/dawg.html).
+      - id: dawg
+        title: Data Arts Working Group
+        meta: 2027–present · Community bootstrap
+        blurb: Sparking joy with data
+        image: /images/home/dawg-about.jpg
+        url: /dawg/
+        cta: Why Data Arts?
       - id: family-business
         title: Family business
         meta: 2026–present

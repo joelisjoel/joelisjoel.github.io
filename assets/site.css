@@ -698,6 +698,8 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .entry-list .meta { order: 2; margin: 3px 0 0; }
 
 .entry-list .entry-tagline { order: 3; margin-top: 6px; font-size: 1rem; }
+/* A list entry with a link (the About entry Data Arts Working Group, Dec 29) keeps its button under the text, not above the title */
+.entry-list .entry-cta { order: 4; align-self: flex-start; }
 
 .entry-list .entry-byline { order: 3; }
 
@@ -1296,3 +1298,14 @@ main > pre { overflow-x: auto; }
 .edit-link:hover, .edit-link:focus-visible { color: var(--muted); }
 .edit-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 :root[data-theme="light"] .edit-link { color: #cfdcdc; }
+
+/* The Data Arts Working Group's pages under /dawg/ (_layouts/dawg.html;
+   Joel's site notes, Dec 29): the calls to action on top, then a tab for
+   each page. The current tab is marked by its text and a teal underline */
+.dawg-tabs ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.dawg-tabs a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; margin-bottom: -1px; padding: 0 14px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+.dawg-tabs a:hover, .dawg-tabs a:focus-visible { color: var(--ink); }
+.dawg-tabs a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); }
+.dawg-why { margin-top: 20px; }
+.dawg-why .article, .dawg-tab-body { max-width: 68ch; }
+.dawg-tab-body { margin-top: 8px; }

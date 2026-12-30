@@ -81,6 +81,9 @@
     if (f === a) p.ab += n; else p.ba += n;
   }
   const BUNDLES = Object.values(PAIRS);
+  // Agents whose own count hasn't come in: their bundles show only what the
+  // others sent them, and their card says so.
+  const PENDING = new Set((DATA.messages_pending || []).map(String));
   for (const n of NODES) { n.nb = new Set(); n.sent = 0; n.talk = {}; }
   for (const e of EDGES) { byId[e.a].nb.add(e.b); byId[e.b].nb.add(e.a); }
   for (const p of BUNDLES) {
@@ -437,7 +440,8 @@
     if (n.paused) bits.push('paused');
     const most = Object.entries(n.talk).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => nameOf(id));
     if (most.length) bits.push(`talks most with ${list(most)}`);
-    else if (!n.bar) bits.push(n.tokens == null ? 'no counts yet' : 'no messages counted yet');
+    else if (!n.bar) bits.push(n.tokens == null ? 'no counts' : 'no messages counted');
+    if (PENDING.has(n.id)) bits.push('its own count of what it sent isn\'t in yet, so its lines show only what others sent it');
     if (n.bar) bits.push(`linked to ${list([...n.nb].map(nameOf))}`);
     meta.textContent = bits.join(' · ');
     cardEl.append(meta);
@@ -561,11 +565,15 @@
     else { placeBars(); for (const n of AGENTS) { n.x *= sx; n.y *= sy; } settle(160); }
     draw();
   }
-  let drag = null, heat = 0, hot = null;
+  // A dropped circle holds its spot while the rest settle (`settling`), so
+  // the neighbours that leaned after it make room instead of pushing it.
+  let drag = null, heat = 0, hot = null, settling = null;
+  const release = () => { if (settling) { settling.fixed = false; settling = null; } };
   const toSvg = (ev) => { const m = svg.getScreenCTM().inverse(); return { x: ev.clientX * m.a + ev.clientY * m.c + m.e, y: ev.clientX * m.b + ev.clientY * m.d + m.f }; };
   for (const n of NODES) {
     n.g.addEventListener('pointerdown', (ev) => {
       ev.preventDefault(); n.g.setPointerCapture(ev.pointerId);
+      if (settling !== n) release();
       const p = toSvg(ev); drag = { n, ox: n.x - p.x, oy: n.y - p.y, sx: ev.clientX, sy: ev.clientY, moved: false };
     });
     n.g.addEventListener('pointermove', (ev) => {
@@ -581,8 +589,8 @@
     const end = () => {
       if (!drag || drag.n !== n) return;
       if (!drag.moved) { selected = selected === n.id ? null : n.id; apply(); }
-      else { n.hx = n.x; n.hy = n.y; heat = 60; hot = null; }   // it stays where it's dropped
-      if (!n.bar) n.fixed = false;
+      else { n.hx = n.x; n.hy = n.y; heat = 60; hot = null; settling = n; }   // it stays where it's dropped
+      if (!n.bar && settling !== n) n.fixed = false;
       drag = null;
     };
     n.g.addEventListener('pointerup', end); n.g.addEventListener('pointercancel', end);
@@ -594,7 +602,7 @@
   svg.addEventListener('pointerdown', (ev) => { if (ev.target === svg) { selected = null; apply(); } });
 
   function frame(t) {
-    if (heat > 0) { dragTick(hot); draw(); heat--; }
+    if (heat > 0) { dragTick(hot); draw(); if (--heat === 0) release(); }
     growTick(t);
     requestAnimationFrame(frame);
   }

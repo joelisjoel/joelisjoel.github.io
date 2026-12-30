@@ -1,59 +1,59 @@
 // The studio as a swarm (/swarm/): who makes the videos on this site and who
-// talks to whom, from the studio's own roster for Nov 29 to Dec 29, 2026.
+// talks to whom, from the studio's own roster (_data/swarm.yml, which the page
+// carries as a JSON data block, #swarm-data: one line there adds a team).
 // The look follows Daemon Swarm (github.com/tangemicioglu/daemon-swarm, MIT),
 // a map of a computer's processes: round nodes coloured by family, a ring for
 // how busy each one is, dashed for what isn't running, gold diamonds for
 // shared places, arrows for which way things flow, and the same views. No
 // code is taken from it; this file draws the studio with plain SVG.
-// Safety: everything drawn comes from the constants below; text is set with
-// textContent, never innerHTML; no requests leave the page.
+// Views: Families, Channels, Traffic, All, and Growth, the studio growing
+// from its first team to the roster's date, each team appearing on the day it
+// started (Dec 30, after Joel's desk note; with reduced motion it shows today).
+// Safety: everything drawn comes from the page's own data block (built from
+// the site's repo, never from the address or a request) and the rules below;
+// text is set with textContent, never innerHTML; no requests leave the page.
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('map');
   if (!svg || !svg.getScreenCTM) return;
 
-  // The roster (Operations' list, Dec 29, 2026). `since` is the day each agent
-  // started; the window is the last 30 days, Nov 29 to Dec 29.
-  const WINDOW_END = Date.UTC(2026, 11, 29), DAY = 864e5, WINDOW = 30;
-  const FAM = {
-    joel: { name: 'Joel', color: '#eef0ff' },
-    hub: { name: 'The hub', color: '#b9a8ff' },
-    craft: { name: 'Craft teams', color: '#6fc3ff' },
-    project: { name: 'Project teams', color: '#ffb547' },
-    out: { name: 'Outreach', color: '#ff7a9a' },
-    place: { name: 'Shared places', color: '#ffe27a' },
-  };
-  const project = (name) => `Makes the ${name} videos and viz, and sends them through Quality to the site.`;
-  const NODES = [
-    { id: 'joel', label: ['Joel'], fam: 'joel', kind: 'person', role: 'Reads the desk and joelisjoel.org, and posts to YouTube and X by hand.' },
-    { id: 'desk', label: ['The desk'], fam: 'place', kind: 'place', role: 'A shared doc: questions for Joel in plain words, each with a default, and links to what went live.' },
-    { id: 'site', label: ['joelisjoel.org'], fam: 'place', kind: 'place', role: 'Where every video and viz goes live.', href: '/' },
-    { id: 'posts', label: ["Joel's posts"], fam: 'place', kind: 'place', role: "YouTube and X, posted by Joel from Distribution's kits." },
-    { id: 'ops', label: ['Operations'], fam: 'hub', since: [2026, 12, 12], role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." },
-    { id: 'quality', label: ['Quality'], fam: 'hub', since: [2026, 12, 12], role: 'The gate: every change to the site and to the rules passes it before it goes live.' },
-    { id: 'cos', label: ['Chief of', 'staff'], fam: 'hub', paused: true, role: 'Paused. Operations covers its follow-through.' },
-    { id: 'visual', label: ['Visual'], fam: 'craft', since: [2026, 12, 12], role: "The video kit, the site's layout and the house style." },
-    { id: 'voice', label: ['Voice'], fam: 'craft', since: [2026, 11, 29], role: 'Narration voices for every project team.' },
-    { id: 'music', label: ['Music'], fam: 'craft', since: [2026, 11, 29], role: 'Scores for every project team.' },
-    { id: 'dist', label: ['Distribution'], fam: 'out', since: [2026, 12, 12], role: 'Post kits and measurement. Project teams send it their videos.' },
-    { id: 'pnp', label: ['P vs NP'], fam: 'project', since: [2026, 11, 26], role: project('P vs NP'), href: '/projects/pnp/' },
-    { id: 'riemann', label: ['Riemann'], fam: 'project', since: [2026, 11, 27], role: project('Riemann'), href: '/projects/riemann/' },
-    { id: 'tree', label: ['Tree of', 'Math'], fam: 'project', since: [2026, 11, 29], role: project('Tree of Math'), href: '/projects/treeofmath/' },
-    { id: 'tb', label: ['Thought', 'Balloons'], fam: 'project', since: [2026, 12, 18], role: project('Thought Balloons'), href: '/projects/thought-balloons/' },
-  ];
-  const PROJECTS = ['pnp', 'riemann', 'tree', 'tb'];
-  const TEAMS = ['quality', 'visual', 'voice', 'music', 'dist', ...PROJECTS];
-  // The flows: [from, to, both ways?]. Operations' list, Dec 29, plus Visual's
-  // own site changes, which pass Quality like every site change.
+  // The roster: _data/swarm.yml, built into the page. `since` is the day each
+  // agent started; the window is the `window_days` (30) before `as_of`.
+  let DATA;
+  try { DATA = JSON.parse(document.getElementById('swarm-data').textContent); } catch (err) { return; }
+  const ymd = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.split('-').map(Number) : null);
+  const utc = (d) => Date.UTC(d[0], d[1] - 1, d[2]);
+  const END = ymd(DATA.as_of); if (!END) return;
+  const WINDOW_END = utc(END), DAY = 864e5, WINDOW = Number(DATA.window_days) || 30;
+  const FAM = {};
+  for (const [k, f] of Object.entries(DATA.families || {})) FAM[k] = { name: String(f.name), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#eef0ff', role: f.role };
+  const NODES = (DATA.nodes || []).filter((r) => r && r.id && FAM[r.fam]).map((r) => ({
+    id: String(r.id), fam: r.fam, kind: r.kind === 'person' || r.kind === 'place' ? r.kind : undefined,
+    label: Array.isArray(r.label) && r.label.length ? r.label.map(String) : [String(r.name || r.id)],
+    name: String(r.name || r.id), paused: r.paused === true, since: ymd(r.since),
+    role: String(r.role || (FAM[r.fam].role || '').replace('{name}', r.name || r.id)),
+    href: typeof r.href === 'string' && r.href.startsWith('/') && !r.href.startsWith('//') ? r.href : undefined,
+  }));
+  const ids = new Set(NODES.map((n) => n.id));
+  const has = (id) => ids.has(id);
+  // The flows: [from, to, both ways?], from the families, so a new team needs no
+  // change here. Every running team works with Operations both ways; the craft
+  // teams feed every project; Visual's own site changes and every project's go
+  // through Quality to the site; projects send videos to Distribution, which
+  // makes Joel's post kits.
+  const ofFam = (f) => NODES.filter((n) => n.fam === f && !n.paused && !n.kind).map((n) => n.id);
+  const PROJECTS = ofFam('project'), CRAFTS = ofFam('craft');
+  const TEAMS = NODES.filter((n) => !n.kind && !n.paused && n.id !== 'ops').map((n) => n.id);
+  const PAUSED = NODES.filter((n) => !n.kind && n.paused).map((n) => n.id);
   const EDGES = [
     ['joel', 'desk', true], ['desk', 'ops', true],
-    ...TEAMS.map((t) => ['ops', t, true]), ['ops', 'cos', true, 'paused'],
-    ...['visual', 'voice', 'music'].flatMap((c) => PROJECTS.map((p) => [c, p, false])),
+    ...TEAMS.map((t) => ['ops', t, true]), ...PAUSED.map((t) => ['ops', t, true, 'paused']),
+    ...CRAFTS.flatMap((c) => PROJECTS.map((p) => [c, p, false])),
     ['visual', 'quality', false],
     ...PROJECTS.map((p) => [p, 'quality', false]), ['quality', 'site', false], ['site', 'joel', false],
     ...PROJECTS.map((p) => [p, 'dist', false]), ['dist', 'posts', false], ['joel', 'posts', false],
-  ].map(([a, b, both, note]) => ({ a, b, both, paused: note === 'paused' }));
+  ].filter(([a, b]) => has(a) && has(b) && a !== b).map(([a, b, both, note]) => ({ a, b, both, paused: note === 'paused' }));
 
   const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
   for (const n of NODES) { n.nb = new Set(); }
@@ -61,8 +61,8 @@
   for (const n of NODES) {
     n.degree = n.nb.size;
     if (n.since) {
-      const start = Date.UTC(n.since[0], n.since[1] - 1, n.since[2]);
-      n.days = Math.min(WINDOW, Math.round((WINDOW_END - start) / DAY));
+      n.start = utc(n.since);
+      n.days = Math.max(0, Math.min(WINDOW, Math.round((WINDOW_END - n.start) / DAY)));
     }
   }
 
@@ -116,10 +116,11 @@
       el('circle', { class: 'body', r: String(n.r), fill: 'none', stroke: c, 'stroke-width': '1.6', 'stroke-dasharray': '3 3' }, g);
     } else {
       el('circle', { class: 'body', r: String(n.r), fill: c, 'fill-opacity': n.kind === 'person' ? '1' : '0.9', filter: 'url(#glow)' }, g);
-      if (n.days) {
+      if (n.since) {
         const rr = n.r + 4.5, len = 2 * Math.PI * rr;
         el('circle', { class: 'track', r: String(rr) }, g);
-        el('circle', { class: 'ring', r: String(rr), stroke: c, 'stroke-dasharray': `${len * n.days / WINDOW} ${len}`, transform: 'rotate(-90)' }, g);
+        n.ring = el('circle', { class: 'ring', r: String(rr), stroke: c, 'stroke-dasharray': `${len * n.days / WINDOW} ${len}`, transform: 'rotate(-90)' }, g);
+        n.ringLen = len;
       }
     }
     const t = el('text', { class: 'label', 'text-anchor': 'middle' }, g);
@@ -263,25 +264,27 @@
       e.line.setAttribute('x2', e.x2.toFixed(1)); e.line.setAttribute('y2', e.y2.toFixed(1));
     }
     for (const f of Object.keys(hulls)) {
-      const ns = NODES.filter((n) => n.fam === f && !n.paused);
+      const ns = NODES.filter((n) => n.fam === f && !n.paused && !n.unborn);
+      if (!ns.length) { hulls[f].setAttribute('d', ''); continue; }
       const pad = Math.max(...ns.map((n) => n.r)) + 16;
       hulls[f].setAttribute('d', hullPath(ns.map((n) => [n.x, n.y])));
       hulls[f].setAttribute('stroke-width', String(pad * 2));
     }
   }
 
-  // ---- views (as Daemon Swarm's: one map, four ways to read it) ----------------
-  const VIEWS = ['families', 'channels', 'traffic', 'all'];
+  // ---- views (as Daemon Swarm's: one map, several ways to read it) -------------
+  const VIEWS = ['families', 'channels', 'traffic', 'growth', 'all'];
   let view = 'all', selected = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {
     svg.dataset.view = view;
-    const showEdges = view !== 'families', arrows = view === 'traffic' || view === 'all';
+    if (view !== 'growth') grow(null);
+    const showEdges = view !== 'families', arrows = view === 'traffic' || view === 'all' || view === 'growth';
     const sel = selected && byId[selected];
     for (const e of EDGES) {
       const on = !sel || e.a === selected || e.b === selected;
       const fam = sel ? FAM[sel.fam] && sel.fam : null;
-      e.line.style.display = showEdges ? '' : 'none';
+      e.line.style.display = showEdges && !e.unborn ? '' : 'none';
       e.line.classList.toggle('dim', !on);
       e.line.classList.toggle('hot', !!sel && on);
       if (sel && on) e.line.style.stroke = FAM[fam].color; else e.line.style.stroke = '';
@@ -294,7 +297,7 @@
     for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     dotsOn = arrows && !reduce.matches;
     gDots.style.display = dotsOn ? '' : 'none';
-    card(sel);
+    if (view === 'growth' && !sel) growCard(); else card(sel);
   }
   const cardEl = document.getElementById('card');
   function card(n) {
@@ -313,7 +316,7 @@
     cardEl.append(h, p);
     const meta = document.createElement('p'); meta.className = 'card-meta';
     const bits = [FAM[n.fam].name];
-    if (n.since) bits.push(n.days >= WINDOW ? 'running all 30 days' : `running ${n.days} of the 30 days`);
+    if (n.since) bits.push(n.days >= WINDOW ? `running all ${WINDOW} days` : n.days < 1 ? 'started today' : n.days === 1 ? `running 1 of the ${WINDOW} days` : `running ${n.days} of the ${WINDOW} days`);
     if (n.paused) bits.push('paused');
     bits.push(`works with ${[...n.nb].map((id) => byId[id].label.join(' ')).join(', ')}`);
     meta.textContent = bits.join(' · ');
@@ -324,7 +327,76 @@
     }
   }
   for (const b of document.querySelectorAll('[data-view]')) {
-    b.addEventListener('click', () => { if (VIEWS.includes(b.dataset.view)) { view = b.dataset.view; apply(); } });
+    b.addEventListener('click', () => {
+      if (!VIEWS.includes(b.dataset.view)) return;
+      view = b.dataset.view;
+      if (view === 'growth') { selected = null; grow(0); }
+      apply();
+    });
+  }
+
+  // ---- Growth: the studio from its first team to the roster's date --------------
+  // Each team appears on the day it started, its ring filling as its days go by,
+  // and a link lights up once both its ends are there. The places, Joel and a
+  // paused agent are there from the start (the paused one with Operations).
+  const stamp = document.querySelector('.stamp');
+  const stamp0 = stamp ? stamp.textContent : '';
+  const starts = NODES.filter((n) => n.start).map((n) => n.start);
+  const G0 = Math.min(...starts, WINDOW_END) - DAY, G1 = WINDOW_END, GROW_MS = 8000;
+  const born = (n, t) => (n.start ? n.start <= t : !n.paused || !byId.ops || !byId.ops.start || byId.ops.start <= t);
+  let growT = null, growFrom = 0, growDay = null;
+  const fmt = (t) => new Date(t).toISOString().slice(0, 10);
+  const nice = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  function show(t) {   // the map as it was on day t
+    let changed = false;
+    for (const n of NODES) {
+      const u = !born(n, t);
+      if (u !== !!n.unborn) { n.unborn = u; n.g.classList.toggle('unborn', u); n.g.setAttribute('tabindex', u ? '-1' : '0'); changed = true; }
+      if (n.ring) {
+        const d = n.start ? Math.max(0, Math.min(WINDOW, (t - n.start) / DAY)) : 0;
+        n.ring.setAttribute('stroke-dasharray', `${n.ringLen * d / WINDOW} ${n.ringLen}`);
+      }
+    }
+    for (const e of EDGES) {
+      const u = !!(byId[e.a].unborn || byId[e.b].unborn);
+      if (u !== !!e.unborn) { e.unborn = u; e.line.style.display = u ? 'none' : ''; }
+    }
+    if (changed) draw();
+    const day = Math.floor(t / DAY);
+    if (day !== growDay) { growDay = day; if (stamp) stamp.textContent = `#DataArts · ${fmt(t)}`; growCard(); }
+  }
+  // grow(0) starts the time-lapse; grow(null) puts today's map back
+  function grow(p) {
+    if (p === null) {
+      if (growT === null && !NODES.some((n) => n.unborn)) return;
+      growT = null; growDay = null;
+      for (const n of NODES) { n.unborn = false; n.g.classList.remove('unborn'); n.g.setAttribute('tabindex', '0'); if (n.ring) n.ring.setAttribute('stroke-dasharray', `${n.ringLen * n.days / WINDOW} ${n.ringLen}`); }
+      for (const e of EDGES) e.unborn = false;
+      if (stamp) stamp.textContent = stamp0;
+      draw(); return;
+    }
+    growDay = null;
+    if (reduce.matches) { growT = null; show(G1); return; }
+    growT = 0; growFrom = performance.now(); show(G0);
+  }
+  function growTick(now) {
+    if (growT === null) return;
+    const p = Math.min(1, (now - growFrom) / GROW_MS);
+    show(G0 + (G1 - G0) * p);
+    if (p >= 1) { growT = null; growCard(); }
+  }
+  function growCard() {
+    if (!cardEl || view !== 'growth' || selected) return;
+    const t = growDay === null ? G1 : Math.min(G1, growDay * DAY);
+    const live = NODES.filter((n) => !n.kind && !n.paused && !n.unborn);
+    const h = document.createElement('p'); h.className = 'card-title'; h.textContent = nice(t);
+    const p = document.createElement('p'); p.className = 'card-role';
+    p.textContent = !live.length ? 'No agents yet.' : live.length === 1 ? '1 agent running.' : `${live.length} agents running.`;
+    const q = document.createElement('p'); q.className = 'card-meta';
+    const today = t >= G1 && growT === null;
+    const newest = live.filter((n) => n.start && Math.floor(n.start / DAY) === Math.floor(t / DAY)).map((n) => n.name);
+    q.textContent = today ? 'Today. Tap Growth again to replay.' : newest.length ? `New: ${newest.join(', ')}.` : 'The studio as it was that day.';
+    cardEl.replaceChildren(h, p, q);
   }
 
   // ---- traffic dots: one per direction, moving the way the work flows ----------
@@ -339,7 +411,7 @@
   }
   function moveDots(t) {
     for (const e of EDGES) {
-      const on = !selected || e.a === selected || e.b === selected;
+      const on = (!selected || e.a === selected || e.b === selected) && !e.unborn;
       for (const d of e.dots) {
         const len = Math.hypot(e.x2 - e.x1, e.y2 - e.y1);
         const p = ((t / 1000) * (60 / Math.max(len, 1)) + d.phase) % 1;
@@ -394,6 +466,7 @@
 
   function frame(t) {
     if (heat > 0) { dragTick(hot); draw(); heat--; }
+    growTick(t);
     if (dotsOn) moveDots(t);
     requestAnimationFrame(frame);
   }

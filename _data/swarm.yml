@@ -1,0 +1,52 @@
+# The studio's roster for /swarm/ ("N agents, one desk"): the one place the
+# page's title count, its 30-day window, its stamp, its Who's who table and
+# its map come from. swarm/index.html builds the words from it, and writes it
+# into the page as a JSON data block that swarm/app.js draws.
+#
+# Add a team with one line under `nodes:`. A project or craft team gets its
+# links from its family (swarm/app.js, "The flows"): to and from Operations,
+# the craft teams into every project, every project through Quality to the
+# site and to Distribution. A row's `role` defaults to the family's line, and
+# `label` (the map's lines) to `name`.
+#
+# Only the studio's own agents (Ops, Dec 29): no other chats, no session ids,
+# no times beyond the start dates, no place names. Keep the studio's
+# codename, Joel's whereabouts and pronouns off it.
+#
+# Fields: id (unique, lowercase), name (as on the page), label (the map's
+# lines, optional), fam (a key of families), kind (person or place; agents
+# leave it out), since (the day it started, "YYYY-MM-DD", quoted), paused
+# (true for an agent that isn't running), role (one line), href (its page on
+# this site, optional).
+
+as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
+window_days: 30
+source: "Operations' roster"
+
+families:
+  joel:    { name: "Joel", color: "#eef0ff" }
+  hub:     { name: "The hub", color: "#b9a8ff" }
+  craft:   { name: "Craft teams", color: "#6fc3ff" }
+  project: { name: "Project teams", color: "#ffb547", role: "Makes the {name} videos and viz, and sends them through Quality to the site." }
+  out:     { name: "Outreach", color: "#ff7a9a" }
+  place:   { name: "Shared places", color: "#ffe27a" }
+
+nodes:
+  - { id: joel, name: "Joel", fam: joel, kind: person, role: "Reads the desk and joelisjoel.org, and posts to YouTube and X by hand." }
+  - { id: desk, name: "The desk", fam: place, kind: place, role: "A shared doc: questions for Joel in plain words, each with a default, and links to what went live." }
+  - { id: site, name: "joelisjoel.org", fam: place, kind: place, role: "Where every video and viz goes live.", href: "/" }
+  - { id: posts, name: "Joel's posts", fam: place, kind: place, role: "YouTube and X, posted by Joel from Distribution's kits." }
+  - { id: ops, name: "Operations", fam: hub, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
+  - { id: quality, name: "Quality", fam: hub, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
+  - { id: visual, name: "Visual", fam: craft, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
+  - { id: voice, name: "Voice", fam: craft, since: "2026-11-29", role: "Narration voices for every project team." }
+  - { id: music, name: "Music", fam: craft, since: "2026-11-29", role: "Scores for every project team." }
+  - { id: dist, name: "Distribution", fam: out, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
+  - { id: pnp, name: "P vs NP", fam: project, since: "2026-11-26", href: "/projects/pnp/" }
+  - { id: riemann, name: "Riemann", fam: project, since: "2026-11-27", href: "/projects/riemann/" }
+  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, since: "2026-11-29", href: "/projects/treeofmath/" }
+  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, since: "2026-12-18", href: "/projects/thought-balloons/" }
+  - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-12-29" }
+  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, since: "2026-12-29" }
+  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, since: "2026-12-29" }
+  - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true, role: "Paused. Operations covers its follow-through." }

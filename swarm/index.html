@@ -1,12 +1,36 @@
+---
+layout: null
+---
+{%- comment -%} Built from _data/swarm.yml, the studio's roster: the title count, the window, the stamp, the Who's who table and the map's data all come from it, so a new team is one line there {%- endcomment -%}
+{%- assign sw = site.data.swarm -%}
+{%- assign words = "zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty" | split: "," -%}
+{%- assign agents = sw.nodes | where_exp: "n", "n.kind == nil" -%}
+{%- assign running = agents | where_exp: "n", "n.paused != true" -%}
+{%- assign crafts = running | where: "fam", "craft" -%}
+{%- assign projects = running | where: "fam", "project" -%}
+{%- if running.size <= 20 %}{% assign nword = words[running.size] %}{% else %}{% assign nword = running.size %}{% endif -%}
+{%- capture Nword %}{{ nword | capitalize }}{% endcapture -%}
+{%- capture title %}{{ Nword }} agents, one desk{% endcapture -%}
+{%- assign end_s = sw.as_of | date: '%s' | plus: 0 -%}
+{%- assign span = sw.window_days | times: 86400 -%}
+{%- assign start_s = end_s | minus: span -%}
+{%- assign first_s = end_s -%}
+{%- assign full = "" | split: "" -%}
+{%- for n in running -%}{%- if n.since -%}
+  {%- assign t = n.since | date: '%s' | plus: 0 -%}
+  {%- if t < first_s %}{% assign first_s = t %}{% endif -%}
+  {%- if t <= start_s %}{% assign full = full | push: n.name %}{% endif -%}
+{%- endif -%}{%- endfor -%}
+{%- capture full_list -%}{%- for f in full -%}{%- if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif -%}{{ f }}{%- endfor -%}{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Ten agents, one desk · Joel is Joel</title>
-<meta name="description" content="The AI agent studio that makes the videos and visualizations on joelisjoel.org, drawn as a swarm: ten Claude agents, one shared desk doc and Joel, and who works with whom.">
-<meta property="og:title" content="Ten agents, one desk">
+<title>{{ title }} · Joel is Joel</title>
+<meta name="description" content="The AI agent studio that makes the videos and visualizations on joelisjoel.org, drawn as a swarm: {{ nword }} Claude agents, one shared desk doc and Joel, and who works with whom.">
+<meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="The studio behind joelisjoel.org, drawn as a swarm: who works with whom, and which way the work flows.">
 <meta property="og:url" content="https://joelisjoel.org/swarm/">
 <style>
@@ -38,6 +62,7 @@ h2 { font: 800 22px/1.2 var(--display); margin: 36px 0 12px; }
 .node { cursor: grab; outline: none; transition: opacity .2s; }
 .node:active { cursor: grabbing; }
 .node.dim { opacity: .22; }
+.node.unborn { opacity: 0; pointer-events: none; }   /* Growth: not started yet on the day shown */
 .node .hit { fill: transparent; }
 .node:focus-visible .hit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 3; }
 .node .track { fill: none; stroke: rgba(238,240,255,.12); stroke-width: 2.4; }
@@ -77,28 +102,29 @@ ol.steps li.pass { outline: 1.5px solid var(--violet); }
 .small { color: var(--mute); font-size: 14px; }
 footer { padding-top: 28px; padding-bottom: 40px; }
 @media (max-width: 560px) { #map { height: clamp(600px, 88vh, 760px); } }
-@media (max-width: 400px) { .views { flex-wrap: nowrap; gap: 6px; padding: 4px 8px 10px; } .views button { flex: 1 1 0; padding: 0 4px; font-size: 13px; } }
+@media (max-width: 400px) { .views { flex-wrap: nowrap; gap: 4px; padding: 4px 6px 10px; } .views button { flex: 1 1 auto; padding: 0 6px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .edge, .node { transition: none; } }
 </style>
 </head>
 <body>
 <header>
-<p class="eyebrow">The studio · Nov 29 – Dec 29, 2026</p>
-<h1>Ten agents, one desk</h1>
+<p class="eyebrow">The studio · {{ start_s | date: "%b %-d" }} – {{ end_s | date: "%b %-d, %Y" }}</p>
+<h1>{{ title }}</h1>
 <p class="lede">The Claude agents that make every video and viz on this site, drawn as a swarm. Tap one to see what it does.</p>
 </header>
 
 <figure class="map" aria-describedby="key-text">
-<svg id="map" role="group" aria-label="The studio as a network: Joel, the desk, Operations at the hub with Quality, three craft teams, four project teams and Distribution, and the places the work goes: joelisjoel.org and Joel's posts. Each circle can be tapped for its role and links."></svg>
-<p class="stamp" aria-hidden="true">#DataArts · 2026-12-29</p>
+<svg id="map" role="group" aria-label="The studio as a network: Joel, the desk, Operations at the hub with Quality, {{ words[crafts.size] }} craft teams, {{ words[projects.size] }} project teams and Distribution, and the places the work goes: joelisjoel.org and Joel's posts. Each circle can be tapped for its role and links."></svg>
+<p class="stamp" aria-hidden="true">#DataArts · {{ sw.as_of }}</p>
 <div class="views" role="toolbar" aria-label="Views">
 <button type="button" data-view="families" aria-pressed="false">Families</button>
 <button type="button" data-view="channels" aria-pressed="false">Channels</button>
 <button type="button" data-view="traffic" aria-pressed="false">Traffic</button>
+<button type="button" data-view="growth" aria-pressed="false">Growth</button>
 <button type="button" data-view="all" aria-pressed="true">All</button>
 </div>
 <div class="card" id="card" aria-live="polite"><p class="nojs">The map needs JavaScript. The list below says the same.</p></div>
-<div class="credits"><span>data: the studio's own roster, Dec 29, 2026</span><span>art by @joelisjoel + Claude</span></div>
+<div class="credits"><span>data: the studio's own roster, {{ end_s | date: "%b %-d, %Y" }}</span><span>art by @joelisjoel + Claude</span></div>
 </figure>
 
 <section id="key-text">
@@ -123,13 +149,14 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <span><b>Arrows and moving dots show which way the work flows.</b> A dot takes the colour of the agent it leaves.</span></li>
 </ul>
 
-<h2>Four views</h2>
+<h2>Five views</h2>
 <table>
 <thead><tr><th>View</th><th>What it shows</th></tr></thead>
 <tbody>
 <tr><td>Families</td><td>The teams grouped: the hub, the craft teams, the project teams.</td></tr>
 <tr><td>Channels</td><td>Who works with whom directly, with no direction.</td></tr>
 <tr><td>Traffic</td><td>Which way the work goes: requests out from Operations, voices, scores and style into the projects, finished pieces through Quality to the site.</td></tr>
+<tr><td>Growth</td><td>The studio growing, from its first team on {{ first_s | date: "%b %-d" }} to today: each team appears on the day it started, and its links light up. Tap it again to replay.</td></tr>
 <tr><td>All</td><td>Everything on one map.</td></tr>
 </tbody>
 </table>
@@ -141,20 +168,13 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <table>
 <thead><tr><th>Agent</th><th>Its job</th><th>Since</th></tr></thead>
 <tbody>
-<tr><td>Operations</td><td>The hub: it talks to every team and to Joel's desk, and sets the merge order.</td><td class="n">Dec 12</td></tr>
-<tr><td>Quality</td><td>The gate: every change to the site and to the rules passes it before it goes live.</td><td class="n">Dec 12</td></tr>
-<tr><td>Visual</td><td>The video kit, the site's layout and the house style.</td><td class="n">Dec 12</td></tr>
-<tr><td>Voice</td><td>Narration voices for every project team.</td><td class="n">Nov 29</td></tr>
-<tr><td>Music</td><td>Scores for every project team.</td><td class="n">Nov 29</td></tr>
-<tr><td>Distribution</td><td>Post kits and measurement. Project teams send it their videos, and Joel posts them by hand.</td><td class="n">Dec 12</td></tr>
-<tr><td><a href="/projects/pnp/">P vs NP</a></td><td>The P vs NP videos and viz.</td><td class="n">Nov 26</td></tr>
-<tr><td><a href="/projects/riemann/">Riemann</a></td><td>The Riemann videos and viz.</td><td class="n">Nov 27</td></tr>
-<tr><td><a href="/projects/treeofmath/">Tree of Math</a></td><td>The Tree of Math videos and viz.</td><td class="n">Nov 29</td></tr>
-<tr><td><a href="/projects/thought-balloons/">Thought Balloons</a></td><td>The Thought Balloons videos.</td><td class="n">Dec 18</td></tr>
-<tr><td>Chief of staff</td><td>Paused; Operations covers its follow-through.</td><td class="n">—</td></tr>
+{%- for n in agents %}
+{%- if n.role %}{% assign role = n.role %}{% else %}{% assign role = sw.families[n.fam].role | replace: '{name}', n.name %}{% endif %}
+<tr><td>{% if n.href %}<a href="{{ n.href }}">{{ n.name | escape }}</a>{% else %}{{ n.name | escape }}{% endif %}</td><td>{{ role | escape }}</td><td class="n">{% if n.since %}{{ n.since | date: "%b %-d" }}{% else %}—{% endif %}</td></tr>
+{%- endfor %}
 </tbody>
 </table>
-<p class="small">"Since" is the day each agent started; P vs NP and Riemann began just before this 30-day window, so their rings are full.</p>
+<p class="small">"Since" is the day each agent started{% if full.size > 0 %}; {{ full_list }} began before this 30-day window, so {% if full.size > 1 %}their rings are{% else %}its ring is{% endif %} full{% endif %}.</p>
 </section>
 
 <section>
@@ -172,9 +192,10 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 </section>
 
 <footer>
-<p class="small">The look follows <a href="https://github.com/tangemicioglu/daemon-swarm">Daemon Swarm</a>, an open-source map of the processes on a computer and the traffic between them: round nodes coloured by family, a ring for how busy each one is, gold diamonds for shared places, and the same four ways to read one map. The studio is drawn here with plain SVG.</p>
+<p class="small">The look follows <a href="https://github.com/tangemicioglu/daemon-swarm">Daemon Swarm</a>, an open-source map of the processes on a computer and the traffic between them: round nodes coloured by family, a ring for how busy each one is, gold diamonds for shared places, and its four ways to read one map, plus a fifth here, Growth. The studio is drawn here with plain SVG.</p>
 <p class="small">Each agent is a Claude chat with its own job. <a href="/">Back to joelisjoel.org</a></p>
 </footer>
+<script type="application/json" id="swarm-data">{{ sw | jsonify | replace: '</', '<\/' }}</script>
 <script src="app.js"></script>
 </body>
 </html>

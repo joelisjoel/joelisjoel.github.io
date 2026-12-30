@@ -1,7 +1,9 @@
 {%- comment -%}
   One item as a gallery card on a section page (page_style: gallery): thumbnail,
   meta, title and tagline only. The whole card opens the item's own page,
-  where the article, video and links are. Params: item, section.
+  where the article, video and links are. A project with a `hashtag:` is
+  titled by it, its name under it, as on its own page (Joel, Dec 30).
+  Params: item, section.
 {%- endcomment -%}
 {%- assign it = include.item -%}
 {%- include item-href.html item=it section=include.section -%}
@@ -13,7 +15,13 @@
     {%- if it.meta or it.soon %}
     <p class="meta">{{ it.meta }}{% if it.soon %} <span class="badge">Coming soon</span>{% endif %}</p>
     {%- endif %}
+    {%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip %}
+    {%- if tag != '' %}
+    <h2 class="gcard-title gcard-tagtitle"><a href="{{ href }}" aria-label="{{ it.title | escape }} (#{{ tag | escape }})"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>#{{ tag | escape }}</a></h2>
+    <p class="gcard-name">{{ it.title }}</p>
+    {%- else %}
     <h2 class="gcard-title"><a href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ it.title }}</a></h2>
+    {%- endif %}
     <p class="gcard-tagline">{{ it.blurb }}</p>
   </div>
 </li>

@@ -1,0 +1,64 @@
+/* copy of style/viz/20261229b/phone/phone.css (joelisjoel/Saga), pinned */
+/* Viz phone view · 20261229b, as 20261229a (style/viz/20261229b/phone/phone.css). The page
+   frame for phone.js: the path at the top, one level drawn, then the numbers,
+   Find and the rows, and a bar by the thumb. Load it after ../viz-kit.css.
+   Lifted from Left to Solve's phone draft (Dec 28). README.md, "Phone-first". */
+
+:root { --vz-phone-twig: #55639a; }
+html.vz-phone, body.vz-phone { overflow: auto; height: auto; }
+body.vz-phone { max-width: 560px; margin: 0 auto; padding: 0 0 calc(76px + env(safe-area-inset-bottom)); }
+.vz-phone header { position: sticky; top: 0; z-index: 2; padding: calc(var(--vz-top) + 2px) 16px 8px; background: linear-gradient(to bottom, var(--vz-bg) 82%, rgba(0, 1, 3, 0)); }
+.vz-phone header .vz-corner { display: flex; justify-content: space-between; }
+
+/* The path: every level above, each one a 44 px tap target */
+.vz-path { display: flex; margin: 4px -16px 0; padding: 0 16px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.vz-path::-webkit-scrollbar { display: none; }
+.vz-path li { flex: none; display: flex; align-items: center; }
+.vz-path li + li::before { content: '›'; margin: 0 7px; color: var(--vz-dim); }
+.vz-path button, .vz-path b { min-height: 44px; padding: 0 1px; border: 0; background: none; font: 600 14px/1.2 var(--vz-sans); color: var(--vz-main); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.vz-path button { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.vz-path b { display: flex; flex-direction: column; justify-content: center; color: var(--vz-fg); }
+.vz-path small { display: block; font: 10px/1.2 var(--vz-mono); color: var(--vz-dim); }
+
+/* The level: round nodes only, the lines never take a tap */
+.vz-stage { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.vz-stage .twig, .vz-stage .twigs { pointer-events: none; }
+.vz-stage .node { cursor: pointer; }
+.vz-stage .node:focus { outline: none; }
+.vz-stage .node:focus-visible .halo { stroke: #fff; }
+.vz-stage text { font-family: var(--vz-sans); fill: var(--vz-fg); paint-order: stroke; stroke: var(--vz-bg); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.vz-stage text.muted { fill: var(--vz-muted); }
+
+/* What it is, its states, Find and the rows */
+.vz-phone main { padding: 0 16px; }
+.vz-phone h1 { margin: 2px 0; font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; }
+.vz-phone .kind { margin: 0; font: 600 11px/1.3 var(--vz-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vz-main); }
+.vz-phone .line { margin: 4px 0 0; color: var(--vz-muted); font-size: 14px; }
+.vz-phone .bar { display: flex; gap: 2px; height: 12px; margin: 12px 0 8px; }
+.vz-phone .bar i { min-width: 2px; border-radius: 2px; box-sizing: border-box; }
+.vz-phone .bar i.fill { background: var(--c); }
+.vz-phone .bar i.hollow { border: 2px solid var(--c); }
+.vz-phone .bar i.rim { background: var(--c); box-shadow: inset 0 0 0 1.5px var(--vz-state-rim); }
+.vz-phone .key { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.vz-phone .key svg { margin-right: 6px; vertical-align: -1px; }
+.vz-phone .key b { font-variant-numeric: tabular-nums; }
+.vz-find { box-sizing: border-box; width: 100%; height: 44px; margin: 18px 0 4px; padding: 0 14px; border: 1px solid var(--vz-rule); border-radius: 22px; background: rgba(185, 168, 255, 0.08); color: var(--vz-fg); font: 16px var(--vz-sans); }
+.vz-rows { margin: 0; padding: 0; list-style: none; }
+.vz-rows button { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 0; border: 0; border-bottom: 1px solid rgba(185, 168, 255, 0.12); background: none; color: var(--vz-fg); font: 15px/1.3 var(--vz-sans); text-align: left; cursor: pointer; }
+.vz-rows span { overflow-wrap: anywhere; }
+.vz-rows small { display: block; color: var(--vz-muted); font-size: 12px; }
+.vz-rows em { color: var(--vz-muted); font: 13px var(--vz-mono); font-style: normal; }
+.vz-rows svg { display: block; }
+.vz-rows + .vz-btn { margin: 12px 0 0; }
+.vz-phone footer { padding: 22px 16px 0; font-size: 12.5px; color: var(--vz-muted); }
+
+/* The bar by the thumb: up one level (named), the top, Find */
+.vz-thumb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; gap: 8px; max-width: 560px; margin: 0 auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--vz-bg) 70%, rgba(0, 1, 3, 0)); }
+.vz-thumb .vz-btn { min-height: 44px; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vz-thumb .vz-find-btn { margin-left: auto; }
+.vz-thumb [hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vz-stage g.in { animation: vz-phone-in 0.32s ease-out; }
+  @keyframes vz-phone-in { from { opacity: 0; transform: scale(0.35); } }
+}

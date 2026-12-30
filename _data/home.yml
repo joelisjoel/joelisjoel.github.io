@@ -1478,8 +1478,10 @@ sections:
           ad-free games are gifts, and they show anyone with an idea how far a
           spec can now go.
 
-      # Math Games (Joel, desk Dec 30): last in Projects with no `updated:`,
-      # so it sits folded: easy to find, not prominent. Plus is one example.
+      # Math Games (Joel, Dec 30): last in Projects with no `updated:`, so it
+      # sits folded: easy to find, not prominent. Plus is one example, linked
+      # only from the article (no `url`, which would add it to the site menu).
+      # The picture is Plus's sum and animals, without its Play button.
       - id: mathgames
         title: Math Games
         meta: Games · Phone & tablet

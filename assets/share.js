@@ -1,10 +1,12 @@
-// copy of style/web/20261230c/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
-// The Share menu under a video (web style 20261230c, share/). One Share menu
+// copy of style/web/20261230d/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261230d, share/). One Share menu
 // for every way to share (at Joel's request, Dec 27). Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with
 // the #anchor of the item or version). Share… and Copy link read it when
 // tapped, not once at load, because the page's own videos.js points it at
-// an older video while that one plays (20261230c). Download and X are plain links already
+// an older video while that one plays (20261230c). While the video playing
+// is a draft (data-share-links="false", 20261230d), share.css hides those two
+// and they do nothing if reached anyway. Download and X are plain links already
 // written into the page, so they work without this script. This script adds
 // the two that need it, Share… (the phone's own share sheet, only where the
 // browser has one) and Copy link, and closes the menu on Esc, a tap outside
@@ -95,6 +97,7 @@
     if (nativeBtn && typeof navigator.share === 'function') {
       nativeBtn.parentElement.hidden = false;
       nativeBtn.addEventListener('click', async () => {
+        if (box.dataset.shareLinks === 'false') return;
         try {
           await navigator.share({
             title: box.dataset.shareTitle || document.title,
@@ -114,6 +117,7 @@
       const label = copyBtn.querySelector('.share-label');
       const idle = label ? label.textContent : '';
       copyBtn.addEventListener('click', async () => {
+        if (box.dataset.shareLinks === 'false') return;
         try {
           await copyText(tagged(box.dataset.shareUrl, 'copy', box.dataset.shareId));
           count(box, 'copy');

@@ -1282,7 +1282,7 @@ sections:
                 share: false
             stats:
               - n: "9"
-                label: "videos, 30 minutes in all: a start, seven chapters and a review"
+                label: "videos, 25 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1297,8 +1297,8 @@ sections:
               New here? The first video shows the argument itself: every
               claim for either side as one dot, from OpenGoat's record of
               December 12, and the researchers whose work the claims cite.
-              Each of the others is about three minutes and pairs what experts have
-              written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
+              Each of the others runs two to three and a half minutes, and
+              pairs what experts have written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
               has built toward it. Beside each one are a few facts worth
               keeping, a Share menu with the download, and the source of every
               line.

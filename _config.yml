@@ -13,6 +13,7 @@ exclude:
   - riemann/CLAUDE.md
   - projects/riemann/CLAUDE.md
   - projects/pnp/CLAUDE.md
+  - projects/consciousness/CLAUDE.md
   - projects/treeofmath/CLAUDE.md
   - projects/treeofmath/corrections.md      # read on GitHub, linked from the project page
   - projects/thought-balloons/CLAUDE.md

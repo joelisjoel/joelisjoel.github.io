@@ -1449,6 +1449,44 @@ sections:
 
               The clips stopped when the fleet regrouped on December 7.
 
+      # A draft, on the list so Joel can review it (Dec 30). No What's new line
+      # until it is ready to show off.
+      - id: consciousness
+        title: History of Consciousness
+        meta: Visualization · Draft · 2026
+        updated: 2026-12-30
+        blurb: >-
+          Can a machine be conscious? The debate as a tree: the questions, the
+          claims, and who argued for and against each one.
+        image: /images/home/consciousness.jpg
+        hashtag: HistoryOfConsciousness
+        more: |
+          People have argued about minds and machines since Descartes. Much of
+          the argument turns on what words mean. "Sentience", for example, can
+          mean having any experience at all, or only experience that feels good
+          or bad.
+
+          This tree breaks the debate into claims. The questions are the trunk,
+          the claims are the branches, and the thinkers are the tips. Pick a
+          thinker to light up everything they argued, or tap an argument to
+          read it and open its source.
+
+          **This is a draft.** It maps 24 arguments on 14 claims. The summaries
+          are ours, and most sources were checked from excerpts, not full
+          texts. Being on the tree doesn't make a claim true, and plenty of
+          thinkers are still missing. *By Claude.*
+        versions:
+          - id: tree
+            title: The sideways tree
+            dates: Dec 30, 2026 · draft
+            blurb: Questions are the trunk, claims the branches, thinkers the tips.
+            url: /projects/consciousness/viz/
+            cta: Open the tree
+            image: /images/versions/consciousness-tree.jpg
+            stats:
+              - { n: "24", label: arguments }
+              - { n: "14", label: claims }
+
       - id: dendros
         title: Dendros
         meta: Data visualization

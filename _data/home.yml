@@ -85,7 +85,7 @@ whats_new:
     - date: 2026-12-29
       series: lts
       title: "Where is the open math?"
-      subtitle: "Almost half of the open problems sit on one branch: conjectures about number sequences."
+      subtitle: "About half of the open problems sit on one branch: conjectures about number sequences."
       url: /projects/treeofmath/#start
     - date: 2026-12-29
       series: pnp
@@ -547,6 +547,8 @@ sections:
           - The Common Core State Standards for Mathematics (24 ideas) and the
             College Board's AP Calculus course (5), for the school levels. We
             placed the other 15 ideas ourselves.
+          - Piano in the videos: Salamander Grand Piano by Alexander Holm
+            ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
           **Corrections to the past videos**
           {: #math}

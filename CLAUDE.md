@@ -172,6 +172,13 @@ Pushing to `main` publishes within about a minute.
   `/projects/<project>/viz/`, its own page or a stub to the newest version's
   (Joel leaned to `viz` over `vis`, and Ops answered `viz`, Dec 29). A `vis/` made before then stays
   as a redirect stub to `viz/`, so no published link breaks.
+  **More than one live viz** (Joel, Dec 30; a convention, not a
+  migration): a project with one viz keeps `viz/`. A second live version
+  goes at `/projects/<project>/viz/<name>/` (or `viz/vN/`), and `viz/`
+  itself shows the newest or a picker. Version pages that already have an
+  address keep it (Riemann's `jellyfish/`, `knowtree1/`, `knowtree2/`;
+  P vs NP's `tour/`, `tug/`, `tug1/`); move one only with a redirect stub
+  left at the old address.
   In Joel's order it shows:
   1. the page: meta; the title, which is the hashtag (`#TreeOfMath`, from
      `hashtag:` without the #, in CamelCase; the browser tab and the link

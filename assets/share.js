@@ -1,5 +1,6 @@
-// copy of style/web/20261230d/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
-// The Share menu under a video (web style 20261230d, share/). One Share menu
+// copy of style/web/20261230f/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// The Share menu under a video (web style 20261230d, share/; 20261230f closes
+// it after Copy link). One Share menu
 // for every way to share (at Joel's request, Dec 27). Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with
 // the #anchor of the item or version). Share… and Copy link read it when
@@ -124,6 +125,15 @@
           if (label) label.textContent = 'Copied';
           copyBtn.classList.add('is-done');
           say('Link copied');
+          // Close the menu once "Copied" has shown, so it doesn't cover the
+          // note under the player ("Back to the latest"); focus goes back to
+          // the pill (20261230f, Quality's note, Dec 30)
+          setTimeout(() => {
+            if (!box.open) return;
+            const inside = box.contains(document.activeElement);
+            box.open = false;
+            if (inside) box.querySelector('summary').focus({ preventScroll: true });
+          }, 1200);
           setTimeout(() => {
             if (label) label.textContent = idle;
             copyBtn.classList.remove('is-done');

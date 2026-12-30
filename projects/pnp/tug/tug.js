@@ -320,9 +320,9 @@ function target() {
 function spread(u) {
   const { W, H, narrow } = GEO, up = u.par, cy = Math.max(up ? 100 : 44, H * (narrow || u.parts.length > 8 ? 0.13 : 0.26)), cx = W / 2, m = u.parts.length, out = [{ u, x: cx, y: cy, r: narrow ? 15 : 20, no: 0 }];
   if (up) out.push({ u: up, x: cx, y: cy - 66, r: 13, no: -1 });
-  if (m) { let rings, s = narrow ? 54 : 128; const edge = W / 2 - 22;
+  if (m) { let rings, few = narrow && m <= 6, s = few ? Math.min(84, (W - 30) / m) : narrow ? 54 : 128; const edge = W / 2 - 22;
     const wide = (R) => Math.min(1.25, Math.asin(Math.min(1, edge / R)));   // half the angle a row may take
-    do { s -= 2; rings = []; let left = m; for (let R = Math.max(74, s * 1.5, m <= (narrow ? 6 : 8) ? Math.min(s * m / 2.5, H - cy - 34) : 0); left > 0 && R * 1 + cy < H - 16; R += s) { const cap = Math.max(1, Math.floor(2 * wide(R) * R / s)), take = Math.min(cap, left); rings.push([R, take]); left -= take; } if (left > 0) rings = null; } while (!rings && s > 6);
+    do { s -= 2; rings = []; let left = m; for (let R = Math.max(74, s * 1.5, few ? Math.min(40 + s * m / 1.6, H - cy - 34) : !narrow && m <= 8 ? Math.min(s * m / 2.5, H - cy - 34) : 0); left > 0 && R * 1 + cy < H - 16; R += s) { const cap = Math.max(1, Math.floor(2 * wide(R) * R / s)), take = Math.min(cap, left); rings.push([R, take]); left -= take; } if (left > 0) rings = null; } while (!rings && s > 6);
     if (!rings) rings = [[Math.max(74, H * 0.5), m]];
     let i = 0; for (const [R, take] of rings) { const a = Math.min(s / R, 2 * wide(R) / Math.max(1, take)); for (let j = 0; j < take; j++, i++) { const t = (j - (take - 1) / 2) * a; out.push({ u: u.parts[i], x: cx + R * Math.sin(t), y: cy + R * Math.cos(t), r: Math.max(2, Math.min(narrow ? 14 : 19, s * 0.3)), no: i + 1 }); } } }
   return out;
@@ -393,6 +393,11 @@ function claim(u) {
   if (u.par) ul.append(row(u.par, '↑')); u.parts.slice(0, 6).forEach((q, i) => ul.append(row(q, i + 1))); if (ul.firstChild) body.append(ul);
   if (u.parts.length > 6) { const m = el('button', 'wmore', `Show all ${n(u.parts.length)}`); m.type = 'button'; m.addEventListener('click', () => { u.parts.slice(6).forEach((q, i) => ul.append(row(q, i + 7))); m.remove(); }); body.append(m); }
 }
+// a shared link opens on the field and stays there while the rest of the page loads above it, until the reader moves
+function arrive() {
+  const top = () => fig.scrollIntoView({ block: 'start', behavior: 'auto' }), ro = new ResizeObserver(top), moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'], end = () => { ro.disconnect(); moves.forEach((e) => removeEventListener(e, end)); };
+  top(); ro.observe(document.body); moves.forEach((e) => addEventListener(e, end, { passive: true })); setTimeout(end, 15000);
+}
 const look = () => fig.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
 bGo.addEventListener('click', () => { const i = VIEW.stop + 1; if (i >= WALK.stops.length) go({ view: 'whole' }); else go({ view: WALK.stops[i].key }); look(); });
 bBack.addEventListener('click', () => { if (VIEW.free) go({ view: VIEW.name }); else go({ view: VIEW.stop > 0 ? WALK.stops[VIEW.stop - 1].key : 'whole' }); look(); });
@@ -400,11 +405,11 @@ bHome.addEventListener('click', () => { go({ view: 'whole' }); });
 // every stop and every claim has an address, #view=cook-1971 or #view=whole&sel=og-…, and one Share menu passes it on (viewlink.js, the studio's)
 const asked = () => /^#(?:view|sel)=/.test(location.hash);
 async function address() {
-  let V; try { V = await import('./viewlink.js'); } catch (e) { bShare.remove(); if (asked()) { const q = new URLSearchParams(location.hash.slice(1)); go({ view: q.get('view') || 'whole', sel: q.get('sel') }, true); look(); } return; }
+  let V; try { V = await import('./viewlink.js'); } catch (e) { bShare.remove(); if (asked()) { const q = new URLSearchParams(location.hash.slice(1)); go({ view: q.get('view') || 'whole', sel: q.get('sel') }, true); arrive(); } return; }
   const spec = { views: ['whole', ...WALK.stops.map((w) => w.key)], sel: (id) => byId.has(id) }, state = () => ({ view: VIEW.name, ...(VIEW.sel && (VIEW.free || VIEW.stop < 0) ? { sel: VIEW.sel.id } : {}) });
   const keep = V.keepAddress(state); saved = keep;
   const open = (v) => { if (!asked()) return; go(v, true); look(); };
-  V.followAddress(spec, open); open(V.readView(location.hash, spec));
+  V.followAddress(spec, open); if (asked()) { go(V.readView(location.hash, spec), true); arrive(); }
   V.sharePanel(bShare, { piece: 'pnp-tug', title: 'P vs NP: the tug of war', text: 'Every claim on both sides of P vs NP, and the ideas they build on.', getState: state,
     describe: (v) => v.sel ? `The claim ${v.sel}, up close` : v.view === 'whole' ? 'The whole field' : `The tour, stop ${VIEW.stop + 1}: ${WALK.stops[VIEW.stop].title}`,
     download: { label: 'Download picture', name: (v) => `pnp-tug-${v.sel || v.view}.png`, blob: picture } });

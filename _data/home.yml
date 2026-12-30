@@ -72,6 +72,11 @@ whats_new:
       title: "39 landmark lemmas, and the 89 people behind them"
       subtitle: "Pick a lemma in the proof’s tree to see whose idea it is, who had it earlier, and who widened it."
       url: /projects/riemann/knowtree2/#landmarks
+    - date: 2026-12-30
+      series: pnp
+      title: "The P vs NP agents hit pause"
+      subtitle: "What OpenGoat's agents left open when they paused, lit up on the map."
+      url: /projects/pnp/#daily
     - date: 2026-12-29
       series: lts
       title: "What does “solved” mean?"
@@ -1285,7 +1290,7 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 4 versions · 2026
-        updated: 2026-12-29
+        updated: 2026-12-30
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -1306,28 +1311,31 @@ sections:
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update
-            dates: Dec 29, 2026
-            blurb: "Where did the new work go? Every task added since December 13, traced to its side."
+            dates: Dec 30, 2026
+            blurb: "The P vs NP agents hit pause. What OpenGoat's agents left open when they paused, lit up on the map."
             videos_title: Earlier days
             videos:
+              - file: /projects/pnp/videos/pnp-2026-12-30.mp4
+                date: Dec 30, 2026
+                note: "The P vs NP agents hit pause. 1:36."
+                share: false
               - file: /projects/pnp/videos/pnp-2026-12-29.mp4
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:33."
                 share: false
-            more: "OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **75,894** tasks for Equal, **73,692** for Not equal and **45,182** re-checking known results, through December 28. About three in ten read just like another task, except for the numbers, so the count shows where the work is, not who is right."
+            more: "OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.”\n\nWe looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal.\n\nSeventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Five more had a finding sent back unfinished; like the field, we count those as closed without a result.\n\nAcross the whole project, **26,435** tasks were waiting. None of this says which side is right."
             source:
               - repo: joelisjoel/joelisjoel
-                commit: be95e370ec1c01ce870121769cef778614350e43
-                path: pnp/tourvid/d1229/sources.md
+                commit: c6433da5a3ed50f578b4bac433bf126dc43cfb48
+                path: pnp/tourvid/d1230/sources.md
                 note: the source of every line
           - id: tour
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026
             blurb: >-
               Start with the two-minute tug of war. Then seven short videos: what
-              each answer would have to prove, the case for equal and for not
-              equal, and the leading lines of argument. Then a review of
-              OpenGoat's approach. A draft that grows most days.
+              each answer would have to prove, both cases, and the leading
+              lines of argument. Then a review of OpenGoat's approach.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
@@ -1349,7 +1357,7 @@ sections:
                 share: false
             stats:
               - n: "9"
-                label: "videos, 30 minutes in all: a start, seven chapters and a review"
+                label: "videos, 25 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1362,46 +1370,44 @@ sections:
               out the usual ways of making one.
 
               New here? The first video shows the argument itself: every
-              claim for either side as one dot, from OpenGoat's record of
-              December 12, and the researchers whose work the claims cite.
-              Each of the others is about three minutes and pairs what experts have
-              written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
-              has built toward it. Beside each one are a few facts worth
-              keeping, a Share menu with the download, and the source of every
-              line.
+              claim for either side as one dot, and the researchers whose
+              work the claims cite. The others pair what experts have written
+              with what [OpenGoat](https://opengoat.com/pnp)'s fleet has
+              built toward it. Every line has its source.
 
-              **Correction, Dec 29.** The first video and chapters 0, 4 and 5
-              count too many claims as open, so their pull scores and shares
-              are off. The right numbers are
-              [beside each video in the tour](/projects/pnp/tour/), and new
-              cuts of the first video and chapters 4 and 5 are on the way.
+              **Corrected, Dec 29.** The first video and chapters 2 to 6
+              used the field of December 12 with too many claims open. New
+              cuts are up, and
+              [the tour says beside each one](/projects/pnp/tour/) what
+              changed. Chapter 0 still gives its December 13 pull scores,
+              which are probably too high; its own note says so.
 
               No number of lemmas proves either side. The counts show where
               the work is, not who is right.
 
           - id: tug
             title: "Tug of war · Equal vs Not equal"
-            dates: "Dec 12, 2026 · rope updated daily"
+            dates: "Dec 12, 2026 · rope from Dec 27 to 29"
             blurb: >-
-              Which side is settling more? A rope updated daily from
-              OpenGoat's public log, counting since Dec 27, above the field
-              where every lemma stood on December 12.
+              Which side is settling more? A rope counted from OpenGoat's
+              public log since Dec 27, and paused with it on Dec 29, above
+              the field where every lemma stood on December 12.
             url: /projects/pnp/tug/
             cta: Open the tug of war
             # Shown until the version has a video. Drawn by pnp/pipeline/tug_cover.cjs, dated on the picture
             image: /images/versions/pnp-tug.jpg
             # Dated numbers only: the rope's totals change with every update of projects/pnp/tug/live.json
             stats:
-              - n: "8,095"
-                label: "tasks the two sides settled on Dec 27, the rope's first day: Equal 4,059 and Not equal 4,036, as the log stood at 5:08am PT on Dec 28"
+              - n: "13,917"
+                label: "tasks the two sides settled from Dec 27 until OpenGoat paused new work on Dec 29: Equal 7,192 and Not equal 6,725"
               - n: "170 to 38"
                 label: "Not equal's pull against Equal's on the field of Dec 12, by our own score. Corrected Dec 29; it said 265 to 168"
               - n: "20,231"
                 label: results Truth had re-checked by Dec 12, supporting neither side
             more: |
-              On December 7 the fleet regrouped into three programs: Equal,
-              aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
-              re-proves known theorems in [Lean](https://lean-lang.org/) and supports neither.
+              On December 7 the fleet regrouped into three programs. Equal
+              aims at P = NP and Not equal at P ≠ NP. Truth re-proves known
+              theorems in [Lean](https://lean-lang.org/) and supports neither.
 
               The rope counts what the two sides have done since December 27.
               Each dot is one task that OpenGoat's log records as settled, which
@@ -1417,10 +1423,11 @@ sections:
               color, refuted in white, withdrawn in gray. Truth's record fills
               the block below.
 
-              **Correction, Dec 29.** The field shows too much open work, and is
-              being redrawn. OpenGoat's map ran behind its own task pages, and
-              called claims open that had already closed. Going by each
-              claim's own page, the pull was 170 to 38. For 198 of the claims
+              **Corrected, Dec 29.** The field used to show too much open
+              work, with a pull of 265 to 168. OpenGoat's map ran behind its
+              own task pages, and called claims open that had already closed.
+              The field now goes by each claim's own page, and the pull is
+              170 to 38. For 198 of the claims
               we count as open, the page gives no closing date. If all of them
               had closed by then, it would be 115 to 32.
 
@@ -1463,44 +1470,31 @@ sections:
                 note: the most lemmas checked in a day; two programs change their hardest step
               - file: /projects/pnp/videos/pnp-2026-11-30.mp4
                 date: Nov 30, 2026
-                note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
+                note: past fifty thousand lemmas; a pigeonhole bound falls
               - file: /projects/pnp/videos/pnp-2026-11-29.mp4
                 date: Nov 29, 2026
-                note: forty-one small-circuit guesses refuted; first clip narrated by Medi
+                note: forty-one small-circuit guesses refuted
               - file: /projects/pnp/videos/pnp-2026-11-28.mp4
                 date: Nov 28, 2026
                 note: the record doubles; three searches come up empty
             more: |
               The first view sorts the record by the answer each result
               supports. Proved lemmas sit at each end, each in front of what it
-              rests on; open conjectures wait between, placed by our guess at
-              how likely each is true. Attempts toward P = NP start on the
-              P = NP side: candidate algorithms, and searches for a way past a
-              lower bound. When one is refuted, it flips across to the result
-              that refuted it, leaving a faint ×.
+              rests on. Open conjectures wait between, placed by how
+              likely we guess each is. Attempts at P = NP start on that
+              side, and flip across when refuted, leaving a faint ×.
 
-              Meta-complexity's tens of thousands of small circuit facts sit in
-              a band of their own: they would count toward P ≠ NP only if a
-              bridge lemma's condition is met. A timeline sets our toy odds
-              that P = NP, the surprising answer, beside the prediction
-              markets. Mirza's
+              Tens of thousands of small circuit facts sit in a band of their
+              own: they would count toward P ≠ NP only if a bridge lemma's
+              condition is met.
+
+              By December 6, 144,691 lemmas were checked. Nothing proved
+              supports P = NP, and no lemma even states P ≠ NP. The picture
+              shows effort and shape, not distance. Unlike Mirza's
               [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
-              of the Riemann Hypothesis hangs every file below one finished
-              theorem; this shows the other kind of picture, a question still
-              open with no theorem at the top.
+              of the Riemann Hypothesis, it has no finished theorem at the top.
 
-              As of December 6, when the record this view draws on stopped,
-              144,691 lemmas were checked. Nothing proved supports P = NP, and
-              no lemma even states P ≠ NP. Each program's target is a stepping
-              stone rather than the question itself, so the question hasn't
-              reached either side, and the picture shows effort and shape, not
-              distance. The project calls its own tally "a count, not a
-              probability."
-
-              The clips are daily updates with voiceover, from November 28 to
-              December 8: what changed since the last snapshot. They stopped
-              when the fleet regrouped on December 7; this view stays as it was
-              on December 6.
+              The clips stopped when the fleet regrouped on December 7.
 
       - id: dendros
         title: Dendros
@@ -1544,6 +1538,26 @@ sections:
           tracks no one. Can games built this way add value? Small, free,
           ad-free games are gifts, and they show anyone with an idea how far a
           spec can now go.
+
+      # Math Games (Joel, Dec 30): last in Projects with no `updated:`, so it
+      # sits folded: easy to find, not prominent. Plus is one example, linked
+      # only from the article (no `url`, which would add it to the site menu).
+      # The picture is Plus's sum and animals, without its Play button.
+      - id: mathgames
+        title: Math Games
+        meta: Games · Phone & tablet
+        blurb: Small games for practising arithmetic, for young kids.
+        image: /images/home/mathgames.jpg
+        more: |
+          Small browser games for practising arithmetic. Each runs on the
+          device: no sign-up, no ads and no tracking, and scores stay on the
+          device that played them.
+
+          **[Plus](/plus/)** (December 2026): ten sums of two one-digit
+          numbers against the clock. Faster rounds earn stars and badges, and
+          a score board keeps the best times. The numbers are read aloud.
+
+          More games will join this page as they're made.
 
   - id: thoughts
     title: Thoughts

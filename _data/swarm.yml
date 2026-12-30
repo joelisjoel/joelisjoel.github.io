@@ -54,19 +54,19 @@ nodes:
   - { id: desk, name: "The desk", fam: place, kind: place, row: top, role: "A shared doc: questions for Joel in plain words, each with a default, and links to what went live." }
   - { id: site, name: "joelisjoel.org", fam: place, kind: place, row: bottom, role: "Where every video and viz goes live.", href: "/" }
   - { id: posts, name: "Joel's posts", fam: place, kind: place, row: bottom, role: "YouTube and X, posted by Joel from Distribution's kits." }
-  - { id: ops, name: "Operations", fam: hub, tokens: 49.3, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
-  - { id: quality, name: "Quality", fam: hub, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
-  - { id: visual, name: "Visual", fam: craft, tokens: 93.8, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
-  - { id: voice, name: "Voice", fam: craft, tokens: 10.8, since: "2026-11-29", role: "Narration voices for every project team." }
-  - { id: music, name: "Music", fam: craft, tokens: 4.8, since: "2026-11-29", role: "Scores for every project team." }
-  - { id: dist, name: "Distribution", fam: out, tokens: 15.0, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
-  - { id: pnp, name: "P vs NP", fam: project, tokens: 100.0, since: "2026-11-26", href: "/projects/pnp/" }
-  - { id: riemann, name: "Riemann", fam: project, tokens: 26.2, since: "2026-11-27", href: "/projects/riemann/" }
-  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.9, since: "2026-11-29", href: "/projects/treeofmath/" }
-  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, tokens: 21.8, since: "2026-12-18", href: "/projects/thought-balloons/" }
+  - { id: ops, name: "Operations", fam: hub, tokens: 42.3, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
+  - { id: quality, name: "Quality", fam: hub, tokens: 100.0, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
+  - { id: visual, name: "Visual", fam: craft, tokens: 80.5, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
+  - { id: voice, name: "Voice", fam: craft, tokens: 9.3, since: "2026-11-29", role: "Narration voices for every project team." }
+  - { id: music, name: "Music", fam: craft, tokens: 4.1, since: "2026-11-29", role: "Scores for every project team." }
+  - { id: dist, name: "Distribution", fam: out, tokens: 12.9, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
+  - { id: pnp, name: "P vs NP", fam: project, tokens: 85.8, since: "2026-11-26", href: "/projects/pnp/" }
+  - { id: riemann, name: "Riemann", fam: project, tokens: 22.5, since: "2026-11-27", href: "/projects/riemann/" }
+  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.0, since: "2026-11-29", href: "/projects/treeofmath/" }
+  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, tokens: 18.7, since: "2026-12-18", href: "/projects/thought-balloons/" }
   - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-12-29" }
-  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 9.0, since: "2026-12-29" }
-  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 6.1, since: "2026-12-29" }
+  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
+  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
   - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true, role: "Paused. Operations covers its follow-through." }
 
 # Messages each agent sent to another, by its own count over the same

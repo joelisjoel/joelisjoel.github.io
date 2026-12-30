@@ -122,9 +122,13 @@
   let S = 1;
   const scaleFor = (w, h) => Math.max(0.7, Math.min(1, Math.min(w || 360, (h || 560) * 1.25) / 620));
   S = scaleFor(box0.width, box0.height);
-  // Area is the agent's share of the studio's tokens, above a small minimum,
-  // as Daemon Swarm's area is memory; with no count, a hollow circle.
-  const radius = (n) => S * (n.tokens == null ? 10 : 6 + 21 * Math.sqrt(n.tokens / 100));
+  // Area is the agent's share of the tokens written, and nothing else: no
+  // minimum, so area stays in proportion to the number (the house rule; a
+  // fixed 6 made Music's circle three times too big, Quality, Dec 30), as
+  // Daemon Swarm's area is memory. With no count, a hollow circle at one fixed
+  // size that the key says stands for nothing. A small circle keeps a 44 px
+  // tap target (its hit circle) and its name goes under it.
+  const radius = (n) => S * (n.tokens == null ? 8 : 27 * Math.sqrt(n.tokens / 100));
   const hulls = {};
   // Families: a soft shape around the craft teams and one around the
   // projects (the hub's two sit at opposite ends now, so it has none)

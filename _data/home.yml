@@ -71,7 +71,7 @@ whats_new:
       series: tb
       title: "What does Earth mean by “football”?"
       subtitle: "A year of Wikipedia reads, split into five games. In June, soccer leads in all 75 countries counted."
-      url: /projects/thought-balloons/#globe
+      url: /projects/thought-balloons/#latest
     - date: 2026-12-29
       series: lts
       title: "Where is the open math?"
@@ -128,7 +128,7 @@ whats_new:
     - date: 2026-12-28
       series: tb
       title: A film’s staggered release, traced in Wikipedia reads by country
-      url: /projects/thought-balloons/#globe
+      url: /projects/thought-balloons/#older-past
     - date: 2026-12-28
       series: riemann
       title: "Episode 4 (draft): the proof as a five-stage relay"
@@ -144,7 +144,7 @@ whats_new:
     - date: 2026-12-27
       series: tb
       title: Two days alike in aggregate, and the topics that tell them apart
-      url: /projects/thought-balloons/#globe
+      url: /projects/thought-balloons/#older-past
     - date: 2026-12-27
       series: lts
       title: The tree of math redrawn from the data alone, using the sources’ own topic tags
@@ -160,7 +160,7 @@ whats_new:
     - date: 2026-12-26
       series: tb
       title: Christmas as each country reads it, Dec 23 to New Year’s Eve
-      url: /projects/thought-balloons/#globe
+      url: /projects/thought-balloons/#older-past
     - date: 2026-12-26
       series: lts
       title: What counts as closed, field by field
@@ -176,7 +176,7 @@ whats_new:
     - date: 2026-12-25
       series: tb
       title: "The noosphere view: where the term comes from, the encoding, three news events"
-      url: /projects/thought-balloons/#globe
+      url: /projects/thought-balloons/#older-past
     - date: 2026-12-25
       series: lts
       title: "Left to Solve’s problems on the tree of known math: open or closed"
@@ -357,7 +357,9 @@ sections:
         # Rendered from the page itself (panels hidden)
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
-        # For the project-page layout's YouTube button; the playlist link is view-only
+        # The video under Start here
+        intro: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
+        # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
         more: |
@@ -373,10 +375,7 @@ sections:
           floats over the average location of its readers.
 
           The globe holds 362 days, from December 23, 2025 to December
-          22, 2026. Each version below is a new way to read the same year.
-
-          The videos are also going up on YouTube, in
-          [the #ThoughtBalloons playlist](https://www.youtube.com/playlist?list=PLEBPdwV3Yysg).
+          22, 2026. Each version above is a new way to read the same year.
         # Versions: newest first (see "Versions" in CLAUDE.md for the fields).
         versions:
           - id: globe
@@ -465,6 +464,8 @@ sections:
               hour.
             url: /projects/thought-balloons/globe1/
             cta: Open the first version
+            # Its card's picture: the title card of its own explainer
+            image: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
             # From globe1/data (meta.json and topics.json, adult content left out)
             stats:
               - n: "265"

@@ -110,6 +110,8 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .wbody>h3:first-child,.wbody>p:first-child{margin-top:14px}
 @media(min-width:900px){.wbody.stop{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(24px,4vw,56px);align-items:start}.wbody.stop .words{padding-top:8px}}
 @media(max-width:720px){.wbar button{padding:0 12px}.wbody.stop p{font-size:15px;line-height:1.45}.wbody.stop h3{font-size:26px}.wbody.stop p.k{font-size:13px}.wbody.stop .wkick{margin-top:6px}.fig.touring{aspect-ratio:auto;height:calc(100svh - 348px);min-height:300px}}
+/* a small phone (an iPhone SE): the field gives up a little height, so the whole stop still fits under it */
+@media(max-width:720px) and (max-height:640px){.fig.touring{min-height:236px}.wbody.stop .years{display:none}.wbody.stop .wkick{font-size:14px}}
 /* The Share menu's look: from style 20261229b's viz-kit.css (.vz-sheet, .vz-share), on this page's colors. viewlink.js builds it. */
 .vz-sheet{position:absolute;right:max(4vw,16px,env(safe-area-inset-right,0px));bottom:calc(100% + 6px);z-index:3;width:min(340px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;padding:10px 14px 12px;background:rgba(9,12,11,.94);border:1px solid var(--rule);border-radius:12px}
 .vz-sheet-head{display:flex;align-items:center;justify-content:space-between}
@@ -210,6 +212,6 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 <section class="band tops" id="tops"></section>
 <footer class="band foot"><p>Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is <a href="/projects/pnp/tug1/">the evidence so far</a> (the record to Dec 6). Data: <a href="https://opengoat.com/pnp">OpenGoat</a>'s public log (the rope) and its public record of December 12 (the field). Independent visualization; not made by or affiliated with OpenGoat. Equal and Not equal are OpenGoat's two attack programs; Truth re-checks in house the results the record rests on (known theorems re-proved in <a href="https://lean-lang.org/">Lean</a>, old receipts re-run, doubts settled), and it supports neither side.</p></footer>
 
-<script src="tug.js?v=89ae437913" defer></script>
+<script src="tug.js?v=e05dbff3b2" defer></script>
 </body>
 </html>

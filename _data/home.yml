@@ -1258,9 +1258,8 @@ sections:
             dates: Dec 26, 2026
             blurb: >-
               Start with the two-minute tug of war. Then seven short videos: what
-              each answer would have to prove, the case for equal and for not
-              equal, and the leading lines of argument. Then a review of
-              OpenGoat's approach. A draft that grows most days.
+              each answer would have to prove, both cases, and the leading
+              lines of argument. Then a review of OpenGoat's approach.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
@@ -1295,13 +1294,10 @@ sections:
               out the usual ways of making one.
 
               New here? The first video shows the argument itself: every
-              claim for either side as one dot, from OpenGoat's record of
-              December 12, and the researchers whose work the claims cite.
-              Each of the others runs two to three and a half minutes, and
-              pairs what experts have written with what [OpenGoat](https://opengoat.com/pnp)'s fleet
-              has built toward it. Beside each one are a few facts worth
-              keeping, a Share menu with the download, and the source of every
-              line.
+              claim for either side as one dot, and the researchers whose
+              work the claims cite. The others pair what experts have written
+              with what [OpenGoat](https://opengoat.com/pnp)'s fleet has
+              built toward it. Every line has its source.
 
               **Corrected, Dec 29.** The first video and chapters 2 to 6
               used the field of December 12 with too many claims open. New
@@ -1333,9 +1329,9 @@ sections:
               - n: "20,231"
                 label: results Truth had re-checked by Dec 12, supporting neither side
             more: |
-              On December 7 the fleet regrouped into three programs: Equal,
-              aiming at P = NP; Not equal, aiming at P ≠ NP; and Truth, which
-              re-proves known theorems in [Lean](https://lean-lang.org/) and supports neither.
+              On December 7 the fleet regrouped into three programs. Equal
+              aims at P = NP and Not equal at P ≠ NP. Truth re-proves known
+              theorems in [Lean](https://lean-lang.org/) and supports neither.
 
               The rope counts what the two sides have done since December 27.
               Each dot is one task that OpenGoat's log records as settled, which
@@ -1398,44 +1394,31 @@ sections:
                 note: the most lemmas checked in a day; two programs change their hardest step
               - file: /projects/pnp/videos/pnp-2026-11-30.mp4
                 date: Nov 30, 2026
-                note: fifty thousand lemmas checked; a pigeonhole bound falls after 106 hours
+                note: past fifty thousand lemmas; a pigeonhole bound falls
               - file: /projects/pnp/videos/pnp-2026-11-29.mp4
                 date: Nov 29, 2026
-                note: forty-one small-circuit guesses refuted; first clip narrated by Medi
+                note: forty-one small-circuit guesses refuted
               - file: /projects/pnp/videos/pnp-2026-11-28.mp4
                 date: Nov 28, 2026
                 note: the record doubles; three searches come up empty
             more: |
               The first view sorts the record by the answer each result
               supports. Proved lemmas sit at each end, each in front of what it
-              rests on; open conjectures wait between, placed by our guess at
+              rests on. Open conjectures wait between, placed by our guess at
               how likely each is true. Attempts toward P = NP start on the
-              P = NP side: candidate algorithms, and searches for a way past a
-              lower bound. When one is refuted, it flips across to the result
-              that refuted it, leaving a faint ×.
+              P = NP side, and flip across when refuted, leaving a faint ×.
 
-              Meta-complexity's tens of thousands of small circuit facts sit in
-              a band of their own: they would count toward P ≠ NP only if a
-              bridge lemma's condition is met. A timeline sets our toy odds
-              that P = NP, the surprising answer, beside the prediction
-              markets. Mirza's
+              Tens of thousands of small circuit facts sit in a band of their
+              own: they would count toward P ≠ NP only if a bridge lemma's
+              condition is met.
+
+              By December 6, 144,691 lemmas were checked. Nothing proved
+              supports P = NP, and no lemma even states P ≠ NP. The picture
+              shows effort and shape, not distance. It follows Mirza's
               [map of a 17-million-line Lean proof](https://bosnadev.com/lab/riemann)
-              of the Riemann Hypothesis hangs every file below one finished
-              theorem; this shows the other kind of picture, a question still
-              open with no theorem at the top.
+              of the Riemann Hypothesis.
 
-              As of December 6, when the record this view draws on stopped,
-              144,691 lemmas were checked. Nothing proved supports P = NP, and
-              no lemma even states P ≠ NP. Each program's target is a stepping
-              stone rather than the question itself, so the question hasn't
-              reached either side, and the picture shows effort and shape, not
-              distance. The project calls its own tally "a count, not a
-              probability."
-
-              The clips are daily updates with voiceover, from November 28 to
-              December 8: what changed since the last snapshot. They stopped
-              when the fleet regrouped on December 7; this view stays as it was
-              on December 6.
+              The clips stopped when the fleet regrouped on December 7.
 
       - id: dendros
         title: Dendros

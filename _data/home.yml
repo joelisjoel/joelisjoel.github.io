@@ -1472,6 +1472,26 @@ sections:
           ad-free games are gifts, and they show anyone with an idea how far a
           spec can now go.
 
+      # Math Games (Joel, Dec 30): last in Projects with no `updated:`, so it
+      # sits folded: easy to find, not prominent. Plus is one example, linked
+      # only from the article (no `url`, which would add it to the site menu).
+      # The picture is Plus's sum and animals, without its Play button.
+      - id: mathgames
+        title: Math Games
+        meta: Games · Phone & tablet
+        blurb: Small games for practising arithmetic, for young kids.
+        image: /images/home/mathgames.jpg
+        more: |
+          Small browser games for practising arithmetic. Each runs on the
+          device: no sign-up, no ads and no tracking, and scores stay on the
+          device that played them.
+
+          **[Plus](/plus/)** (December 2026): ten sums of two one-digit
+          numbers against the clock. Faster rounds earn stars and badges, and
+          a score board keeps the best times. The numbers are read aloud.
+
+          More games will join this page as they're made.
+
   - id: thoughts
     title: Thoughts
     blurb: Unpolished musings and short videos.

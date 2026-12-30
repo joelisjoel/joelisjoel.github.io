@@ -1281,6 +1281,8 @@ main > pre { overflow-x: auto; }
 .vnote-watch a:hover, .vnote-watch a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .vnote .vcard-more { margin-top: 4px; }
 .project-viz, .project-notes, .project-about { scroll-margin-top: 56px; }
+/* The Past and Older videos row (older-videos.html, in project/ since 20261230a) on every page that uses it: its #older-<id> heading clears the bar too (Thought Balloons' note, Dec 29) */
+.older-title[id] { scroll-margin-top: 56px; }
 
 /* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Edit on GitHub (web style 20261230a, footer/): a barely visible pencil at

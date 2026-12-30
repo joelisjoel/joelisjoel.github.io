@@ -62,6 +62,11 @@ whats_new:
     tb: { name: Thought Balloons }
     dawg: { name: Data Arts }
   items:
+    - date: 2026-12-31
+      series: pnp
+      title: "What happens when an idea is wrong?"
+      subtitle: "A claim about coloring a ring, refuted because of one missing pair of brackets."
+      url: /projects/pnp/#daily
     - date: 2026-12-30
       series: pnp
       title: "55 years of P vs NP in eight stops"
@@ -76,7 +81,7 @@ whats_new:
       series: pnp
       title: "The P vs NP agents hit pause"
       subtitle: "What OpenGoat's agents left open when they paused, lit up on the map."
-      url: /projects/pnp/#daily
+      url: /projects/pnp/#v-pnp-2026-12-30
     - date: 2026-12-29
       series: lts
       title: "What does “solved” mean?"
@@ -101,7 +106,7 @@ whats_new:
       series: pnp
       title: "Where did the new work go?"
       subtitle: "About 150,000 new tasks for the two sides, by the question each is for. Half of Equal's went to two questions."
-      url: /projects/pnp/#daily
+      url: /projects/pnp/#v-pnp-2026-12-29
     - date: 2026-12-29
       series: riemann
       title: "Three leaps"
@@ -1235,7 +1240,7 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 4 versions · 2026
-        updated: 2026-12-30
+        updated: 2026-12-31
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -1256,10 +1261,14 @@ sections:
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update
-            dates: Dec 30, 2026
-            blurb: "The P vs NP agents hit pause. What OpenGoat's agents left open when they paused, lit up on the map."
+            dates: Dec 31, 2026
+            blurb: "What happens when an idea is wrong? A claim about coloring a ring, refuted because of one missing pair of brackets."
             videos_title: Earlier days
             videos:
+              - file: /projects/pnp/videos/pnp-2026-12-31.mp4
+                date: Dec 31, 2026
+                note: "What happens when an idea is wrong? 2:04."
+                share: false
               - file: /projects/pnp/videos/pnp-2026-12-30.mp4
                 date: Dec 30, 2026
                 note: "The P vs NP agents hit pause. 1:36."
@@ -1268,8 +1277,12 @@ sections:
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:38."
                 share: false
-            more: "OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.”\n\nWe looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal.\n\nSeventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Five more had a finding sent back unfinished; like the field, we count those as closed without a result.\n\nAcross the whole project, **26,435** tasks were waiting. None of this says which side is right."
+            more: "The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **168** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. It was still refuted in under eight minutes. One pair of brackets was missing, so [Lean](https://lean-lang.org/), the program that checks the proofs, read it another way. A sister claim about the same rings was proved nine minutes later. At least **13** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them.\n\nMost refuted claims aren't slips. **460** of the map's **604** come from one question, asked about 438 cases, 22 of them twice. Each time the agents filed both answers, so one of the two had to be false."
             source:
+              - repo: joelisjoel/joelisjoel
+                commit: ea1a8822b2837f7b332b7b276b31ee035476711d
+                path: pnp/tourvid/d1231/sources.md
+                note: "every line of Dec 31"
               - repo: joelisjoel/joelisjoel
                 commit: c6433da5a3ed50f578b4bac433bf126dc43cfb48
                 path: pnp/tourvid/d1230/sources.md

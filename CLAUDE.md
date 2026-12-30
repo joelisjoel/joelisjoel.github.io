@@ -150,7 +150,7 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261230a; Joel's project anatomy, Dec 28,
+- **Project page** (web style 20261230b; Joel's project anatomy, Dec 28,
   his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
@@ -191,7 +191,11 @@ Pushing to `main` publishes within about a minute.
      article already carries (`{: #math}`, or a heading's) stays there, and
      the version gets none;
   6. **Explore**: one card per version with a `url`, its "More about this
-     version" holding `stats`, `more` and `source`;
+     version" holding `stats`, `more` and `source`; then **About the
+     videos** (web style 20261230b): each version with no `url` (video only,
+     or an episode) keeps its text there, with dates, title, `blurb`, a
+     Watch it link to its video, and "More about this video" holding
+     `stats`, `more` and `source`, so nothing on `layout: item` is lost;
   7. **About this project**: `more`.
 
   A part with nothing to show is left out. **`playlist:` must be the

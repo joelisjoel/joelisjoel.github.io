@@ -1,12 +1,12 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261230a/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230b/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
   update, past videos, the interactive viz; then the article. Web style
-  20261230a, project/. The page's front matter sets `section:`, `item:` (ids
+  20261230b, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   The title is the project's hashtag (#ThoughtBalloons) when it has one, the
@@ -28,7 +28,9 @@ layout: default
   article). A version with no url (video only, or an episode) keeps its #id on
   its first video, in Start here, Latest or the Past videos row
   (older-videos.html here), so links published to it still land (Riemann's
-  #leaps and #whys).
+  #leaps and #whys). Its own text (blurb, stats, more, source) shows under
+  "About the videos" after Explore, one fold per version, so nothing on the
+  item page is lost (20261230b, Riemann's catch: 20261230a dropped it).
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", page.section | first -%}
 {%- assign it = s.items | where: "id", page.item | first -%}
@@ -82,7 +84,8 @@ layout: default
 {%- if tag != '' %}{% capture tagurl %}https://www.youtube.com/hashtag/{{ tag | downcase | url_encode }}{% endcapture %}{% endif -%}
 {%- comment -%} Anchors for the versions with no url (video only, or episodes): each id goes on the version's first video, wherever it plays. Skipped: ids the layout uses itself, and any id the article or a version's notes already carry (a {: #id} mark or a heading's own id), so a link to that part still lands there {%- endcomment -%}
 {%- assign anchors = "" | split: "" -%}{%- assign intro_ids = "" -%}{%- assign latest_ids = "" -%}
-{%- assign reserved = "start,start-h,latest,latest-h,older-past,explore,explore-h,about,about-h" | split: "," -%}
+{%- assign reserved = "start,start-h,latest,latest-h,older-past,explore,explore-h,videos,videos-h,about,about-h" | split: "," -%}
+{%- assign placed = " " -%}
 {%- capture taken %}{{ it.more | markdownify }}{% for v in vlist %}{% if v.more %}{{ v.more | markdownify }}{% endif %}{% endfor %}{% endcapture -%}
 {%- for v in vlist -%}
   {%- assign vu = v.url | strip -%}{%- assign vid = v.id | strip -%}
@@ -90,6 +93,7 @@ layout: default
     {%- capture idmark %}id="{{ vid }}"{% endcapture -%}
     {%- unless reserved contains vid or taken contains idmark -%}
       {%- assign vf = v.videos.first.file -%}
+      {%- assign placed = placed | append: vid | append: ' ' -%}
       {%- if intro and vf == intro.file %}{% assign intro_ids = intro_ids | append: vid | append: ' ' %}
       {%- elsif latest and vf == latest.file %}{% assign latest_ids = latest_ids | append: vid | append: ' ' %}
       {%- else %}{% capture pair %}{{ vid }}|{{ vf }}{% endcapture %}{% assign anchors = anchors | push: pair %}{% endif -%}
@@ -186,6 +190,49 @@ layout: default
         {%- if v.stats or v.more or v.source %}
         <details class="vcard-more">
           <summary>More about this version</summary>
+          {%- if v.stats %}
+          <dl class="vstats">
+            {%- for st in v.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}
+          </dl>
+          {%- endif %}
+          {%- if v.more %}<div class="article">{{ v.more | markdownify }}</div>{% endif %}
+          {%- if v.source %}
+          <div class="vsource">
+            <p class="vsource-title">Built from</p>
+            <ul>
+              {%- for src in v.source %}
+              {%- capture shref %}https://github.com/{{ src.repo }}/tree/{{ src.commit }}{% if src.path %}/{{ src.path }}{% endif %}{% endcapture %}
+              <li><a href="{{ shref }}" rel="noopener">{{ src.repo }} @ <code>{{ src.commit | slice: 0, 7 }}</code></a>{% if src.note %} · {{ src.note }}{% endif %}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+        </details>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- comment -%} About the videos (20261230b): the text of each version with no url, which has no Explore card to hold it, newest first; its "Watch" link goes to its video where the anchor sits {%- endcomment -%}
+  {%- assign notes = "" | split: "" -%}
+  {%- for v in vlist -%}{%- assign vu = v.url | strip -%}{%- if vu == '' -%}{%- if v.blurb or v.more or v.source or v.stats %}{% assign notes = notes | push: v %}{% endif -%}{%- endif -%}{%- endfor -%}
+  {%- if notes.size > 0 %}
+  {%- if it.versions_as == 'episodes' %}{% assign nword = 'episode' %}{% else %}{% assign nword = 'video' %}{% endif %}
+  <section class="project-notes" id="videos" aria-labelledby="videos-h">
+    <h2 class="project-h" id="videos-h">About the {{ nword }}s</h2>
+    <ul class="vnotes">
+      {%- for v in notes %}
+      {%- capture vmark %} {{ v.id | strip }} {% endcapture %}
+      <li class="vnote">
+        <p class="meta">{{ v.dates }}</p>
+        <h3 class="vnote-title">{{ v.title }}</h3>
+        {%- if v.blurb %}<p class="vcard-blurb">{{ v.blurb }}</p>{% endif %}
+        {%- if placed contains vmark %}<p class="vnote-watch"><a href="#{{ v.id | strip }}">Watch it <span aria-hidden="true">↑</span></a></p>{% endif %}
+        {%- if v.stats or v.more or v.source %}
+        <details class="vcard-more">
+          <summary>More about this {{ nword }}</summary>
           {%- if v.stats %}
           <dl class="vstats">
             {%- for st in v.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}

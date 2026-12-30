@@ -163,7 +163,7 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261230d; Joel's project anatomy, Dec 28,
+- **Project page** (web style 20261230e; Joel's project anatomy, Dec 28,
   his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
@@ -195,7 +195,14 @@ Pushing to `main` publishes within about a minute.
   3. **Start here**: `intro:`, the file of the intro video, which must be
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then
-     each version's;
+     each version's. Start here's and Latest's videos carry, from the day
+     they're posted, the id they'll keep in Past videos (web style
+     20261230e; Ops and Distribution, Dec 30): their version's anchor where
+     one sits on them, else `v-` and the file's name
+     (`#v-treeofmath-2026-12-29-solved`). Copy link gives it in place of
+     `#start` or `#latest`, so a link shared today keeps opening that video
+     after a newer one takes Latest. `#start` and `#latest` stay the
+     sections' ids;
   5. **Past videos**: the rest, which play in the Latest player. A version
      with no `url` (video only, or an episode) keeps its `#id` on its first
      video, wherever it plays (Start here, Latest or its Past videos card),

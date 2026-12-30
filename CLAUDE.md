@@ -123,7 +123,8 @@ Pushing to `main` publishes within about a minute.
   `utm_medium=social` is kept for Joel's own posts (Distribution's values). Nothing else on the page may copy, download, post or
   email that video (Quality checks it). `share: false` on the first video (or
   on an item) keeps only Download, for a cut that shouldn't be passed around
-  yet. It follows the video that plays (web style 20261230d): an older video
+  yet. On an item it holds for all the item's videos. Otherwise it follows
+  the video that plays (web style 20261230d): an older video
   with `share: false` offers only Download while it plays, and the pill reads
   Download; a shareable older video under a draft first video offers Share…
   and Copy link while it plays. Post on X stays with the first video. `assets/videos.js` points Download at whichever video the player
@@ -142,8 +143,8 @@ Pushing to `main` publishes within about a minute.
   20261230d): its version's anchor where it has one, else `v-` and its file's
   name without `.mp4` (`#v-thought-balloons-2026-12-28`). A link to a card's
   id loads that video in the player, without playing it, so a shared past
-  daily stays that daily after it leaves Latest. Only a card whose id is
-  already taken on the page falls back to its row's heading (`#older-past`,
+  daily stays that daily after it leaves Latest. Only a card whose id an
+  earlier card in its row took falls back to its row's heading (`#older-past`,
   or `#older-<id>` on an item page). `assets/share.js` reads the link when
   tapped.
 - **Versions**: when a project is shown in successive versions (new

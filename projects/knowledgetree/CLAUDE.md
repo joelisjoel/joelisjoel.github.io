@@ -8,7 +8,7 @@ Not published (listed in `exclude:` in `_config.yml`, with `README.md` and `data
 - `viz/vendor/`: three.js r170 (MIT).
 - `viz/data/`: `tree.json` (loaded first) and `detail.json` (descriptions and links, loaded after).
 - `README.md`: what each mark shows. Quality checks the picture against it, so change both together.
-- `videos/`: finished cuts. They're made in `joelisjoel/Saga`, series `knowledgetree`.
+- `videos/`: finished cuts. They're made in the studio's private repository, series `knowledgetree`.
 
 **Rebuild the data** (the corpus is 99 MB and isn't in the repo):
 

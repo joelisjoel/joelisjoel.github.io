@@ -1,12 +1,12 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261230b/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230c/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
   update, past videos, the interactive viz; then the article. Web style
-  20261230b, project/. The page's front matter sets `section:`, `item:` (ids
+  20261230c, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   The title is the project's hashtag (#ThoughtBalloons) when it has one, the
@@ -215,7 +215,7 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- comment -%} About the videos (20261230b): the text of each version with no url, which has no Explore card to hold it, newest first; its "Watch" link goes to its video where the anchor sits {%- endcomment -%}
+  {%- comment -%} About the videos (20261230b): the text of each version with no url, which has no Explore card to hold it, newest first; its "Watch" link goes to its video where the anchor sits; its fold says "these videos" when the version lists more than one (20261230c, LTS's note) {%- endcomment -%}
   {%- assign notes = "" | split: "" -%}
   {%- for v in vlist -%}{%- assign vu = v.url | strip -%}{%- if vu == '' -%}{%- if v.blurb or v.more or v.source or v.stats %}{% assign notes = notes | push: v %}{% endif -%}{%- endif -%}{%- endfor -%}
   {%- if notes.size > 0 %}
@@ -232,7 +232,7 @@ layout: default
         {%- if placed contains vmark %}<p class="vnote-watch"><a href="#{{ v.id | strip }}">Watch it <span aria-hidden="true">↑</span></a></p>{% endif %}
         {%- if v.stats or v.more or v.source %}
         <details class="vcard-more">
-          <summary>More about this {{ nword }}</summary>
+          <summary>More about {% if v.videos.size > 1 %}these {{ nword }}s{% else %}this {{ nword }}{% endif %}</summary>
           {%- if v.stats %}
           <dl class="vstats">
             {%- for st in v.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.n }}</dd></div>{% endfor %}

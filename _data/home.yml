@@ -64,6 +64,11 @@ whats_new:
   items:
     - date: 2026-12-30
       series: pnp
+      title: "55 years of P vs NP in eight stops"
+      subtitle: "A tour inside the tug of war. Each stop lights the claims tied to one idea, from Cook in 1971 to the agents."
+      url: /projects/pnp/tug/#view=cook-1971
+    - date: 2026-12-30
+      series: pnp
       title: "Is finding harder than checking?"
       subtitle: "P vs NP, chapter 1: finding primes caught up with checking them. Can the hardest puzzles do the same?"
       url: /projects/pnp/tour/#kinds
@@ -95,7 +100,7 @@ whats_new:
     - date: 2026-12-29
       series: pnp
       title: "Where did the new work go?"
-      subtitle: "About 150,000 new tasks for the two sides, by the question each is for. Half of Equal's went to two."
+      subtitle: "About 150,000 new tasks for the two sides, by the question each is for. Half of Equal's went to two questions."
       url: /projects/pnp/#daily
     - date: 2026-12-29
       series: riemann
@@ -1270,7 +1275,7 @@ sections:
                 path: pnp/tourvid/d1230/sources.md
                 note: "every line of Dec 30"
               - repo: joelisjoel/joelisjoel
-                commit: 42a5cae740cc6884309ff03e885cb10ef78f344b
+                commit: 460c99a0e72ec25a89978ff76adf0af377a28996
                 path: pnp/tourvid/d1229b/sources.md
                 note: "every line of Dec 29"
           - id: tour
@@ -1349,6 +1354,11 @@ sections:
               - n: "20,231"
                 label: results Truth had re-checked by Dec 12, supporting neither side
             more: |
+              [Take the tour](/projects/pnp/tug/#view=cook-1971): eight stops, from
+              Cook's proof of 1971 to the agents of 2026. Each one lights the
+              claims tied to one idea. Or tap any dot, and walk from claim to
+              claim.
+
               On December 7 the fleet regrouped into three programs. Equal
               aims at P = NP and Not equal at P ≠ NP. Truth re-proves known
               theorems in [Lean](https://lean-lang.org/) and supports neither.
@@ -1378,8 +1388,7 @@ sections:
               The field stays at that date because it needs OpenGoat's map of
               which lemma is on which side, and that file last changed on
               December 13. Its scores are our own judgment, not probabilities,
-              and nothing on either side has reached the question. Tap any dot
-              to read its statement.
+              and nothing on either side has reached the question.
 
           - id: tug1
             title: "Tug 1 · the evidence so far"

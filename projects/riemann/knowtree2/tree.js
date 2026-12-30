@@ -4,7 +4,7 @@
 // each bar as wide as the Lean it carries. Data: data/tree.json (the latest community commit,
 // with its comparison to the Nov 25 edition), built by video/riemann/data-tools/lemmatree.py
 // in dendroslabs.github.io.
-import { LANDMARKS } from './landmarks.js?v=20261229a';
+import { LANDMARKS } from './landmarks.js?v=20261230a';
 const V = '20261214a';
 const DATA = '/projects/riemann/knowtree2/data/';
 const $ = (id) => document.getElementById(id);
@@ -39,9 +39,10 @@ let T = null, N = 0, docs = null, docsP = null;
 let depth, size, wsum, md, X0, X1, kids, SHORT, trunkSet, branch, argRoot, fileNodes, onTrunk, isLit, hasLit;
 let PAL = [], CI = null, mode = 'know';
 // lit: what is lit up: null, { file: f }, { set: 'args' } (every self-contained argument) or { set: 'tools' } (the shared tools on the trunk)
-// LM: the landmark statements, by year, each { i, who, year, idea, … }; lmAt: statement → its place in LM;
+// LM: the landmark lemmas, from the top of the tree down, each { i, who, year, idea, also, … }; lmAt: statement → its place in LM;
 // marks: what the last draw put on screen, [{ x, y, ks }], where ks holds one place in LM, or several that touch
 let LM = [], lmAt = new Map(), marks = [];
+let lmSort = 'top';                      // the list's order: 'top' (from the theorem down) or 'year'
 let sel = -1, hov = -1, focus = 0, lit = null, walkAt = -1, steps = [];
 const cv = $('map'), ctx = cv.getContext('2d');
 let W = 0, H = 0, CW = 6.6;
@@ -98,7 +99,8 @@ function prep() {
   onTrunk = [];                          // shared tools: single statements hanging right under a trunk result
   for (const t of T.trunk) for (const k of kids[t]) if (size[k] === 1) onTrunk.push(k);
   isLit = new Uint8Array(N); hasLit = new Uint8Array(N);
-  LM = LANDMARKS.map((l) => ({ ...l, i: T.n.indexOf(l.id) })).filter((l) => l.i > 0 || console.warn(`landmark not in the tree: ${l.id}`));
+  LM = LANDMARKS.map((l, o) => ({ ...l, o, i: T.n.indexOf(l.id), all: [l, ...(l.also || [])].flatMap((x) => names(x.who)) })).filter((l) => l.i > 0 || console.warn(`landmark not in the tree: ${l.id}`));
+  LM.sort((a, b) => depth[a.i] - depth[b.i] || a.o - b.o);
   lmAt = new Map(LM.map((l, k) => [l.i, k]));
 }
 const litFile = () => (lit && lit.file !== undefined ? lit.file : -2);
@@ -317,7 +319,7 @@ function drawMarks(written) {
     else { ctx.font = `700 10px ${MONO}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(String(m.ks.length), m.x, m.y + 0.5); ctx.textAlign = 'left'; }
     if (one && !quiet) {
       ctx.font = '600 12px system-ui, sans-serif';
-      const text = l.who.replace(/, with Claude$/, ''), w = ctx.measureText(text).width + 10;
+      const more = l.all.length - 1, text = l.all[0] + (more ? ` +${more}` : ''), w = ctx.measureText(text).width + 10;
       for (const x of [m.x + R0 + 4, m.x - R0 - 4 - w]) {
         const q = [x, m.y - 9, x + w, m.y + 9];
         if (clash(q, j)) continue;
@@ -428,26 +430,44 @@ function nodeHTML(i) {
   return h;
 }
 
-// A landmark's popup opens with the person, the year and the idea, then the statement itself.
+// The people in a credit: "A, B, with Claude" → [A, B].
+function names(who) { return who.split(', ').filter((n) => n !== 'with Claude'); }
+const lastName = (n) => n.split(' ').pop();
+const credit = (l, i) => `<a href="${esc(l.src || gh(i).replace(/#L\d+$/, ''))}" rel="noopener" target="_blank">${esc(l.srcName || 'the file’s own note')}</a>`;
+
+// A landmark lemma's popup opens with the person, the year and the idea, then everyone else behind it, then the lemma itself.
 function lmHTML(i) {
   const k = lmAt.get(i);
   if (k === undefined) return '';
-  const l = LM[k], step = (d, t) => (LM[k + d] ? `<button type="button" class="act" data-lm="${k + d}" aria-label="${t}: ${esc(LM[k + d].who)}, ${LM[k + d].year}">${d < 0 ? '‹ ' : ''}${LM[k + d].year}${d > 0 ? ' ›' : ''}</button>` : '');
-  return `<div class="lm"><p class="kind">Landmark ${k + 1} of ${LM.length} · ${l.year}</p><p class="ttl">${esc(l.who)}</p>
-    <p class="idea">${esc(l.idea)}</p><p class="muted">${l.more ? `${esc(l.more)} ` : ''}Source: <a href="${esc(l.src)}" rel="noopener" target="_blank">${esc(l.srcName)}</a>. ${plural(depth[i], 'step')} below the theorem.</p>
-    <div class="acts">${step(-1, 'The landmark before')}<button type="button" class="act" data-act="landmarks">All landmarks</button>${step(1, 'The next landmark')}</div></div>`;
+  const l = LM[k], step = (d, t) => { const o = LM[k + d]; return o ? `<button type="button" class="act" data-lm="${k + d}" aria-label="${t}: ${esc(o.who)}, ${o.year}">${d < 0 ? '‹ ' : ''}${esc(lastName(o.all[0]))}${d > 0 ? ' ›' : ''}</button>` : ''; };
+  const older = ['gold', 'orange'].includes(catOf(T.f[i]).key) && l.year !== '2026' && !isTop(l) ? 'The lemma itself is part of the new argument; the idea is older. ' : '';
+  const also = (l.also || []).map((x) => `<li><b>${esc(x.who)}</b>${x.year ? ` (${esc(x.year)})` : ''} ${esc(x.what)}. <span class="muted">Source: ${credit(x, i)}.</span></li>`).join('');
+  return `<div class="lm"><p class="kind">${isTop(l) ? 'The theorem itself' : `Landmark lemma ${LM.slice(0, k + 1).filter((x) => !isTop(x)).length} of ${lemmas()}`} · ${l.year}</p><p class="ttl">${esc(l.who)}</p>
+    <p class="idea">${esc(l.idea)}</p><p class="muted">${older}${l.more ? `${esc(l.more)} ` : ''}Source: ${credit(l, i)}.${isTop(l) ? '' : ` ${plural(depth[i], 'step')} below the theorem.`}</p>
+    ${also ? `<p class="alsoh">Also behind this idea</p><ul class="also">${also}</ul>` : ''}
+    <div class="acts">${step(-1, 'The landmark lemma above')}<button type="button" class="act" data-act="landmarks">All landmark lemmas</button>${step(1, 'The next landmark lemma down')}</div></div>`;
 }
-// The list of landmarks, by year; ks narrows it to a few.
+// The list of landmark lemmas, from the theorem down or by year; ks narrows it to a few.
 function openList(ks) {
   walkAt = -1; sel = -1;
-  const some = ks && ks.length < LM.length, show = some ? ks : LM.map((_, k) => k);
-  openPop(`<p class="kind">${some ? `${show.length} landmarks here` : `${LM.length} landmarks, by year`}</p>
-    <p class="muted">${some ? 'They sit close together. Pick one.' : 'Statements named for a person or their theorem, and three of the new argument’s own. Pick one to fly to it.'}</p>
-    <ul class="lms">${show.map((k) => `<li><button type="button" data-lm="${k}"><span class="yr">${LM[k].year}</span><span class="nm2"><i style="background:${KNOW[catOf(T.f[LM[k].i]).key][0]}"></i><b>${esc(LM[k].who)}</b> ${esc(LM[k].idea)}</span></button></li>`).join('')}</ul>
-    ${some ? '<div class="acts"><button type="button" class="act" data-act="landmarks">All landmarks</button></div>' : ''}`);
+  const some = ks && ks.length < LM.length, show = (some ? ks : LM.map((_, k) => k)).slice(), top = lmSort === 'top';
+  if (!top) show.sort((a, b) => LM[a].year.localeCompare(LM[b].year) || a - b);
+  const row = (k) => {
+    const l = LM[k], rest = l.all.slice(names(l.who).length);
+    return `<li><button type="button" data-lm="${k}"><span class="yr">${top ? (isTop(l) ? 'top' : `↓${depth[l.i]}`) : l.year}</span><span class="nm2"><i style="background:${KNOW[catOf(T.f[l.i]).key][0]}"></i><b>${esc(l.who)}${top ? ` <small>${l.year}</small>` : ''}</b> ${esc(l.idea)}${rest.length ? ` <span class="with">Also: ${esc(rest.join(', '))}.</span>` : ''}</span></button></li>`;
+  };
+  const sort = (v, t) => `<button type="button" class="act" data-lmsort="${v}" aria-pressed="${lmSort === v}">${t}</button>`;
+  openPop(`<p class="kind">${some ? `${show.length} landmark lemmas here` : `The theorem, ${lemmas()} landmark lemmas, ${fmt(people())} people`}</p>
+    <p class="muted">${some ? 'They sit close together. Pick a lemma.' : `Each ring in the tree is one of these. Pick a lemma to fly to it, and to see who had the idea. ${top ? 'The number is how many steps below the theorem it hangs.' : ''}`}</p>
+    ${some ? '' : `<div class="acts">${sort('top', 'From the top down')}${sort('year', 'By year')}</div>`}
+    <ul class="lms">${show.map(row).join('')}</ul>
+    ${some ? '<div class="acts"><button type="button" class="act" data-act="landmarks">All landmark lemmas</button></div>' : ''}`);
   renderTrail();
   syncHash();
 }
+const people = () => new Set(LM.flatMap((l) => l.all)).size;
+const isTop = (l) => l.id === 'riemannHypothesis';
+const lemmas = () => LM.filter((l) => !isTop(l)).length;
 function flyTo(i, ms) {
   focus = T.p[i];
   go(size[i] > 1 && X1[i] - X0[i] > (X1[focus] - X0[focus]) * 0.02 ? target(focus) : around(i), ms);
@@ -496,7 +516,7 @@ function toggleSet(set) {
 
 // ------------------------------------------------------------------- url ----
 // The view can be linked: #sel=<statement> opens its popup, #lit=args or #lit=tools lights a set,
-// #file=<path or name> lights a file, #walk starts the walk, #landmarks opens the list of landmarks. Parts join with &.
+// #file=<path or name> lights a file, #walk starts the walk, #landmarks opens the list of landmark lemmas. Parts join with &.
 function viewHash() {                    // the hash that reopens what is shown now, walk or not
   const parts = [];
   if (sel > 0) parts.push(`sel=${encodeURIComponent(T.n[sel])}`);
@@ -670,9 +690,10 @@ cv.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-go],[data-act],[data-lm]');
+  const t = e.target.closest('[data-go],[data-act],[data-lm],[data-lmsort]');
   if (!t || !T) return;
   if (t.dataset.lm !== undefined) { setLitQuiet(); flyTo(LM[+t.dataset.lm].i); return; }
+  if (t.dataset.lmsort) { lmSort = t.dataset.lmsort; openList(); return; }
   if (t.dataset.go !== undefined) {
     const j = +t.dataset.go;
     if (t.closest('#trail')) { if (sel >= 0 && j !== sel) closePop(); focusOn(j); return; }
@@ -732,7 +753,7 @@ function fillText() {
   $('n-args').firstChild.textContent = fmt(st.args);
   $('l-args').textContent = fmt(T.args.length);
   $('l-tools').textContent = fmt(onTrunk.length);
-  $('l-lm').textContent = fmt(LM.length);
+  $('l-lm').textContent = fmt(lemmas()); $('l-ppl').textContent = fmt(people());
   $('answer').innerHTML = `<b>Is the file the right atom?</b> Not for reading the argument. A file uses a median 1 in ${Math.round(1 / st.importShareMedian)} of the statements in each file it imports, and the median file falls into ${st.piecesMedian} separate pieces of this tree. Self-contained arguments fit better.`;
   $('ab-atom').textContent = `Files bundle lemmas that serve different parts of the proof. A file holds a median ${st.perFileMedian} statements, and:`;
   $('ab-atom-list').innerHTML = [

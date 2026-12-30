@@ -150,13 +150,18 @@ a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
 for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
 e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
 `#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
-the page keeps the hash in step with what is open. Landmarks (at Joel's request, Dec 29): `landmarks.js` lists
-19 statements by year, each with the person, the idea in plain words and a
-source. The page draws a white ring at each one's true place, joins rings that
-would touch into one with a count, and opens the list with `#landmarks`. Add
-one only when the statement's own name or note names the person or theorem, and
-only with a source for the credit and the year (the checks are in dendroslabs
-`video/riemann-hs/research/LANDMARKS.md`). Rings hide during the walk. The
+the page keeps the hash in step with what is open. Landmark lemmas (at Joel's
+request, Dec 29 and 30): `landmarks.js` lists the theorem and 39 lemmas, each
+with `who` the main idea is credited to, `also` (everyone else behind it, each
+with a few words on what they did), the idea in plain words, and a source for
+every credit (a credit without a `src` cites the lemma's own file, whose note must
+name the person and the year). The page draws a white ring at each one's true
+place, joins rings that would touch into one with a count, sorts the list from
+the theorem down or by year, and opens it with `#landmarks`; the counts of
+lemmas and people are computed. Add a lemma only when its own name, note or
+file note names the person, theorem or paper (the checks are in dendroslabs
+`video/riemann-hs/research/LANDMARKS.md`). Name things exactly in labels: a
+lemma, a file, an import, a Mathlib topic, never "a ball" or "a dot" alone. Rings hide during the walk. The
 trail above the tree follows the open statement, and on a phone the panel at
 the top shrinks while a popup is open, so the tree stays in view.
 "Copy link to this view" (in each popup, and "Link" in

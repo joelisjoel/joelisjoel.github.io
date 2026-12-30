@@ -741,7 +741,7 @@ sections:
         image: /images/home/riemann-versions.jpg
         poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
-          New here? [Climb the proof](#ascent), file by file, in 3 minutes. Then
+          New here? [Climb the proof](#ascent), file by file, in 3½ minutes. Then
           see it in [three leaps](#leaps), or ask [four whys](#whys). Is something
           unclear, or wrong? [Tell us on Discord](https://discord.gg/ZWXBeymExn).
 
@@ -832,7 +832,7 @@ sections:
               Three other routes are just as long, and they differ in two files. To
               see the tree yourself, open [Knowledge tree 1](/projects/riemann/knowtree1/).
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
             title: "Exploring the Riemann Proof: three leaps"
             dates: Dec 29, 2026
@@ -879,7 +879,7 @@ sections:
               main idea in plain words, with details left out, and only some of the
               primes count.
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: whys
             title: "Exploring the Riemann Proof: four whys"
             dates: Dec 29, 2026
@@ -923,7 +923,7 @@ sections:
               proof's "number" is really the length of a modular form, and only
               some of the primes count.
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: knowtree2
             title: "Knowledge tree 2 · statements"
             dates: Dec 12–30, 2026
@@ -987,7 +987,7 @@ sections:
               The video *Riemann Knowledge Tree 2* opens with what the
               proof is and how Mirza's Jellyfish and knowledge tree 1 got here, then
               goes from the files to their statements and through the tree.
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
               **Corrected December 28:** the video says that no person has read
               all of the proof (at 0:11). That goes further than we can show.
@@ -1040,7 +1040,7 @@ sections:
 
               The video *From jellyfish to knowledge tree* shows the files
               moving from the map onto those floors. Piano: Salamander Grand
-              Piano by Alexander Holm (CC BY 3.0).
+              Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
           - id: jellyfish
             title: "Mirza's Jellyfish"
@@ -1123,7 +1123,7 @@ sections:
 
               Then it follows three of the cuts up close. The first cut shows the whole
               slim-down in one sweep.
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
               **Corrected December 28:** both videos say that no mathematician has
               read the proof through yet (the tour at 2:12, the first cut at
@@ -1148,7 +1148,7 @@ sections:
           checks every step, accepted it (the Lean FRO and Mathlib Initiative's
           [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
 
-          You can understand how it works. For the whole proof in 3 minutes,
+          You can understand how it works. For the whole proof in 3½ minutes,
           [climb its 3D tree](/projects/riemann/#ascent), or see it in
           [three leaps](/projects/riemann/#leaps). Then [four whys](/projects/riemann/#whys) goes down the
           [knowledge tree](/projects/riemann/knowtree2/), our map with one bar
@@ -1238,7 +1238,7 @@ sections:
               **New cut, December 29:** one example runs from start to finish, inside
               the proof's tree.
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep3
             title: "Multiplicity"
             dates: Dec 26, 2026

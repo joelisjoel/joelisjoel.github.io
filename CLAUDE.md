@@ -50,16 +50,15 @@ Pushing to `main` publishes within about a minute.
   the full section page says more than a page of their own would.
   The homepage shows the first 3 items per section and folds the rest under
   "Show N more" automatically. Order in the file = order on the page.
-  **Projects is different** (Joel, Dec 26: "show all projects that have been
-  updated in the last month and zip up the rest"): it shows every card whose
+  **Projects is different** (Joel, Dec 26: every project updated in the
+  last month shows, and the rest fold): it shows every card whose
   `updated: YYYY-MM-DD` (Pacific) is within `recent_days` (31) of the site
   build, and folds the rest. **When you publish to a project, bump its
   `updated:`.** A card with no `updated:` folds; if none is recent, the
   first 3 show.
-- **What's new** (Joel, Dec 28: "Keep it short about five lines and just
-  show the most recent dated updates"; then "Three lines exposed. Date,
-  series (maybe as a color coded chip) and plug … Aim for a grad school
-  audience without over selling"): `whats_new:` in `_data/home.yml` is a
+- **What's new** (Joel, Dec 28: short, the most recent dated updates only,
+  three lines showing, each a date, a series chip and a plug, written for a
+  graduate-school reader without overselling): `whats_new:` in `_data/home.yml` is a
   newest-first list of `{date, series, title, url}`. The homepage shows the
   first `show` (3) above Projects and folds the rest under "Show all N
   updates". **When you publish something people can watch or open, add one

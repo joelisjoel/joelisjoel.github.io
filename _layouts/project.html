@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261230f/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230f/project/project.html in joelisjoel/Saga, pinned to that version. Changed below this comment in one place (Dec 30, Operations' OK): the title's hashtag can break before a capital. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
@@ -157,7 +157,13 @@ layout: default
   <header class="project-head">
     {%- if it.meta %}<p class="meta">{{ it.meta }}</p>{% endif %}
     {%- if tag != '' %}
-    <h1 class="project-title project-tagtitle">#{{ tag | escape }}</h1>
+    {%- comment -%} A long hashtag breaks between words on a phone (#HistoryOf / Consciousness): a <wbr> before each capital but the first. The tag is escaped first {%- endcomment -%}
+    {%- assign tagtitle = tag | escape -%}
+    {%- assign capitals = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," -%}
+    {%- for cap in capitals %}{% assign brk = "<wbr>" | append: cap %}{% assign tagtitle = tagtitle | replace: cap, brk %}{% endfor -%}
+    {%- assign lead = tagtitle | slice: 0, 5 -%}
+    {%- if lead == "<wbr>" %}{% assign tagtitle = tagtitle | remove_first: "<wbr>" %}{% endif %}
+    <h1 class="project-title project-tagtitle">#{{ tagtitle }}</h1>
     <p class="project-name">{{ it.title }}</p>
     {%- else %}
     <h1 class="project-title">{{ it.title }}</h1>

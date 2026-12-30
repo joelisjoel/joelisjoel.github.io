@@ -9,7 +9,7 @@ const replies=id=>M.arguments.filter(a=>a.replies_to.includes(id));
 const row=(a,k,d)=>`<button class="arg r${Math.min(d,2)}" data-a="${a.id}" data-p="${a.authors.join(' ')}"><i class="d ${k}"></i><span><b>${esc(name(a))}</b> ${a.year}<em>${d?'Reply: ':''}${esc(a.name)}</em></span></button>`;
 const shown=new Set();
 const thread=(a,k,d=0)=>{const again=shown.has(a.id);shown.add(a.id);return row(a,k,d)+(again?'':replies(a.id).map(r=>thread(r,'re',d+1)).join(''))};
-const poll=id=>M.opinion.filter(o=>o.about===id).map(o=>`<p class="poll">${o.kind==='expert-survey'?'Experts':'Public'}, ${o.year}: ${esc(o.measure)}: ${esc(o.value)}<span><u style="width:${parseInt(o.value.replace(/\D/g,''))}%"></u></span></p>`).join('');
+const poll=id=>M.opinion.filter(o=>o.about===id).map(o=>`<p class="poll">${o.kind==='expert-survey'?'Experts':'Public'}, ${o.year}: ${esc(o.measure)}: ${esc(o.value)}<span><u style="width:${parseInt(o.value.replace(/\D/g,''))}%"></u></span>${o.note?`${esc(o.note)}. `:''}${o.n?`${o.n} people. `:''}Source: <a href="${esc(M.sources[o.source].url)}" target="_blank" rel="noopener">${esc(M.sources[o.source].cite)}</a></p>`).join('');
 const claim=c=>{const own=k=>M.arguments.filter(a=>a[k].includes(c.id)&&!a.replies_to.some(r=>A[r].supports.concat(A[r].attacks).includes(c.id)));
  const f=own('supports'),g=own('attacks');
  return `<div class="claim" data-n="${f.length+g.length}"><div><h3>${esc(c.text)}</h3>${c.rests_on.map(r=>`<small>Rests on: ${esc(C[r].text)}</small>`).join('')}${poll(c.id)}</div><div class="args">${f.length?'':'<p class="none">Nobody on this map argues for this directly yet.</p>'}${f.map(a=>thread(a,'')).join('')}${g.map(a=>thread(a,'ag')).join('')}</div></div>`};
@@ -19,8 +19,9 @@ main.insertAdjacentHTML('beforeend',M.questions.map(q=>{const cs=M.claims.filter
  return `<section><h2>${esc(q.text)}</h2>${poll(q.id)}${cs.map(claim).join('')}</section>`}).join('')
  +`<section><h2>The roots</h2><div class="claim" data-n="1"><div><h3>Where the argument starts</h3></div><div class="args">${M.arguments.filter(a=>!a.supports.length&&!a.attacks.length&&!a.replies_to.length).map(a=>row(a,'re',0)).join('')}</div></div><dl>${M.definitions.map(d=>`<div><dt>${esc(d.term)}</dt><dd>${esc(d.meaning)}</dd></div>`).join('')}</dl></section>`);
 $('#lead').textContent=`${M.arguments.length} arguments, from Descartes to today. The trunk is the questions, the branches are the claims, and the tips are the people. Tap a name to follow one thinker, or an argument to read it.`;
+$('#sources ul').innerHTML=Object.values(M.sources).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.cite)}</a></li>`).join('');
 $('#stamp').textContent=M.as_of;
-$('#foot').textContent=`Draft, as of ${M.as_of}. The summaries are ours, and most sources were checked from excerpts, not full texts. Thicker branches have more arguments. Sources are named on each argument · art by @joelisjoel + Claude`;
+$('#foot').textContent=`Draft, as of ${M.as_of}. The summaries are ours, and most sources were checked from excerpts, not full texts. Thicker branches have more arguments. Each argument and each poll names its source · art by @joelisjoel + Claude`;
 const count={};M.arguments.forEach(a=>a.authors.forEach(p=>count[p]=(count[p]||0)+1));
 $('#who div').innerHTML=Object.keys(count).sort((x,y)=>count[y]-count[x]).map(p=>`<button data-w="${p}" aria-pressed="false">${esc(M.people[p])}<b>${count[p]}</b></button>`).join('');
 const draw=()=>{const b=main.getBoundingClientRect(),x0=28;let s='',end=0;

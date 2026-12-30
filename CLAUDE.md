@@ -34,7 +34,7 @@ Pushing to `main` publishes within about a minute.
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
 | `swarm/` | Standalone page: "Ten agents, one desk", the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js` (round nodes coloured by family, a ring for the share of the last 30 days each agent ran, gold diamonds for shared places, arrows and moving dots for the flows, four views), from the roster in that file; its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
-| `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests, not linked from the homepage. Keep any child's name off it, and keep players' names on the device |
+| `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests. Linked only from Math Games (item `mathgames`, `projects/mathgames/`), the last item in Projects, kept folded with no `updated:` so it's easy to find but not prominent (Joel, Dec 30); it lists Plus as one example of a math game. Keep any child's name off it, and keep players' names on the device |
 | `projects/style-explorer/` | Standalone page: "Pick a look", ten blind this-or-that picks of how our data videos look (Joel's preference test, Dec 27); the primes to 10,000 on a spiral, computed in the page; picks only in the address, no analytics (the exception under Analytics); not linked from the homepage. Notes and the data map: its `README.md` |
 | `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links |
 | `dawg/` | The Data Arts Working Group's own pages (Joel's site notes, Dec 29; `_layouts/dawg.html`): the calls to action on top (Discord; Follow on X once Joel confirms the handle), then a tab per page. `/dawg/` is "Why Data Arts?", the pitch video and Joel's essay from the `data_arts` item (it was a short link to `/projects/data_arts/` until Dec 29), and `/dawg/contributors/` is the contributor style (`dawg/contributors/index.md`). The About entry Data Arts Working Group links here |
@@ -113,8 +113,8 @@ Pushing to `main` publishes within about a minute.
   (see Versions) takes the same `videos:` list, and its section plays them
   the same way. Under each player is **one Share menu** (`_includes/share.html`,
   web style 20261228a, Joel's house standard, Dec 27): Share… (the phone's share sheet), Copy link,
-  **Download video (MP4)** for a video hosted here (Joel, Dec 26: so he can
-  save videos on his phone), and **Post on X** only when the item or version
+  **Download video (MP4)** for a video hosted here (at Joel's request, Dec 26,
+  so a video can be saved on a phone), and **Post on X** only when the item or version
   has `share_post:`, a sentence or two that explains the video. Links carry
   Analytics' standard tags (web style 20261228c; at Joel's request, Dec 28):
   `utm_medium=share`, `utm_source` `x`, `copy_link` or `share_sheet`, and
@@ -124,7 +124,11 @@ Pushing to `main` publishes within about a minute.
   `utm_medium=social` is kept for Joel's own posts (Distribution's values). Nothing else on the page may copy, download, post or
   email that video (Quality checks it). `share: false` on the first video (or
   on an item) keeps only Download, for a cut that shouldn't be passed around
-  yet. `assets/videos.js` points Download at whichever video the player
+  yet. On an item it holds for all the item's videos. Otherwise it follows
+  the video that plays (web style 20261230d): an older video
+  with `share: false` offers only Download while it plays, and the pill reads
+  Download; a shareable older video under a draft first video offers Share…
+  and Copy link while it plays. Post on X stays with the first video. `assets/videos.js` points Download at whichever video the player
   shows. **Under the menu, the playing video's date and note**
   (`_includes/video-note.html`, web style 20261229a): a clip's `note:` is its
   own title and length, so write it for the newest clip too and it shows
@@ -136,9 +140,14 @@ Pushing to `main` publishes within about a minute.
   then its note; an episode: the series and episode, then its tagline), and
   `assets/videos.js` swaps all of it when an older video plays, the link
   too (web style 20261230c): Copy link and Share… go to the playing card's
-  `#id`, else its row's heading (`#older-past`, or `#older-<id>` on an item
-  page), never to another video's anchor. `assets/share.js` reads the link
-  when tapped.
+  `#id`, never to another video's anchor. Every card has an id (web style
+  20261230d): its version's anchor where it has one, else `v-` and its file's
+  name without `.mp4` (`#v-thought-balloons-2026-12-28`). A link to a card's
+  id loads that video in the player, without playing it, so a shared past
+  daily stays that daily after it leaves Latest. Only a card whose id an
+  earlier card in its row took falls back to its row's heading (`#older-past`,
+  or `#older-<id>` on an item page). `assets/share.js` reads the link when
+  tapped.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the
@@ -155,7 +164,7 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261230c; Joel's project anatomy, Dec 28,
+- **Project page** (web style 20261230d; Joel's project anatomy, Dec 28,
   his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias

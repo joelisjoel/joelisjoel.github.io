@@ -1113,10 +1113,10 @@ main > pre { overflow-x: auto; }
 
 .issue-links a { color: var(--accent); text-decoration: none; }
 
-/* Share menu under each video: copy of style/web/20261230a/share/share.css in
-   joelisjoel/Saga (unchanged since 20261228a), pinned to that version.
+/* Share menu under each video: copy of style/web/20261230d/share/share.css in
+   joelisjoel/Saga, pinned to that version.
    Unchanged below this comment. */
-/* The Share menu under a video (web style 20261228a, share/). Uses the site's
+/* The Share menu under a video (web style 20261230d, share/; the look unchanged since 20261228a). Uses the site's
    tokens (tokens.css here, assets/site.css on the site). One pill in the
    "Link me" shape opens a small card of entries, one to a line. Teal only on
    hover, focus, while open and the moment after a copy. */
@@ -1180,6 +1180,14 @@ main > pre { overflow-x: auto; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 .share-menu li[hidden] { display: none; }
+/* 20261230d: the menu says whether the video playing may be passed around
+   (data-share-links, set by the page and by videos.js when an older video
+   plays). For a draft, the pill reads Download and the two link entries
+   hide; Download, and X for the first video, stay as they are. */
+.share-look { display: contents; }
+.share[data-share-links="false"] .share-look-share,
+.share:not([data-share-links="false"]) .share-look-download,
+.share[data-share-links="false"] .share-linked { display: none; }
 .share-item { display: flex; width: 100%; box-sizing: border-box; border-radius: 10px; }
 
 /* Just copied: the one moment the menu lights up */
@@ -1227,8 +1235,8 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261230b/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
-/* Project page (web style 20261230b, project/): Joel's project anatomy,
+/* Copy of style/web/20261230d/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Project page (web style 20261230d, project/): Joel's project anatomy,
    Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
 .project-head { padding: 4px 0 24px; }
@@ -1268,9 +1276,9 @@ main > pre { overflow-x: auto; }
 .project-tag svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .project-tag:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .project-anchor { display: block; height: 0; scroll-margin-top: 56px; }
-.project-page .older-card { scroll-margin-top: 56px; }
+.older-card { scroll-margin-top: 56px; }   /* every card has an id since 20261230d, item pages' too */
 .project-page .article [id] { scroll-margin-top: 56px; }
-.project-page .older-card:target .older-play { box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
+.older-card:target .older-play { box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
 
 /* 20261230b: About the videos, the text of each version with no page of its
    own, one to a row, the same parts as a viz card without its picture */

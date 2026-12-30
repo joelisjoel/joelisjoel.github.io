@@ -1,4 +1,4 @@
-{%- comment -%} Copy of style/web/20261230a/project/older-videos.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230d/project/older-videos.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   Older videos: every entry of a videos: list after the first, as a row of
   thumbnails that scrolls sideways. A card's picture is its poster: (if given),
@@ -8,10 +8,19 @@
   the file. Used by entry.html (an item's videos), versions.html (a
   version's) and project.html. Params: videos, id (unique on the page), level
   (h2 or h3), and optionally title (the row's heading; "Older videos" when
-  left out) and anchors (web style 20261230a, project/: a list of "id|file";
+  left out), anchors (web style 20261230a, project/: a list of "id|file";
   the card that plays that file gets that id, so a version with no page of its
-  own keeps its #id; without it the row is as before).
+  own keeps its #id; without it the row is as before) and share (false for an
+  item whose own share: false holds for all its videos, 20261230d).
+  Since web style 20261230d every card has an id: its version's anchor where
+  `anchors` names one, else "v-" and its file's name without .mp4
+  (#v-thought-balloons-2026-12-28), so a link can open that video
+  (assets/videos.js loads it in the player). An id taken by an earlier card
+  in the same row is skipped. A video with `share: false`, or any video of a
+  row given share=false, carries data-share="false", so the Share menu offers
+  only Download while it plays.
 {%- endcomment -%}
+{%- assign seen = " " -%}
 <section class="older" aria-labelledby="older-{{ include.id }}">
     <div class="older-head">
       <{{ include.level }} class="older-title" id="older-{{ include.id }}">{{ include.title | default: "Older videos" }}</{{ include.level }}>
@@ -30,8 +39,11 @@
       {%- endunless %}
       {%- assign aid = nil -%}
       {%- for a in include.anchors -%}{%- assign pair = a | split: '|' -%}{%- if pair[1] == v.file %}{% assign aid = pair[0] %}{% break %}{% endif -%}{%- endfor %}
+      {%- unless aid -%}{%- assign aid = v.file | split: '?' | first | split: '/' | last | remove: '.mp4' | slugify | prepend: 'v-' -%}{%- endunless -%}
+      {%- capture amark %} {{ aid }} {% endcapture -%}
+      {%- if seen contains amark %}{% assign aid = nil %}{% else %}{% assign seen = seen | append: aid | append: ' ' %}{% endif %}
       <li class="older-card"{% if aid %} id="{{ aid }}"{% endif %}>
-        <a class="older-play" href="{{ v.file }}" data-date="{{ v.date }}"{% if v.note %} data-note="{{ v.note | escape }}"{% endif %}{% if vp %} data-poster="{{ vp }}"{% endif %} aria-label="Play the video of {{ v.date }}">
+        <a class="older-play" href="{{ v.file }}" data-date="{{ v.date }}"{% if v.note %} data-note="{{ v.note | escape }}"{% endif %}{% if vp %} data-poster="{{ vp }}"{% endif %}{% if v.share == false or include.share == false %} data-share="false"{% endif %} aria-label="Play the video of {{ v.date }}">
           {%- if vp %}<img src="{{ vp }}" alt="" width="1280" height="720" loading="lazy" decoding="async">{% endif -%}
           <span class="older-icon" aria-hidden="true"></span>
         </a>

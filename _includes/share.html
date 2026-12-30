@@ -1,9 +1,9 @@
-{%- comment -%} Copy of style/web/20261230a/share/share.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230d/share/share.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
-  The Share menu under a video (web style 20261230a, share/, unchanged in
-  code since 20261228c; copy this file to the site's _includes/share.html).
-  Joel's house standard, Dec 27: every way of sharing a video (the share
-  sheet, Copy link, Download, X) sits in one Share menu. It replaces both the share row and download.html: one Share button
+  The Share menu under a video (web style 20261230d, share/; copy this file
+  to the site's _includes/share.html). Every way of sharing a video (the
+  share sheet, Copy link, Download, X) sits in one Share menu (at Joel's
+  request, Dec 27). It replaces both the share row and download.html: one Share button
   per video, directly under the player, inside .entry-media or .version-media.
 
   Params:
@@ -16,8 +16,12 @@
     file    optional: the video file, for "Download video (MP4)"
     post    optional: the written post for X, a sentence or two that explains
             the video to someone who hasn't seen it. Without it, no X entry.
-    links   false for a draft: the menu holds only Download (Joel, Dec 26:
-            so a video can be saved on a phone), and no link to share
+    links   false for a draft: the menu offers only Download (at Joel's
+            request, Dec 26, so a video can still be saved on a phone), and
+            no link to share. Since 20261230d the Share… and Copy link entries
+            are in the page even then, hidden by data-share-links="false",
+            so assets/videos.js can offer them while a shareable older video
+            plays in the same player, and hide them while a draft plays.
 
   Without JavaScript the menu still opens (it's a <details>) and Download and
   X work as plain links; Share… and Copy link appear when assets/share.js runs.
@@ -32,25 +36,23 @@
 {%- if include.links == false %}{% assign sharing = false %}{% else %}{% assign sharing = true %}{% endif -%}
 {%- if sharing or include.file -%}
 {%- if include.file or include.post %}{% assign nojs = true %}{% else %}{% assign nojs = false %}{% endif -%}
-<details class="share"{% unless nojs %} hidden{% endunless %} data-share-menu data-share-url="{{ base | append: hash | escape }}" data-share-id="{{ include.id | escape }}" data-share-title="{{ include.title | escape }}" data-share-text="{{ include.post | default: include.text | escape }}">
+<details class="share"{% unless nojs %} hidden{% endunless %} data-share-menu data-share-links="{{ sharing }}" data-share-url="{{ base | append: hash | escape }}" data-share-id="{{ include.id | escape }}" data-share-title="{{ include.title | escape }}" data-share-text="{{ include.post | default: include.text | escape }}">
   <summary class="share-btn share-toggle">
-    {%- if sharing %}
+    {%- comment -%} Both looks; share.css shows the one data-share-links asks for (20261230d) {%- endcomment %}
+    <span class="share-look share-look-share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-    <span class="share-label">Share</span>
-    {%- else %}
+    <span class="share-label">Share</span></span>
+    <span class="share-look share-look-download">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-    <span class="share-label">Download</span>
-    {%- endif %}
+    <span class="share-label">Download</span></span>
   </summary>
   <ul class="share-menu">
-    {%- if sharing %}
-    <li hidden><button type="button" class="share-item" data-method="share">
+    <li class="share-linked" hidden><button type="button" class="share-item" data-method="share">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
       <span class="share-label">Share…</span></button></li>
-    <li hidden><button type="button" class="share-item" data-method="copy">
+    <li class="share-linked" hidden><button type="button" class="share-item" data-method="copy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
       <span class="share-label">Copy link</span></button></li>
-    {%- endif %}
     {%- if include.file %}
     <li><a class="share-item" data-method="download" href="{{ include.file }}" download="{{ dl_name }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>

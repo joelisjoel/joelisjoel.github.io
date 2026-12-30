@@ -80,6 +80,6 @@
   {%- if it.videos.size > 1 %}
   {%- comment -%} Older videos: the rest of videos:, a sideways row of thumbnails (older-videos.html) {%- endcomment %}
   {%- if include.single %}{% assign oh = 'h2' %}{% else %}{% assign oh = 'h3' %}{% endif %}
-  {% include older-videos.html videos=it.videos id=it.id level=oh title=it.videos_title %}
+  {% include older-videos.html videos=it.videos id=it.id level=oh title=it.videos_title share=it.share %}
   {%- endif %}
 </li>

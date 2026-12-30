@@ -330,7 +330,7 @@
     b.addEventListener('click', () => {
       if (!VIEWS.includes(b.dataset.view)) return;
       view = b.dataset.view;
-      if (view === 'growth') { selected = null; grow(0); }
+      if (view === 'growth') { selected = null; grow(0, toMap()); }
       apply();
     });
   }
@@ -365,8 +365,18 @@
     const day = Math.floor(t / DAY);
     if (day !== growDay) { growDay = day; if (stamp) stamp.textContent = `#DataArts · ${fmt(t)}`; growCard(); }
   }
-  // grow(0) starts the time-lapse; grow(null) puts today's map back
-  function grow(p) {
+  // On a phone the buttons sit below the map, so Growth first brings the
+  // map's top into view (the stamp in its corner shows the date as it plays)
+  // and waits for the scroll to settle. Returns the wait in ms.
+  function toMap() {
+    if (reduce.matches) return 0;
+    const r = svg.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= innerHeight + 2) return 0;
+    svg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return 600;
+  }
+  // grow(0) starts the time-lapse (after `wait` ms); grow(null) puts today's map back
+  function grow(p, wait = 0) {
     if (p === null) {
       if (growT === null && !NODES.some((n) => n.unborn)) return;
       growT = null; growDay = null;
@@ -377,11 +387,11 @@
     }
     growDay = null;
     if (reduce.matches) { growT = null; show(G1); return; }
-    growT = 0; growFrom = performance.now(); show(G0);
+    growT = 0; growFrom = performance.now() + wait; show(G0);
   }
   function growTick(now) {
     if (growT === null) return;
-    const p = Math.min(1, (now - growFrom) / GROW_MS);
+    const p = Math.max(0, Math.min(1, (now - growFrom) / GROW_MS));
     show(G0 + (G1 - G0) * p);
     if (p >= 1) { growT = null; growCard(); }
   }

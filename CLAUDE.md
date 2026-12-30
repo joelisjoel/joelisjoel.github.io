@@ -129,11 +129,14 @@ Pushing to `main` publishes within about a minute.
   wherever the clip plays; the date is left out when the version's `dates:`
   already say it. **The narration's voice and the music need no
   mention** in a note, a tagline, an article or a `share_post:`. Nothing has to
-  name them anywhere, credits included (Joel, Dec 28: people can tell for
-  themselves); only a CC BY recording stays credited where its licence needs
+  name them anywhere, credits included (Joel, Dec 28); only a CC BY recording stays credited where its licence needs
   it. The Share title and text name the playing video as well (a version: the item and the clip's date,
   then its note; an episode: the series and episode, then its tagline), and
-  `assets/videos.js` swaps all of it when an older video plays.
+  `assets/videos.js` swaps all of it when an older video plays, the link
+  too (web style 20261230c): Copy link and Share… go to the playing card's
+  `#id`, else its row's heading (`#older-past`, or `#older-<id>` on an item
+  page), never to another video's anchor. `assets/share.js` reads the link
+  when tapped.
 - **Versions**: when a project is shown in successive versions (new
   visualizations of the same thing), give its item a `versions:` list,
   newest first, instead of a `url` and `videos`. Its page then shows the
@@ -150,7 +153,7 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261230b; Joel's project anatomy, Dec 28,
+- **Project page** (web style 20261230c; Joel's project anatomy, Dec 28,
   his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
@@ -194,7 +197,8 @@ Pushing to `main` publishes within about a minute.
      version" holding `stats`, `more` and `source`; then **About the
      videos** (web style 20261230b): each version with no `url` (video only,
      or an episode) keeps its text there, with dates, title, `blurb`, a
-     Watch it link to its video, and "More about this video" holding
+     Watch it link to its video, and "More about this video" ("these
+     videos" when the version lists more than one) holding
      `stats`, `more` and `source`, so nothing on `layout: item` is lost;
   7. **About this project**: `more`.
 

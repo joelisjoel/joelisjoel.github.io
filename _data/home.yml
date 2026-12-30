@@ -439,7 +439,7 @@ sections:
                 note: "Daily · Visualizing the Noosphere: who named it, how the balloons work, and three news events from the side as their reads fly in (1:30)."
               - file: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
                 date: 2026-12-25
-                note: "The new globe, explained (1:30)."
+                note: "The new globe, explained (1:30). Correction, December 30: the video says the centre of all reading moves 290 km toward Europe at weekends. On pages read nearly every day, it moves 157 km, mostly north."
             # From globe/data via data-tools/findings.py (season.json "sky" and
             # topics.json "unusual"). Update them when the data is rebuilt.
             stats:
@@ -480,13 +480,14 @@ sections:
               burst of the year becomes a star over where its readers were. Tap
               any balloon to draw its year: Leo XIV's readers moved from the
               United States to Spain in June, France in September and Argentina
-              in November. On the pages that are there nearly
-              every day, the centre of all reading moves 157 km at weekends, mostly
-              north. (Corrected December 30: this page used to say 290 km east,
-              toward Europe, in 46 of 49 full weeks. That counted every row in the
-              files, and they leave out a page on a day when a country read it
-              under 90 times, which happens less at weekends.)
-              A guided tour of about two and a half minutes flies through all of it.
+              in November. On pages read nearly every day, the
+              centre of all reading moves 157 km at weekends, mostly north. A guided tour of about two and a half minutes flies through
+              all of it.
+
+              *Corrected December 30:* this page used to say 290 km east, toward
+              Europe, in 46 of 49 full weeks. That counted every row in the files,
+              and they leave out a page on a day when a country read it under 90
+              times, which happens less at weekends.
           - id: globe1
             title: "First version · the balloon globe"
             dates: Dec 18–23, 2026

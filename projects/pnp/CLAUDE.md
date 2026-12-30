@@ -20,9 +20,12 @@ full-screen view of its own:
   date, `videos/pnp-<yyyy-mm-dd>.mp4`, and its section in `pages/tour.html` names its own file. In `_data/home.yml` only
   the newest follow-on and chapter 0 are listed.
 - `tug/`: version 2, the tug of war (`index.html`, `live.json` for the live rope, `tug_v2.json` for the field of Dec 12, and
-  `tug_hist.json` for its replay, loaded on first play). The rope's daily update is `pipeline/daily_rope.sh <this repo>` there: it
+  `tug_hist.json` for its replay, loaded on first play). Its tour, eight stops from 1971 to 2026, is `walk.json` (the stops and
+  each claim's parent, from `pipeline/build_tug_walk.py`) and `viewlink.js` (view addresses and the Share menu, a pinned copy); a
+  stop's address is `#view=<key>`, a claim's `#view=whole&sel=<id>`, so never rename a key. Some stops link to a second in a chapter's
+  video: after a re-cut of chapter 2, 3 or 5, build `walk.json` again. The rope's daily update is `pipeline/daily_rope.sh <this repo>` there: it
   changes only `live.json` and the item's `updated:` line. What each mark shows is in `pnp/pages/tug_v2.sources.md`. The page is
-  written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json>` from `pages/tug_v2.html` in
+  written by `pipeline/site_tug.py <page> <tug_v2.json> <out> <tug_hist.json> <walk.json>` from `pages/tug_v2.html` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there. `tug_hist.json` comes from
   `pipeline/build_tug_history.py` and must be built from the same record as `tug_v2.json` (the script checks the ids).
   Tag Manager was added to the page here on Dec 13 (two script tags before `</head>`, Google hosts in its CSP; see

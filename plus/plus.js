@@ -1,4 +1,4 @@
-/* Plus: an adding game. Ten sums of two one-digit numbers, against the clock.
+/* Plus: an adding game. Ten sums of two one-digit numbers, against the clock, on a trip to the Moon.
    Players, best times, badges and the score board stay on this device
    (localStorage). Nothing is sent anywhere; the only files it loads are its own. */
 (() => {
@@ -150,7 +150,7 @@
     const steps = ['3', '2', '1', 'go'];
     steps.forEach((s, i) => later(() => {
       const c = $('countNum');
-      c.textContent = s === 'go' ? '▶' : s;
+      c.textContent = s === 'go' ? '🚀' : s;            // liftoff
       c.classList.toggle('go-word', s === 'go');
       c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
       say(s === 'go' ? 'go' : 'n' + s);
@@ -158,12 +158,17 @@
     later(() => { show('play'); drawDots(); ask(); }, steps.length * 800);
   }
 
+  // progress: a rocket flies from the Earth to the Moon, one hop per right answer
   function drawDots() {
     const d = $('dots');
     d.textContent = '';
-    for (let i = 0; i < ROUND; i++) {
-      d.appendChild(el('li', i < at ? 'done' : i === at ? 'now' : ''));
+    for (let i = 0; i < ROUND; i++) {   // star i sits at (i + 1) tenths of the way; the last one by the Moon
+      const li = el('li', i < at ? 'done' : i === at ? 'now' : '');
+      li.style.left = (100 * (i + 1) / ROUND) + '%';
+      d.appendChild(li);
     }
+    $('rocket').style.left = (100 * Math.min(at, ROUND) / ROUND) + '%';
+    $('trip').setAttribute('aria-valuenow', String(Math.min(at, ROUND)));
   }
 
   // a wrong try keeps the clock running; only the cheer after a right answer pauses it

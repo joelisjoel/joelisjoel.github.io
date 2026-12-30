@@ -253,6 +253,12 @@ body::after {
 .key.back { color: var(--muted); }
 .key.blank { visibility: hidden; }
 
+/* narrow phones: the trip gets its own full-width row under the clock, so every star stays apart */
+@media (max-width: 430px) {
+  .bar { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
+  .trip { order: 3; flex-basis: 100%; }
+}
+
 /* tablets and phones held sideways: the sum on the left, the pad on the right */
 @media (min-aspect-ratio: 5/4) and (max-height: 820px) {
   #play { display: grid; grid-template-columns: 1fr minmax(280px, 42%); grid-template-rows: auto 1fr; align-items: center; column-gap: 28px; max-width: 1100px; }

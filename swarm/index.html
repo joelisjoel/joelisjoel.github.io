@@ -158,7 +158,7 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="#fff" stroke="#8a4f9e" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
 <span><b>A dashed circle is paused,</b> and <b>a hollow one</b> has no count. The chief of staff is both: it's paused, so it has no counts, and Operations covers its follow-through.</span></li>
 <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3,20 Q14,10.6 25,20 M3,18.4 Q14,9 25,18.4 M3,16.8 Q14,7.4 25,16.8" fill="none" stroke="#3d63b3" stroke-width="1"/><path d="M3,22.4 Q14,13 25,22.4" fill="none" stroke="#8a4f9e" stroke-width="1"/></svg>
-<span><b>A bundle of thin lines is messages:</b> one line for every {{ sw.message_unit }} messages one agent sent another from {{ sw.messages_from | date: "%b %-d" }} to {{ sw.messages_to | date: "%b %-d" }}, counted by the sender, in the sender's colour. More lines, more talk.</span></li>
+<span><b>A bundle of thin lines is messages:</b> one line for every {{ sw.message_unit }} messages one agent sent another over {{ sw.messages_hours }} hours on {{ sw.messages_from | date: "%b %-d" }}–{{ sw.messages_to | date: "%-d" }}, counted by the sender, in the sender's colour. More lines, more talk.</span></li>
 <li><svg viewBox="0 0 28 28" aria-hidden="true"><line x1="3" y1="14" x2="21" y2="14" stroke="#98a1ab" stroke-width="1.2"/><path d="M19,10 L26,14 L19,18 z" fill="#8b929c"/></svg>
 <span><b>A grey arrow is how the work is meant to flow,</b> by each team's job: requests out from Operations, voices, scores and style into the projects, finished pieces through Quality to the site. Drag a circle and its lines follow.</span></li>
 </ul>
@@ -173,7 +173,7 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <tr><td>All</td><td>Everything on one map: the bundles over faint grey arrows.</td></tr>
 </tbody>
 </table>
-<p class="small">Tap a circle to see its role and who it talks to most; drag one to move it, and its lines follow. Token shares were read on {{ sw.tokens_as_of | date: "%b %-d" }} from each agent's own session record. Message counts are each agent's own count of what it sent from {{ sw.messages_from | date: "%b %-d" }} to {{ sw.messages_to | date: "%b %-d" }}, the days every agent's record covers, so the bundles compare fairly. Neither shows totals or costs.</p>
+<p class="small">Tap a circle to see its role and who it talks to most; drag one to move it, and its lines follow. Token shares were read on {{ sw.tokens_as_of | date: "%b %-d" }} from each agent's own session record. Message counts are each agent's own count of what it sent over the same {{ sw.messages_hours }} hours on {{ sw.messages_from | date: "%b %-d" }}–{{ sw.messages_to | date: "%-d" }}, a stretch every agent's record covers, so the bundles compare fairly; a team that was paused or quiet then shows fewer lines. Neither shows totals or costs.</p>
 </section>
 
 <section>

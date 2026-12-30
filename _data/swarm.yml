@@ -31,9 +31,10 @@ as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
 window_days: 30
 source: "Operations' roster"
 tokens_as_of: "2026-12-30"   # the day the token shares were read
-message_unit: 10             # one thin line for every this many messages (rounded up)
+message_unit: 5              # one thin line for every this many messages (rounded up)
 messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)
 messages_to: "2026-12-30"
+messages_hours: 21           # its length: the page says how long, never a time of day
 
 # Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
 # gold and red for the families, its teal for the inputs and outputs.
@@ -66,62 +67,50 @@ nodes:
   - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true, role: "Paused. Operations covers its follow-through." }
 
 # Messages each agent sent to another, by its own count over the same
-# window (messages_from to messages_to, which every agent's record covers),
-# counting only the studio's message tool: [from, to, how many].
+# window (messages_hours long, from messages_from to messages_to, which every
+# agent's record covers), counting only the studio's message tool:
+# [from, to, how many].
 messages:
-  - [visual, ops, 84]
-  - [visual, quality, 56]
-  - [visual, tree, 18]
-  - [visual, riemann, 11]
+  - [ops, visual, 35]
+  - [ops, quality, 27]
+  - [ops, pnp, 15]
+  - [ops, tb, 10]
+  - [ops, riemann, 8]
+  - [ops, tree, 7]
+  - [ops, dist, 7]
+  - [ops, codetrees, 6]
+  - [ops, voice, 5]
+  - [ops, hoc, 4]
+  - [ops, music, 2]
+  - [ops, knowtree, 1]
+  - [visual, ops, 40]
+  - [visual, quality, 23]
+  - [visual, riemann, 10]
+  - [visual, tree, 8]
   - [visual, tb, 7]
-  - [visual, music, 5]
-  - [visual, voice, 5]
+  - [visual, voice, 1]
+  - [visual, music, 1]
   - [visual, pnp, 1]
   - [visual, dist, 1]
-  - [quality, ops, 136]
-  - [quality, pnp, 51]
-  - [quality, visual, 47]
-  - [quality, dist, 39]
-  - [quality, riemann, 32]
-  - [quality, tree, 27]
-  - [quality, voice, 13]
-  - [quality, tb, 9]
-  - [quality, music, 9]
-  - [pnp, quality, 50]
-  - [pnp, ops, 43]
-  - [pnp, dist, 9]
-  - [pnp, voice, 1]
-  - [pnp, music, 1]
-  - [tree, ops, 38]
-  - [tree, quality, 29]
-  - [tree, visual, 14]
-  - [tree, dist, 9]
-  - [tree, voice, 2]
+  - [pnp, quality, 14]
+  - [pnp, ops, 13]
+  - [pnp, dist, 6]
+  - [tree, visual, 6]
+  - [tree, ops, 5]
+  - [tree, quality, 2]
   - [tree, music, 1]
-  - [riemann, ops, 33]
-  - [riemann, quality, 29]
-  - [riemann, music, 7]
+  - [riemann, ops, 8]
   - [riemann, visual, 5]
-  - [riemann, dist, 2]
-  - [riemann, voice, 1]
-  - [voice, quality, 18]
-  - [voice, ops, 17]
-  - [voice, tree, 5]
-  - [voice, visual, 4]
-  - [voice, riemann, 2]
-  - [voice, pnp, 1]
-  - [dist, quality, 53]
-  - [dist, ops, 44]
-  - [dist, tree, 8]
-  - [dist, pnp, 7]
-  - [dist, tb, 5]
-  - [dist, riemann, 2]
+  - [riemann, quality, 4]
+  - [riemann, music, 2]
+  - [dist, ops, 10]
+  - [dist, quality, 6]
+  - [dist, pnp, 4]
   - [dist, visual, 1]
-  - [music, ops, 17]
-  - [music, quality, 14]
-  - [music, riemann, 10]
-  - [music, visual, 9]
-  - [music, pnp, 4]
+  - [music, quality, 3]
+  - [music, riemann, 2]
   - [music, tree, 2]
-  - [codetrees, ops, 7]
-  - [hoc, ops, 4]
+  - [music, ops, 2]
+  - [music, visual, 1]
+  - [codetrees, ops, 6]
+  - [hoc, ops, 2]

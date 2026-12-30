@@ -187,7 +187,9 @@ Pushing to `main` publishes within about a minute.
      with no `url` (video only, or an episode) keeps its `#id` on its first
      video, wherever it plays (Start here, Latest or its Past videos card),
      so published links to it still land; don't give a version an id the
-     page uses itself (`start`, `latest`, `explore`, `about`);
+     page uses itself (`start`, `latest`, `explore`, `about`). An id the
+     article already carries (`{: #math}`, or a heading's) stays there, and
+     the version gets none;
   6. **Explore**: one card per version with a `url`, its "More about this
      version" holding `stats`, `more` and `source`;
   7. **About this project**: `more`.

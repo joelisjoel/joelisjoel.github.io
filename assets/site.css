@@ -1267,6 +1267,7 @@ main > pre { overflow-x: auto; }
 .project-tag:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .project-anchor { display: block; height: 0; scroll-margin-top: 56px; }
 .project-page .older-card { scroll-margin-top: 56px; }
+.project-page .article [id] { scroll-margin-top: 56px; }
 .project-page .older-card:target .older-play { box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
 
 /* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */

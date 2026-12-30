@@ -80,13 +80,15 @@ layout: default
 {%- comment -%} The hashtag's page on YouTube; the playlist is a chip of its own {%- endcomment -%}
 {%- assign tagurl = nil -%}
 {%- if tag != '' %}{% capture tagurl %}https://www.youtube.com/hashtag/{{ tag | downcase | url_encode }}{% endcapture %}{% endif -%}
-{%- comment -%} Anchors for the versions with no url (video only, or episodes): each id goes on the version's first video, wherever it plays; ids the page itself uses are skipped {%- endcomment -%}
+{%- comment -%} Anchors for the versions with no url (video only, or episodes): each id goes on the version's first video, wherever it plays. Skipped: ids the layout uses itself, and any id the article or a version's notes already carry (a {: #id} mark or a heading's own id), so a link to that part still lands there {%- endcomment -%}
 {%- assign anchors = "" | split: "" -%}{%- assign intro_ids = "" -%}{%- assign latest_ids = "" -%}
 {%- assign reserved = "start,start-h,latest,latest-h,older-past,explore,explore-h,about,about-h" | split: "," -%}
+{%- capture taken %}{{ it.more | markdownify }}{% for v in vlist %}{% if v.more %}{{ v.more | markdownify }}{% endif %}{% endfor %}{% endcapture -%}
 {%- for v in vlist -%}
   {%- assign vu = v.url | strip -%}{%- assign vid = v.id | strip -%}
   {%- if vu == '' and vid != '' and v.videos and v.videos.size > 0 -%}
-    {%- unless reserved contains vid -%}
+    {%- capture idmark %}id="{{ vid }}"{% endcapture -%}
+    {%- unless reserved contains vid or taken contains idmark -%}
       {%- assign vf = v.videos.first.file -%}
       {%- if intro and vf == intro.file %}{% assign intro_ids = intro_ids | append: vid | append: ' ' %}
       {%- elsif latest and vf == latest.file %}{% assign latest_ids = latest_ids | append: vid | append: ' ' %}

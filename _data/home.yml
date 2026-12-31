@@ -1269,8 +1269,8 @@ sections:
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
           time.
-        image: /images/home/pequalsnp-visualizer.jpg
-        poster: /images/home/pequalsnp-clip-poster.jpg
+        image: /images/home/pnp-card.jpg
+        poster: /images/home/pnp-card-large.jpg
         more: |
           If an answer is easy to check, is it also easy to find?
           [OpenGoat](https://opengoat.com/pnp), a project by Ami & Lior, has a
@@ -1305,10 +1305,10 @@ sections:
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:38."
                 share: false
-            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, a question with **26** claims directly under it, starts from the belief that no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we have found no word that experts have finished doing so.\n\nTwo papers made with AI, from the last days of December, claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We have found none of the milestones experts name among them."
+            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, with **26** claims directly under its question, assumes no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we've found no word that experts have finished.\n\nTwo papers made with AI in late December claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We've found none of the milestones experts name among them."
             source:
               - repo: joelisjoel/joelisjoel
-                commit: 237e79f1409330e0bbfc27ab75e26e63a10f5820
+                commit: ca00e15b27bfb62f489fff0a3236b16c83601164
                 path: pnp/tourvid/d0101/sources.md
                 note: "every line of Jan 1"
               - repo: joelisjoel/joelisjoel

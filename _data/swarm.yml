@@ -41,13 +41,15 @@ messages_pending: [knowtree]   # agents whose own count hasn't come in: their bu
 
 # Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
 # gold and red for the families, its teal for the inputs and outputs.
+# `about` is what the colour means, in the card a tap opens (Joel, Dec 31:
+# the colours are explained on a tap): words only, no numbers.
 families:
-  joel:    { name: "Joel", color: "#2e7d6b" }
-  hub:     { name: "The hub", color: "#8a4f9e" }
-  craft:   { name: "Craft teams", color: "#3d63b3" }
-  project: { name: "Project teams", color: "#d4a032", role: "Makes the {name} videos and viz, and sends them through Quality to the site." }
-  out:     { name: "Outreach", color: "#cf5547" }
-  place:   { name: "Shared places", color: "#2e7d6b" }
+  joel:    { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
+  hub:     { name: "The hub", color: "#8a4f9e", about: "Purple is the hub: Operations, which every team works with, and Quality, the check every change passes." }
+  craft:   { name: "Craft teams", color: "#3d63b3", about: "Blue is the craft teams: the voice, the music and the visual style that every project uses." }
+  project: { name: "Project teams", color: "#d4a032", role: "Makes the {name} videos and viz, and sends them through Quality to the site.", about: "Gold is the project teams: one for each series of videos and viz." }
+  out:     { name: "Outreach", color: "#cf5547", about: "Red is outreach: Distribution, which makes Joel's post kits and measures how they do." }
+  place:   { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
 
 nodes:
   - { id: joel, name: "Joel", fam: joel, kind: person, row: top, role: "Reads the desk and joelisjoel.org, and posts to YouTube and X by hand." }

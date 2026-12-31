@@ -49,19 +49,21 @@ hero:
 whats_new:
   title: What's new
   show: 3
-  # Each line names its series by key. A series' chip shows `name`; `tint`
-  # (1-3) colours it. Only three tints exist, because only three of the
-  # palette's colours stay apart for colour-blind readers on both themes
-  # (checked with the dataviz validator, all pairs). They go to Joel's hot
-  # series (Joel, Dec 28); every other series
-  # gets the grey chip. A colour belongs to its series: don't move it.
+  # Each line names its series by key. A series' chip shows `name`, links to
+  # its project page `url` (at Joel's request, Dec 31), and `tint` colours it.
+  # Four tints exist, each checked with the dataviz validator, all pairs, on
+  # both themes. The first three go to Joel's hot series (Joel, Dec 28); the
+  # fourth, a green, to the Tree of Knowledge (at Joel's request, Dec 31;
+  # on black, colour-blind separation 8.6 and normal 19.2 from Tree of Math's
+  # teal). Every other series gets the grey chip. A colour belongs to its
+  # series: don't move it, and run the validator before adding a fifth.
   series:
-    riemann: { name: Riemann, tint: 1 }
-    pnp: { name: P vs NP, tint: 2 }
-    lts: { name: Tree of Math, tint: 3 }
-    tb: { name: Thought Balloons }
-    dawg: { name: Data Arts }
-    knowledge: { name: Tree of Knowledge }
+    riemann: { name: Riemann, tint: 1, url: /projects/riemann/ }
+    pnp: { name: P vs NP, tint: 2, url: /projects/pnp/ }
+    lts: { name: Tree of Math, tint: 3, url: /projects/treeofmath/ }
+    tb: { name: Thought Balloons, url: /projects/thought-balloons/ }
+    dawg: { name: Data Arts, url: /projects/data_arts/ }
+    knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2026-12-31
       series: pnp

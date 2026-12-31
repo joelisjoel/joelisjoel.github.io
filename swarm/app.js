@@ -540,7 +540,12 @@
       if (n.paused) rows.push(para('card-row', bold('Size: '), 'paused, so it has no counts. A dashed circle at one fixed size that stands for nothing.'));
       else if (n.tokens == null) rows.push(para('card-row', bold('Size: '), `no token count yet, so it's hollow, at one fixed size that stands for nothing.`));
       else rows.push(para('card-row', bold('Size: '), `${share(n.tokens)} of 100. Circle area is its share of the output tokens (the words a Claude model writes) over ${WHEN}${BUSIEST === n ? '. It wrote the most, so it\u2019s the 100.' : `, with the busiest${BUSIEST ? `, ${BUSIEST.name},` : ''} at 100.`}`));
-      if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), `${n.days >= WINDOW ? `full: all ${WINDOW} days` : n.days < 1 ? 'started on the last day' : `${n.days} of the ${WINDOW} days`} of ${RING}, since ${md(n.start)}.`));
+      // The ring is the days since its start date (`since:`), not a count of
+      // days it was busy: say so
+      if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), n.days >= WINDOW
+        ? `full: it started on ${md(n.start)}, before the ${WINDOW} days of ${RING}.`
+        : n.days < 1 ? `it started on ${md(n.start)}, the last of the ${WINDOW} days of ${RING}.`
+        : `${n.days} of the ${WINDOW} days of ${RING}: the days since it started on ${md(n.start)}.`));
       if (!n.paused) {
         const got = `received ${n.gotN}`;
         rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)

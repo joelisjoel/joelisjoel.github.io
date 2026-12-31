@@ -3,10 +3,9 @@
 # and its map come from. swarm/index.html builds the words from it, and writes it
 # into the page as a JSON data block that swarm/app.js draws.
 #
-# Add a team with one line under `nodes:`. A project or craft team gets its
-# links from its family (swarm/app.js, "The flows"): to and from Operations,
-# the craft teams into every project, every project through Quality to the
-# site and to Distribution. A row's `label` (the map's lines) defaults to
+# Add a team with one line under `nodes:`. Its lines on the map are only the
+# messages it sent and received (`messages:`); there are no plan arrows (at
+# Joel's request, Dec 31). A row's `label` (the map's lines) defaults to
 # `name`.
 #
 # Names, not jobs (at Joel's request, Dec 31): team names stay, but nothing
@@ -35,7 +34,7 @@
 
 as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
 window_days: 30
-source: "Operations' roster"
+source: "the studio's own roster"
 tokens_measure: output
 message_unit: 5              # one thin line for every this many messages (rounded up)
 messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)

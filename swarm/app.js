@@ -34,7 +34,7 @@
   const WINDOW_END = utc(END), DAY = 864e5, WINDOW = Number(DATA.window_days) || 30;
   const UNIT = Math.max(1, Math.round(Number(DATA.message_unit) || 10));
   const FAM = {};
-  for (const [k, f] of Object.entries(DATA.families || {})) FAM[k] = { name: String(f.name), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#5f6672', role: f.role };
+  for (const [k, f] of Object.entries(DATA.families || {})) FAM[k] = { name: String(f.name), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#5f6672', role: f.role, about: typeof f.about === 'string' ? f.about : '' };
   const NODES = (DATA.nodes || []).filter((r) => r && r.id && FAM[r.fam]).map((r) => {
     const kind = r.kind === 'person' || r.kind === 'place' ? r.kind : undefined;
     const tk = Number(r.tokens);
@@ -84,12 +84,22 @@
   // Agents whose own count hasn't come in: their bundles show only what the
   // others sent them, and their card says so.
   const PENDING = new Set((DATA.messages_pending || []).map(String));
-  for (const n of NODES) { n.nb = new Set(); n.sent = 0; n.talk = {}; }
+  for (const n of NODES) { n.nb = new Set(); n.sentN = 0; n.gotN = 0; n.talk = {}; }
   for (const e of EDGES) { byId[e.a].nb.add(e.b); byId[e.b].nb.add(e.a); }
   for (const p of BUNDLES) {
     byId[p.a].nb.add(p.b); byId[p.b].nb.add(p.a);
     byId[p.a].talk[p.b] = p.ab + p.ba; byId[p.b].talk[p.a] = p.ab + p.ba;
+    byId[p.a].sentN += p.ab; byId[p.b].gotN += p.ab; byId[p.b].sentN += p.ba; byId[p.a].gotN += p.ba;
   }
+  // The links a tap can open (Joel, Dec 31: links are clickable): one per
+  // pair, holding its grey arrow (the channel), its bundle (the messages) or
+  // both.
+  const LINKS = {};
+  const linkKey = (a, b) => [a, b].sort().join('|');
+  const linkOf = (a, b) => { const k = linkKey(a, b); return LINKS[k] ||= { key: k, a: k.split('|')[0], b: k.split('|')[1], edge: null, bundle: null }; };
+  for (const e of EDGES) { const l = linkOf(e.a, e.b); if (!l.edge) l.edge = e; }
+  for (const p of BUNDLES) linkOf(p.a, p.b).bundle = p;
+  const LINKLIST = Object.values(LINKS);
   for (const n of NODES) {
     if (n.since) {
       n.start = utc(n.since);
@@ -115,6 +125,7 @@
   const gHull = el('g', { class: 'hulls' }, svg);
   const gEdge = el('g', { class: 'edges' }, svg);
   const gBund = el('g', { class: 'bundles' }, svg);
+  const gHit = el('g', { class: 'hits' }, svg);   // the lines' tap targets, under the circles
   const gNode = el('g', { class: 'nodes' }, svg);
 
   // Sizes follow the screen a little, so a phone's map isn't all circles.
@@ -144,6 +155,8 @@
     for (let i = 0; i < p.kab; i++) p.lines.push(el('path', { class: 'msg', fill: 'none', stroke: FAM[byId[p.a].fam].color }, p.g));
     for (let i = 0; i < p.kba; i++) p.lines.push(el('path', { class: 'msg', fill: 'none', stroke: FAM[byId[p.b].fam].color }, p.g));
   }
+  // A line is 1 px: its tap target is a clear band along it, 16 px wide.
+  for (const l of LINKLIST) l.hit = el('path', { class: 'hit-line', fill: 'none' }, gHit);
   const BAR_H = 7;
   for (const n of NODES) {
     const c = FAM[n.fam].color;
@@ -372,10 +385,16 @@
       ln.setAttribute('d', `M${f1(ax)},${f1(ay)} Q${f1(cx)},${f1(cy)} ${f1(bx)},${f1(by)}`);
     });
   }
+  function midPath(p) {   // a bundle's middle line, centre to centre
+    const A = byId[p.a], B = byId[p.b];
+    const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, bow = d * 0.08;
+    return `M${f1(A.x)},${f1(A.y)} Q${f1((A.x + B.x) / 2 + nx * bow)},${f1((A.y + B.y) / 2 + ny * bow)} ${f1(B.x)},${f1(B.y)}`;
+  }
   function draw() {
     for (const n of NODES) n.g.setAttribute('transform', `translate(${f1(n.x)},${f1(n.y)})`);
     for (const e of EDGES) e.line.setAttribute('d', flowPath(e));
     for (const p of BUNDLES) bundlePaths(p);
+    for (const l of LINKLIST) l.hit.setAttribute('d', l.bundle ? midPath(l.bundle) : flowPath(l.edge));
     for (const f of Object.keys(hulls)) {
       const ns = AGENTS.filter((n) => n.fam === f && !n.paused && !n.unborn);
       if (!ns.length) { hulls[f].setAttribute('d', ''); continue; }
@@ -387,7 +406,7 @@
 
   // ---- views (as Daemon Swarm's: one map, several ways to read it) -------------
   const VIEWS = ['families', 'channels', 'traffic', 'growth', 'all'];
-  let view = 'all', selected = null;
+  let view = 'all', selected = null, selLink = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {
     svg.dataset.view = view;
@@ -396,69 +415,188 @@
     const ioOn = view !== 'families';
     const msgsOn = view === 'traffic' || view === 'all' || view === 'growth';
     const sel = selected && byId[selected];
-    const fam = sel ? sel.fam : null;
+    const lk = selLink && LINKS[selLink];
+    const fam = sel ? sel.fam : lk ? byId[lk.a].fam : null;
+    const edgeOn = (e) => (sel ? e.a === selected || e.b === selected : lk ? linkKey(e.a, e.b) === selLink : true);
+    const any = !!(sel || lk);
     for (const e of EDGES) {
-      const on = !sel || e.a === selected || e.b === selected;
+      const on = edgeOn(e);
       const show = (e.io ? ioOn : flowsOn) && !e.unborn;
       e.line.style.display = show ? '' : 'none';
       e.line.classList.toggle('dim', !on);
-      e.line.classList.toggle('hot', !!sel && on);
-      e.line.classList.toggle('quiet', view !== 'channels' && !e.io && !sel);
-      e.line.style.stroke = sel && on && !e.io ? FAM[fam].color : '';
-      const m = `url(#${sel && on && !e.io ? `ah-${fam}` : e.io ? 'ah-joel' : 'ah'})`;
-      if (view === 'channels' || e.io || (sel && on)) { e.line.setAttribute('marker-end', m); if (e.both) e.line.setAttribute('marker-start', m); else e.line.removeAttribute('marker-start'); }
+      e.line.classList.toggle('hot', any && on);
+      e.line.classList.toggle('quiet', view !== 'channels' && !e.io && !any);
+      e.line.style.stroke = any && on && !e.io ? FAM[fam].color : '';
+      const m = `url(#${any && on && !e.io ? `ah-${fam}` : e.io ? 'ah-joel' : 'ah'})`;
+      if (view === 'channels' || e.io || (any && on)) { e.line.setAttribute('marker-end', m); if (e.both) e.line.setAttribute('marker-start', m); else e.line.removeAttribute('marker-start'); }
       else { e.line.removeAttribute('marker-end'); e.line.removeAttribute('marker-start'); }
     }
     for (const p of BUNDLES) {
-      const on = !sel || p.a === selected || p.b === selected;
+      const on = sel ? p.a === selected || p.b === selected : lk ? lk.bundle === p : true;
       p.g.style.display = msgsOn && !p.unborn ? '' : 'none';
       p.g.classList.toggle('dim', !on);
-      p.g.classList.toggle('hot', !!sel && on);
+      p.g.classList.toggle('hot', any && on);
     }
-    for (const n of NODES) n.g.classList.toggle('dim', !!sel && n.id !== selected && !sel.nb.has(n.id));
+    for (const l of LINKLIST) {
+      const shown = (l.bundle && msgsOn && !l.bundle.unborn) || (l.edge && (l.edge.io ? ioOn : flowsOn) && !l.edge.unborn);
+      l.hit.style.display = shown ? '' : 'none';
+    }
+    for (const n of NODES) n.g.classList.toggle('dim', sel ? n.id !== selected && !sel.nb.has(n.id) : lk ? n.id !== lk.a && n.id !== lk.b : false);
     gHull.style.display = view === 'families' ? '' : 'none';
     for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
-    if (view === 'growth' && !sel) growCard(); else card(sel);
+    if (lk) linkCard(lk);
+    else if (view === 'growth' && !sel) growCard(); else card(sel);
   }
+
+  // ---- the card: what a tap opens, in a corner of the map ----------------------
+  // At Joel's request, Dec 31: a card for whatever was tapped, a circle or a
+  // line, with its units, its hours and what its colour means, and its links
+  // work. It sits in the corner away from what was
+  // tapped (on a phone, across the top or the bottom), so that stays in view.
+  // Every number on it is already on the page: shares relative to the
+  // busiest, and the messages each agent counted. No totals, costs or times.
   const cardEl = document.getElementById('card');
-  const nameOf = (id) => byId[id].label.join(' ');
+  const hintEl = document.getElementById('hint');
+  const nameOf = (id) => byId[id].name;
+  const inText = (id) => nameOf(id).replace(/^The /, 'the ');   // "the desk" mid-sentence
   const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const md = (t) => { const d = new Date(t); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+  const range = (t0, t1) => (new Date(t0).getUTCMonth() === new Date(t1).getUTCMonth() ? `${md(t0)}–${new Date(t1).getUTCDate()}` : `${md(t0)}–${md(t1)}`);
+  const mFrom = ymd(DATA.messages_from), mTo = ymd(DATA.messages_to);
+  const HOURS = Math.round(Number(DATA.messages_hours)) || null;
+  const SPAN = mFrom && mTo ? range(utc(mFrom), utc(mTo)) : '';
+  const WHEN = `${HOURS ? `${HOURS} hours` : 'the same hours'}${SPAN ? ` on ${SPAN}` : ''}`;
+  const END_DAY = md(WINDOW_END), WINDOW_START = WINDOW_END - WINDOW * DAY;
+  const counted = AGENTS.filter((n) => n.tokens != null);
+  const BUSIEST = counted.length ? counted.reduce((a, b) => (b.tokens > a.tokens ? b : a)) : null;
+  const share = (t) => (t < 1 ? 'under 1' : String(Math.round(t)));
+  let corner = 'br';
+  function place(x, y) {   // the corner away from (x, y)
+    corner = (y < H / 2 ? 'b' : 't') + (x < W / 2 ? 'r' : 'l');
+  }
+  function swatch(f, bar) {
+    const d = document.createElement('span'); d.className = 'swatch'; d.style.background = FAM[f].color;
+    if (bar) { d.style.borderRadius = '2px'; d.style.height = '6px'; d.style.width = '16px'; }
+    return d;
+  }
+  function para(cls, ...parts) {
+    const q = document.createElement('p'); q.className = cls;
+    for (const x of parts) q.append(typeof x === 'string' ? document.createTextNode(x) : x);
+    return q;
+  }
+  const bold = (t) => { const b = document.createElement('b'); b.textContent = t; return b; };
+  function open(title, rows, opts = {}) {
+    cardEl.replaceChildren();
+    const head = document.createElement('div'); head.className = 'card-head';
+    const h = para('card-title', ...title);
+    head.append(h);
+    if (opts.close !== false) {
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'card-x'; x.setAttribute('aria-label', 'Close the card'); x.textContent = '×';
+      x.addEventListener('click', () => { const back = selected && byId[selected]; selected = null; selLink = null; apply(); if (back) back.g.focus({ preventScroll: true }); });
+      head.append(x);
+    }
+    cardEl.append(head, ...rows);
+    cardEl.dataset.corner = corner;
+    cardEl.hidden = false;
+    if (hintEl) hintEl.textContent = opts.hint || 'Tap the map\u2019s empty space, or ×, to close the card. Tap another circle or line to see it.';
+  }
+  function shut() {
+    cardEl.hidden = true; cardEl.replaceChildren();
+    if (hintEl) hintEl.textContent = 'Tap a circle or a line: a card opens in a corner of the map with what it is, what its size, colour and lines mean, and the hours they count.';
+  }
+  // The colours, all of them, with this one's in bold
+  function legend(f) {
+    const ul = document.createElement('ul'); ul.className = 'card-legend'; ul.setAttribute('aria-label', 'Colours');
+    const seen = new Set();
+    for (const [k, v] of Object.entries(FAM)) {
+      if (seen.has(v.color)) continue; seen.add(v.color);
+      const li = document.createElement('li'); if (v.color === FAM[f].color) li.className = 'on';
+      li.append(swatch(k, k === 'joel' || k === 'place'), document.createTextNode(v.name));
+      ul.append(li);
+    }
+    return ul;
+  }
+  function linkButtons(n) {
+    const most = Object.entries(n.talk).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (!most.length) return null;
+    const q = para('card-links', 'Talks most with (messages both ways):');
+    for (const [id, k] of most) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.append(swatch(byId[id].fam, byId[id].bar), document.createTextNode(`${nameOf(id)} ${k}`));
+      b.setAttribute('aria-label', `${nameOf(id)}: ${k} messages both ways; open the link`);
+      b.addEventListener('click', () => { selected = null; selLink = linkKey(n.id, id); placeLink(LINKS[selLink]); apply(); });
+      q.append(b);
+    }
+    return q;
+  }
   function card(n) {
     if (!cardEl) return;
-    cardEl.replaceChildren();
-    const h = document.createElement('p'); h.className = 'card-title';
-    const p = document.createElement('p'); p.className = 'card-role';
-    if (!n) {
-      h.textContent = 'Tap a circle';
-      p.textContent = 'to see what that agent does and who it talks to most. Drag one to move it, and its lines follow.';
-      cardEl.append(h, p); return;
+    if (!n) { shut(); return; }
+    place(n.x, n.y);
+    const rows = [para('card-role', n.role)];
+    rows.push(para('card-row', swatch(n.fam, n.bar), ' ', bold('Colour: '), FAM[n.fam].about || FAM[n.fam].name));
+    if (!n.bar) {
+      if (n.paused) rows.push(para('card-row', bold('Size: '), 'paused, so it has no counts. A dashed circle at one fixed size that stands for nothing.'));
+      else if (n.tokens == null) rows.push(para('card-row', bold('Size: '), `no token count yet, so it's hollow, at one fixed size that stands for nothing.`));
+      else rows.push(para('card-row', bold('Size: '), `${share(n.tokens)} of 100. Circle area is how much it wrote over ${WHEN}, counted in output tokens (the pieces of text a Claude model writes)${BUSIEST === n ? '. It wrote the most, so it\u2019s the 100.' : `, with the busiest${BUSIEST ? `, ${BUSIEST.name},` : ''} at 100.`}`));
+      // The ring is the days since its start date (`since:`), not a count of
+      // days it was busy: say so
+      if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), n.start < WINDOW_START
+        ? `full: it started on ${md(n.start)}, before the ${WINDOW} days to ${END_DAY}.`
+        : n.days < 1 ? `none yet: it started on ${md(n.start)}, the day the ${WINDOW} days end.`
+        : `${n.days} of the ${WINDOW} days to ${END_DAY}, counted from its start on ${md(n.start)}.`));
+      if (!n.paused) {
+        const got = `received ${n.gotN}`;
+        rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)
+          ? `${got} over the same hours. Its own count of what it sent isn't in yet, so its lines show only what others sent it.`
+          : `sent ${n.sentN}, ${got}, over the same hours, counted by the sender. One thin line in its colour per ${UNIT} sent.`));
+      }
+      const lb = linkButtons(n); if (lb) rows.push(lb);
+    } else {
+      rows.push(para('card-row', bold('Lines: '), `thin teal lines link it to ${list([...n.nb].map(inText))}.`));
     }
-    const dot = document.createElement('span'); dot.className = 'swatch'; dot.style.background = FAM[n.fam].color;
-    if (n.bar) dot.style.borderRadius = '2px';
-    h.append(dot, document.createTextNode(n.label.join(' ')));
-    p.textContent = n.role;
-    cardEl.append(h, p);
-    const meta = document.createElement('p'); meta.className = 'card-meta';
-    const bits = [FAM[n.fam].name];
-    if (n.since) bits.push(n.days >= WINDOW ? `running all ${WINDOW} days` : n.days < 1 ? 'started today' : n.days === 1 ? `running 1 of the ${WINDOW} days` : `running ${n.days} of the ${WINDOW} days`);
-    if (n.paused) bits.push('paused');
-    const most = Object.entries(n.talk).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => nameOf(id));
-    if (most.length) bits.push(`talks most with ${list(most)}`);
-    else if (!n.bar) bits.push(n.tokens == null ? 'no counts' : 'no messages counted');
-    if (PENDING.has(n.id)) bits.push('its own count of what it sent isn\'t in yet, so its lines show only what others sent it');
-    if (n.bar) bits.push(`linked to ${list([...n.nb].map(nameOf))}`);
-    meta.textContent = bits.join(' · ');
-    cardEl.append(meta);
+    rows.push(legend(n.fam));
     if (n.href) {
-      const a = document.createElement('a'); a.href = n.href; a.textContent = n.id === 'site' ? 'Home page ›' : 'See the project ›';
-      const q = document.createElement('p'); q.append(a); cardEl.append(q);
+      const a = document.createElement('a'); a.href = n.href; a.className = 'card-go'; a.textContent = n.id === 'site' ? 'Open joelisjoel.org ›' : `Open the ${n.name} page ›`;
+      rows.push(para('card-row', a));
     }
+    open([swatch(n.fam, n.bar), n.name], rows);
+  }
+  function placeLink(l) { const A = byId[l.a], B = byId[l.b]; place((A.x + B.x) / 2, (A.y + B.y) / 2); }
+  function linkCard(l) {
+    const A = byId[l.a], B = byId[l.b], rows = [];
+    const e = l.edge, p = l.bundle;
+    const sym = p || (e && e.both) ? ' ⇄ ' : ' → ';
+    const [x, y] = e && !e.both && !p && e.a !== l.a ? [B, A] : [A, B];
+    if (p) {
+      const side = (f, t, k) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
+        PENDING.has(f.id) ? 'not counted yet.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
+      rows.push(side(A, B, p.ab), side(B, A, p.ba));
+      rows.push(para('card-row', bold('Messages: '), `over ${WHEN}, each counted by its sender. One thin line for every ${UNIT} messages (rounded up), in the sender's colour.`));
+    } else if (!A.bar && !B.bar && !A.paused && !B.paused) {
+      rows.push(para('card-row', bold('Messages: '), `none counted between them over ${WHEN}.`));
+    }
+    if (e) {
+      const how = e.io ? `A teal line: ${e.both ? `${inText(e.a)} and ${inText(e.b)} work both ways` : `the work goes from ${inText(e.a)} to ${inText(e.b)}`}.`
+        : `A grey arrow: by each team's job, the work is meant to flow ${e.both ? 'both ways' : `from ${inText(e.a)} to ${inText(e.b)}`}${e.paused ? ' (paused)' : ''}. It's the plan, not a count.`;
+      rows.push(para('card-row', bold('Channel: '), how));
+    }
+    const q = para('card-links', 'Open: ');
+    for (const n of [A, B]) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.append(swatch(n.fam, n.bar), document.createTextNode(n.name));
+      b.addEventListener('click', () => { selLink = null; selected = n.id; apply(); });
+      q.append(b);
+    }
+    rows.push(q);
+    open([swatch(x.fam, x.bar), x.name, sym, swatch(y.fam, y.bar), y.name], rows);
   }
   for (const b of document.querySelectorAll('[data-view]')) {
     b.addEventListener('click', () => {
       if (!VIEWS.includes(b.dataset.view)) return;
       view = b.dataset.view;
-      if (view === 'growth') { selected = null; grow(0, toMap()); }
+      if (view === 'growth') { selected = null; selLink = null; grow(0, toMap()); }
       apply();
     });
   }
@@ -472,6 +610,22 @@
   const starts = NODES.filter((n) => n.start).map((n) => n.start);
   const G0 = Math.min(...starts, WINDOW_END) - DAY, G1 = WINDOW_END, GROW_MS = 8000;
   const born = (n, t) => (n.start ? n.start <= t : !n.paused || !byId.ops || !byId.ops.start || byId.ops.start <= t);
+  // A long quiet stretch (no team starting) passes quickly: it counts as at
+  // most a week of the time-lapse, so a team that started months before the
+  // rest doesn't leave the map nearly empty for most of it. The stamp still
+  // shows every real date as it goes by.
+  const QUIET = 7 * DAY;
+  const knots = [...new Set([G0, ...starts.filter((s) => s > G0 && s < G1), G1])].sort((a, b) => a - b);
+  const effs = knots.slice(1).map((k, i) => Math.min(k - knots[i], QUIET));
+  const EFF = effs.reduce((a, b) => a + b, 0) || 1;
+  function warp(p) {   // 0..1 of the time-lapse -> the day it shows
+    let x = p * EFF;
+    for (let i = 0; i < effs.length; i++) {
+      if (x <= effs[i] || i === effs.length - 1) return knots[i] + (knots[i + 1] - knots[i]) * Math.min(1, x / effs[i]);
+      x -= effs[i];
+    }
+    return G1;
+  }
   let growT = null, growFrom = 0, growDay = null;
   const fmt = (t) => new Date(t).toISOString().slice(0, 10);
   const nice = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -525,21 +679,19 @@
   function growTick(now) {
     if (growT === null) return;
     const p = Math.max(0, Math.min(1, (now - growFrom) / GROW_MS));
-    show(G0 + (G1 - G0) * p);
+    show(warp(p));
     if (p >= 1) { growT = null; growCard(); }
   }
   function growCard() {
-    if (!cardEl || view !== 'growth' || selected) return;
+    if (!cardEl || view !== 'growth' || selected || selLink) return;
     const t = growDay === null ? G1 : Math.min(G1, growDay * DAY);
     const live = AGENTS.filter((n) => !n.paused && !n.unborn);
-    const h = document.createElement('p'); h.className = 'card-title'; h.textContent = nice(t);
-    const p = document.createElement('p'); p.className = 'card-role';
-    p.textContent = !live.length ? 'No agents yet.' : live.length === 1 ? '1 agent running.' : `${live.length} agents running.`;
-    const q = document.createElement('p'); q.className = 'card-meta';
+    const p = para('card-role', !live.length ? 'No agents yet.' : live.length === 1 ? '1 agent running.' : `${live.length} agents running.`);
     const today = t >= G1 && growT === null;
     const newest = live.filter((n) => n.start && Math.floor(n.start / DAY) === Math.floor(t / DAY)).map((n) => n.name);
-    q.textContent = today ? 'Today. Tap Growth again to replay.' : newest.length ? `New: ${newest.join(', ')}.` : 'The studio as it was that day.';
-    cardEl.replaceChildren(h, p, q);
+    const q = para('card-meta', today ? 'Today. Tap Growth again to replay.' : newest.length ? `New: ${newest.join(', ')}.` : 'The studio as it was that day.');
+    corner = 'bl';
+    open([nice(t)], [p, q], { close: false, hint: 'Growth: each team appears on the day it started. Tap a circle or a line to open its card.' });
   }
 
   // ---- size, drag, tap --------------------------------------------------------
@@ -592,18 +744,35 @@
     });
     const end = () => {
       if (!drag || drag.n !== n) return;
-      if (!drag.moved) { selected = selected === n.id ? null : n.id; apply(); }
+      if (!drag.moved) { selected = selected === n.id ? null : n.id; selLink = null; apply(); }
       else { n.hx = n.x; n.hy = n.y; heat = 60; hot = null; settling = n; }   // it stays where it's dropped
       if (!n.bar && settling !== n) n.fixed = false;
       drag = null;
     };
     n.g.addEventListener('pointerup', end); n.g.addEventListener('pointercancel', end);
     n.g.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selected = selected === n.id ? null : n.id; apply(); }
-      if (ev.key === 'Escape') { selected = null; apply(); }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selected = selected === n.id ? null : n.id; selLink = null; apply(); }
     });
   }
-  svg.addEventListener('pointerdown', (ev) => { if (ev.target === svg) { selected = null; apply(); } });
+  // A line: a tap (not a drag) opens its card
+  for (const l of LINKLIST) {
+    let down = null;
+    l.hit.addEventListener('pointerdown', (ev) => { down = { x: ev.clientX, y: ev.clientY }; });
+    l.hit.addEventListener('pointerup', (ev) => {
+      if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 8) { down = null; return; }
+      down = null;
+      selected = null; selLink = selLink === l.key ? null : l.key; placeLink(l); apply();
+    });
+  }
+  svg.addEventListener('pointerdown', (ev) => { if (ev.target === svg) { selected = null; selLink = null; apply(); } });
+  // A tap on the map is handled by the pointer events above. Stop the click a
+  // phone sends after it, or it lands on the card that tap just opened.
+  svg.addEventListener('touchend', (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+  addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || !(selected || selLink)) return;
+    const back = selected && byId[selected]; selected = null; selLink = null; apply();
+    if (back) back.g.focus({ preventScroll: true });
+  });
 
   function frame(t) {
     if (heat > 0) { dragTick(hot); draw(); if (--heat === 0) release(); }

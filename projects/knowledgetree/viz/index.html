@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>The Tree of Knowledge · Joel is Joel</title>
+<meta name="description" content="10,000 ideas from Wikipedia as one tree you can fly through. Most hang from another idea by a real link between the two articles.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="The Tree of Knowledge">
+<meta property="og:description" content="10,000 ideas from Wikipedia as one tree you can fly through. Most hang from another idea by a real link between the two articles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/knowledgetree/viz/">
+<meta property="og:image" content="https://joelisjoel.org/images/versions/knowledgetree-first.jpg">
+<link rel="stylesheet" href="viz-kit.css?v=20261230c">
+<link rel="stylesheet" href="phone.css?v=20261230c" media="(max-width: 760px), (max-height: 520px)">
+<link rel="stylesheet" href="page.css?v=20261230c">
+<script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head>
+<body>
+<div id="wide" hidden>
+  <div id="stage" role="img" aria-label="A tree in 3D: a trunk, eleven boughs for the fields of knowledge, and 10,000 dots, each one a Wikipedia article, hanging from the articles they link with"></div>
+  <p class="vz-corner vz-stamp">#DataArts &gt; #KnowledgeTree · <time datetime="2026-12-30" aria-label="Published Dec 30, 2026" title="Published Dec 30, 2026">2026-12-30</time></p>
+  <div class="vz-hud" id="hud">
+    <nav class="vz-crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span><a href="/projects/knowledgetree/">The Tree of Knowledge</a><span aria-hidden="true"> / </span>Explore</nav>
+    <p class="vz-eyebrow" id="eyebrow">Whole tree</p>
+    <h1 class="vz-title">The Tree of Knowledge</h1>
+    <p class="lede"><b class="vz-num">10,000</b> ideas from Wikipedia. Each dot is one article, and most hang from another by a real link between the two.</p>
+    <div class="findbox"><input class="find" id="q" type="search" placeholder="Find an idea" aria-label="Find an idea" autocomplete="off" spellcheck="false"><ul id="hits" hidden></ul></div>
+    <button type="button" class="vz-newto" id="newto">New here? How to read this tree&nbsp;›</button>
+    <h2 class="sec">The fields <span class="unit">ideas</span></h2>
+    <ul class="fields" id="fields"></ul>
+    <details><summary>What each mark shows</summary><ul class="marks" id="markstext"></ul></details>
+    <details id="yours"><summary>Your marks <span id="yourcount"></span></summary>
+      <p>Mark an idea as heard of, learning or known, then press “What I know” to light up your part of the tree. Marks stay in this browser. Nobody else sees them.</p>
+      <p class="acts"><button type="button" class="vz-act" id="save">Save marks to a file</button><label class="vz-act" for="load">Add marks from a file</label><input class="vz-sr" id="load" type="file" accept="application/json"></p>
+      <p id="said" role="status"></p>
+    </details>
+    <details><summary>About this tree</summary><div id="abouttext"></div></details>
+  </div>
+  <div class="vz-pop" id="pop" hidden><button type="button" class="vz-x" id="popx" aria-label="Close">×</button><div id="popbody"></div></div>
+  <div class="vz-controls" id="controls">
+    <div class="vz-row">
+      <button class="vz-btn" type="button" id="views">Views</button>
+      <button class="vz-btn" type="button" id="share">Share</button>
+      <button class="vz-btn" type="button" id="know" aria-pressed="false">What I know</button>
+      <button class="vz-btn" type="button" id="reset">Reset view</button>
+    </div>
+    <div class="vz-foot">
+      <p class="vz-hint">Click a dot to see what it is · drag to orbit · scroll to zoom · shift-drag to pan · double-click to fly in</p>
+      <p class="vz-corner vz-credits"><span>data by <a href="https://en.wikipedia.org/wiki/Wikipedia:Vital_articles" target="_blank" rel="noopener">Wikipedia</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
+    </div>
+  </div>
+</div>
+
+<div id="phone" hidden>
+  <header>
+    <p class="vz-corner"><span>#DataArts &gt; #KnowledgeTree</span><time datetime="2026-12-30" aria-label="Published Dec 30, 2026">2026-12-30</time></p>
+    <nav aria-label="Where you are"><ol class="vz-path" id="ppath"></ol></nav>
+  </header>
+  <svg class="vz-stage" id="pstage" viewBox="0 0 390 372" role="group" aria-label="This level of the tree: tap a node to go in"></svg>
+  <main>
+    <div id="pabout" aria-live="polite"></div>
+    <input class="vz-find" id="pfind" type="search" placeholder="Find an idea" aria-label="Find an idea" autocomplete="off">
+    <ul class="vz-rows" id="prows"></ul>
+    <button type="button" class="vz-btn" id="pmore" hidden></button>
+  </main>
+  <footer>
+    <p>On a wide screen this is one 3D tree you can fly through. <a href="/projects/knowledgetree/">About the tree</a></p>
+    <p class="vz-corner vz-credits">data by <a href="https://en.wikipedia.org/wiki/Wikipedia:Vital_articles" target="_blank" rel="noopener">Wikipedia</a> · art by @joelisjoel + Claude</p>
+  </footer>
+  <nav class="vz-thumb" aria-label="Move through the tree">
+    <button type="button" class="vz-btn" id="pup" hidden></button>
+    <button type="button" class="vz-btn" id="ptop" hidden>Top</button>
+    <span class="pshare"><button type="button" class="vz-btn" id="pshare">Share</button></span>
+    <button type="button" class="vz-btn vz-find-btn" id="pfindbtn">Find</button>
+  </nav>
+</div>
+
+<div class="vz-loading" id="loading"><div><span id="wait">Loading the tree (0.6 MB)…</span><div class="vz-bar" id="bar"><div></div></div><noscript><p>This tree needs JavaScript, which is turned off here. The <a href="/projects/knowledgetree/">project page</a> has the video and the numbers.</p></noscript></div></div>
+<script type="module" src="app.js?v=20261230c"></script>
+</body>
+</html>

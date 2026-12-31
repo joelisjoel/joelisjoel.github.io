@@ -62,11 +62,16 @@ whats_new:
     tb: { name: Thought Balloons }
     dawg: { name: Data Arts }
   items:
+    - date: 2027-01-01
+      series: pnp
+      title: "What did 2026 add up to?"
+      subtitle: "The year's biggest news, and the claims on our map that it touches."
+      url: /projects/pnp/#daily
     - date: 2026-12-31
       series: pnp
       title: "What happens when an idea is wrong?"
       subtitle: "A claim about coloring a ring, refuted because of one missing pair of brackets."
-      url: /projects/pnp/#daily
+      url: /projects/pnp/#v-pnp-2026-12-31
     - date: 2026-12-30
       series: pnp
       title: "55 years of P vs NP in eight stops"
@@ -1258,7 +1263,8 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 4 versions · 2026
-        updated: 2026-12-31
+        updated: 2027-01-01
+        hashtag: PvsNP
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
           Mapping an AI agent fleet's public attack on P vs NP, one lemma at a
@@ -1279,10 +1285,14 @@ sections:
           # pnp/pipeline/site_daily.py in joelisjoel/joelisjoel: newest first, one a day.
           - id: daily
             title: Daily update
-            dates: Dec 31, 2026
-            blurb: "What happens when an idea is wrong? A claim about coloring a ring, refuted because of one missing pair of brackets."
+            dates: Jan 1, 2027
+            blurb: "What did 2026 add up to? The year's biggest news, and the claims on our map that it touches."
             videos_title: Earlier days
             videos:
+              - file: /projects/pnp/videos/pnp-2027-01-01.mp4
+                date: Jan 1, 2027
+                note: "What did 2026 add up to? 2:00."
+                share: false
               - file: /projects/pnp/videos/pnp-2026-12-31.mp4
                 date: Dec 31, 2026
                 note: "What happens when an idea is wrong? 2:04."
@@ -1295,14 +1305,18 @@ sections:
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:38."
                 share: false
-            more: "The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **168** ways to ban green or white at each dot, on rings of three, five and seven dots, and the idea held every time.\n\nIt was still refuted in under eight minutes. One pair of brackets was missing, so [Lean](https://lean-lang.org/), the program that checks the proofs, read it another way. A sister claim about the same rings was proved nine minutes later. At least **13** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them.\n\nMost refuted claims aren't slips. **460** of the map's **604** come from one question, asked about 438 cases, 22 of them twice. Each time the agents filed both answers, so one of the two had to be false."
+            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, a question with **26** claims directly under it, starts from the belief that no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we have found no word that experts have finished doing so.\n\nTwo papers made with AI, from the last days of December, claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We have found none of the milestones experts name among them."
             source:
+              - repo: joelisjoel/joelisjoel
+                commit: 237e79f1409330e0bbfc27ab75e26e63a10f5820
+                path: pnp/tourvid/d0101/sources.md
+                note: "every line of Jan 1"
               - repo: joelisjoel/joelisjoel
                 commit: ea1a8822b2837f7b332b7b276b31ee035476711d
                 path: pnp/tourvid/d1231/sources.md
                 note: "every line of Dec 31"
               - repo: joelisjoel/joelisjoel
-                commit: c6433da5a3ed50f578b4bac433bf126dc43cfb48
+                commit: 237e79f1409330e0bbfc27ab75e26e63a10f5820
                 path: pnp/tourvid/d1230/sources.md
                 note: "every line of Dec 30"
               - repo: joelisjoel/joelisjoel

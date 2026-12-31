@@ -1250,7 +1250,7 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261230d/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Copy of style/web/20261231a/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Project page (web style 20261230d, project/): Joel's project anatomy,
    Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
@@ -1279,17 +1279,14 @@ main > pre { overflow-x: auto; }
 @media (min-width: 720px) { .vcards { grid-template-columns: 1fr 1fr; } }
 
 /* 20261230a: the hashtag title, the project's name under it, the link chips,
-   the hashtag link (the hashtag alone, so it stands out), and the anchors of
-   versions with no page of their own */
+   and the anchors of versions with no page of their own (the hashtag link is
+   gone since 20261231a) */
 .project-tagtitle { overflow-wrap: anywhere; }
 .project-name { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
 .project-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; padding: 0; list-style: none; }
 .project-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
 .project-chip svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 .project-chip:hover, .project-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
-.project-tag { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--accent); font-size: 1.05rem; font-weight: 800; text-decoration: none; }
-.project-tag svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-.project-tag:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .project-anchor { display: block; height: 0; scroll-margin-top: 56px; }
 .older-card { scroll-margin-top: 56px; }   /* every card has an id since 20261230d, item pages' too */
 .project-page .article [id] { scroll-margin-top: 56px; }

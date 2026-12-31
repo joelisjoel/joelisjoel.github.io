@@ -3,7 +3,9 @@
   dated updates from site.data.home.whats_new, the first `show` of them
   (default 3; Joel, Dec 28), the rest folded under
   a small grey "more" ("less" when open; no aria-label, so the spoken name
-  matches the visible word for voice control, WCAG 2.5.3). Each line is date,
+  matches the visible word for voice control, WCAG 2.5.3). The opened list
+  ends with a second "less" (at Joel's request, Dec 31), which
+  assets/news.js shows and wires; without JavaScript it stays hidden. Each line is date,
   series chip, the video's title and subtitle (news-line.html), plain and
   small, one line on a phone (Joel, Dec 29).
   Newest first; add new lines at the top of the list in _data/home.yml.
@@ -29,6 +31,7 @@
       {% include news-line.html e=e %}
       {%- endfor %}
     </ul>
+    <button type="button" class="news-less" hidden>less</button>
   </details>
   {%- endif %}
 </section>

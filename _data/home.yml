@@ -49,19 +49,21 @@ hero:
 whats_new:
   title: What's new
   show: 3
-  # Each line names its series by key. A series' chip shows `name`; `tint`
-  # (1-3) colours it. Only three tints exist, because only three of the
-  # palette's colours stay apart for colour-blind readers on both themes
-  # (checked with the dataviz validator, all pairs). They go to Joel's hot
-  # series (Joel, Dec 28); every other series
-  # gets the grey chip. A colour belongs to its series: don't move it.
+  # Each line names its series by key. A series' chip shows `name`, links to
+  # its project page `url` (at Joel's request, Dec 31), and `tint` colours it.
+  # Four tints exist, each checked with the dataviz validator, all pairs, on
+  # both themes. The first three go to Joel's hot series (Joel, Dec 28); the
+  # fourth, a green, to the Tree of Knowledge (at Joel's request, Dec 31;
+  # on black, colour-blind separation 8.6 and normal 19.2 from Tree of Math's
+  # teal). Every other series gets the grey chip. A colour belongs to its
+  # series: don't move it, and run the validator before adding a fifth.
   series:
-    riemann: { name: Riemann, tint: 1 }
-    pnp: { name: P vs NP, tint: 2 }
-    lts: { name: Tree of Math, tint: 3 }
-    tb: { name: Thought Balloons }
-    dawg: { name: Data Arts }
-    knowledge: { name: Tree of Knowledge }
+    riemann: { name: Riemann, tint: 1, url: /projects/riemann/ }
+    pnp: { name: P vs NP, tint: 2, url: /projects/pnp/ }
+    lts: { name: Tree of Math, tint: 3, url: /projects/treeofmath/ }
+    tb: { name: Thought Balloons, url: /projects/thought-balloons/ }
+    dawg: { name: Data Arts, url: /projects/data_arts/ }
+    knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2027-01-01
       series: pnp
@@ -69,10 +71,20 @@ whats_new:
       subtitle: "The year's biggest news, and the claims on our map that it touches."
       url: /projects/pnp/#daily
     - date: 2026-12-31
+      series: tb
+      title: "What is Earth reading, and where?"
+      subtitle: "How to read the globe, told through the Artemis II mission: what a balloon's size, place and height mean."
+      url: /projects/thought-balloons/#v-thought-balloons-explainer-c
+    - date: 2026-12-31
       series: pnp
       title: "What happens when an idea is wrong?"
       subtitle: "A claim about coloring a ring, refuted because of one missing pair of brackets."
       url: /projects/pnp/#v-pnp-2026-12-31
+    - date: 2026-12-31
+      series: tb
+      title: "What did all of Earth read in 2026?"
+      subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
+      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31
     - date: 2026-12-30
       series: knowledge
       title: "The Tree of Knowledge"
@@ -391,7 +403,7 @@ sections:
       - id: thought-balloons
         title: Thought Balloons
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-30
+        updated: 2026-12-31
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
@@ -399,7 +411,7 @@ sections:
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
         # The video under Start here
-        intro: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
+        intro: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
         # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
@@ -430,11 +442,17 @@ sections:
             cta: Explore the globe
             # Shown until the version has a video (rendered from the page, panels hidden)
             image: /images/versions/thought-balloons-globe.jpg
-            # The explainer: Saga bundle thought-balloons-explainer-b (the 1920x1080
+            # The explainer: Saga bundle thought-balloons-explainer-c (the 1920x1080
             # master isn't hosted; this 1280x720 site copy is the file of record)
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31.mp4
+                date: 2026-12-31
+                note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+                date: 2026-12-31
+                note: "What is Earth reading, and where? How to read the globe, told through Artemis II: a balloon's size is its reads, its place is the average of its readers, and its height is how far apart they are (1:40)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-30.mp4
                 date: 2026-12-30
                 note: "Daily · What does Earth read on weekends? Three hundred topics through the week: ChatGPT and the periodic table swell in midweek, films at the weekend, and on 47 of 51 weekends the balloon that holds everything drifts away from the United States (1:34)."
@@ -453,9 +471,6 @@ sections:
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-25.mp4
                 date: 2026-12-25
                 note: "Daily · Visualizing the Noosphere: who named it, how the balloons work, and three news events from the side as their reads fly in (1:30)."
-              - file: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
-                date: 2026-12-25
-                note: "The new globe, explained (1:30). Correction, December 30: the video says the centre of all reading moves 290 km toward Europe at weekends. On pages read nearly every day, it moves 157 km, mostly north."
             # From globe/data via data-tools/findings.py (season.json "sky" and
             # topics.json "unusual"). Update them when the data is rebuilt.
             stats:
@@ -477,7 +492,7 @@ sections:
               new. Each day's **top 5** are the balloons that jumped furthest
               above their own usual level, numbered on the globe and listed
               under the date. On March 16, 2026 the 98th Academy Awards had 49.5
-              times its usual views; on January 28 the Indian politician Ajit
+              times its usual views. On January 28 the Indian politician Ajit
               Pawar, not a balloon at all in the four weeks before, had 2.6
               million.
 
@@ -487,9 +502,9 @@ sections:
               are now marked as unusual traffic and hidden unless you choose to
               see them.
 
-              **Colour** is a topic's kind: sport is 14.5% of a usual day's
-              balloon views, and 81.7% on July 6, in the World Cup; film and TV
-              is 68.0% after the Oscars; news and politics is 78.9% the day after
+              **Colour** is a topic's kind. Sport is 14.5% of a usual day's
+              balloon views, and 81.7% on July 6, in the World Cup. Film and TV
+              is 68.0% after the Oscars. News and politics is 78.9% the day after
               the US midterm elections.
 
               In the **noosphere**, a fading topic rises into space, and every
@@ -500,10 +515,9 @@ sections:
               centre of all reading moves 157 km at weekends, mostly north. A guided tour of about two and a half minutes flies through
               all of it.
 
-              *Corrected December 30:* this page used to say 290 km east, toward
-              Europe, in 46 of 49 full weeks. That counted every row in the files,
-              and they leave out a page on a day when a country read it under 90
-              times, which happens less at weekends.
+              *Corrected December 30:* this page and an earlier explainer said
+              290 km east, toward Europe. On pages read nearly every day, it is
+              157 km, mostly north.
           - id: globe1
             title: "First version · the balloon globe"
             dates: Dec 18–23, 2026
@@ -1310,7 +1324,7 @@ sections:
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:38."
                 share: false
-            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, with **26** claims directly under its question, assumes no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we've found no word that experts have finished.\n\nTwo papers made with AI in late December claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We've found none of the milestones experts name among them."
+            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, with **26** claims directly under its question, assumes no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we've found no word that experts have finished checking them.\n\nTwo papers made with AI in late December claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We've found none of the milestones experts name among them."
             source:
               - repo: joelisjoel/joelisjoel
                 commit: ca00e15b27bfb62f489fff0a3236b16c83601164

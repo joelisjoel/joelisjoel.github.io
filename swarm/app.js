@@ -12,7 +12,8 @@
 // thin lines, one per so many messages, in the sender's colour; no moving
 // dots; circle area from each agent's share of the studio's tokens; the
 // wiring follows a dragged circle; the map fits a phone's screen.
-// Views: Families, Channels, Traffic, All, and Growth, the studio growing
+// The only lines are measured messages: no plan arrows (at Joel's request,
+// Dec 31). Views: Families, Traffic, All, and Growth, the studio growing
 // from its first team to the roster's date, each team appearing on the day it
 // started (with reduced motion it shows today).
 // Safety: everything drawn comes from the page's own data block (built from
@@ -50,22 +51,7 @@
   });
   const ids = new Set(NODES.map((n) => n.id));
   const has = (id) => ids.has(id);
-  // The flows (Channels): [from, to, both ways?], from the families, so a new
-  // team needs no change here.
-  const ofFam = (f) => NODES.filter((n) => n.fam === f && !n.paused && !n.kind).map((n) => n.id);
-  const PROJECTS = ofFam('project'), CRAFTS = ofFam('craft');
-  const TEAMS = NODES.filter((n) => !n.kind && !n.paused && n.id !== 'ops').map((n) => n.id);
-  const PAUSED = NODES.filter((n) => !n.kind && n.paused).map((n) => n.id);
-  const EDGES = [
-    ['joel', 'desk', true], ['desk', 'ops', true],
-    ...TEAMS.map((t) => ['ops', t, true]), ...PAUSED.map((t) => ['ops', t, true, 'paused']),
-    ...CRAFTS.flatMap((c) => PROJECTS.map((p) => [c, p, false])),
-    ['visual', 'quality', false],
-    ...PROJECTS.map((p) => [p, 'quality', false]), ['quality', 'site', false], ['site', 'joel', false],
-    ...PROJECTS.map((p) => [p, 'dist', false]), ['dist', 'posts', false], ['joel', 'posts', false],
-  ].filter(([a, b]) => has(a) && has(b) && a !== b).map(([a, b, both, note]) => ({ a, b, both, paused: note === 'paused' }));
   const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
-  for (const e of EDGES) e.io = byId[e.a].bar || byId[e.b].bar;   // a line to or from a bar
   // The traffic (Traffic): messages each agent counted sending to another,
   // one bundle per pair, a thin line for every UNIT messages (rounded up)
   // in the sender's colour.
@@ -83,19 +69,16 @@
   // others sent them, and their card says so.
   const PENDING = new Set((DATA.messages_pending || []).map(String));
   for (const n of NODES) { n.nb = new Set(); n.sentN = 0; n.gotN = 0; n.talk = {}; }
-  for (const e of EDGES) { byId[e.a].nb.add(e.b); byId[e.b].nb.add(e.a); }
   for (const p of BUNDLES) {
     byId[p.a].nb.add(p.b); byId[p.b].nb.add(p.a);
     byId[p.a].talk[p.b] = p.ab + p.ba; byId[p.b].talk[p.a] = p.ab + p.ba;
     byId[p.a].sentN += p.ab; byId[p.b].gotN += p.ab; byId[p.b].sentN += p.ba; byId[p.a].gotN += p.ba;
   }
   // The links a tap can open (Joel, Dec 31: links are clickable): one per
-  // pair, holding its grey arrow (the channel), its bundle (the messages) or
-  // both.
+  // pair that sent messages, holding its bundle.
   const LINKS = {};
   const linkKey = (a, b) => [a, b].sort().join('|');
-  const linkOf = (a, b) => { const k = linkKey(a, b); return LINKS[k] ||= { key: k, a: k.split('|')[0], b: k.split('|')[1], edge: null, bundle: null }; };
-  for (const e of EDGES) { const l = linkOf(e.a, e.b); if (!l.edge) l.edge = e; }
+  const linkOf = (a, b) => { const k = linkKey(a, b); return LINKS[k] ||= { key: k, a: k.split('|')[0], b: k.split('|')[1], bundle: null }; };
   for (const p of BUNDLES) linkOf(p.a, p.b).bundle = p;
   const LINKLIST = Object.values(LINKS);
   for (const n of NODES) {
@@ -112,16 +95,8 @@
     if (parent) parent.appendChild(e);
     return e;
   };
-  const defs = el('defs', {}, svg);
-  const marker = (id, color) => {
-    const m = el('marker', { id, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' }, defs);
-    el('path', { d: 'M0,0 L10,5 L0,10 z', fill: color }, m);
-  };
-  marker('ah', '#8b929c');
-  for (const [k, f] of Object.entries(FAM)) marker(`ah-${k}`, f.color);
 
   const gHull = el('g', { class: 'hulls' }, svg);
-  const gEdge = el('g', { class: 'edges' }, svg);
   const gBund = el('g', { class: 'bundles' }, svg);
   const gHit = el('g', { class: 'hits' }, svg);   // the lines' tap targets, under the circles
   const gNode = el('g', { class: 'nodes' }, svg);
@@ -145,7 +120,6 @@
     const g = el('g', { class: 'hull', opacity: '0.08' }, gHull);
     hulls[f] = el('path', { fill: FAM[f].color, stroke: FAM[f].color, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g);
   }
-  for (const e of EDGES) e.line = el('path', { class: 'edge' + (e.paused ? ' paused' : '') + (e.io ? ' io' : ''), fill: 'none' }, gEdge);
   for (const p of BUNDLES) {
     p.g = el('g', { class: 'bundle' }, gBund);
     p.kab = Math.ceil(p.ab / UNIT); p.kba = Math.ceil(p.ba / UNIT);
@@ -222,9 +196,8 @@
   let seed = 7;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const TOP_Y = 22, BOT_GAP = 22;
-  // Where each agent sits between the bars, from the top: Operations near the
-  // inputs, then the craft teams, the projects, and Quality and Distribution
-  // nearest the outputs.
+  // Where each agent sits between the bars, from the top, by family (the
+  // layout of Dec 30).
   const RANK = (n) => (n.id === 'quality' ? 0.94 : n.fam === 'out' ? 0.94 : n.fam === 'hub' ? 0.06 : n.fam === 'craft' ? 0.32 : n.fam === 'project' ? 0.64 : 0.5);
   const band = () => ({ y0: TOP_Y + 34, y1: H - BOT_GAP - 34 });
   function placeBars() {
@@ -245,7 +218,7 @@
     });
     if (byId.ops) byId.ops.x = W / 2;
   }
-  const pairs = [...EDGES.filter((e) => !e.io).map((e) => [byId[e.a], byId[e.b]]), ...BUNDLES.map((p) => [byId[p.a], byId[p.b]])];
+  const pairs = BUNDLES.map((p) => [byId[p.a], byId[p.b]]);
   function tick(alpha) {
     const { y0, y1 } = band();
     const L = Math.sqrt((W * (y1 - y0)) / AGENTS.length) * 0.8, REP = L * L * 0.9;
@@ -343,30 +316,6 @@
     return 'M' + h.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L') + 'Z';
   }
   const f1 = (v) => v.toFixed(1);
-  // Where a line meets a node: a bar's middle (its underside on top, its top
-  // edge at the bottom), or a circle's edge facing `from`.
-  function port(n, fx, fy, pad = 3) {
-    if (n.bar) return { x: n.x + n.bw / 2, y: n.y + (n.row === 'top' ? BAR_H / 2 : -BAR_H / 2) };
-    const dx = fx - n.x, dy = fy - n.y, d = Math.hypot(dx, dy) || 1, r = (n.ringR || n.r) + pad;
-    return { x: n.x + (dx / d) * r, y: n.y + (dy / d) * r };
-  }
-  function flowPath(e) {
-    const p = byId[e.a], q = byId[e.b];
-    if (e.io) {
-      // As Daemon Swarm's bars: leave straight down (or up), then sweep over
-      const pc = p.bar ? { x: p.x + p.bw / 2, y: p.y } : p, qc = q.bar ? { x: q.x + q.bw / 2, y: q.y } : q;
-      const dirP = p.bar ? (p.row === 'top' ? 1 : -1) : Math.sign(qc.y - pc.y) || 1;
-      const dirQ = q.bar ? (q.row === 'top' ? 1 : -1) : Math.sign(pc.y - qc.y) || 1;
-      const reach = p.bar && q.bar && p.row === q.row ? 46 : Math.max(30, Math.abs(qc.y - pc.y) * 0.5);
-      const c1 = { x: pc.x, y: pc.y + dirP * reach }, c2 = { x: qc.x, y: qc.y + dirQ * reach };
-      const a = port(p, c1.x, c1.y, 2), b = port(q, c2.x, c2.y, 4);
-      return `M${f1(a.x)},${f1(a.y)} C${f1(c1.x)},${f1(c1.y)} ${f1(c2.x)},${f1(c2.y)} ${f1(b.x)},${f1(b.y)}`;
-    }
-    const a = port(p, q.x, q.y, 2), b = port(q, p.x, p.y, 4);
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
-    const bow = 0.06;
-    return `M${f1(a.x)},${f1(a.y)} Q${f1(mx - dy * bow)},${f1(my + dx * bow)} ${f1(b.x)},${f1(b.y)}`;
-  }
   // A bundle: its lines run side by side, a gap apart, gathering at each
   // circle and spreading between, on a gentle curve.
   function bundlePaths(p) {
@@ -391,9 +340,8 @@
   }
   function draw() {
     for (const n of NODES) n.g.setAttribute('transform', `translate(${f1(n.x)},${f1(n.y)})`);
-    for (const e of EDGES) e.line.setAttribute('d', flowPath(e));
     for (const p of BUNDLES) bundlePaths(p);
-    for (const l of LINKLIST) l.hit.setAttribute('d', l.bundle ? midPath(l.bundle) : flowPath(l.edge));
+    for (const l of LINKLIST) l.hit.setAttribute('d', midPath(l.bundle));
     for (const f of Object.keys(hulls)) {
       const ns = AGENTS.filter((n) => n.fam === f && !n.paused && !n.unborn);
       if (!ns.length) { hulls[f].setAttribute('d', ''); continue; }
@@ -404,32 +352,16 @@
   }
 
   // ---- views (as Daemon Swarm's: one map, several ways to read it) -------------
-  const VIEWS = ['families', 'channels', 'traffic', 'growth', 'all'];
+  const VIEWS = ['families', 'traffic', 'growth', 'all'];
   let view = 'all', selected = null, selLink = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {
     svg.dataset.view = view;
     if (view !== 'growth') grow(null);
-    const flowsOn = view === 'channels' || view === 'all' || view === 'growth';
-    const ioOn = view !== 'families';
     const msgsOn = view === 'traffic' || view === 'all' || view === 'growth';
     const sel = selected && byId[selected];
     const lk = selLink && LINKS[selLink];
-    const fam = sel ? sel.fam : lk ? byId[lk.a].fam : null;
-    const edgeOn = (e) => (sel ? e.a === selected || e.b === selected : lk ? linkKey(e.a, e.b) === selLink : true);
     const any = !!(sel || lk);
-    for (const e of EDGES) {
-      const on = edgeOn(e);
-      const show = (e.io ? ioOn : flowsOn) && !e.unborn;
-      e.line.style.display = show ? '' : 'none';
-      e.line.classList.toggle('dim', !on);
-      e.line.classList.toggle('hot', any && on);
-      e.line.classList.toggle('quiet', view !== 'channels' && !e.io && !any);
-      e.line.style.stroke = any && on && !e.io ? FAM[fam].color : '';
-      const m = `url(#${any && on && !e.io ? `ah-${fam}` : e.io ? 'ah-joel' : 'ah'})`;
-      if (view === 'channels' || e.io || (any && on)) { e.line.setAttribute('marker-end', m); if (e.both) e.line.setAttribute('marker-start', m); else e.line.removeAttribute('marker-start'); }
-      else { e.line.removeAttribute('marker-end'); e.line.removeAttribute('marker-start'); }
-    }
     for (const p of BUNDLES) {
       const on = sel ? p.a === selected || p.b === selected : lk ? lk.bundle === p : true;
       p.g.style.display = msgsOn && !p.unborn ? '' : 'none';
@@ -437,11 +369,11 @@
       p.g.classList.toggle('hot', any && on);
     }
     for (const l of LINKLIST) {
-      const shown = (l.bundle && msgsOn && !l.bundle.unborn) || (l.edge && (l.edge.io ? ioOn : flowsOn) && !l.edge.unborn);
+      const shown = msgsOn && !l.bundle.unborn;
       l.hit.style.display = shown ? '' : 'none';
     }
     for (const n of NODES) n.g.classList.toggle('dim', sel ? n.id !== selected && !sel.nb.has(n.id) : lk ? n.id !== lk.a && n.id !== lk.b : false);
-    gHull.style.display = view === 'families' ? '' : 'none';
+    gHull.style.display = view === 'families' || view === 'all' ? '' : 'none';
     for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     if (lk) linkCard(lk);
     else if (view === 'growth' && !sel) growCard(); else card(sel);
@@ -457,8 +389,6 @@
   const cardEl = document.getElementById('card');
   const hintEl = document.getElementById('hint');
   const nameOf = (id) => byId[id].name;
-  const inText = (id) => nameOf(id).replace(/^The /, 'the ');   // "the desk" mid-sentence
-  const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const md = (t) => { const d = new Date(t); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; };
   const range = (t0, t1) => (new Date(t0).getUTCMonth() === new Date(t1).getUTCMonth() ? `${md(t0)}–${new Date(t1).getUTCDate()}` : `${md(t0)}–${md(t1)}`);
@@ -552,8 +482,6 @@
           : `sent ${n.sentN}, ${got}, over the same hours, counted by the sender. One thin line in its colour per ${UNIT} sent.`));
       }
       const lb = linkButtons(n); if (lb) rows.push(lb);
-    } else {
-      rows.push(para('card-row', bold('Lines: '), `thin teal lines link it to ${list([...n.nb].map(inText))}.`));
     }
     rows.push(legend(n.fam));
     if (n.href) {
@@ -565,21 +493,12 @@
   function placeLink(l) { const A = byId[l.a], B = byId[l.b]; place((A.x + B.x) / 2, (A.y + B.y) / 2); }
   function linkCard(l) {
     const A = byId[l.a], B = byId[l.b], rows = [];
-    const e = l.edge, p = l.bundle;
-    const sym = p || (e && e.both) ? ' ⇄ ' : ' → ';
-    const [x, y] = e && !e.both && !p && e.a !== l.a ? [B, A] : [A, B];
-    if (p) {
+    const p = l.bundle;
+    {
       const side = (f, t, k) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
         PENDING.has(f.id) ? 'not counted yet.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
       rows.push(side(A, B, p.ab), side(B, A, p.ba));
       rows.push(para('card-row', bold('Messages: '), `over ${WHEN}, each counted by its sender. One thin line for every ${UNIT} messages (rounded up), in the sender's colour.`));
-    } else if (!A.bar && !B.bar && !A.paused && !B.paused) {
-      rows.push(para('card-row', bold('Messages: '), `none counted between them over ${WHEN}.`));
-    }
-    if (e) {
-      const how = e.io ? `A teal line: ${e.both ? `${inText(e.a)} and ${inText(e.b)} work both ways` : `the work goes from ${inText(e.a)} to ${inText(e.b)}`}.`
-        : `A grey arrow: the work is meant to flow ${e.both ? 'both ways' : `from ${inText(e.a)} to ${inText(e.b)}`}${e.paused ? ' (paused)' : ''}. It's the plan, not a count.`;
-      rows.push(para('card-row', bold('Channel: '), how));
     }
     const q = para('card-links', 'Open: ');
     for (const n of [A, B]) {
@@ -589,7 +508,7 @@
       q.append(b);
     }
     rows.push(q);
-    open([swatch(x.fam, x.bar), x.name, sym, swatch(y.fam, y.bar), y.name], rows);
+    open([swatch(A.fam, A.bar), A.name, ' ⇄ ', swatch(B.fam, B.bar), B.name], rows);
   }
   for (const b of document.querySelectorAll('button[data-view]')) {   // not the map, which carries the view too
     b.addEventListener('click', () => {
@@ -638,10 +557,6 @@
         n.ring.setAttribute('stroke-dasharray', `${n.ringLen * d / WINDOW} ${n.ringLen}`);
       }
     }
-    for (const e of EDGES) {
-      const u = !!(byId[e.a].unborn || byId[e.b].unborn);
-      if (u !== !!e.unborn) { e.unborn = u; e.line.style.display = u ? 'none' : ''; }
-    }
     for (const p of BUNDLES) {
       const u = !!(byId[p.a].unborn || byId[p.b].unborn);
       if (u !== !!p.unborn) { p.unborn = u; p.g.style.display = u ? 'none' : ''; }
@@ -667,7 +582,6 @@
       if (growT === null && !NODES.some((n) => n.unborn)) return;
       growT = null; growDay = null;
       for (const n of NODES) { n.unborn = false; n.g.classList.remove('unborn'); n.g.setAttribute('tabindex', '0'); if (n.ring) n.ring.setAttribute('stroke-dasharray', `${n.ringLen * n.days / WINDOW} ${n.ringLen}`); }
-      for (const e of EDGES) e.unborn = false;
       for (const b of BUNDLES) b.unborn = false;
       if (stamp) stamp.textContent = stamp0;
       draw(); return;

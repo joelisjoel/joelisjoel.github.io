@@ -70,11 +70,16 @@ Pushing to `main` publishes within about a minute.
   plain line for a graduate reader that says what the piece shows, not why
   it's exciting (no puns, no superlatives); `url` the item page with the
   version's `#anchor`, or the page itself. Leave out fixes and corrections
-  that change nothing people can see. **Chip colours:** only three tints
-  exist (the dataviz palette's first three slots, the only colours that
-  stay apart for colour-blind readers on both themes), and they belong to
-  Joel's hot series: Riemann, P vs NP and the Tree of Math (key `lts`). Don't add a fourth
-  or move one to another series without running the validator.
+  that change nothing people can see. **Chip colours:** four tints exist,
+  each checked with the dataviz palette validator, all pairs, on both
+  themes: the palette's first three slots for Joel's hot series, Riemann,
+  P vs NP and the Tree of Math (key `lts`), and a green of their own for the
+  Tree of Knowledge (at Joel's request, Dec 31; a darker step than the
+  palette's green, the only greens that stay apart from the orange for
+  colour-blind readers). Don't add a fifth or move one to another series
+  without running the validator. **Each series has a `url`**, its project
+  page, and its chip links there (at Joel's request, Dec 31). The opened
+  list ends with a second "less" (`assets/news.js`).
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a
@@ -259,6 +264,7 @@ Pushing to `main` publishes within about a minute.
   layout's Content-Security-Policy blocks anything third-party. The scripts are
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
+  `assets/news.js` (the second "less" under What's new, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item, project
   and section pages) and `assets/share.js` (Share… and Copy link in the Share menu under
   videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;

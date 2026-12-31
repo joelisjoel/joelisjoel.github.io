@@ -604,9 +604,12 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 }
 .news li:first-child { border-top: 0; }
 .news time { color: var(--muted); font: 0.8rem/1.4 var(--mono); white-space: nowrap; }
-.news a { font-weight: 400; font-size: 0.9rem; text-decoration: none; line-height: 1.4; }
+.news a.t { font-weight: 400; font-size: 0.9rem; text-decoration: none; line-height: 1.4; }
 .news .sub { color: var(--muted); }
-.news a:hover { color: var(--accent); text-decoration: underline; }
+.news a.t:hover { color: var(--accent); text-decoration: underline; }
+/* A chip links to its series' project page (at Joel's request, Dec 31) */
+.chip-link { justify-self: start; display: inline-flex; align-items: center; text-decoration: none; border-radius: 999px; }
+.chip-link:hover .chip, .chip-link:focus-visible .chip { background: color-mix(in srgb, var(--chip, var(--muted)) 32%, transparent); }
 .chip {
   justify-self: start; display: inline-flex; align-items: center; gap: 6px;
   padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
@@ -616,10 +619,12 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 .chip-1 { --chip: #338ced; }
 .chip-2 { --chip: #e76624; }
 .chip-3 { --chip: #00a888; }
+.chip-4 { --chip: #436b17; }   /* the Tree of Knowledge's green (Dec 31) */
 :root[data-theme="light"] .chip-1 { --chip: #257de0; }
 :root[data-theme="light"] .chip-2 { --chip: #f47230; }
 :root[data-theme="light"] .chip-3 { --chip: #00b894; }
-.chip-1, .chip-2, .chip-3 { border-color: var(--chip); background: color-mix(in srgb, var(--chip) 14%, transparent); }
+:root[data-theme="light"] .chip-4 { --chip: #376e00; }
+.chip-1, .chip-2, .chip-3, .chip-4 { border-color: var(--chip); background: color-mix(in srgb, var(--chip) 14%, transparent); }
 .whats-new .more ul { margin-top: 4px; }
 /* "more": small and grey (Joel, Dec 29) */
 .news-more { margin-top: 2px; }
@@ -629,12 +634,24 @@ a.status:hover { color: var(--ink); border-color: var(--accent); }
 .news-more .l, .news-more[open] .m { display: none; }
 .news-more[open] .l { display: inline; }
 .news-more[open] summary { margin-bottom: 4px; }
+/* The second "less", at the bottom of the opened list (Dec 31) */
+.news-less { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.news-less[hidden] { display: none; }
+.news-less::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(2px) rotate(-135deg); }
+.news-less:hover { color: var(--ink); }
 /* Phone: one line per update, date, chip and title side by side, the rest
    cut with an ellipsis, so three updates take three lines. */
 @media (max-width: 599px) {
   .news li { display: flex; gap: 8px; align-items: baseline; min-width: 0; padding: 5px 0; }
   .news time, .news .chip { flex: none; }
-  .news li a { flex: 1; min-width: 0; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .news time, .news .chip-link { flex: none; }
+  .news li a.t { flex: 1; min-width: 0; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Fingers: 44px targets for the chips, the titles, "more" and "less" */
+@media (pointer: coarse) {
+  .news li { padding: 0; }
+  .chip-link, .news-more summary, .news-less { min-height: 44px; }
+  .news a.t { min-height: 44px; box-sizing: border-box; padding-block: 12px; }
 }
 
 /* ---------- Section pages ---------- */

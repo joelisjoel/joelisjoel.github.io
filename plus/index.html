@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Plus · Joel is Joel</title>
-<meta name="description" content="A quick adding game: ten sums against the clock. Scores stay on your device.">
+<meta name="description" content="A quick adding game: fly a rocket to the Moon in ten sums. Scores stay on your device.">
 <meta name="theme-color" content="#060b1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b1a'/%3E%3Cpath d='M27 12h10v15h15v10H37v15H27V37H12V27h15z' fill='%235FD3D6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="plus.css">
@@ -22,7 +22,7 @@
       <span id="meBest" class="me-best"></span>
     </div>
     <div id="shelf" class="shelf" aria-label="Badges"></div>
-    <button id="go" class="go" type="button" aria-label="Play">&#9654;</button>
+    <button id="go" class="go" type="button" aria-label="Play"><span class="go-rocket">&#128640;</span></button>
     <div class="tools">
       <button id="toBoard" class="tool" type="button" aria-label="Scores" title="Scores">&#127942;</button>
       <button id="sound" class="tool" type="button" aria-label="Sound on" title="Sound">&#128266;</button>
@@ -36,7 +36,14 @@
 
   <section id="play" class="screen" hidden>
     <div class="bar">
-      <ol id="dots" class="dots" aria-label="Progress"></ol>
+      <div id="trip" class="trip" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <span class="world" aria-hidden="true">&#127757;</span>
+        <div class="path">
+          <ol id="dots" class="dots" aria-hidden="true"></ol>
+          <span id="rocket" class="rocket" aria-hidden="true">&#128640;</span>
+        </div>
+        <span class="world" aria-hidden="true">&#127765;</span>
+      </div>
       <div id="clock" class="clock" aria-label="Seconds">0</div>
       <button id="quit" class="quit" type="button" aria-label="Stop">&#10005;</button>
     </div>
@@ -67,7 +74,7 @@
   <section id="board" class="screen" hidden>
     <h2 class="board-title" aria-label="Scores">&#127942;</h2>
     <ol id="boardList" class="board-list"></ol>
-    <p id="boardEmpty" class="board-empty" hidden>&#9654;</p>
+    <p id="boardEmpty" class="board-empty" hidden>&#128640;</p>
     <div class="tools">
       <button id="boardHome" class="tool" type="button" aria-label="Home">&#127968;</button>
     </div>

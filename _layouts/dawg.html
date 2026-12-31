@@ -4,18 +4,22 @@ layout: default
 {%- comment -%}
   The Data Arts Working Group's own pages, under /dawg/ (Joel's site notes,
   Dec 29): tabs for the content, and the calls to action on top. Each page
-  sets `dawg_tab:` (`why` or `contributors`) and, under /dawg/, `tab_title:`.
+  sets `dawg_tab:` (`why`, `projects` or `contributors`) and, under /dawg/,
+  `tab_title:`.
   The name, tagline, Discord invite, pitch video and essay all come from the
   `data_arts` item in _data/home.yml, the same item /projects/data_arts/
   shows, so there is one copy of each to edit.
     /dawg/               Why Data Arts?: the pitch video and Joel's essay
+    /dawg/projects/      Projects: the Data Arts projects, as the same cards
+                         as /projects/ (Joel, Dec 30). Which ones is the
+                         data_arts item's `dawg_projects:` list
     /dawg/contributors/  Contributors: the style a contribution follows
                          (its text is in dawg/contributors/index.md)
   A new tab: add a page with this layout and a line to `dawg_tabs` below.
 {%- endcomment -%}
 {%- assign s = site.data.home.sections | where: "id", "projects" | first -%}
 {%- assign it = s.items | where: "id", "data_arts" | first -%}
-{%- assign dawg_tabs = "why|/dawg/|Why Data Arts?;contributors|/dawg/contributors/|Contributors" | split: ";" -%}
+{%- assign dawg_tabs = "why|/dawg/|Why Data Arts?;projects|/dawg/projects/|Projects;contributors|/dawg/contributors/|Contributors" | split: ";" -%}
 <div class="wrap page dawg-page">
   <nav class="crumb" aria-label="Breadcrumb">
     <ol>
@@ -32,9 +36,9 @@ layout: default
   <header class="project-head dawg-head">
     <h1 class="project-title">{{ it.title }}</h1>
     <p class="entry-tagline">{{ it.blurb }}</p>
-    {%- comment -%} The calls to action, on every tab. A "Follow on X" chip joins Discord once Joel confirms the account's handle {%- endcomment %}
+    {%- comment -%} The calls to action, on every tab. Discord is a button in its own colour (Joel, Dec 30). A "Follow on X" chip joins it once Joel confirms the account's handle {%- endcomment %}
     <ul class="project-chips" aria-label="{{ it.title | escape }} elsewhere">
-      <li><a class="project-chip" href="{{ it.url }}" rel="noopener">{% include icon.html name="discord" %}<span>{{ it.cta | default: "Discord" }}</span></a></li>
+      <li><a class="project-chip dawg-discord" href="{{ it.url }}" rel="noopener">{% include icon.html name="discord" %}<span>{{ it.cta | default: "Discord" }}</span></a></li>
     </ul>
     <nav class="dawg-tabs" aria-label="{{ it.title | escape }} pages">
       <ul>
@@ -62,6 +66,16 @@ layout: default
     {%- endif %}
     <div class="article">{{ it.more | markdownify }}</div>
   </section>
+  {%- elsif page.dawg_tab == "projects" %}
+  {%- comment -%} Projects: the listed items in the Projects section's order, each card opening its own page. The list is read first: gallery-card.html reassigns `it` {%- endcomment %}
+  {%- assign dawg_ids = it.dawg_projects %}
+  <ul class="gallery dawg-projects" aria-label="Data Arts projects">
+    {%- for item in s.items %}
+    {%- if dawg_ids contains item.id %}
+    {% include gallery-card.html item=item section=s %}
+    {%- endif %}
+    {%- endfor %}
+  </ul>
   {%- else %}
   <div class="article dawg-tab-body">
     {{ content }}

@@ -1,8 +1,9 @@
-{%- comment -%} Copy of style/web/20261230d/project/older-videos.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261230f/project/older-videos.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   Older videos: every entry of a videos: list after the first, as a row of
   thumbnails that scrolls sideways. A card's picture is its poster: (if given),
-  else <name>-poster.jpg next to the clip, else a plain dark box.
+  else <name>-poster.jpg next to the clip (a ?v= on the file is ignored,
+  20261230f), else a plain dark box.
   assets/videos.js plays a card in the main player above it (the first
   video.player-file in the same .entry or .version); without it the card opens
   the file. Used by entry.html (an item's videos), versions.html (a
@@ -10,17 +11,20 @@
   (h2 or h3), and optionally title (the row's heading; "Older videos" when
   left out), anchors (web style 20261230a, project/: a list of "id|file";
   the card that plays that file gets that id, so a version with no page of its
-  own keeps its #id; without it the row is as before) and share (false for an
-  item whose own share: false holds for all its videos, 20261230d).
+  own keeps its #id; without it the row is as before), share (false for an
+  item whose own share: false holds for all its videos, 20261230d) and skip
+  (ids the page already gives another video, space-separated with a space at
+  each end: no card takes one, 20261230e; project.html passes Start here's
+  and Latest's).
   Since web style 20261230d every card has an id: its version's anchor where
   `anchors` names one, else "v-" and its file's name without .mp4
   (#v-thought-balloons-2026-12-28), so a link can open that video
   (assets/videos.js loads it in the player). An id taken by an earlier card
-  in the same row is skipped. A video with `share: false`, or any video of a
+  in the same row, or named in skip, is skipped. A video with `share: false`, or any video of a
   row given share=false, carries data-share="false", so the Share menu offers
   only Download while it plays.
 {%- endcomment -%}
-{%- assign seen = " " -%}
+{%- assign seen = include.skip | default: " " -%}
 <section class="older" aria-labelledby="older-{{ include.id }}">
     <div class="older-head">
       <{{ include.level }} class="older-title" id="older-{{ include.id }}">{{ include.title | default: "Older videos" }}</{{ include.level }}>
@@ -33,7 +37,7 @@
       {%- for v in include.videos offset:1 %}
       {%- assign vp = v.poster -%}
       {%- unless vp %}
-        {%- assign guess = v.file | replace: '.mp4', '-poster.jpg' -%}
+        {%- assign guess = v.file | split: '?' | first | replace: '.mp4', '-poster.jpg' -%}
         {%- assign hit = site.static_files | where: 'path', guess | first -%}
         {%- if hit %}{% assign vp = guess %}{% endif -%}
       {%- endunless %}

@@ -10,17 +10,21 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 let D = null, U = [], grid = null, pinned = -1, geo = null;
 // the replay (tug_hist.json, written by pipeline/build_tug_history.py and loaded on first use): each unit's moves
 // from the split (Dec 7) to the snapshot, in minutes since HI.start. NOW is the minute shown, or null for the snapshot.
+let SNAP = 'The snapshot';   // the snapshot's own minute, set when the record loads
 let HI = null, HC = null, KEYM = null, H_END = 0, NOW = null, CNT = null, histLoading = null;
 
 async function load() {
+  const walk = fetch('walk.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).catch(() => null);   // the field works without it
   const r = await fetch('tug_v2.json'); if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const rd = r.body.getReader(), parts = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $('#load').textContent = `Loading the record… ${(got / 1e6).toFixed(1)} MB`; }
-  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  const d = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  WALK = await walk; return d;
 }
-// the Dec 12 record is 4.8 MB, so it loads when its picture is about to come into view
-const near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; near.disconnect();
-  load().then(init).catch((e) => { $('#load').textContent = `Could not load the record (${e.message}).`; }); }, { rootMargin: '300px' });
+// the Dec 12 record is 4.7 MB, so it loads when its picture is about to come into view, or when a link asks for a view of it
+let WALK = null, ready = null;
+const start = () => ready || (near.disconnect(), ready = load().then(init).then(() => true).catch((e) => { $('#load').hidden = false; $('#load').textContent = `Could not load the record (${e.message}).`; return false; }));
+const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) start(); }, { rootMargin: '300px' });
 near.observe(fig);
 
 function init(d) {
@@ -35,7 +39,7 @@ function init(d) {
   const t = new Date(d.generated_at);
   $('#asof2').textContent = `OpenGoat's record of ${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT`;
   $('#smin').textContent = d.service_min;
-  $('#clock').textContent = `${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · the snapshot`;
+  $('#clock').textContent = `${t.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · the snapshot`; SNAP = $('#clock').textContent;
   const duo = 'linear-gradient(90deg,#4da3ff 50%,#ff5f64 50%)', row = (c, sw) => `<tr><td><span class="sw" style="background:${sw}"></span>${CATW[c]}</td><td class="n">${n(E.count[c])}</td><td class="n">${n(N.count[c])}</td></tr>`;
   $('#key tbody').innerHTML = row('field', duo) + row('endzone', duo) + row('stands', duo) + row('refuted', '#fff') + row('withdrawn', '#6d7771') +
     `<tr><th>Pull</th><td class="n" style="color:var(--eq)">${n(E.pull)}</td><td class="n" style="color:var(--neq)">${n(N.pull)}</td></tr>` +
@@ -45,7 +49,8 @@ function init(d) {
       return `<li>${esc(d.titles[id] || 'Statement not loaded in this view')} <span>strength ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
   $('#tops').innerHTML = top('-1', 'Equal', 'eq') + top('1', 'Not equal', 'neq');
   $('#load').hidden = true;
-  const ro = new ResizeObserver(() => draw()); ro.observe(fig);
+  link();
+  const ro = new ResizeObserver(() => { if (GEO && !sized()) return; dirty = true; reframe(); draw(); }); ro.observe(fig);
 }
 
 // zones along the field, as depth from the centre line (0) out to the far stands (1)
@@ -102,8 +107,9 @@ const playBtn = $('#play'), scrub = $('#scrub'), clock = $('#clock');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let playing = false, head = 0, lastTs = 0, timer = 0;
 function showAt(m, tr) {
-  if (m >= H_END) { setTime(null); clock.textContent = `${when(H_END)} · the snapshot`; }
+  if (m >= H_END) { setTime(null); clock.textContent = SNAP; }
   else { setTime(m, tr); clock.textContent = when(m); }
+  dirty = true;
   if (pinned >= 0 && U[pinned].cat === 'unborn') { pinned = -1; card.hidden = true; }
   draw();
 }
@@ -123,6 +129,7 @@ function stepDay() {
 playBtn.addEventListener('click', async () => {
   if (!D) return;
   if (playing) { stop('Play'); return; }
+  go({ view: 'whole' });
   try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; clock.textContent = e.message; return; }
   if (+scrub.value >= H_END) head = 0; else head = +scrub.value;
   playing = true; playBtn.textContent = 'Pause'; lastTs = 0;
@@ -131,6 +138,7 @@ playBtn.addEventListener('click', async () => {
 scrub.addEventListener('input', async () => {
   if (!D) return;
   if (playing) stop('Play');
+  if (VIEW.name !== 'whole') go({ view: 'whole' });
   if (!HI) { const want = +scrub.value / +scrub.max; try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; return; } scrub.value = Math.round(want * H_END / 60) * 60; playBtn.textContent = 'Play'; }
   head = +scrub.value; showAt(head, 0);
 });
@@ -145,80 +153,104 @@ function seats(W, H, dpr, lane, high, tw, th) {
   const S = U.filter((u) => !u.s); let q = 6 * dpr, rows; do { q--; rows = Math.ceil(S.length / Math.floor(tw * dpr / q)); } while (q > 1 && rows * q > th * dpr);
   g[0] = { S, q: q / dpr, rows }; return g;
 }
+// Where everything stands with the whole field in view. draw() then looks at it through the camera (CAM: the point at the centre, and the zoom).
+let dirty = true, BYK = null, GEO = null;
+function geometry() {
+  const W = fig.clientWidth, H = fig.clientHeight, narrow = W < 900, pad = narrow ? 8 : 14, fieldEnd = H * 0.77, lab = narrow ? 22 : 34;
+  // along: 0 = Equal's far stands, 1 = Not equal's; cross: 0..1 across the field
+  return { W, H, narrow, pad, fieldEnd, lab, dpr: Math.min(3, devicePixelRatio || 1), P: (A, c) => [pad + A * (W - 2 * pad), pad + lab + c * (fieldEnd - pad - lab - 6)], along: (s, d) => 0.5 + s * 0.5 * d };
+}
+function place() {
+  const { W, H, pad, fieldEnd, dpr, P, along } = GEO = geometry(); dirty = false;
+  const grids = seats(W, H, dpr, (Z.stands[1] - Z.stands[0]) / 2 * (W - 2 * pad), P(0, 0.98)[1] - P(0, 0.02)[1], W - 2 * pad, H - fieldEnd - 28);
+  const [, top] = P(0, 0.02), [, bot] = P(0, 0.98);
+  for (const u of U) if (LIVE.has(u.cat)) { const d = at0(u.cat, u.a, u.v); [u.bx] = P(along(u.s, u.p < 1 ? u.d0 + (d - u.d0) * u.p : d), 0); u.by = top + u.c * (bot - top); }
+  // the stands: each row is a slice of the record, and its length is how many lemmas of that slice have left play (proved, then refuted, then withdrawn)
+  for (const s of [-1, 1]) { const S = grids[s].S, q = grids[s].q, rows = grids[s].rows, len = new Uint16Array(rows), [x0] = P(along(s, Z.stands[0]), 0);
+    for (const c of ['stands', 'refuted', 'withdrawn']) for (const u of S) { if (u.cat !== c) continue; const r = Math.floor(u.c * rows); u.q = q; u.by = top + (r + 0.5) * q; u.bx = x0 + s * (len[r]++ + 0.5) * q;
+      if (u.p < 1) { const [a] = P(along(s, u.d0), 0); u.bx = a + (u.bx - a) * u.p; } } }
+  // Truth: down, then across, in the record's order
+  { const { S, q, rows } = grids[0]; for (const u of S) { u.q = q; u.bx = pad + (Math.floor(u.k / rows) + 0.5) * q; u.by = fieldEnd + 20 + (u.k % rows + 0.5) * q; } }
+  if (!BYK) { BYK = { '-1': [], '1': [], '0': [] }; for (const u of U) BYK[u.s][u.k] = u; }
+}
+const CAM = { x: 0, y: 0, k: 1 };
 function draw() {
   if (!D) return;
-  const W = fig.clientWidth, H = fig.clientHeight, dpr = Math.min(3, devicePixelRatio || 1);
+  if (dirty || !GEO) place();
+  const { W, H, narrow, pad, fieldEnd, lab, dpr, P, along } = GEO;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const narrow = W < 900, pad = narrow ? 8 : 14, fieldEnd = H * 0.77, lab = narrow ? 22 : 34;
-  // along: 0 = Equal's far stands, 1 = Not equal's; cross: 0..1 across the field
-  const P = (A, c) => [pad + A * (W - 2 * pad), pad + lab + c * (fieldEnd - pad - lab - 6)];
-  const along = (s, d) => 0.5 + s * 0.5 * d;
+  const k = CAM.k, X = (x) => (x - CAM.x) * k + W / 2, Y = (y) => (y - CAM.y) * k + H / 2, grow = Math.sqrt(k), rest = 1 - VIEW.dim;   // rest: how much of its light a claim keeps when the view isn't about it
   geo = { W, H };
   ctx.fillStyle = '#0c100e'; ctx.fillRect(0, 0, W, H);
   // zones
-  const zone = (s, [d0, d1], fill) => { const [x0, y0] = P(along(s, d0), 0), [x1, y1] = P(along(s, d1), 1); ctx.fillStyle = fill; ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)); };
+  const zone = (s, [d0, d1], fill) => { const [x0, y0] = P(along(s, d0), 0), [x1, y1] = P(along(s, d1), 1); ctx.fillStyle = fill; ctx.fillRect(X(Math.min(x0, x1)), Y(Math.min(y0, y1)), Math.abs(x1 - x0) * k, Math.abs(y1 - y0) * k); };
   for (const s of [-1, 1]) { zone(s, [0, 0.545], '#141a17'); zone(s, [0.545, 0.805], s < 0 ? '#0f1c2b' : '#2a1416'); zone(s, [0.805, 1], '#0b0f0d'); }
-  ctx.fillStyle = '#10150f'; ctx.fillRect(0, fieldEnd + 8, W, H - fieldEnd);
+  ctx.fillStyle = '#10150f'; ctx.fillRect(X(0), Y(fieldEnd + 8), W * k, (H - fieldEnd) * k);
   // centre line
-  ctx.strokeStyle = 'rgba(238,241,239,.18)'; ctx.setLineDash([4, 6]); ctx.beginPath(); { const [a, b] = P(0.5, 0), [c, e] = P(0.5, 1); ctx.moveTo(a, b); ctx.lineTo(c, e); } ctx.stroke(); ctx.setLineDash([]);
-  // positions
-  const grids = seats(W, H, dpr, (Z.stands[1] - Z.stands[0]) / 2 * (W - 2 * pad), P(0, 0.98)[1] - P(0, 0.02)[1], W - 2 * pad, H - fieldEnd - 28);
-  const [, top] = P(0, 0.02), [, bot] = P(0, 0.98);
-  for (const u of U) if (LIVE.has(u.cat)) { const d = at0(u.cat, u.a, u.v); [u.x] = P(along(u.s, u.p < 1 ? u.d0 + (d - u.d0) * u.p : d), 0); u.y = top + u.c * (bot - top); }
-  // the stands: each row is a slice of the record, and its length is how many lemmas of that slice have left play (proved, then refuted, then withdrawn)
-  for (const s of [-1, 1]) { const S = grids[s].S, q = grids[s].q, rows = grids[s].rows, len = new Uint16Array(rows), [x0] = P(along(s, Z.stands[0]), 0);
-    for (const c of ['stands', 'refuted', 'withdrawn']) for (const u of S) { if (u.cat !== c) continue; const r = Math.floor(u.c * rows); u.q = q; u.y = top + (r + 0.5) * q; u.x = x0 + s * (len[r]++ + 0.5) * q;
-      if (u.p < 1) { const [a] = P(along(s, u.d0), 0); u.x = a + (u.x - a) * u.p; } } }
-  // Truth: down, then across, in the record's order
-  { const { S, q, rows } = grids[0]; for (const u of S) { u.q = q; u.x = pad + (Math.floor(u.k / rows) + 0.5) * q; u.y = fieldEnd + 20 + (u.k % rows + 0.5) * q; } }
-  const byK = { '-1': [], '1': [] }; for (const u of U) if (u.s) byK[u.s][u.k] = u;
+  ctx.strokeStyle = 'rgba(238,241,239,.18)'; ctx.setLineDash([4, 6]); ctx.beginPath(); { const [a, b] = P(0.5, 0), [c, e] = P(0.5, 1); ctx.moveTo(X(a), Y(b)); ctx.lineTo(X(c), Y(e)); } ctx.stroke(); ctx.setLineDash([]);
+  for (const u of U) { u.x = X(u.bx); u.y = Y(u.by); }
   // links: each open proposition to what it rests on
   ctx.lineWidth = 0.6;
-  for (const u of U) { if (u.cat !== 'field' || !u.deps.length) continue; ctx.strokeStyle = COL[u.s]; ctx.globalAlpha = 0.025 + 0.1 * u.v;
-    ctx.beginPath(); for (const dk of u.deps) { const w = byK[u.s][dk]; if (!w || !LIVE.has(w.cat)) continue; ctx.moveTo(u.x, u.y); ctx.lineTo(w.x, w.y); } ctx.stroke(); }
+  for (const u of U) { if (u.cat !== 'field' || !u.deps.length) continue; ctx.strokeStyle = COL[u.s]; ctx.globalAlpha = (0.025 + 0.1 * u.v) * rest;
+    ctx.beginPath(); for (const dk of u.deps) { const w = BYK[u.s][dk]; if (!w || !LIVE.has(w.cat)) continue; ctx.moveTo(u.x, u.y); ctx.lineTo(w.x, w.y); } ctx.stroke(); }
   ctx.globalAlpha = 1;
-  // dots, faint first
-  const order = ['truth', 'withdrawn', 'stands', 'refuted', 'endzone', 'parked', 'field']; // 'unborn' isn't drawn
-  for (const c of order) for (const u of U) { if (u.cat !== c) continue; dot(u); }
+  // dots, faint first; the ones a tour stop is about go on top, at full light
+  const order = ['truth', 'withdrawn', 'stands', 'refuted', 'endzone', 'parked', 'field'], lit = VIEW.lit; // 'unborn' isn't drawn
+  for (const c of order) for (const u of U) { if (u.cat !== c || u.x < -20 || u.x > W + 20 || u.y < -20 || u.y > H + 20) continue; dot(u, lit && lit.has(u) ? 1 : c === 'truth' ? Math.max(0.25, rest) : rest, grow, k); }
+  if (lit && VIEW.dim > 0) for (const c of order) for (const u of lit) if (u.cat === c) spot(u, VIEW.dim, grow, k, lit.size < 200 ? 3 : 1.7);
+  const names = { '-1': 'EQUAL', '1': 'NOT EQUAL' };
   // the rope and the knot
-  const E = D.sides['-1'], N = D.sides['1'];
   const pullOf = (s) => NOW === null ? D.sides[s].pull : pullAt(s, NOW), cnt = (s, c) => NOW === null ? D.sides[s].count[c] : CNT[s][c];
   const lean = (pullOf('1') - pullOf('-1')) / (pullOf('1') + pullOf('-1') || 1);
-  const [r0x, r0y] = P(along(-1, 0.545), 0.5), [r1x, r1y] = P(along(1, 0.545), 0.5), [kx, ky] = P(0.5 + lean * 0.2725, 0.5);   // the rope's ends are 0.2725 from the middle, so the knot sits at each side's share of the pull
-  ctx.strokeStyle = 'rgba(255,181,71,.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(r0x, r0y); ctx.lineTo(r1x, r1y); ctx.stroke();
+  const [r0x, r0y] = P(along(-1, 0.545), 0.5), [r1x, r1y] = P(along(1, 0.545), 0.5), [kx0, ky0] = P(0.5 + lean * 0.2725, 0.5), kx = X(kx0), ky = Y(ky0);   // the rope's ends are 0.2725 from the middle, so the knot sits at each side's share of the pull
+  const rope = Math.max(0, 1 - VIEW.dim) * (1 - VIEW.open); if (rope > 0.07) { ctx.globalAlpha = rope;
+  ctx.strokeStyle = 'rgba(255,181,71,.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(r0x), Y(r0y)); ctx.lineTo(X(r1x), Y(r1y)); ctx.stroke();
   ctx.fillStyle = '#090c0b'; ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(kx - 38, ky - 14, 76, 28, 14); ctx.fill(); ctx.stroke();
   label('P ?= NP', kx, ky + 1, '800 17px "Big Shoulders", "Big Shoulders Display", sans-serif', '#eef1ef', 'center');
   if (!narrow) label('leans by pull, not proof', kx, ky + 26, '12px ui-monospace, monospace', '#98a59e', 'center');
-  // zone labels
-  const zl = (s, d, top, sub, colr) => { const [x, y] = P(along(s, d), 0);
-    if (narrow) { label(`${top} · ${sub}`, x, pad + lab + 6, '600 11px ui-monospace, monospace', colr, 'right', true); return; }
-    ctx.font = '600 12px ui-monospace, monospace'; const half = Math.max(ctx.measureText(top).width, ctx.measureText(sub).width) / 2 + 4, cx = Math.max(half, Math.min(W - half, x));
+  if (!narrow) for (const s of [-1, 1]) { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(pullOf(String(s)))}`, X(px), Y(py) - 10, '600 13px ui-monospace, monospace', COL[s], 'center'); } }
+  ctx.globalAlpha = 1 - VIEW.open;
+  // zone labels: at the top of whatever part of the zone is in view
+  const seen = (s, [d0, d1]) => { const a = X(P(along(s, d0), 0)[0]), b = X(P(along(s, d1), 0)[0]); return [Math.max(0, Math.min(a, b)), Math.min(W, Math.max(a, b))]; };
+  const zl = (s, span, top, sub, colr) => { const [l, r] = seen(s, span), x = (l + r) / 2, room = r - l;
+    if (narrow) { if (room < 14) return; label(top ? `${top} · ${sub}` : sub, x, Math.max(26, Y(pad + lab)) + 6, '600 11px ui-monospace, monospace', colr, 'right', true); return; }
+    ctx.font = '600 12px ui-monospace, monospace'; const half = Math.max(ctx.measureText(top).width, ctx.measureText(sub).width) / 2 + 4; if (room < 30) return; const cx = Math.max(half, Math.min(W - half, x));
     label(top, cx, 12, '600 12px ui-monospace, monospace', colr, 'center'); label(sub, cx, 27, '12px ui-monospace, monospace', colr, 'center'); };
-  const names = { '-1': 'EQUAL', '1': 'NOT EQUAL' };
   for (const s of [-1, 1]) { const nm = names[s], colr = COL[s], f = cnt(s, 'field'), ez = cnt(s, 'endzone'), st = cnt(s, 'stands'), pl = pullOf(String(s));
-    zl(s, 0.28, narrow ? 'FIELD' : `${nm} · FIELD`, `${n(f)} open`, colr);
-    zl(s, 0.675, 'END ZONE', narrow ? n(ez) : `${n(ez)} in service`, colr);
-    zl(s, 0.905, 'STANDS', narrow ? n(st) : `${n(st)} retired`, 'rgba(238,241,239,.62)');
-    if (narrow) { const [tx] = P(along(s, 0.5), 0); label(`${nm} · pull ${n(pl)}`, tx, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); }
-    else { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(pl)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); } }
+    zl(s, [0.015, 0.545], narrow ? H < 400 ? '' : 'FIELD' : `${nm} · FIELD`, `${n(f)} open`, colr);
+    zl(s, [0.545, 0.805], 'END ZONE', narrow ? n(ez) : `${n(ez)} in service`, colr);
+    zl(s, [0.82, 0.99], 'STANDS', narrow ? n(st) : `${n(st)} retired`, 'rgba(238,241,239,.62)');
+    if (narrow) { const [l, r] = seen(s, [0, 1]); if (r - l > 120) label(`${nm} · pull ${n(pl)}`, (l + r) / 2, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); } }
   const tr = cnt('0', 'truth');
-  label(narrow ? `TRUTH · ${n(tr)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(tr)} ITEMS IN ITS RECORD, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
-  // hit grid
-  grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
+  if (Y(fieldEnd + 10) < H) label(narrow ? `TRUTH · ${n(tr)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(tr)} ITEMS IN ITS RECORD, SUPPORTING NEITHER SIDE`, W / 2, Y(fieldEnd + 10), '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
+  ctx.globalAlpha = 1;
+  if (VIEW.sel) near1(VIEW.open);
   if (pinned >= 0) ring(U[pinned]);
+  grid = null;   // worked out again at the next tap or hover
 }
-function dot(u) {
+function hits() {
+  grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
+}
+// al: the light the view leaves it; g: how much its radius has grown with the zoom; k: the zoom, which the stands' rows follow exactly
+function dot(u, al, g, k) {
   const c = COL[u.s];
-  const sq = (col, al) => { ctx.globalAlpha = al; ctx.fillStyle = col; const R = Math.min(3, devicePixelRatio || 1), z = Math.max(1, Math.round(u.q * R * 0.72)) / R; ctx.fillRect(Math.round((u.x - z / 2) * R) / R, Math.round((u.y - z / 2) * R) / R, z, z); };
+  const sq = (col, a) => { ctx.globalAlpha = a * al; ctx.fillStyle = col; const R = Math.min(3, devicePixelRatio || 1), z = Math.max(1, Math.round(u.q * k * R * 0.72)) / R; ctx.fillRect(Math.round((u.x - z / 2) * R) / R, Math.round((u.y - z / 2) * R) / R, z, z); };
   if (u.cat === 'truth') sq(u.st === 0 ? '#d6ddd9' : '#ffb547', u.st === 0 ? 0.42 : 1);
   else if (u.cat === 'withdrawn') sq('#98a59e', 0.4);
   else if (u.cat === 'stands') sq(c, 0.75);
   else if (u.cat === 'refuted') sq('#ffffff', 0.95);
-  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = 0.25 + 0.6 * q; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, 0.9 + 1.2 * q, 0, 7); ctx.fill(); }
-  else if (u.cat === 'parked') { ctx.globalAlpha = 0.45; ctx.strokeStyle = c; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(u.x, u.y, 2, 0, 7); ctx.stroke(); }
-  else { const h = u.v; if (h > 0.35) { ctx.globalAlpha = 0.12 + 0.25 * h; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, 4 + 9 * h, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = 0.55 + 0.45 * h; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, 1.4 + 3.6 * h, 0, 7); ctx.fill(); }
+  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = (0.25 + 0.6 * q) * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (0.9 + 1.2 * q) * g, 0, 7); ctx.fill(); }
+  else if (u.cat === 'parked') { ctx.globalAlpha = 0.45 * al; ctx.strokeStyle = c; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(u.x, u.y, 2 * g, 0, 7); ctx.stroke(); }
+  else { const h = u.v; if (h > 0.35) { ctx.globalAlpha = (0.12 + 0.25 * h) * al * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (4 + 9 * h) * g, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = (0.55 + 0.45 * h) * al; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, (1.4 + 3.6 * h) * g, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+// a claim a tour stop is about: its own mark once more, never smaller than `least` px in radius, so one alone can be seen
+function spot(u, t, g, k, least) {
+  ctx.globalAlpha = t; ctx.fillStyle = u.cat === 'refuted' || u.cat === 'field' && u.v > 0.5 ? '#ffffff' : u.cat === 'withdrawn' ? '#98a59e' : COL[u.s];
+  if (LIVE.has(u.cat)) { const rad = u.cat === 'field' ? 1.4 + 3.6 * u.v : 0.9 + 1.2 * Math.min(1, u.v / 0.6); ctx.beginPath(); ctx.arc(u.x, u.y, Math.max(least, rad * g), 0, 7); ctx.fill(); }
+  else { const z = Math.max(least * 1.5, u.q * k * 0.72); ctx.fillRect(u.x - z / 2, u.y - z / 2, z, z); }
   ctx.globalAlpha = 1;
 }
 function label(t, x, y, font, colr, align, vertical) {
@@ -228,7 +260,7 @@ function label(t, x, y, font, colr, align, vertical) {
 }
 function ring(u) { ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(u.x, u.y, 8, 0, 7); ctx.stroke(); }
 function pick(x, y) {
-  if (!grid) return -1; let best = -1, bd = 100; const gx = Math.floor(x / 12), gy = Math.floor(y / 12);
+  if (!grid) hits(); let best = -1, bd = 100; const gx = Math.floor(x / 12), gy = Math.floor(y / 12);
   for (let a = gx - 1; a <= gx + 1; a++) for (let b = gy - 1; b <= gy + 1; b++) for (const i of grid.get(`${a},${b}`) || []) {
     const u = U[i], w = u.cat === 'field' ? 0.6 : u.cat === 'endzone' ? 1 : 1.6, dd = ((u.x - x) ** 2 + (u.y - y) ** 2) * w; if (dd < bd) { bd = dd; best = i; } }
   return best;
@@ -246,9 +278,151 @@ function show(i, x, y) {
   card.style.left = `${Math.max(8, Math.min(W - cw - 8, x + 14))}px`; card.style.top = `${Math.max(8, Math.min(H - ch - 8, y + 14 > H - ch - 8 ? y - ch - 14 : y + 14))}px`;
 }
 const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-cv.addEventListener('pointermove', (e) => { if (pinned >= 0 || e.pointerType !== 'mouse') return; const [x, y] = at(e); show(pick(x, y), x, y); });
+cv.addEventListener('pointermove', (e) => { if (pinned >= 0 || VIEW.sel || e.pointerType !== 'mouse') return; const [x, y] = at(e); show(pick(x, y), x, y); });
 cv.addEventListener('pointerleave', () => { if (pinned < 0) card.hidden = true; });
-cv.addEventListener('click', (e) => { const [x, y] = at(e), i = pick(x, y); pinned = i === pinned ? -1 : i; draw(); show(pinned, x, y); });
+cv.addEventListener('click', (e) => {
+  if (!D) return; const [x, y] = at(e);
+  if (NOW !== null || !WALK) { const i = pick(x, y); pinned = i === pinned ? -1 : i; draw(); show(pinned, x, y); return; }   // in the replay a tap only names the claim: the links are the snapshot's
+  card.hidden = true;
+  if (VIEW.sel) { const w = VIEW.nodes.find((o) => Math.hypot(o.x - x, o.y - y) <= Math.max(22, o.r + 8) && VIEW.nodes.every((q) => Math.hypot(q.x - x, q.y - y) >= Math.hypot(o.x - x, o.y - y))); if (w && w.u !== VIEW.sel) go({ view: VIEW.name, sel: w.u.id }); else if (!w) go({ view: VIEW.stop >= 0 && !WALK.stops[VIEW.stop].sel ? VIEW.name : 'whole' }); return; }
+  let i = pick(x, y); if (VIEW.lit) { let bd = 24; for (const u of VIEW.lit) { const d = Math.hypot(u.x - x, u.y - y); if (d < bd) { bd = d; i = U.indexOf(u); } } }
+  if (i >= 0) go({ view: VIEW.name, sel: U[i].id }); else if (VIEW.name !== 'whole') go({ view: 'whole' });
+});
+
+// ---- the tour and the claims up close (walk.json, written by pipeline/build_tug_walk.py) ----
+// VIEW is what the page is showing: a stop of the tour (stop, lit), a claim up close (sel, nodes) or the whole field.
+// dim: how far everything else has faded (0..1). open: how far the claims around `sel` have spread out (0..1).
+const VIEW = { name: 'whole', stop: -1, lit: null, sel: null, nodes: [], dim: 0, open: 0 };
+const walkBox = $('#walk'), body = $('#wbody'), bBack = $('#wback'), bGo = $('#wgo'), bHome = $('#whome'), bShare = $('#wshare');
+let byId = null, flight = 0, saved = () => {};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const said = (u) => D.titles[u.id] || WALK.said && WALK.said[u.id] || '';   // what a claim says, cut at 180 characters
+const many = (k, one, more) => `${n(k)} ${k === 1 ? one : more}`;
+function link() {   // each claim's one parent, and its parts in the order they were filed
+  if (!WALK) { $('.go').closest('p').remove(); return; } byId = new Map(); const by = { '-1': [], '1': [], '0': [] };
+  for (const u of U) { byId.set(u.id, u); by[u.s][u.k] = u; u.parts = []; u.par = null; u.p = u.p ?? 1; }
+  for (const s of ['-1', '1']) WALK.up[s].forEach((o, k) => { if (o) { const u = by[s][k], q = by[s][k - o]; u.par = q; q.parts.push(u); } });
+  walkBox.hidden = false; panel(); address();
+}
+// the camera that shows a set of claims, kept inside the picture
+function frame(us, max = 1.9) {
+  const { W, H } = GEO; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const u of us) { x0 = Math.min(x0, u.bx); x1 = Math.max(x1, u.bx); y0 = Math.min(y0, u.by); y1 = Math.max(y1, u.by); }
+  const k = Math.max(1, Math.min(max, (W - 40) / (x1 - x0 + 1), (H - 84) / (y1 - y0 + 1))); return hold({ x: (x0 + x1) / 2, y: (y0 + y1) / 2 - 14 / k, k });
+}
+const hold = ({ x, y, k }) => { const { W, H } = GEO, a = W / 2 / k, b = H / 2 / k; return { x: Math.max(a, Math.min(W - a, x)), y: Math.max(b, Math.min(H - b, y)), k }; };
+function target() {
+  const { W, H } = GEO;
+  if (VIEW.sel) return hold({ x: VIEW.sel.bx, y: VIEW.sel.by, k: 2.6 });
+  if (VIEW.lit && new Set([...VIEW.lit].map((u) => u.s)).size === 1) return frame(VIEW.lit);
+  return { x: W / 2, y: H / 2, k: 1 };
+}
+// up close: the claim, the one it serves above it, and the claims it rests on in rows below, inner row first, each row from the left
+function spread(u) {
+  const { W, H, narrow } = GEO, up = u.par, cy = Math.max(up ? 100 : 44, H * (narrow || u.parts.length > 8 ? 0.13 : 0.26)), cx = W / 2, m = u.parts.length, out = [{ u, x: cx, y: cy, r: narrow ? 15 : 20, no: 0 }];
+  if (up) out.push({ u: up, x: cx, y: cy - 66, r: 13, no: -1 });
+  if (m) { let rings, few = narrow && m <= 6, s = few ? Math.min(84, (W - 30) / m) : narrow ? 54 : 128; const edge = W / 2 - 22;
+    const wide = (R) => Math.min(1.25, Math.asin(Math.min(1, edge / R)));   // half the angle a row may take
+    do { s -= 2; rings = []; let left = m; for (let R = Math.max(74, s * 1.5, few ? Math.min(40 + s * m / 1.6, H - cy - 34) : !narrow && m <= 8 ? Math.min(s * m / 2.5, H - cy - 34) : 0); left > 0 && R * 1 + cy < H - 16; R += s) { const cap = Math.max(1, Math.floor(2 * wide(R) * R / s)), take = Math.min(cap, left); rings.push([R, take]); left -= take; } if (left > 0) rings = null; } while (!rings && s > 6);
+    if (!rings) rings = [[Math.max(74, H * 0.5), m]];
+    let i = 0; for (const [R, take] of rings) { const a = Math.min(s / R, 2 * wide(R) / Math.max(1, take)); for (let j = 0; j < take; j++, i++) { const t = (j - (take - 1) / 2) * a; out.push({ u: u.parts[i], x: cx + R * Math.sin(t), y: cy + R * Math.cos(t), r: Math.max(2, Math.min(narrow ? 14 : 19, s * 0.3)), no: i + 1 }); } } }
+  return out;
+}
+const plain = (u) => u.s === 0 ? (u.st === 0 ? 'proved' : STW[u.st]) : u.cat === 'field' ? 'open' : u.cat === 'endzone' || u.cat === 'stands' ? 'has a result' : u.cat === 'refuted' ? 'refuted' : u.cat === 'withdrawn' ? 'closed, no result' : 'blocked';
+function near1(t) {   // draws the claims around VIEW.sel, t of the way from their places on the field
+  const e = smooth(t), pos = (o) => { const [a, b] = o.from || [o.u.x, o.u.y]; return [a + (o.x - a) * e, b + (o.y - b) * e]; }, [c, ...rest] = VIEW.nodes, [cx, cy] = pos(c);
+  ctx.lineWidth = 1.2; for (const o of rest) { const [x, y] = pos(o); ctx.strokeStyle = COL[o.u.s]; ctx.globalAlpha = (o.no < 0 ? 0.8 : rest.length > 60 ? 0.25 : 0.45) * e; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); }
+  for (const o of [...rest, c]) { const [x, y] = pos(o), u = o.u, R = 2 + (o.r - 2) * e, open = u.cat === 'field', side = COL[u.s]; o.px = x; o.py = y; ctx.globalAlpha = Math.min(1, 0.25 + e);
+    // the same marks as on the field: round on the pitch, square in the stands; white when open or refuted, gray when closed without a result
+    const fill = open || u.cat === 'refuted' ? '#ffffff' : u.cat === 'withdrawn' ? '#7d8983' : side;
+    if (open) { ctx.save(); ctx.globalAlpha *= 0.35; ctx.fillStyle = side; ctx.beginPath(); ctx.arc(x, y, R + 5 * e, 0, 7); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = fill; ctx.beginPath(); if (LIVE.has(u.cat)) ctx.arc(x, y, R, 0, 7); else ctx.rect(x - R * 0.86, y - R * 0.86, R * 1.72, R * 1.72); ctx.fill();
+    if (o === c) { ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, R + 7, 0, 7); ctx.stroke(); }
+    if (e > 0.9 && o.no > 0 && R >= 9) { ctx.font = `700 ${R >= 12 ? 13 : 11}px ui-monospace, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#090c0b'; ctx.fillText(o.no, x, y + 0.5); } }
+  ctx.globalAlpha = 1; if (e > 0.9 && rest[0] && rest[0].no < 0) label('serves', cx + 8, cy - 38, '12px ui-monospace, monospace', '#98a59e', 'left');
+}
+const sized = () => GEO.W !== fig.clientWidth || GEO.H !== fig.clientHeight;
+function reframe() { if (!D) return; cancelAnimationFrame(flight); if (dirty || !GEO) place(); Object.assign(CAM, target()); Object.assign(VIEW, GOAL); if (VIEW.sel) VIEW.nodes = spread(VIEW.sel); }   // no flight: after a resize
+const GOAL = { dim: 0, open: 0 };
+function fly(dim, open) {
+  cancelAnimationFrame(flight); Object.assign(GOAL, { dim, open }); const to = target(), a = { ...CAM }, d0 = VIEW.dim, o0 = VIEW.open, t0 = performance.now(), far = Math.hypot(to.x - a.x, to.y - a.y) > 1 || Math.abs(to.k - a.k) > 0.01, dur = still.matches ? 0 : far || open !== o0 ? 900 : 350;
+  const step = (now) => { const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = smooth(p); CAM.k = Math.exp(Math.log(a.k) + (Math.log(to.k) - Math.log(a.k)) * e); CAM.x = a.x + (to.x - a.x) * e; CAM.y = a.y + (to.y - a.y) * e;
+    VIEW.dim = d0 + (dim - d0) * e; VIEW.open = o0 + (open - o0) * p; draw(); if (p < 1) flight = requestAnimationFrame(step); };
+  if (dur) flight = requestAnimationFrame(step); else step(t0);
+}
+// go to a view: { view: a stop's key or 'whole', sel: a claim's id }
+function go({ view = 'whole', sel }, quiet) {
+  if (!WALK || !byId) return;
+  const stop = WALK.stops.findIndex((w) => w.key === view), w = WALK.stops[stop]; let u = sel ? byId.get(sel) : null;
+  if (w || u) { if (playing) stop0(); if (NOW !== null) { setTime(null); dirty = true; scrub.value = scrub.max; clock.textContent = SNAP; } }
+  fig.classList.toggle('touring', !!(w || u));
+  if (GEO && sized()) { CAM.x *= fig.clientWidth / GEO.W; CAM.y *= fig.clientHeight / GEO.H; dirty = true; }
+  if (dirty || !GEO) place();
+  pinned = -1; card.hidden = true;
+  const was = new Map(VIEW.open > 0.5 ? VIEW.nodes.map((o) => [o.u, [o.px, o.py]]) : []);
+  VIEW.name = w ? view : 'whole'; VIEW.stop = stop; VIEW.free = !!u;   // free: the reader left the stop's own picture
+  if (w && !u && w.sel) u = byId.get('og-' + w.sel);
+  VIEW.sel = u; VIEW.lit = !u && w && w.lit ? new Set(Object.entries(w.lit).flatMap(([s, ks]) => ks.map((k) => BYK[s][k]))) : null;
+  VIEW.nodes = u ? spread(u) : []; if (u) { VIEW.open = 0; for (const o of VIEW.nodes) if (was.has(o.u)) o.from = was.get(o.u); }
+  fly(VIEW.sel ? 0.94 : VIEW.lit ? 0.94 : 0, VIEW.sel ? 1 : 0); panel(); if (!quiet) saved();
+}
+const stop0 = () => stop('Play');
+function panel() {
+  const w = WALK.stops[VIEW.stop], u = VIEW.free || !w ? VIEW.sel : null, last = VIEW.stop === WALK.stops.length - 1; body.replaceChildren();
+  bBack.hidden = !w; bBack.textContent = u && w ? '‹ Back to the stop' : '‹ Back'; bBack.disabled = false;
+  bGo.textContent = !w ? 'Take the tour' : u ? 'Next ›' : last ? 'Finish' : 'Next ›'; bHome.hidden = VIEW.name === 'whole' && !VIEW.sel || !!w && last && !u; bShare.hidden = false;
+  body.className = w && !u ? 'wbody stop' : 'wbody';
+  if (u) return claim(u);
+  if (!w) { body.append(el('h3', '', 'Fifty-five years on one field'), el('p', '', `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][WALK.stops.length]} stops, in the order the ideas came. Each lights up the claims that build on one of them. Or tap any dot to see what it rests on.`)); return; }
+  // the years, at true scale: a mark for each stop
+  const y0 = WALK.stops[0].year, y1 = WALK.stops.at(-1).year, yrs = el('div', 'years'); yrs.setAttribute('aria-hidden', 'true');
+  WALK.stops.forEach((o, i) => { const m = el('i', i === VIEW.stop ? 'on' : ''); m.style.left = `${(o.year - y0) / (y1 - y0) * 100}%`; yrs.append(m); });
+  const who = el('div'), words = el('div', 'words'); body.append(who, words);
+  who.append(yrs, el('p', 'wkick', `${w.year} · ${w.who}`), el('h3', '', w.title)); words.append(el('p', '', w.text.replace(/P ([=≠]) NP/g, 'P\u00a0$1\u00a0NP')), el('p', 'k', `Stop ${VIEW.stop + 1} of ${WALK.stops.length}. ${w.legend}.`));
+  const p = el('p', 'wl'), go1 = (o, mark) => { const a = el('a', '', `${o.label} ${mark}`); a.href = o.href; p.append(a); return a; };
+  if (w.watch) go1(w.watch, '›'); { const a = go1(w.source, '↗'); a.target = '_blank'; a.rel = 'noopener noreferrer'; } words.append(p);
+}
+function claim(u) {
+  const side = u.s < 0 ? 'Equal' : u.s > 0 ? 'Not equal' : 'Truth', t = said(u), kinds = {}; for (const q of u.parts) kinds[plain(q)] = (kinds[plain(q)] || 0) + 1;
+  body.append(el('p', 'k', `${u.id} · ${side} · ${plain(u)}`), el('p', '', t ? (t.length >= 178 ? `${t.trimEnd()}…` : t) : "OpenGoat's copy for downloading leaves out this one's words. Its own page has them."));
+  const NAME = { 'has a result': 'with a result', open: 'open (white)', refuted: 'refuted (white square)', 'closed, no result': 'closed without a result (gray)' }, ks = Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a]);
+  const split = ks.length === 1 && u.parts.length > 1 ? `all ${NAME[ks[0]] || ks[0]}` : ks.map((k) => `${n(kinds[k])} ${NAME[k] || k}`).join(', ');
+  if (u.s) body.append(el('p', 'k', `${u.parts.length ? `Rests on ${many(u.parts.length, 'claim', 'claims')}${ks.length === 1 && u.parts.length > 1 ? ',' : ':'} ${split}.` : 'Rests on no other claim here.'}${u.par ? '' : ' Serves no other claim: it starts a line of its own.'}`));
+  else body.append(el('p', 'k', 'Truth re-checks known results, and supports neither side.'));
+  const p = el('p', 'wl'), a = el('a', '', 'Open it on OpenGoat ↗'); a.href = `https://opengoat.com/lemma#${encodeURIComponent(u.id)}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a); body.append(p);
+  const ul = el('ul', 'wrows'), row = (q, no) => { const li = el('li'), b = el('button', 'wrow'); b.type = 'button'; b.append(el('b', '', no), el('span', '', said(q) || `${q.id}: words on OpenGoat`), el('em', '', plain(q))); b.addEventListener('click', () => { go({ view: VIEW.name, sel: q.id }); look(); }); li.append(b); return li; };
+  if (u.par) ul.append(row(u.par, '↑')); u.parts.slice(0, 6).forEach((q, i) => ul.append(row(q, i + 1))); if (ul.firstChild) body.append(ul);
+  if (u.parts.length > 6) { const m = el('button', 'wmore', `Show all ${n(u.parts.length)}`); m.type = 'button'; m.addEventListener('click', () => { u.parts.slice(6).forEach((q, i) => ul.append(row(q, i + 7))); m.remove(); }); body.append(m); }
+}
+// a shared link opens on the field and stays there while the rest of the page loads above it, until the reader moves
+function arrive() {
+  const top = () => fig.scrollIntoView({ block: 'start', behavior: 'auto' }), ro = new ResizeObserver(top), moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'], end = () => { ro.disconnect(); moves.forEach((e) => removeEventListener(e, end)); };
+  top(); ro.observe(document.body); moves.forEach((e) => addEventListener(e, end, { passive: true })); setTimeout(end, 15000);
+}
+const look = () => fig.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+bGo.addEventListener('click', () => { const i = VIEW.stop + 1; if (i >= WALK.stops.length) go({ view: 'whole' }); else go({ view: WALK.stops[i].key }); look(); });
+bBack.addEventListener('click', () => { if (VIEW.free) go({ view: VIEW.name }); else go({ view: VIEW.stop > 0 ? WALK.stops[VIEW.stop - 1].key : 'whole' }); look(); });
+bHome.addEventListener('click', () => { go({ view: 'whole' }); });
+// every stop and every claim has an address, #view=cook-1971 or #view=whole&sel=og-…, and one Share menu passes it on (viewlink.js, the studio's)
+const asked = () => /^#(?:view|sel)=/.test(location.hash);
+async function address() {
+  let V; try { V = await import('./viewlink.js'); } catch (e) { bShare.remove(); if (asked()) { const q = new URLSearchParams(location.hash.slice(1)); go({ view: q.get('view') || 'whole', sel: q.get('sel') }, true); arrive(); } return; }
+  const spec = { views: ['whole', ...WALK.stops.map((w) => w.key)], sel: (id) => byId.has(id) }, state = () => ({ view: VIEW.name, ...(VIEW.sel && (VIEW.free || VIEW.stop < 0) ? { sel: VIEW.sel.id } : {}) });
+  const keep = V.keepAddress(state); saved = keep;
+  const open = (v) => { if (!asked()) return; go(v, true); look(); };
+  V.followAddress(spec, open); if (asked()) { go(V.readView(location.hash, spec), true); arrive(); }
+  V.sharePanel(bShare, { piece: 'pnp-tug', title: 'P vs NP: the tug of war', text: 'Every claim on both sides of P vs NP, and the ideas they build on.', getState: state,
+    describe: (v) => v.sel ? `The claim ${v.sel}, up close` : v.view === 'whole' ? 'The whole field' : `The tour, stop ${VIEW.stop + 1}: ${WALK.stops[VIEW.stop].title}`,
+    download: { label: 'Download picture', name: (v) => `pnp-tug-${v.sel || v.view}.png`, blob: picture } });
+}
+// the picture on screen, with what it shows, whose data it is and who drew it
+async function picture() {
+  const c = document.createElement('canvas'), q = cv.width / fig.clientWidth, h = Math.round(46 * q); c.width = cv.width; c.height = cv.height + h; const g = c.getContext('2d');
+  g.fillStyle = '#090c0b'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0); g.textBaseline = 'middle'; const w = WALK.stops[VIEW.stop], put = (t, y, col, f) => { g.font = `${f} ${Math.round(12 * q)}px ui-monospace, Menlo, monospace`; g.fillStyle = col; g.fillText(t, 12 * q, cv.height + y * q, c.width - 24 * q); };
+  put(w && !VIEW.free ? `${w.year} · ${w.title}` : VIEW.sel ? `P vs NP, up close: ${VIEW.sel.id}` : 'P vs NP: the tug of war, Dec 12, 2026', 15, '#eef1ef', '600'); put('data by OpenGoat · art by @joelisjoel + Claude · joelisjoel.org/pnp', 33, '#98a59e', '400');
+  return new Promise((ok, no) => c.toBlob((b) => b ? ok(b) : no(new Error('no picture')), 'image/png'));
+}
+if (asked()) start();
+addEventListener('hashchange', () => { if (asked() && !byId) start(); });
 
 // ---- the live rope: live.json, written by pipeline/build_tug_live.py from OpenGoat's public event log ----
 const lv = $('#lv'), lx = lv.getContext('2d'), liveBox = $('#live');

@@ -1488,11 +1488,12 @@ function buildTour() {
   key(c.t0 + 8, jul[1] - 10, jul[2] - 6, 0.95); key(c.t0 + 11, sep[1] - 10, sep[2], 0.98); key(c.t0 + 15, 52, -70, 0.9);
 
   // 6. The weekly swing (V3): the centre of all reading runs through the year as a comet.
-  const yr = SE.world_year, rs = SE.world_region_shares, ww = SE.world_weeks;
+  const yr = SE.world_year;
   c = ch({ title: 'The world reads in a weekly rhythm', dur: 16, height: 'spread', overlay: 'world', quiet: true, dimAll: 0.18,
     ovp: [[0, 0], [2, 0], [12, 1]], time: [[0, 0], [2, 0], [12, L]],
     lines: [[0, `Average the place of every reader on Earth and you land in the Arctic: Baffin Island, west of Greenland, at ${Math.round(yr[0])}\u00b0N ${Math.round(-yr[1])}\u00b0W. Watch that centre move, one day at a time.`],
-      [6, `It swings every week. On weekends it moves about ${SE.world_weekend_km} km toward Europe (amber), in ${ww.weekend_east} of the year\u2019s ${ww.full} full weeks: Europe\u2019s share of the reading rises from ${pct(rs.weekday.Europe)} to ${pct(rs.weekend.Europe)}.`]] });
+      // 157 km: the same measure on the pages in the files on at least 98% of the days (Dec 30, 2026; the daily video of that date has the method)
+      [6, `At weekends it swings toward Europe (amber), about ${SE.world_weekend_km} km in these files. They leave out fewer small pages at weekends; on the pages there nearly every day, it moves 157 km, mostly north.`]] });
   key(c.t0 + 3, yr[0] - 12, yr[1] - 6, 0.52); key(c.t0 + 9, yr[0] - 14, yr[1] + 4, 0.46); key(c.t0 + 16, yr[0] - 10, yr[1] + 16, 0.62);
 
   // 7. Thoughts fade into the sky.

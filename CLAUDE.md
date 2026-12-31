@@ -198,8 +198,10 @@ Pushing to `main` publishes within about a minute.
      `discord:` line, no chip;
   2. the **call to action**: `<project>/viz/` when it exists (or the older
      `vis/`), else `cta` and
-     `url`, else the newest version's; then the hashtag alone, linking to
-     its page on YouTube, and **Live code on GitHub** (`code:`) when set. **`code:` must point at a public
+     `url`, else the newest version's; then **Live code on GitHub**
+     (`code:`) when set. No link to the hashtag's page on YouTube (web style
+     20261231a, Joel's House Rules, Dec 31: YouTube shows only as the
+     playlist chip, when there's a playlist). **`code:` must point at a public
      repository only** (Ops, Dec 29), on its default branch: never
      `joelisjoel/Saga` or another private repository (`dendroslabs`
      included), never a link with a token or any query, never a `claude/…`

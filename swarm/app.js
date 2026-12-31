@@ -34,7 +34,7 @@
   const WINDOW_END = utc(END), DAY = 864e5, WINDOW = Number(DATA.window_days) || 30;
   const UNIT = Math.max(1, Math.round(Number(DATA.message_unit) || 10));
   const FAM = {};
-  for (const [k, f] of Object.entries(DATA.families || {})) FAM[k] = { name: String(f.name), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#5f6672', role: f.role, about: typeof f.about === 'string' ? f.about : '' };
+  for (const [k, f] of Object.entries(DATA.families || {})) FAM[k] = { name: String(f.name), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#5f6672', member: typeof f.member === 'string' ? f.member : '', about: typeof f.about === 'string' ? f.about : '' };
   const NODES = (DATA.nodes || []).filter((r) => r && r.id && FAM[r.fam]).map((r) => {
     const kind = r.kind === 'person' || r.kind === 'place' ? r.kind : undefined;
     const tk = Number(r.tokens);
@@ -43,17 +43,15 @@
       label: Array.isArray(r.label) && r.label.length ? r.label.map(String) : [String(r.name || r.id)],
       name: String(r.name || r.id), paused: r.paused === true, since: ymd(r.since),
       tokens: !kind && Number.isFinite(tk) && tk > 0 ? Math.min(100, tk) : null,
-      role: String(r.role || (FAM[r.fam].role || '').replace('{name}', r.name || r.id)),
+      // A card's first line is its family, never its job (at Joel's request, Dec 31)
+      role: kind ? (r.row === 'bottom' ? 'An output, across the bottom.' : 'An input, across the top.') : `${FAM[r.fam].member || FAM[r.fam].name}${r.paused === true ? ' Paused.' : ''}`,
       href: typeof r.href === 'string' && r.href.startsWith('/') && !r.href.startsWith('//') ? r.href : undefined,
     };
   });
   const ids = new Set(NODES.map((n) => n.id));
   const has = (id) => ids.has(id);
   // The flows (Channels): [from, to, both ways?], from the families, so a new
-  // team needs no change here. Every running team works with Operations both
-  // ways; the craft teams feed every project; Visual's own site changes and
-  // every project's go through Quality to the site; projects send videos to
-  // Distribution, which makes Joel's post kits.
+  // team needs no change here.
   const ofFam = (f) => NODES.filter((n) => n.fam === f && !n.paused && !n.kind).map((n) => n.id);
   const PROJECTS = ofFam('project'), CRAFTS = ofFam('craft');
   const TEAMS = NODES.filter((n) => !n.kind && !n.paused && n.id !== 'ops').map((n) => n.id);
@@ -580,7 +578,7 @@
     }
     if (e) {
       const how = e.io ? `A teal line: ${e.both ? `${inText(e.a)} and ${inText(e.b)} work both ways` : `the work goes from ${inText(e.a)} to ${inText(e.b)}`}.`
-        : `A grey arrow: by each team's job, the work is meant to flow ${e.both ? 'both ways' : `from ${inText(e.a)} to ${inText(e.b)}`}${e.paused ? ' (paused)' : ''}. It's the plan, not a count.`;
+        : `A grey arrow: the work is meant to flow ${e.both ? 'both ways' : `from ${inText(e.a)} to ${inText(e.b)}`}${e.paused ? ' (paused)' : ''}. It's the plan, not a count.`;
       rows.push(para('card-row', bold('Channel: '), how));
     }
     const q = para('card-links', 'Open: ');

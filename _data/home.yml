@@ -66,6 +66,11 @@ whats_new:
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2026-12-31
+      series: tb
+      title: "What is Earth reading, and where?"
+      subtitle: "How to read the globe, told through the Artemis II mission: what a balloon's size, place and height mean."
+      url: /projects/thought-balloons/#v-thought-balloons-explainer-c
+    - date: 2026-12-31
       series: pnp
       title: "What happens when an idea is wrong?"
       subtitle: "A claim about coloring a ring, refuted because of one missing pair of brackets."
@@ -401,7 +406,7 @@ sections:
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
         # The video under Start here
-        intro: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
+        intro: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
         # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
@@ -432,7 +437,7 @@ sections:
             cta: Explore the globe
             # Shown until the version has a video (rendered from the page, panels hidden)
             image: /images/versions/thought-balloons-globe.jpg
-            # The explainer: Saga bundle thought-balloons-explainer-b (the 1920x1080
+            # The explainer: Saga bundle thought-balloons-explainer-c (the 1920x1080
             # master isn't hosted; this 1280x720 site copy is the file of record)
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
@@ -440,6 +445,9 @@ sections:
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31.mp4
                 date: 2026-12-31
                 note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+                date: 2026-12-31
+                note: "What is Earth reading, and where? How to read the globe, told through Artemis II: a balloon's size is its reads, its place is the average of its readers, and its height is how far apart they are (1:40)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-30.mp4
                 date: 2026-12-30
                 note: "Daily · What does Earth read on weekends? Three hundred topics through the week: ChatGPT and the periodic table swell in midweek, films at the weekend, and on 47 of 51 weekends the balloon that holds everything drifts away from the United States (1:34)."
@@ -458,9 +466,6 @@ sections:
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-25.mp4
                 date: 2026-12-25
                 note: "Daily · Visualizing the Noosphere: who named it, how the balloons work, and three news events from the side as their reads fly in (1:30)."
-              - file: /projects/thought-balloons/videos/thought-balloons-explainer-b.mp4
-                date: 2026-12-25
-                note: "The new globe, explained (1:30). Correction, December 30: the video says the centre of all reading moves 290 km toward Europe at weekends. On pages read nearly every day, it moves 157 km, mostly north."
             # From globe/data via data-tools/findings.py (season.json "sky" and
             # topics.json "unusual"). Update them when the data is rebuilt.
             stats:
@@ -505,10 +510,9 @@ sections:
               centre of all reading moves 157 km at weekends, mostly north. A guided tour of about two and a half minutes flies through
               all of it.
 
-              *Corrected December 30:* this page used to say 290 km east, toward
-              Europe, in 46 of 49 full weeks. That counted every row in the files,
-              and they leave out a page on a day when a country read it under 90
-              times, which happens less at weekends.
+              *Corrected December 30:* this page and an earlier explainer said
+              290 km east, toward Europe. On pages read nearly every day, it is
+              157 km, mostly north.
           - id: globe1
             title: "First version · the balloon globe"
             dates: Dec 18–23, 2026

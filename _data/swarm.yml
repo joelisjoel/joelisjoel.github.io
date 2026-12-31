@@ -1,13 +1,17 @@
-# The studio's roster for /swarm/ ("N agents, one desk"): the one place the
-# page's title count, its 30-day window, its stamp, its Who's who table and
-# its map come from. swarm/index.html builds the words from it, and writes it
+# The studio's roster for /swarm/ ("Data Arts Swarm", at Joel's request,
+# Dec 31): the one place the page's agent count, its 30-day window, its stamp
+# and its map come from. swarm/index.html builds the words from it, and writes it
 # into the page as a JSON data block that swarm/app.js draws.
 #
 # Add a team with one line under `nodes:`. A project or craft team gets its
 # links from its family (swarm/app.js, "The flows"): to and from Operations,
 # the craft teams into every project, every project through Quality to the
-# site and to Distribution. A row's `role` defaults to the family's line, and
-# `label` (the map's lines) to `name`.
+# site and to Distribution. A row's `label` (the map's lines) defaults to
+# `name`.
+#
+# Names, not jobs (at Joel's request, Dec 31): team names stay, but nothing
+# here or on the page spells out how the studio runs. No `role` lines, no
+# table of jobs, no steps; a card says only which family a circle is in.
 #
 # Only the studio's own agents (Ops, Dec 29): no other chats, no session ids,
 # no times beyond the start dates, no place names. Keep the studio's
@@ -16,11 +20,11 @@
 # Fields: id (unique, lowercase), name (as on the page), label (the map's
 # lines, optional), fam (a key of families), kind (person or place; agents
 # leave it out), row (top for an input, bottom for an output: people and
-# places are drawn as bars there), since (the day it started, "YYYY-MM-DD",
-# quoted), paused (true for an agent that isn't running), tokens (its share
+# places are drawn as bars there), since (the Pacific date its own chat started,
+# "YYYY-MM-DD", quoted; one rule for every team, Ops, Dec 31), paused (true for an agent that isn't running), tokens (its share
 # of the tokens the agents wrote over the message window, as a percent of
 # the busiest agent's; left out when there's no count, and the circle is
-# drawn hollow), role (one line), href (its page on this site, optional).
+# drawn hollow), href (its page on this site, optional).
 #
 # Real data only, relative only (Ops, Dec 30): `tokens` and `messages` both
 # come from each agent's own transcript over the same window. Tokens are the
@@ -41,33 +45,36 @@ messages_pending: [knowtree]   # agents whose own count hasn't come in: their bu
 
 # Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
 # gold and red for the families, its teal for the inputs and outputs.
+# `about` is what the colour means, in the card a tap opens (at Joel's
+# request, Dec 31): words only, no numbers, and no jobs. Name every member of
+# a family. `member` is a card's first line for one of its agents.
 families:
-  joel:    { name: "Joel", color: "#2e7d6b" }
-  hub:     { name: "The hub", color: "#8a4f9e" }
-  craft:   { name: "Craft teams", color: "#3d63b3" }
-  project: { name: "Project teams", color: "#d4a032", role: "Makes the {name} videos and viz, and sends them through Quality to the site." }
-  out:     { name: "Outreach", color: "#cf5547" }
-  place:   { name: "Shared places", color: "#2e7d6b" }
+  joel:    { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
+  hub:     { name: "The hub", color: "#8a4f9e", member: "In the hub.", about: "Purple is the hub: Operations, Quality and the chief of staff, now paused." }
+  craft:   { name: "Craft teams", color: "#3d63b3", member: "A craft team.", about: "Blue is the craft teams: Voice, Music and Visual." }
+  project: { name: "Project teams", color: "#d4a032", member: "A project team.", about: "Gold is the project teams: one for each series of videos and viz." }
+  out:     { name: "Outreach", color: "#cf5547", member: "Outreach.", about: "Red is outreach: Distribution." }
+  place:   { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
 
 nodes:
-  - { id: joel, name: "Joel", fam: joel, kind: person, row: top, role: "Reads the desk and joelisjoel.org, and posts to YouTube and X by hand." }
-  - { id: desk, name: "The desk", fam: place, kind: place, row: top, role: "A shared doc: questions for Joel in plain words, each with a default, and links to what went live." }
-  - { id: site, name: "joelisjoel.org", fam: place, kind: place, row: bottom, role: "Where every video and viz goes live.", href: "/" }
-  - { id: posts, name: "Joel's posts", fam: place, kind: place, row: bottom, role: "YouTube and X, posted by Joel from Distribution's kits." }
-  - { id: ops, name: "Operations", fam: hub, tokens: 42.3, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
-  - { id: quality, name: "Quality", fam: hub, tokens: 100.0, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
-  - { id: visual, name: "Visual", fam: craft, tokens: 80.5, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
-  - { id: voice, name: "Voice", fam: craft, tokens: 9.3, since: "2026-11-29", role: "Narration voices for every project team." }
-  - { id: music, name: "Music", fam: craft, tokens: 4.1, since: "2026-11-29", role: "Scores for every project team." }
-  - { id: dist, name: "Distribution", fam: out, tokens: 12.9, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
-  - { id: pnp, name: "P vs NP", fam: project, tokens: 85.8, since: "2026-11-26", href: "/projects/pnp/" }
-  - { id: riemann, name: "Riemann", fam: project, tokens: 22.5, since: "2026-11-27", href: "/projects/riemann/" }
-  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.0, since: "2026-11-29", href: "/projects/treeofmath/" }
+  - { id: joel, name: "Joel", fam: joel, kind: person, row: top }
+  - { id: desk, name: "The desk", fam: place, kind: place, row: top }
+  - { id: site, name: "joelisjoel.org", fam: place, kind: place, row: bottom, href: "/" }
+  - { id: posts, name: "Joel's posts", fam: place, kind: place, row: bottom }
+  - { id: ops, name: "Operations", fam: hub, tokens: 42.3, since: "2026-12-12" }
+  - { id: quality, name: "Quality", fam: hub, tokens: 100.0, since: "2026-12-12" }
+  - { id: visual, name: "Visual", fam: craft, tokens: 80.5, since: "2026-12-12" }
+  - { id: voice, name: "Voice", fam: craft, tokens: 9.3, since: "2026-11-28" }
+  - { id: music, name: "Music", fam: craft, tokens: 4.1, since: "2026-11-28" }
+  - { id: dist, name: "Distribution", fam: out, tokens: 12.9, since: "2026-12-12" }
+  - { id: pnp, name: "P vs NP", fam: project, tokens: 85.8, since: "2026-11-25", href: "/projects/pnp/" }
+  - { id: riemann, name: "Riemann", fam: project, tokens: 22.5, since: "2026-11-26", href: "/projects/riemann/" }
+  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.0, since: "2026-11-28", href: "/projects/treeofmath/" }
   - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, tokens: 18.7, since: "2026-12-18", href: "/projects/thought-balloons/" }
-  - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-12-29" }
+  - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-09-07" }
   - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
   - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
-  - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true, role: "Paused. Operations covers its follow-through." }
+  - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true }
 
 # Messages each agent sent to another, by its own count over the same
 # window (messages_hours long, from messages_from to messages_to, which every

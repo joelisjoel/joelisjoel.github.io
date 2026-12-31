@@ -34,7 +34,7 @@ Pushing to `main` publishes within about a minute.
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
-| `swarm/` | Standalone page: "N agents, one desk", the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js`; redrawn at Joel's request, Dec 30: Daemon Swarm's light page and muted palette, the inputs (Joel, the desk) as bars across the top and the outputs (joelisjoel.org, Joel's posts) as bars at the bottom, round agents coloured by family whose **area is each agent's share of the tokens it wrote** (output tokens over the same hours as the messages, relative to the busiest, `tokens:`; Ops' rule, Dec 30: cache writes after a quiet spell or a summary measure the gap, not the work), exactly in proportion with no minimum radius, hollow at one fixed size with no count, a ring for the share of the last 30 days each ran, grey arrows for how the work is meant to flow, and **bundles of thin lines for messages** (`messages:`, one line per `message_unit` messages one agent sent another, in the sender's colour); no moving dots; the wiring follows a dragged circle; the map's height fits the phone's screen below its top. Four views, and Growth, a time-lapse of each team appearing on the day it started (Dec 30). **Its roster is `_data/swarm.yml`** (Ops, Dec 30): the title's count, the window, the stamp, the Who's who table and the map all come from it, and the flows follow the families, so **a new team is one line there**; bump its `as_of:` when you change it. **Token shares and message counts are real data, relative only** (Ops, Dec 30): both from each agent's own transcript over the same window, every model call and message counted once (`tokens_measure:` names what circle area counts); no totals, costs, session ids or times on the page, and no raw totals in the repo (Quality checks them privately). Its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
+| `swarm/` | Standalone page: "Data Arts Swarm" (retitled at Joel's request, Dec 31), the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js`; redrawn at Joel's request, Dec 30: Daemon Swarm's light page and muted palette, the inputs (Joel, the desk) as bars across the top and the outputs (joelisjoel.org, Joel's posts) as bars at the bottom, round agents coloured by family whose **area is each agent's share of the tokens it wrote** (output tokens over the same hours as the messages, relative to the busiest, `tokens:`; Ops' rule, Dec 30: cache writes after a quiet spell or a summary measure the gap, not the work), exactly in proportion with no minimum radius, hollow at one fixed size with no count, a ring for the share of the last 30 days each ran, grey arrows for how the work is meant to flow, and **bundles of thin lines for messages** (`messages:`, one line per `message_unit` messages one agent sent another, in the sender's colour); no moving dots; the wiring follows a dragged circle; the map's height fits the phone's screen below its top. Four views, and Growth, a time-lapse of each team appearing on the day it started (Dec 30; a stretch with no team starting passes as at most a week, Dec 31). `since:` is the Pacific date each team's own chat started (Ops, Dec 31). **A tap on a circle or a line opens a card** in the corner of the map away from it (at Joel's request, Dec 31; Growth's day shows there too): its family, its share of the tokens and the hours they count, its ring's 30 days, its messages, what its colour means (each family's `about:` in `_data/swarm.yml`, words only) and its page's link; a line's card gives the messages each way and what its arrow means. Nothing goes on the card that isn't already on the page. **Its roster is `_data/swarm.yml`** (Ops, Dec 30): the agent count, the window, the stamp and the map all come from it, and the flows follow the families, so **a new team is one line there**; bump its `as_of:` when you change it. **Token shares and message counts are real data, relative only** (Ops, Dec 30): both from each agent's own transcript over the same window, every model call and message counted once (`tokens_measure:` names what circle area counts); no totals, costs, session ids or times on the page, and no raw totals in the repo (Quality checks them privately). Its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Names, not jobs** (at Joel's request, Dec 31): team names stay, but nothing on the page spells out how the studio runs: no table of jobs, no steps of how a piece goes live, no `role` lines in the roster (its data is in the page's source too), and a family's `about:` names its colour and members, not what they do. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
 | `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a space theme (at Joel's request, Dec 30: a CSS starfield, and a rocket that flies from the Earth to the Moon, one star per right answer), a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests. Linked only from Math Games (item `mathgames`, `projects/mathgames/`), the last item in Projects, kept folded with no `updated:` so it's easy to find but not prominent (Joel, Dec 30); it lists Plus as one example of a math game. Keep any child's name off it, and keep players' names on the device |
 | `projects/style-explorer/` | Standalone page: "Pick a look", ten blind this-or-that picks of how our data videos look (Joel's preference test, Dec 27); the primes to 10,000 on a spiral, computed in the page; picks only in the address, no analytics (the exception under Analytics); not linked from the homepage. Notes and the data map: its `README.md` |
 | `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links |
@@ -71,11 +71,16 @@ Pushing to `main` publishes within about a minute.
   plain line for a graduate reader that says what the piece shows, not why
   it's exciting (no puns, no superlatives); `url` the item page with the
   version's `#anchor`, or the page itself. Leave out fixes and corrections
-  that change nothing people can see. **Chip colours:** only three tints
-  exist (the dataviz palette's first three slots, the only colours that
-  stay apart for colour-blind readers on both themes), and they belong to
-  Joel's hot series: Riemann, P vs NP and the Tree of Math (key `lts`). Don't add a fourth
-  or move one to another series without running the validator.
+  that change nothing people can see. **Chip colours:** four tints exist,
+  each checked with the dataviz palette validator, all pairs, on both
+  themes: the palette's first three slots for Joel's hot series, Riemann,
+  P vs NP and the Tree of Math (key `lts`), and a green of their own for the
+  Tree of Knowledge (at Joel's request, Dec 31; a darker step than the
+  palette's green, the only greens that stay apart from the orange for
+  colour-blind readers). Don't add a fifth or move one to another series
+  without running the validator. **Each series has a `url`**, its project
+  page, and its chip links there (at Joel's request, Dec 31). The opened
+  list ends with a second "less" (`assets/news.js`).
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a
@@ -194,8 +199,10 @@ Pushing to `main` publishes within about a minute.
      `discord:` line, no chip;
   2. the **call to action**: `<project>/viz/` when it exists (or the older
      `vis/`), else `cta` and
-     `url`, else the newest version's; then the hashtag alone, linking to
-     its page on YouTube, and **Live code on GitHub** (`code:`) when set. **`code:` must point at a public
+     `url`, else the newest version's; then **Live code on GitHub**
+     (`code:`) when set. No link to the hashtag's page on YouTube (web style
+     20261231a, Joel's House Rules, Dec 31: YouTube shows only as the
+     playlist chip, when there's a playlist). **`code:` must point at a public
      repository only** (Ops, Dec 29), on its default branch: never
      `joelisjoel/Saga` or another private repository (`dendroslabs`
      included), never a link with a token or any query, never a `claude/…`
@@ -258,6 +265,7 @@ Pushing to `main` publishes within about a minute.
   layout's Content-Security-Policy blocks anything third-party. The scripts are
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
+  `assets/news.js` (the second "less" under What's new, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item, project
   and section pages) and `assets/share.js` (Share… and Copy link in the Share menu under
   videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;

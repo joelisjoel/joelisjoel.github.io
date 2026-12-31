@@ -163,7 +163,8 @@
     const g = n.g = el('g', { class: `node ${n.bar ? 'bar' : 'agent'}${n.paused ? ' paused' : ''}${!n.bar && n.tokens == null ? ' nocount' : ''}`, tabindex: '0', role: 'button' }, gNode);
     g.setAttribute('aria-label', `${n.label.join(' ')}: ${n.role}`);
     const t = el('text', { class: 'label' }, g);
-    n.label.forEach((line, i) => { const s = el('tspan', { x: '0', dy: i ? '1.15em' : '0' }, t); s.textContent = line; });
+    // A space between the lines, so a screen reader hears "Tree of Math", not "Tree ofMath"
+    n.label.forEach((line, i) => { if (i) t.append(' '); const s = el('tspan', { x: '0', dy: i ? '1.15em' : '0' }, t); s.textContent = line; });
     if (n.bar) {
       n.bw = Math.round(S * 44); n.r = 0;
       el('rect', { class: 'hit', x: String(-6), y: String(-18), width: String(n.bw + 12), height: '36' }, g);
@@ -443,7 +444,7 @@
     }
     for (const n of NODES) n.g.classList.toggle('dim', sel ? n.id !== selected && !sel.nb.has(n.id) : lk ? n.id !== lk.a && n.id !== lk.b : false);
     gHull.style.display = view === 'families' ? '' : 'none';
-    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
     if (lk) linkCard(lk);
     else if (view === 'growth' && !sel) growCard(); else card(sel);
   }
@@ -592,7 +593,7 @@
     rows.push(q);
     open([swatch(x.fam, x.bar), x.name, sym, swatch(y.fam, y.bar), y.name], rows);
   }
-  for (const b of document.querySelectorAll('[data-view]')) {
+  for (const b of document.querySelectorAll('button[data-view]')) {   // not the map, which carries the view too
     b.addEventListener('click', () => {
       if (!VIEWS.includes(b.dataset.view)) return;
       view = b.dataset.view;
@@ -655,9 +656,10 @@
   // (the stamp in its corner shows the date as it plays) and waits for the
   // scroll to settle. Returns the wait in ms.
   function toMap() {
-    if (reduce.matches) return 0;
     const r = svg.getBoundingClientRect();
     if (r.top >= 0 && r.bottom <= innerHeight + 2) return 0;
+    // With reduced motion it jumps there, with nothing to wait for
+    if (reduce.matches) { svg.scrollIntoView({ block: 'start' }); return 0; }
     svg.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return 600;
   }

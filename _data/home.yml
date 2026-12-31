@@ -1604,9 +1604,7 @@ sections:
       - id: family-business
         title: Family business
         meta: 2026–present
-        blurb: >-
-          Learning the ropes of financial engineering, estate planning and
-          more. LP, some angel investing.
+        blurb: Financial engineer.
         image: /images/home/family.jpg
       - id: fire
         title: Fremont Institute of Robotics Education

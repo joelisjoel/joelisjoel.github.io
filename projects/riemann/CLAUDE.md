@@ -47,8 +47,10 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
   `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
-  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (2:19,
-no end hold; not listed on the page; Saga #56). They moved there from `/videos/` on Dec 12;
+  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (not
+listed on the page; Saga #56): the old cut came off on Dec 31, and the
+re-cut Quality passed on Dec 29 goes back at this address with the next
+Riemann update. They moved there from `/videos/` on Dec 12;
   mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
   no longer work. Riemann music from now on: Lantern Grand (Joel's pick,
   Dec 12); the knowtree2 video uses it, the older videos keep Lantern.

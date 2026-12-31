@@ -73,7 +73,7 @@ whats_new:
     - date: 2026-12-31
       series: tb
       title: "What did all of Earth read in 2026?"
-      subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries."
+      subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
       url: /projects/thought-balloons/#v-thought-balloons-2026-12-31
     - date: 2026-12-30
       series: knowledge
@@ -439,7 +439,7 @@ sections:
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31.mp4
                 date: 2026-12-31
-                note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike up here, and one burst in 23 was read in a hundred countries or more (1:38)."
+                note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-30.mp4
                 date: 2026-12-30
                 note: "Daily · What does Earth read on weekends? Three hundred topics through the week: ChatGPT and the periodic table swell in midweek, films at the weekend, and on 47 of 51 weekends the balloon that holds everything drifts away from the United States (1:34)."

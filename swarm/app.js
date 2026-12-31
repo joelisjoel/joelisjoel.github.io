@@ -64,10 +64,11 @@
     const p = PAIRS[key] ||= { a, b, ab: 0, ba: 0 };
     if (f === a) p.ab += n; else p.ba += n;
   }
-  // Playback (at Joel's request, Dec 31): each pair's messages day by day
-  // over the 30 days, `daily:` in the roster: [from, to, [one count per
-  // Pacific day]], counted by the sender. Without it there's no playback
-  // strip, and the bundles show the hours above.
+  // Playback (at Joel's request, Dec 31): each pair's messages day by day,
+  // `daily:` in the roster: [from, to, [one count per Pacific day]], counted
+  // by the sender. A count is null on a day the sender's record doesn't
+  // cover: that day is left out of every sum and drawn as a gap. Without
+  // `daily:` there's no playback strip, and the bundles show the hours above.
   const DAILY = (() => {
     const d = DATA.daily;
     if (!d || typeof d !== 'object') return null;
@@ -78,9 +79,18 @@
       if (!Array.isArray(m) || m.length < 3 || !Array.isArray(m[2]) || m[2].length !== days) continue;
       const [f, t, v] = m;
       if (!has(f) || !has(t) || f === t || byId[f].bar || byId[t].bar) continue;
-      msgs.push([f, t, v.map((x) => Math.max(0, Math.round(Number(x)) || 0))]);
+      msgs.push([f, t, v.map((x) => (x === null || x === undefined ? null : Math.max(0, Math.round(Number(x)) || 0)))]);
     }
-    return msgs.length ? { from: utc(from), days, msgs } : null;
+    if (!msgs.length) return null;
+    // each day's messages across the studio (null: no record that day), and
+    // the days each sender's own record misses (every one of its counts null)
+    const total = Array(days).fill(null), gap = {}, rows = {};
+    for (const [f, , v] of msgs) {
+      v.forEach((x, i) => { if (x !== null) total[i] = (total[i] || 0) + x; });
+      (rows[f] ||= []).push(v);
+    }
+    for (const [f, vs] of Object.entries(rows)) gap[f] = new Set([...Array(days).keys()].filter((i) => vs.every((v) => v[i] === null)));
+    return { from: utc(from), days, msgs, total, gap };
   })();
   if (DAILY) for (const [f, t] of DAILY.msgs) { const [a, b] = [f, t].sort(); PAIRS[`${a}|${b}`] ||= { a, b, ab: 0, ba: 0 }; }
   const BUNDLES = Object.values(PAIRS);
@@ -504,7 +514,7 @@
         const got = `received ${n.gotN}`;
         rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)
           ? `${got} ${msgWhen()}. Its own count of what it sent isn't in yet, so its lines show only what others sent it.`
-          : `sent ${n.sentN}, ${got}, ${msgWhen()}, counted by the sender. One thin line in its colour per ${UNIT} sent.`));
+          : `sent ${n.sentN}, ${got}, ${msgWhen()}, counted by the sender. One thin line in its colour per ${UNIT} sent.${missText(n.id, 'Its')}`));
       }
       const lb = linkButtons(n); if (lb) rows.push(lb);
     }
@@ -520,10 +530,14 @@
     const A = byId[l.a], B = byId[l.b], rows = [];
     const p = l.bundle;
     if (p.ab + p.ba) {
-      const side = (f, t, k) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
-        PENDING.has(f.id) ? 'not counted yet.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
-      rows.push(side(A, B, p.ab), side(B, A, p.ba));
+      const side = (f, t, k, none) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
+        PENDING.has(f.id) ? 'not counted yet.' : none ? 'no record for these days.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
+      rows.push(side(A, B, p.ab, PLAY && PLAY.on && p.abNone), side(B, A, p.ba, PLAY && PLAY.on && p.baNone));
+      const miss = [A, B].map((n) => missText(n.id, `${n.name}'s`)).join('');
+      if (miss) rows.push(para('card-row', bold('Gaps:'), miss));
       rows.push(para('card-row', bold('Messages: '), `${PLAY && PLAY.on ? msgWhen() : `over ${WHEN}`}, each counted by its sender. One thin line for every ${UNIT} messages (rounded up), in the sender's colour.`));
+    } else if (PLAY && PLAY.on && (p.abNone || p.baNone)) {
+      rows.push(para('card-row', bold('Messages: '), `no record between them ${msgWhen()}.`));
     } else {
       rows.push(para('card-row', bold('Messages: '), `none counted between them ${PLAY && PLAY.on ? msgWhen() : `over ${WHEN}`}.`));
     }
@@ -639,42 +653,74 @@
     open([nice(t)], [p, q], { close: false, hint: 'Growth: each team appears on the day it started. Tap a circle or a line to open its card.' });
   }
 
-  // ---- Playback: the messages over the 30 days (at Joel's request, Dec 31) ------
-  // A day at a time, looping, with a window of 1 to 7 days: each bundle adds
-  // up the messages sent in the days the window covers, ending on the day the
-  // strip shows. Teams appear on the day they started, as in Growth. Circle
-  // size stays the share over the hours above. It plays by itself, looping,
-  // except with reduced motion, when the strip works only by hand; Pause
-  // stops it, and so does opening a card.
+  // ---- Playback: the messages day by day (at Joel's request, Dec 31) -----------
+  // A day at a time, looping, with a window of 1 to 7 days (no more than the
+  // days there are): each bundle adds up the messages sent in the days the
+  // window covers, ending on the day the strip shows. Teams appear on the day
+  // they started, as in Growth. Circle size stays the share over the hours
+  // above. Under the day slider, one small bar per day, its height that day's
+  // messages relative to the busiest day, and a gap for a day with no record;
+  // the window's days are violet. It plays by itself, looping, except with
+  // reduced motion, when the strip works only by hand; Pause stops it, and so
+  // does opening a card.
   const playEl = document.getElementById('play');
-  const PLAY = DAILY && playEl ? { day: DAILY.days - 1, win: 7, timer: null, on: false } : null;
+  const WMAX = DAILY ? Math.min(7, DAILY.days) : 7;
+  const PLAY = DAILY && playEl ? { day: DAILY.days - 1, win: WMAX, timer: null, on: false } : null;
   const dayT = (i) => DAILY.from + i * DAY;
   const winText = () => { const a = Math.max(0, PLAY.day - PLAY.win + 1); return a === PLAY.day ? md(dayT(a)) : range(dayT(a), dayT(PLAY.day)); };
   function msgWhen() { return PLAY && PLAY.on ? `${PLAY.win === 1 ? 'on' : 'over'} ${winText()}` : 'over the same hours'; }
+  function missText(id, who) {   // the window's days this sender's record misses, as a sentence, or ''
+    if (!PLAY || !PLAY.on || !DAILY.gap[id]) return '';
+    const a = Math.max(0, PLAY.day - PLAY.win + 1), out = [];
+    for (let i = a; i <= PLAY.day; i++) {
+      if (!DAILY.gap[id].has(i)) continue;
+      const last = out[out.length - 1];
+      if (last && last[1] === i - 1) last[1] = i; else out.push([i, i]);
+    }
+    if (!out.length) return '';
+    const days = out.map(([x, y]) => (x === y ? md(dayT(x)) : range(dayT(x), dayT(y))));
+    return ` ${who} record doesn't cover ${days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days[days.length - 1]}` : days[0]}, so ${out.length === 1 && out[0][0] === out[0][1] ? 'that day is' : 'those days are'} left out.`;
+  }
   function snapshot() {   // Growth shows the hours above, as without playback
     for (const p of BUNDLES) { p.ab = p.ab0; p.ba = p.ba0; if (Math.ceil(p.ab / UNIT) !== p.kab || Math.ceil(p.ba / UNIT) !== p.kba) buildLines(p); }
     tally(); PLAY.on = false; draw();
   }
-  const pc = PLAY ? { btn: document.getElementById('play-btn'), day: document.getElementById('play-day'), when: document.getElementById('play-when'), win: document.getElementById('play-win'), winv: document.getElementById('play-winv') } : null;
+  const pc = PLAY ? { btn: document.getElementById('play-btn'), day: document.getElementById('play-day'), when: document.getElementById('play-when'), win: document.getElementById('play-win'), winv: document.getElementById('play-winv'), spark: document.getElementById('play-spark') } : null;
+  const THUMB = 20;   // the sliders' thumb, in px (the page's CSS)
+  function drawSpark() {   // one bar per day under the day slider, centred where the thumb sits on that day
+    if (!pc.spark) return;
+    const W = pc.spark.getBoundingClientRect().width, n = DAILY.days;
+    if (!W) return;
+    const seen = DAILY.total.filter((x) => x !== null), busiest = Math.max(1, ...seen);
+    const step = (W - THUMB) / (n - 1), bw = Math.max(2, Math.min(10, step * 0.55));
+    const a = Math.max(0, PLAY.day - PLAY.win + 1);
+    pc.spark.replaceChildren();
+    DAILY.total.forEach((x, i) => {
+      if (x === null) return;   // no record that day: a gap
+      const h = 2 + 12 * x / busiest, cx = THUMB / 2 + i * step;
+      el('rect', { x: (cx - bw / 2).toFixed(1), y: (20 - h).toFixed(1), width: bw.toFixed(1), height: h.toFixed(1), rx: Math.min(2, bw / 2).toFixed(1), class: i >= a && i <= PLAY.day ? 'in' : '' }, pc.spark);
+    });
+  }
   function syncPlay() {
     pc.btn.textContent = PLAY.timer ? 'Pause' : 'Play';
     pc.btn.dataset.playing = PLAY.timer ? 'true' : 'false';
-    pc.day.value = String(PLAY.day); pc.day.setAttribute('aria-valuetext', winText());
+    pc.day.value = String(PLAY.day); pc.day.setAttribute('aria-valuetext', winText() + (DAILY.total[PLAY.day] === null ? ', no record that day' : ''));
     pc.when.textContent = winText();
     pc.win.value = String(PLAY.win);
     pc.winv.textContent = PLAY.win === 1 ? '1 day' : `${PLAY.win} days`; pc.win.setAttribute('aria-valuetext', pc.winv.textContent);
+    drawSpark();
   }
   function playFrame() {   // the map for the strip's day and window
     const a = Math.max(0, PLAY.day - PLAY.win + 1), b = PLAY.day, sums = {};
     for (const [f, t, v] of DAILY.msgs) {
-      let s = 0; for (let i = a; i <= b; i++) s += v[i];
-      if (!s) continue;
-      const [x, y] = [f, t].sort(), q = sums[`${x}|${y}`] ||= { ab: 0, ba: 0 };
-      if (f === x) q.ab += s; else q.ba += s;
+      let s = 0, seen = false;
+      for (let i = a; i <= b; i++) if (v[i] !== null) { s += v[i]; seen = true; }   // a day with no record adds nothing
+      const [x, y] = [f, t].sort(), q = sums[`${x}|${y}`] ||= { ab: 0, ba: 0, abNone: false, baNone: false };
+      if (f === x) { q.ab += s; q.abNone = !seen; } else { q.ba += s; q.baNone = !seen; }
     }
     for (const p of BUNDLES) {
-      const q = sums[`${p.a}|${p.b}`] || { ab: 0, ba: 0 };
-      p.ab = q.ab; p.ba = q.ba;
+      const q = sums[`${p.a}|${p.b}`] || { ab: 0, ba: 0, abNone: false, baNone: false };
+      p.ab = q.ab; p.ba = q.ba; p.abNone = q.abNone; p.baNone = q.baNone;
       if (Math.ceil(p.ab / UNIT) !== p.kab || Math.ceil(p.ba / UNIT) !== p.kba) buildLines(p);
     }
     tally(); PLAY.on = true;
@@ -697,7 +743,7 @@
   function stopPlay() { if (!PLAY || !PLAY.timer) return; clearTimeout(PLAY.timer); PLAY.timer = null; syncPlay(); }
   if (PLAY) {
     playEl.hidden = false;
-    pc.day.max = String(DAILY.days - 1);
+    pc.day.max = String(DAILY.days - 1); pc.win.max = String(WMAX);
     pc.btn.addEventListener('click', () => { if (PLAY.timer) stopPlay(); else { if (view === 'growth') { view = 'all'; grow(null); } startPlay(); } });
     pc.day.addEventListener('input', () => { stopPlay(); if (view === 'growth') { view = 'all'; grow(null); } PLAY.day = Number(pc.day.value); playFrame(); });
     pc.win.addEventListener('input', () => { PLAY.win = Number(pc.win.value); if (view !== 'growth') playFrame(); else syncPlay(); });
@@ -789,7 +835,7 @@
     requestAnimationFrame(frame);
   }
   let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => resize(false), 150); });
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(false); if (PLAY) drawSpark(); }, 150); });
   reduce.addEventListener?.('change', () => { if (reduce.matches) stopPlay(); apply(); });
   resize(true);
   if (PLAY) { playFrame(); if (!reduce.matches) startPlay(2500); }   // today first, then the 30 days, looping

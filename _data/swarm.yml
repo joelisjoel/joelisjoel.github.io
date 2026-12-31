@@ -138,3 +138,19 @@ messages:
   - [tb, ops, 6]
   - [tb, visual, 3]
   - [tb, quality, 1]
+
+# Playback (at Joel's request, Dec 31), not filled in yet. With a `daily:`
+# block the page shows a strip that plays the messages a day at a time; with
+# none, there's no strip. The rules for it:
+# - counts by whole Pacific day only, never hours or times of day;
+# - each count is the sender's own record of the studio's message tool;
+# - null on a day the sender's record doesn't cover (drawn as a gap, left
+#   out of every sum), never 0;
+# - 0 for a day before the sender's `since:`, or a day it sent nothing;
+# - relative only on the page: no totals, costs or times.
+# Its shape, with `days` from 2 to 62 and exactly `days` counts per row:
+# daily:
+#   from: "YYYY-MM-DD"        # the first Pacific day
+#   days: 3
+#   messages:
+#   - [from_id, to_id, [n, n, n]]

@@ -266,6 +266,8 @@ sections:
             note: "The pitch, v3.2 (8:11)."
         url: https://discord.gg/xpEEmRREts
         cta: Join us on Discord
+        # "Related" cards under the article (_includes/related.html)
+        related: [dendros]
         more: |
           🔗 [Direct link to the video file](/projects/data_arts/videos/dawg_pitch.mp4) (plays full screen, for displays)
 
@@ -398,6 +400,9 @@ sections:
         # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
+        # "Related" cards under the article: Dendros' Tree of Knowledge also
+        # draws Wikipedia (_includes/related.html)
+        related: [dendros]
         more: |
           What is the world thinking about today? Thought Balloons is a cartoon
           answer, drawn from what people read on [Wikipedia](https://www.wikipedia.org/).
@@ -1563,14 +1568,38 @@ sections:
                 commit: e88115f6bfe211c9bfae4c291a2eff713297e07f
                 note: Wikipedia's vital articles, April 2022
 
+      # Dendros Labs, Joel's 3D-tree site (dendroslabs.com, repo
+      # dendroslabs/dendroslabs.github.io). Title, meta line and blurb are the
+      # deck's; the article and `updated:` were added at Joel's request, Dec 29.
+      # `updated:` is the day the Tree of Knowledge went live (Pacific).
       - id: dendros
         title: Dendros
         meta: Data visualization
+        updated: 2026-12-26
         blurb: >-
           Exploring how tree based visualizations can make data science like a
           “walk in the park”.
         image: /images/home/dendros.jpg
-        url: https://dendroslabs.com/
+        url: https://dendroslabs.com/knowledge/
+        cta: Explore the Tree of Knowledge
+        more: |
+          [Dendros Labs](https://dendroslabs.com/) draws data as living trees
+          in 3D.
+
+          Its newest, the [Tree of Knowledge](https://dendroslabs.com/knowledge/)
+          (December 2026), grows 10,000 concepts from
+          [Wikipedia's vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level/5)
+          as one tree you can fly through, with the slots shared out across
+          its topics. You can mark the concepts you know onto it; the marks
+          stay on your device. The list is an April 2022 snapshot.
+
+          Two earlier trees show where it came from.
+          [Data Tree](https://dendroslabs.com/datatree/) is a scene built by
+          hand from a drawing of a tree.
+          [Data Tree 2](https://dendroslabs.com/datatree2/) grows the same kind
+          of tree from data, so that any hierarchy can have one. Its demo
+          replays a tree growing in stages. On the Dendros Labs front page, a
+          second tree grows from the history of the site's own code.
 
       - id: skywyrm
         title: Skywyrm

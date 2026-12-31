@@ -283,6 +283,12 @@ Pushing to `main` publishes within about a minute.
   that uses shared style code copies the file next to itself, pinned, with
   its origin in the first line (`/* copy of style/viz/20261129a/viz-kit.css in
   joelisjoel/Saga ... */`), because the private repo can't serve it.
+- **Joel's words stay out of this repository** (Ops, Dec 29). The repository
+  is public. In code, comments, commit messages and PR titles and descriptions,
+  cite his direction as "Joel, <date>" or "at Joel's request, <date>", never
+  his words from his desk or chats. Quotes go in `joelisjoel/Saga` (private).
+  Older quotes here are removed by each file's owner in their next change to
+  that file, and Quality checks new diffs for them.
 - Don't publish Joel's last name, email, phone or address unless he asks.
 - `snake/spec.md`, `snake3/spec.md` and similar files are human-authored
   specs: don't edit them. The snake games aren't listed on the homepage;

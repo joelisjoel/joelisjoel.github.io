@@ -752,6 +752,10 @@ section[tabindex="-1"]:focus { outline: none; }   /* focused by tabs.js after a 
 .gcard-name { margin: 2px 0 0; color: var(--ink); font-size: 1rem; font-weight: 600; }
 .gcard.is-todo { border-style: dashed; }
 
+/* "Related" under an item's own page (_includes/related.html): the same cards */
+.related { max-width: 860px; margin: 36px 0 0; }
+.related-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+
 /* Embedded YouTube player: full width of the text column, 16:9 */
 .player {
   display: block;

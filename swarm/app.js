@@ -108,7 +108,7 @@
   S = scaleFor(box0.width, box0.height);
   // Area is the agent's share of the tokens written, and nothing else: no
   // minimum, so area stays in proportion to the number (the house rule; a
-  // fixed 6 made Music's circle three times too big, Quality, Dec 30), as
+  // fixed 6 made Music's circle three times too big, Dec 30), as
   // Daemon Swarm's area is memory. With no count, a hollow circle at one fixed
   // size that the key says stands for nothing. A small circle keeps a 44 px
   // tap target (its hit circle) and its name goes under it.
@@ -196,8 +196,8 @@
   let seed = 7;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const TOP_Y = 22, BOT_GAP = 22;
-  // Where each agent sits between the bars, from the top, by family (the
-  // layout of Dec 30).
+  // Where each agent sits between the bars, from the top (the layout of
+  // Dec 30).
   const RANK = (n) => (n.id === 'quality' ? 0.94 : n.fam === 'out' ? 0.94 : n.fam === 'hub' ? 0.06 : n.fam === 'craft' ? 0.32 : n.fam === 'project' ? 0.64 : 0.5);
   const band = () => ({ y0: TOP_Y + 34, y1: H - BOT_GAP - 34 });
   function placeBars() {

@@ -34,7 +34,7 @@
 
 as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
 window_days: 30
-source: "Operations' roster"
+source: "the studio's own roster"
 tokens_measure: output
 message_unit: 5              # one thin line for every this many messages (rounded up)
 messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)

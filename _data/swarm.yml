@@ -15,38 +15,120 @@
 #
 # Fields: id (unique, lowercase), name (as on the page), label (the map's
 # lines, optional), fam (a key of families), kind (person or place; agents
-# leave it out), since (the day it started, "YYYY-MM-DD", quoted), paused
-# (true for an agent that isn't running), role (one line), href (its page on
-# this site, optional).
+# leave it out), row (top for an input, bottom for an output: people and
+# places are drawn as bars there), since (the day it started, "YYYY-MM-DD",
+# quoted), paused (true for an agent that isn't running), tokens (its share
+# of the tokens the agents wrote over the message window, as a percent of
+# the busiest agent's; left out when there's no count, and the circle is
+# drawn hollow), role (one line), href (its page on this site, optional).
+#
+# Real data only, relative only (Ops, Dec 30): `tokens` and `messages` both
+# come from each agent's own transcript over the same window. Tokens are the
+# output tokens each agent wrote, each model call counted once (Ops, Dec 30:
+# cache re-reads measure how long a context stayed open, and cache writes
+# after a quiet spell or a summary measure the gap, not the work). No totals, costs, session ids or times on the page, and no raw
+# totals here: Quality checks them privately.
 
 as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
 window_days: 30
 source: "Operations' roster"
+tokens_measure: output
+message_unit: 5              # one thin line for every this many messages (rounded up)
+messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)
+messages_to: "2026-12-30"
+messages_hours: 21           # its length: the page says how long, never a time of day
+messages_pending: [knowtree]   # agents whose own count hasn't come in: their bundles show only what others sent them (remove one when its count lands)
 
+# Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
+# gold and red for the families, its teal for the inputs and outputs.
 families:
-  joel:    { name: "Joel", color: "#eef0ff" }
-  hub:     { name: "The hub", color: "#b9a8ff" }
-  craft:   { name: "Craft teams", color: "#6fc3ff" }
-  project: { name: "Project teams", color: "#ffb547", role: "Makes the {name} videos and viz, and sends them through Quality to the site." }
-  out:     { name: "Outreach", color: "#ff7a9a" }
-  place:   { name: "Shared places", color: "#ffe27a" }
+  joel:    { name: "Joel", color: "#2e7d6b" }
+  hub:     { name: "The hub", color: "#8a4f9e" }
+  craft:   { name: "Craft teams", color: "#3d63b3" }
+  project: { name: "Project teams", color: "#d4a032", role: "Makes the {name} videos and viz, and sends them through Quality to the site." }
+  out:     { name: "Outreach", color: "#cf5547" }
+  place:   { name: "Shared places", color: "#2e7d6b" }
 
 nodes:
-  - { id: joel, name: "Joel", fam: joel, kind: person, role: "Reads the desk and joelisjoel.org, and posts to YouTube and X by hand." }
-  - { id: desk, name: "The desk", fam: place, kind: place, role: "A shared doc: questions for Joel in plain words, each with a default, and links to what went live." }
-  - { id: site, name: "joelisjoel.org", fam: place, kind: place, role: "Where every video and viz goes live.", href: "/" }
-  - { id: posts, name: "Joel's posts", fam: place, kind: place, role: "YouTube and X, posted by Joel from Distribution's kits." }
-  - { id: ops, name: "Operations", fam: hub, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
-  - { id: quality, name: "Quality", fam: hub, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
-  - { id: visual, name: "Visual", fam: craft, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
-  - { id: voice, name: "Voice", fam: craft, since: "2026-11-29", role: "Narration voices for every project team." }
-  - { id: music, name: "Music", fam: craft, since: "2026-11-29", role: "Scores for every project team." }
-  - { id: dist, name: "Distribution", fam: out, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
-  - { id: pnp, name: "P vs NP", fam: project, since: "2026-11-26", href: "/projects/pnp/" }
-  - { id: riemann, name: "Riemann", fam: project, since: "2026-11-27", href: "/projects/riemann/" }
-  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, since: "2026-11-29", href: "/projects/treeofmath/" }
-  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, since: "2026-12-18", href: "/projects/thought-balloons/" }
+  - { id: joel, name: "Joel", fam: joel, kind: person, row: top, role: "Reads the desk and joelisjoel.org, and posts to YouTube and X by hand." }
+  - { id: desk, name: "The desk", fam: place, kind: place, row: top, role: "A shared doc: questions for Joel in plain words, each with a default, and links to what went live." }
+  - { id: site, name: "joelisjoel.org", fam: place, kind: place, row: bottom, role: "Where every video and viz goes live.", href: "/" }
+  - { id: posts, name: "Joel's posts", fam: place, kind: place, row: bottom, role: "YouTube and X, posted by Joel from Distribution's kits." }
+  - { id: ops, name: "Operations", fam: hub, tokens: 42.3, since: "2026-12-12", role: "The hub: it talks to every team and to Joel's desk, and sets the merge order." }
+  - { id: quality, name: "Quality", fam: hub, tokens: 100.0, since: "2026-12-12", role: "The gate: every change to the site and to the rules passes it before it goes live." }
+  - { id: visual, name: "Visual", fam: craft, tokens: 80.5, since: "2026-12-12", role: "The video kit, the site's layout and the house style." }
+  - { id: voice, name: "Voice", fam: craft, tokens: 9.3, since: "2026-11-29", role: "Narration voices for every project team." }
+  - { id: music, name: "Music", fam: craft, tokens: 4.1, since: "2026-11-29", role: "Scores for every project team." }
+  - { id: dist, name: "Distribution", fam: out, tokens: 12.9, since: "2026-12-12", role: "Post kits and measurement. Project teams send it their videos, and Joel posts them by hand." }
+  - { id: pnp, name: "P vs NP", fam: project, tokens: 85.8, since: "2026-11-26", href: "/projects/pnp/" }
+  - { id: riemann, name: "Riemann", fam: project, tokens: 22.5, since: "2026-11-27", href: "/projects/riemann/" }
+  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.0, since: "2026-11-29", href: "/projects/treeofmath/" }
+  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, tokens: 18.7, since: "2026-12-18", href: "/projects/thought-balloons/" }
   - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-12-29" }
-  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, since: "2026-12-29" }
-  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, since: "2026-12-29" }
+  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
+  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
   - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true, role: "Paused. Operations covers its follow-through." }
+
+# Messages each agent sent to another, by its own count over the same
+# window (messages_hours long, from messages_from to messages_to, which every
+# agent's record covers), counting only the studio's message tool:
+# [from, to, how many].
+messages:
+  - [ops, visual, 35]
+  - [ops, quality, 27]
+  - [ops, pnp, 15]
+  - [ops, tb, 10]
+  - [ops, riemann, 8]
+  - [ops, tree, 7]
+  - [ops, dist, 7]
+  - [ops, codetrees, 6]
+  - [ops, voice, 5]
+  - [ops, hoc, 4]
+  - [ops, music, 2]
+  - [ops, knowtree, 1]
+  - [visual, ops, 40]
+  - [visual, quality, 23]
+  - [visual, riemann, 10]
+  - [visual, tree, 8]
+  - [visual, tb, 7]
+  - [visual, voice, 1]
+  - [visual, music, 1]
+  - [visual, pnp, 1]
+  - [visual, dist, 1]
+  - [pnp, quality, 14]
+  - [pnp, ops, 13]
+  - [pnp, dist, 6]
+  - [tree, visual, 6]
+  - [tree, ops, 5]
+  - [tree, quality, 2]
+  - [tree, music, 1]
+  - [riemann, ops, 8]
+  - [riemann, visual, 5]
+  - [riemann, quality, 4]
+  - [riemann, music, 2]
+  - [dist, ops, 10]
+  - [dist, quality, 6]
+  - [dist, pnp, 4]
+  - [dist, visual, 1]
+  - [music, quality, 3]
+  - [music, riemann, 2]
+  - [music, tree, 2]
+  - [music, ops, 2]
+  - [music, visual, 1]
+  - [codetrees, ops, 6]
+  - [hoc, ops, 2]
+  - [quality, ops, 46]
+  - [quality, visual, 21]
+  - [quality, pnp, 14]
+  - [quality, riemann, 7]
+  - [quality, dist, 4]
+  - [quality, voice, 2]
+  - [quality, tree, 2]
+  - [quality, music, 2]
+  - [quality, tb, 1]
+  - [voice, ops, 4]
+  - [voice, quality, 4]
+  - [voice, visual, 1]
+  - [tb, ops, 6]
+  - [tb, visual, 3]
+  - [tb, quality, 1]

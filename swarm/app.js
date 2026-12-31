@@ -467,7 +467,7 @@
   const HOURS = Math.round(Number(DATA.messages_hours)) || null;
   const SPAN = mFrom && mTo ? range(utc(mFrom), utc(mTo)) : '';
   const WHEN = `${HOURS ? `${HOURS} hours` : 'the same hours'}${SPAN ? ` on ${SPAN}` : ''}`;
-  const RING = range(WINDOW_END - WINDOW * DAY, WINDOW_END);
+  const END_DAY = md(WINDOW_END);
   const counted = AGENTS.filter((n) => n.tokens != null);
   const BUSIEST = counted.length ? counted.reduce((a, b) => (b.tokens > a.tokens ? b : a)) : null;
   const share = (t) => (t < 1 ? 'under 1' : String(Math.round(t)));
@@ -539,13 +539,13 @@
     if (!n.bar) {
       if (n.paused) rows.push(para('card-row', bold('Size: '), 'paused, so it has no counts. A dashed circle at one fixed size that stands for nothing.'));
       else if (n.tokens == null) rows.push(para('card-row', bold('Size: '), `no token count yet, so it's hollow, at one fixed size that stands for nothing.`));
-      else rows.push(para('card-row', bold('Size: '), `${share(n.tokens)} of 100. Circle area is its share of the output tokens (the words a Claude model writes) over ${WHEN}${BUSIEST === n ? '. It wrote the most, so it\u2019s the 100.' : `, with the busiest${BUSIEST ? `, ${BUSIEST.name},` : ''} at 100.`}`));
+      else rows.push(para('card-row', bold('Size: '), `${share(n.tokens)} of 100. Circle area is how much it wrote over ${WHEN}, counted in output tokens (the pieces of text a Claude model writes)${BUSIEST === n ? '. It wrote the most, so it\u2019s the 100.' : `, with the busiest${BUSIEST ? `, ${BUSIEST.name},` : ''} at 100.`}`));
       // The ring is the days since its start date (`since:`), not a count of
       // days it was busy: say so
       if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), n.days >= WINDOW
-        ? `full: it started on ${md(n.start)}, before the ${WINDOW} days of ${RING}.`
-        : n.days < 1 ? `it started on ${md(n.start)}, the last of the ${WINDOW} days of ${RING}.`
-        : `${n.days} of the ${WINDOW} days of ${RING}: the days since it started on ${md(n.start)}.`));
+        ? `full: it started on ${md(n.start)}, before the ${WINDOW} days to ${END_DAY}.`
+        : n.days < 1 ? `none yet: it started on ${md(n.start)}, the last of the ${WINDOW} days.`
+        : `${n.days} of the ${WINDOW} days to ${END_DAY}, counted from its start on ${md(n.start)}.`));
       if (!n.paused) {
         const got = `received ${n.gotN}`;
         rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)

@@ -467,7 +467,7 @@
   const HOURS = Math.round(Number(DATA.messages_hours)) || null;
   const SPAN = mFrom && mTo ? range(utc(mFrom), utc(mTo)) : '';
   const WHEN = `${HOURS ? `${HOURS} hours` : 'the same hours'}${SPAN ? ` on ${SPAN}` : ''}`;
-  const END_DAY = md(WINDOW_END);
+  const END_DAY = md(WINDOW_END), WINDOW_START = WINDOW_END - WINDOW * DAY;
   const counted = AGENTS.filter((n) => n.tokens != null);
   const BUSIEST = counted.length ? counted.reduce((a, b) => (b.tokens > a.tokens ? b : a)) : null;
   const share = (t) => (t < 1 ? 'under 1' : String(Math.round(t)));
@@ -542,9 +542,9 @@
       else rows.push(para('card-row', bold('Size: '), `${share(n.tokens)} of 100. Circle area is how much it wrote over ${WHEN}, counted in output tokens (the pieces of text a Claude model writes)${BUSIEST === n ? '. It wrote the most, so it\u2019s the 100.' : `, with the busiest${BUSIEST ? `, ${BUSIEST.name},` : ''} at 100.`}`));
       // The ring is the days since its start date (`since:`), not a count of
       // days it was busy: say so
-      if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), n.days >= WINDOW
+      if (n.since && !n.paused) rows.push(para('card-row', bold('Ring: '), n.start < WINDOW_START
         ? `full: it started on ${md(n.start)}, before the ${WINDOW} days to ${END_DAY}.`
-        : n.days < 1 ? `none yet: it started on ${md(n.start)}, the last of the ${WINDOW} days.`
+        : n.days < 1 ? `none yet: it started on ${md(n.start)}, the day the ${WINDOW} days end.`
         : `${n.days} of the ${WINDOW} days to ${END_DAY}, counted from its start on ${md(n.start)}.`));
       if (!n.paused) {
         const got = `received ${n.gotN}`;
@@ -610,6 +610,22 @@
   const starts = NODES.filter((n) => n.start).map((n) => n.start);
   const G0 = Math.min(...starts, WINDOW_END) - DAY, G1 = WINDOW_END, GROW_MS = 8000;
   const born = (n, t) => (n.start ? n.start <= t : !n.paused || !byId.ops || !byId.ops.start || byId.ops.start <= t);
+  // A long quiet stretch (no team starting) passes quickly: it counts as at
+  // most a week of the time-lapse, so a team that started months before the
+  // rest doesn't leave the map nearly empty for most of it. The stamp still
+  // shows every real date as it goes by.
+  const QUIET = 7 * DAY;
+  const knots = [...new Set([G0, ...starts.filter((s) => s > G0 && s < G1), G1])].sort((a, b) => a - b);
+  const effs = knots.slice(1).map((k, i) => Math.min(k - knots[i], QUIET));
+  const EFF = effs.reduce((a, b) => a + b, 0) || 1;
+  function warp(p) {   // 0..1 of the time-lapse -> the day it shows
+    let x = p * EFF;
+    for (let i = 0; i < effs.length; i++) {
+      if (x <= effs[i] || i === effs.length - 1) return knots[i] + (knots[i + 1] - knots[i]) * Math.min(1, x / effs[i]);
+      x -= effs[i];
+    }
+    return G1;
+  }
   let growT = null, growFrom = 0, growDay = null;
   const fmt = (t) => new Date(t).toISOString().slice(0, 10);
   const nice = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -663,7 +679,7 @@
   function growTick(now) {
     if (growT === null) return;
     const p = Math.max(0, Math.min(1, (now - growFrom) / GROW_MS));
-    show(G0 + (G1 - G0) * p);
+    show(warp(p));
     if (p >= 1) { growT = null; growCard(); }
   }
   function growCard() {

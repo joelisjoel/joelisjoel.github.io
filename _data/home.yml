@@ -909,8 +909,8 @@ sections:
                 count. On the line it stays level; off the line it grows.
               - **The room under the limit is never negative.** Cut it into arrows and
                 lay them end to end. Then turn each arrow in time with a wave: the walk
-                can only get shorter. In the video, 32 arrows made from real primes get
-                7% as far when they're turned.
+                can only get shorter. In the video, 32 arrows from the real prime
+                count, under a limit we drew, get 7% as far when they're turned.
               - **So a growing wave needs a push.** Something steady would have to hold it
                 down, and grow just as fast. Only a zero could do that, and a zero
                 without a wave always pushes up.
@@ -1077,7 +1077,7 @@ sections:
             videos:
               - file: /projects/riemann/videos/riemann-knowtree2.mp4?v=20270101
                 poster: /projects/riemann/videos/riemann-knowtree2-poster.jpg?v=20270101
-                date: Dec 13, 2026
+                date: Dec 13, 2026 (new cut Jan 1, 2027)
                 note: "Knowledge tree 2. Is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
             source:
               - repo: leanprover-community/riemann-hypothesis
@@ -1119,10 +1119,11 @@ sections:
               goes from the files to their statements and through the tree.
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
-              **Corrected December 28:** the video says that no person has read
-              all of the proof (at 0:11). That goes further than we can show.
-              People are still reading it, and one group's file-by-file review
-              isn't finished. More under [About this project](#about).
+              **Corrected December 28:** an earlier cut of this video said that no
+              person had read all of the proof. We can't show that, and this cut
+              doesn't say it. People are still reading it, and one group's
+              file-by-file review isn't finished. More under [About this
+              project](#about).
           - id: knowtree1
             title: "Knowledge tree 1 · files"
             dates: Dec 4–12, 2026

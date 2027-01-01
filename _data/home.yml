@@ -66,6 +66,11 @@ whats_new:
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2027-01-01
+      series: tb
+      title: "What does Earth read on New Year's Eve?"
+      subtitle: "Dinner for One lost 29% of its reads in a year, and its balloon came back to the same spot over Germany."
+      url: /projects/thought-balloons/#v-thought-balloons-2027-01-01
+    - date: 2027-01-01
       series: riemann
       title: "Files or lemmas?"
       subtitle: "The Riemann proof drawn at two scales: 811 files, and the 23,905 statements inside them. The line between known mathematics and the new argument gets sharper."
@@ -133,8 +138,8 @@ whats_new:
     - date: 2026-12-31
       series: tb
       title: "What did all of Earth read in 2026?"
-      subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
-      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31b
+      subtitle: "A year of bursts, 2,892 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
+      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31c
     - date: 2026-12-30
       series: knowledge
       title: "The Tree of Knowledge"
@@ -481,7 +486,7 @@ sections:
           language. Its size is how many times it was read that day, and it
           floats over the average location of its readers.
 
-          The globe holds 362 days, from December 23, 2025 to December
+          The globe holds 363 days, from December 23, 2025 to December
           22, 2026. Each version above is a new way to read the same year.
         # Versions: newest first (see "Versions" in CLAUDE.md for the fields).
         versions:
@@ -501,9 +506,12 @@ sections:
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
-              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31b.mp4
+              - file: /projects/thought-balloons/videos/thought-balloons-2027-01-01.mp4
+                date: 2027-01-01
+                note: "Daily · What does Earth read on New Year's Eve? Dinner for One, the sketch German TV repeats every year, lost 29% of its reads from 2025 to 2026, and its balloon came back to within eight kilometers of the same spot. Of 352 topics that jumped in 2025, only 66 jumped again (1:50)."
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31c.mp4
                 date: 2026-12-31
-                note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
+                note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38). Corrected January 1, 2027: the first version counted four bursts that were probably automated traffic, not people reading. It said 2,896 bursts and 127 read in 100 countries or more; they are 2,892 and 125."
               - file: /projects/thought-balloons/videos/thought-balloons-explainer-d.mp4
                 date: 2026-12-31
                 note: "What is Earth reading, and where? How to read the globe, told through Artemis II: a balloon's size is its reads, its place is the average of its readers, and its height is how far apart they are (1:40)."
@@ -532,8 +540,8 @@ sections:
                 label: bursts of attention in the year, each a star in the sky
               - n: "7 in 10"
                 label: of those bursts lost half their readers by the next day
-              - n: "119"
-                label: pages marked as unusual, probably automated, traffic and hidden behind a switch (and 65 words)
+              - n: "125"
+                label: pages marked as unusual, probably automated, traffic and hidden behind a switch (and 69 words)
             # The page itself was made in Saga (viz-next, commit d39994e); Saga is
             # private, so the public source linked here is this repo's data-tools.
             source:
@@ -551,12 +559,12 @@ sections:
               million.
 
               Some views come from programs, not people. "HTTP cookie" was a
-              balloon on 302 of the 362 days: on January 28, 511,285 of its
+              balloon on 302 of the 363 days: on January 28, 511,285 of its
               708,777 views came from Belize, on French Wikipedia. Pages like it
               are now marked as unusual traffic and hidden unless you choose to
               see them.
 
-              **Colour** is a topic's kind. Sport is 14.5% of a usual day's
+              **Colour** is a topic's kind. Sport is 14.4% of a usual day's
               balloon views, and 81.7% on July 6, in the World Cup. Film and TV
               is 68.0% after the Oscars. News and politics is 78.9% the day after
               the US midterm elections.

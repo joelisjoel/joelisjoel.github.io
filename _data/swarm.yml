@@ -1,0 +1,140 @@
+# The studio's roster for /swarm/ ("Data Arts Swarm", at Joel's request,
+# Dec 31): the one place the page's agent count, its 30-day window, its stamp
+# and its map come from. swarm/index.html builds the words from it, and writes it
+# into the page as a JSON data block that swarm/app.js draws.
+#
+# Add a team with one line under `nodes:`. Its lines on the map are only the
+# messages it sent and received (`messages:`); there are no plan arrows (at
+# Joel's request, Dec 31). A row's `label` (the map's lines) defaults to
+# `name`.
+#
+# Names, not jobs (at Joel's request, Dec 31): team names stay, but nothing
+# here or on the page spells out how the studio runs. No `role` lines, no
+# table of jobs, no steps; a card says only which family a circle is in.
+#
+# Only the studio's own agents (Ops, Dec 29): no other chats, no session ids,
+# no times beyond the start dates, no place names. Keep the studio's
+# codename, Joel's whereabouts and pronouns off it.
+#
+# Fields: id (unique, lowercase), name (as on the page), label (the map's
+# lines, optional), fam (a key of families), kind (person or place; agents
+# leave it out), row (top for an input, bottom for an output: people and
+# places are drawn as bars there), since (the Pacific date its own chat started,
+# "YYYY-MM-DD", quoted; one rule for every team, Ops, Dec 31), paused (true for an agent that isn't running), tokens (its share
+# of the tokens the agents wrote over the message window, as a percent of
+# the busiest agent's; left out when there's no count, and the circle is
+# drawn hollow), href (its page on this site, optional).
+#
+# Real data only, relative only (Ops, Dec 30): `tokens` and `messages` both
+# come from each agent's own transcript over the same window. Tokens are the
+# output tokens each agent wrote, each model call counted once (Ops, Dec 30:
+# cache re-reads measure how long a context stayed open, and cache writes
+# after a quiet spell or a summary measure the gap, not the work). No totals, costs, session ids or times on the page, and no raw
+# totals here: Quality checks them privately.
+
+as_of: "2026-12-30"     # the roster's date: the window is the 30 days before it
+window_days: 30
+source: "the studio's own roster"
+tokens_measure: output
+message_unit: 5              # one thin line for every this many messages (rounded up)
+messages_from: "2026-12-29"  # the window every agent's count covers (Pacific dates)
+messages_to: "2026-12-30"
+messages_hours: 21           # its length: the page says how long, never a time of day
+messages_pending: [knowtree]   # agents whose own count hasn't come in: their bundles show only what others sent them (remove one when its count lands)
+
+# Colours follow Daemon Swarm's palette (Joel, Dec 30): muted purple, blue,
+# gold and red for the families, its teal for the inputs and outputs.
+# `about` is what the colour means, in the card a tap opens (at Joel's
+# request, Dec 31): words only, no numbers, and no jobs. Name every member of
+# a family. `member` is a card's first line for one of its agents.
+families:
+  joel:    { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
+  hub:     { name: "The hub", color: "#8a4f9e", member: "In the hub.", about: "Purple is the hub: Operations, Quality and the chief of staff, now paused." }
+  craft:   { name: "Craft teams", color: "#3d63b3", member: "A craft team.", about: "Blue is the craft teams: Voice, Music and Visual." }
+  project: { name: "Project teams", color: "#d4a032", member: "A project team.", about: "Gold is the project teams: one for each series of videos and viz." }
+  out:     { name: "Outreach", color: "#cf5547", member: "Outreach.", about: "Red is outreach: Distribution." }
+  place:   { name: "Inputs and outputs", color: "#2e7d6b", about: "Teal is for the inputs and outputs: Joel and the desk across the top, the site and Joel's posts across the bottom." }
+
+nodes:
+  - { id: joel, name: "Joel", fam: joel, kind: person, row: top }
+  - { id: desk, name: "The desk", fam: place, kind: place, row: top }
+  - { id: site, name: "joelisjoel.org", fam: place, kind: place, row: bottom, href: "/" }
+  - { id: posts, name: "Joel's posts", fam: place, kind: place, row: bottom }
+  - { id: ops, name: "Operations", fam: hub, tokens: 42.3, since: "2026-12-12" }
+  - { id: quality, name: "Quality", fam: hub, tokens: 100.0, since: "2026-12-12" }
+  - { id: visual, name: "Visual", fam: craft, tokens: 80.5, since: "2026-12-12" }
+  - { id: voice, name: "Voice", fam: craft, tokens: 9.3, since: "2026-11-28" }
+  - { id: music, name: "Music", fam: craft, tokens: 4.1, since: "2026-11-28" }
+  - { id: dist, name: "Distribution", fam: out, tokens: 12.9, since: "2026-12-12" }
+  - { id: pnp, name: "P vs NP", fam: project, tokens: 85.8, since: "2026-11-25", href: "/projects/pnp/" }
+  - { id: riemann, name: "Riemann", fam: project, tokens: 22.5, since: "2026-11-26", href: "/projects/riemann/" }
+  - { id: tree, name: "Tree of Math", label: ["Tree of", "Math"], fam: project, tokens: 5.0, since: "2026-11-28", href: "/projects/treeofmath/" }
+  - { id: tb, name: "Thought Balloons", label: ["Thought", "Balloons"], fam: project, tokens: 18.7, since: "2026-12-18", href: "/projects/thought-balloons/" }
+  - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-09-07" }
+  - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
+  - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
+  - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true }
+
+# Messages each agent sent to another, by its own count over the same
+# window (messages_hours long, from messages_from to messages_to, which every
+# agent's record covers), counting only the studio's message tool:
+# [from, to, how many].
+messages:
+  - [ops, visual, 35]
+  - [ops, quality, 27]
+  - [ops, pnp, 15]
+  - [ops, tb, 10]
+  - [ops, riemann, 8]
+  - [ops, tree, 7]
+  - [ops, dist, 7]
+  - [ops, codetrees, 6]
+  - [ops, voice, 5]
+  - [ops, hoc, 4]
+  - [ops, music, 2]
+  - [ops, knowtree, 1]
+  - [visual, ops, 40]
+  - [visual, quality, 23]
+  - [visual, riemann, 10]
+  - [visual, tree, 8]
+  - [visual, tb, 7]
+  - [visual, voice, 1]
+  - [visual, music, 1]
+  - [visual, pnp, 1]
+  - [visual, dist, 1]
+  - [pnp, quality, 14]
+  - [pnp, ops, 13]
+  - [pnp, dist, 6]
+  - [tree, visual, 6]
+  - [tree, ops, 5]
+  - [tree, quality, 2]
+  - [tree, music, 1]
+  - [riemann, ops, 8]
+  - [riemann, visual, 5]
+  - [riemann, quality, 4]
+  - [riemann, music, 2]
+  - [dist, ops, 10]
+  - [dist, quality, 6]
+  - [dist, pnp, 4]
+  - [dist, visual, 1]
+  - [music, quality, 3]
+  - [music, riemann, 2]
+  - [music, tree, 2]
+  - [music, ops, 2]
+  - [music, visual, 1]
+  - [codetrees, ops, 6]
+  - [hoc, ops, 2]
+  - [quality, ops, 46]
+  - [quality, visual, 21]
+  - [quality, pnp, 14]
+  - [quality, riemann, 7]
+  - [quality, dist, 4]
+  - [quality, voice, 2]
+  - [quality, tree, 2]
+  - [quality, music, 2]
+  - [quality, tb, 1]
+  - [voice, ops, 4]
+  - [voice, quality, 4]
+  - [voice, visual, 1]
+  - [tb, ops, 6]
+  - [tb, visual, 3]
+  - [tb, quality, 1]

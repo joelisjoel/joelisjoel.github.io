@@ -9,8 +9,14 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
 - `viz/`: a stub to the newest globe (`globe/`), the address to share. When a
   new globe goes up, point the stub at it. `/thought-balloons/` at the root is
   a stub to the project page. Never delete either.
-- When a daily goes up, its line in What's new links to `#latest`, and the
-  line before it moves from `#latest` to `#older-past`.
+- When a daily goes up, its line in What's new links to its own card,
+  `/projects/thought-balloons/#v-thought-balloons-YYYY-MM-DD` (the file's name
+  after `#v-`). That address lasts, so older lines never change.
+- `moved.js`: sends a link to a replaced video's card to the new one's card.
+  Add a line there when a video is replaced under a new name.
+- Comparing busy and quiet days (weekends, holidays): Wikimedia's files leave
+  out rows under 90 reads, and more rows clear that line on busy days. Count
+  only rows that are there on nearly every day, or the change looks too big.
 - `globe/`: the full-screen globe, since Dec 25, 2026 the new one (top 5 a day,
   unusual traffic hidden, the noosphere sky), data by `data-tools/build_next.py`
   and `seasons.py`. Style viz 20261213a (pinned copies `viz-kit.css` and

@@ -12,7 +12,7 @@ Pushing to `main` publishes within about a minute.
 | `index.html` | Homepage template (hero, What's new, then one block per section) |
 | `about/`, `thoughts/`, `projects/`, `archive/` | Section pages; each just names its section |
 | `_layouts/default.html` | Page shell: head, top bar, sticky section tabs, footer; the footer ends with a faint Edit on GitHub pencil, bottom right (`_includes/edit-link.html`, web style 20261230a; at Joel's request, Dec 29), which opens the page's file, or `_data/home.yml` for pages built from it |
-| `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline) that open each item's page instead |
+| `_layouts/section.html` | Full section page: every item plus its `more` text; with `page_style: gallery` on the section (Projects), a grid of equal cards (`_includes/gallery-card.html`: thumbnail, meta, title, tagline; a project with a `hashtag:` is titled by it, `#TreeOfMath`, with its name under it, as on its own page: Joel, Dec 30) that open each item's page instead |
 | `_layouts/item.html` | One item on its own page, `/<section>/<id>/` (stub files hold only front matter); an item with `versions:` lists them below its article, newest first (`_includes/versions.html`) |
 | `_includes/card.html` | One homepage card; `home-section.html` is one homepage section; `thumb.html` is the shared thumbnail (image, letter mark or icon) |
 | `_includes/whats-new.html` | "What's new" at the top of the homepage, above Projects: the first lines of `whats_new` in `home.yml`, the rest folded (one line is `news-line.html`) |
@@ -28,15 +28,16 @@ Pushing to `main` publishes within about a minute.
 | `projects/riemann101/` | Exploring the Riemann Proof (item `riemann101`; "Riemann for High School" until Dec 29, when Joel renamed it; the address stays): a series of explainer videos on one page, first episode at the top; sources and scripts are in dendroslabs `video/riemann-hs/` |
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `viz/` (the interactive tree), exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link, and `/mathtree/` a second one. Redirect stubs: `/projects/treeofmath/vis/` (and its `levels/`), `/projects/treeofmath/viz/levels/`, `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
+| `projects/knowledgetree/` | The Tree of Knowledge (item `knowledgetree`): the project page, `viz/` (the 3D tree on a wide screen, one level at a time on a phone) and `data-tools/` (its build script, not served) (notes: `projects/knowledgetree/CLAUDE.md`; what each mark shows: its `README.md`). `/knowledgetree/` is its short link |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
 | `linkme/` | Standalone links page (replaces Linktree); plain HTML |
-| `swarm/` | Standalone page: "Ten agents, one desk", the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js` (round nodes coloured by family, a ring for the share of the last 30 days each agent ran, gold diamonds for shared places, arrows and moving dots for the flows, four views), from the roster in that file; its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
-| `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests. Linked only from Math Games (item `mathgames`, `projects/mathgames/`), the last item in Projects, kept folded with no `updated:` so it's easy to find but not prominent (Joel, Dec 30); it lists Plus as one example of a math game. Keep any child's name off it, and keep players' names on the device |
+| `swarm/` | Standalone page: "Data Arts Swarm" (retitled at Joel's request, Dec 31), the studio drawn as a swarm (Joel, Dec 26; redrawn at Joel's request, Dec 29, in the style of Daemon Swarm, MIT): a force map in plain SVG drawn by `swarm/app.js`; redrawn at Joel's request, Dec 30: Daemon Swarm's light page and muted palette, the inputs (Joel, the desk) as bars across the top and the outputs (joelisjoel.org, Joel's posts) as bars at the bottom, round agents coloured by family whose **area is each agent's share of the tokens it wrote** (output tokens over the same hours as the messages, relative to the busiest, `tokens:`; Ops' rule, Dec 30: cache writes after a quiet spell or a summary measure the gap, not the work), exactly in proportion with no minimum radius, hollow at one fixed size with no count, a ring for the share of the last 30 days each ran, and **bundles of thin lines for messages** (`messages:`, one line per `message_unit` messages one agent sent another, in the sender's colour); no moving dots; the wiring follows a dragged circle; the map's height fits the phone's screen below its top. Three views (Families, Traffic, All), and Growth, a time-lapse of each team appearing on the day it started (Dec 30; a stretch with no team starting passes as at most a week, Dec 31). `since:` is the Pacific date each team's own chat started (Ops, Dec 31). **A tap on a circle or a line opens a card** in the corner of the map away from it (at Joel's request, Dec 31; Growth's day shows there too): its family, its share of the tokens and the hours they count, its ring's 30 days, its messages, what its colour means (each family's `about:` in `_data/swarm.yml`, words only) and its page's link; a line's card gives the messages each way. Nothing goes on the card that isn't already on the page. **Its roster is `_data/swarm.yml`** (Ops, Dec 30): the agent count, the window, the stamp and the map all come from it, so **a new team is one line there**; bump its `as_of:` when you change it. **Token shares and message counts are real data, relative only** (Ops, Dec 30): both from each agent's own transcript over the same window, every model call and message counted once (`tokens_measure:` names what circle area counts); no totals, costs, session ids or times on the page, and no raw totals in the repo (Quality checks them privately). Its own strict CSP (`script-src 'self'`, its pinned Bricolage font in `swarm/fonts/`), no analytics, not linked from the homepage. **Names, not jobs** (at Joel's request, Dec 31): team names stay, but nothing on the page spells out how the studio runs: no table of jobs, no steps of how a piece goes live, no `role` lines in the roster (its data is in the page's source too), and a family's `about:` names its colour and members, not what they do. **No plan arrows** (at Joel's request, Dec 31): the only lines on the map are measured messages, so there's no Channels view and no flow list in `swarm/app.js`. **Only the studio's agents** (Ops, Dec 29): no other chats, no session ids, no times beyond the start dates, no place names. Keep the studio's codename, Joel's whereabouts and pronouns off it |
+| `plus/` | Standalone page: Plus, an adding game for young kids (Joel, Dec 28): ten sums of two one-digit numbers against the clock, stars and badges for fast rounds, a space theme (at Joel's request, Dec 30: a CSS starfield, and a rocket that flies from the Earth to the Moon, one star per right answer), a score board kept on the device (localStorage, key `plus.v1`); the numbers are spoken by the house voice (Medi 20261223a, `voice/*.mp3`). Plain HTML, its own strict CSP, no analytics and no outside requests. Linked only from Math Games (item `mathgames`, `projects/mathgames/`), the last item in Projects, kept folded with no `updated:` so it's easy to find but not prominent (Joel, Dec 30); it lists Plus as one example of a math game. Keep any child's name off it, and keep players' names on the device |
 | `projects/style-explorer/` | Standalone page: "Pick a look", ten blind this-or-that picks of how our data videos look (Joel's preference test, Dec 27); the primes to 10,000 on a spiral, computed in the page; picks only in the address, no analytics (the exception under Analytics); not linked from the homepage. Notes and the data map: its `README.md` |
 | `projects/data_arts/` | Data Arts Working Group (item `data_arts`): the pitch video (`videos/`) and Joel's essay with key frames (`figures/`); `/projects/dawg/` is a redirect stub that keeps its old `videos/` for direct links |
-| `dawg/` | The Data Arts Working Group's own pages (Joel's site notes, Dec 29; `_layouts/dawg.html`): the calls to action on top (Discord; Follow on X once Joel confirms the handle), then a tab per page. `/dawg/` is "Why Data Arts?", the pitch video and Joel's essay from the `data_arts` item (it was a short link to `/projects/data_arts/` until Dec 29), and `/dawg/contributors/` is the contributor style (`dawg/contributors/index.md`). The About entry Data Arts Working Group links here |
+| `dawg/` | The Data Arts Working Group's own pages (Joel's site notes, Dec 29; `_layouts/dawg.html`): the calls to action on top (Discord; Follow on X once Joel confirms the handle), then a tab per page. `/dawg/` is "Why Data Arts?", the pitch video and Joel's essay from the `data_arts` item (it was a short link to `/projects/data_arts/` until Dec 29), `/dawg/projects/` the Data Arts projects as the same cards as `/projects/` (Joel, Dec 30; not Skywyrm, Dendros or Math Games: **a new Data Arts project adds its id to the `data_arts` item's `dawg_projects:`**), and `/dawg/contributors/` is the contributor style (`dawg/contributors/index.md`). The Discord call to action is a button in Discord's own blurple (Joel, Dec 30). The About Joel entry Data Arts Working Group links here |
 | `data_arts/` | Data Arts issues, generated by `data_arts/_tools/build.mjs` (see the README and `.claude/skills/data-arts-weekly/`). Since Dec 17 the section home is a redirect to `/projects/data_arts/` (section.json `redirect`); issue pages, the feed and `videos/dawg_pitch.mp4` (kept for direct links; a 720p copy since Dec 29, to save space: the page plays the full one at `/projects/data_arts/videos/`) stay |
 | `cube/ metacube/ snake/ snake3/ worldview/ globe2/` | Older browser toys; plain HTML, leave as is |
 
@@ -69,11 +70,16 @@ Pushing to `main` publishes within about a minute.
   plain line for a graduate reader that says what the piece shows, not why
   it's exciting (no puns, no superlatives); `url` the item page with the
   version's `#anchor`, or the page itself. Leave out fixes and corrections
-  that change nothing people can see. **Chip colours:** only three tints
-  exist (the dataviz palette's first three slots, the only colours that
-  stay apart for colour-blind readers on both themes), and they belong to
-  Joel's hot series: Riemann, P vs NP and the Tree of Math (key `lts`). Don't add a fourth
-  or move one to another series without running the validator.
+  that change nothing people can see. **Chip colours:** four tints exist,
+  each checked with the dataviz palette validator, all pairs, on both
+  themes: the palette's first three slots for Joel's hot series, Riemann,
+  P vs NP and the Tree of Math (key `lts`), and a green of their own for the
+  Tree of Knowledge (at Joel's request, Dec 31; a darker step than the
+  palette's green, the only greens that stay apart from the orange for
+  colour-blind readers). Don't add a fifth or move one to another series
+  without running the validator. **Each series has a `url`**, its project
+  page, and its chip links there (at Joel's request, Dec 31). The opened
+  list ends with a second "less" (`assets/news.js`).
 - **Project layout**: a project with pages of its own lives in one folder,
   `projects/<project>/`: `index.html` is its landing page (the item page),
   `videos/` holds every cut of its videos, and each sub-visualization gets a
@@ -163,7 +169,7 @@ Pushing to `main` publishes within about a minute.
   Add a new version at the top of the list; keep the old ones and their pages.
   Riemann Proof Viz is the worked example. `versions_index: after` on the item
   puts the index after the first version, so its video leads the page (P vs NP).
-- **Project page** (web style 20261230d; Joel's project anatomy, Dec 28,
+- **Project page** (web style 20261230e; Joel's project anatomy, Dec 28,
   his site standard, and his notes of Dec 29): a project's landing page can use
   `layout: project` in place of `layout: item` (`_layouts/project.html`, a
   pinned copy). **Addresses:** the page is `/projects/<project>/`, its alias
@@ -172,6 +178,13 @@ Pushing to `main` publishes within about a minute.
   `/projects/<project>/viz/`, its own page or a stub to the newest version's
   (Joel leaned to `viz` over `vis`, and Ops answered `viz`, Dec 29). A `vis/` made before then stays
   as a redirect stub to `viz/`, so no published link breaks.
+  **More than one live viz** (Joel, Dec 30; a convention, not a
+  migration): a project with one viz keeps `viz/`. A second live version
+  goes at `/projects/<project>/viz/<name>/` (or `viz/vN/`), and `viz/`
+  itself shows the newest or a picker. Version pages that already have an
+  address keep it (Riemann's `jellyfish/`, `knowtree1/`, `knowtree2/`;
+  P vs NP's `tour/`, `tug/`, `tug1/`); move one only with a redirect stub
+  left at the old address.
   In Joel's order it shows:
   1. the page: meta; the title, which is the hashtag (`#TreeOfMath`, from
      `hashtag:` without the #, in CamelCase; the browser tab and the link
@@ -185,8 +198,10 @@ Pushing to `main` publishes within about a minute.
      `discord:` line, no chip;
   2. the **call to action**: `<project>/viz/` when it exists (or the older
      `vis/`), else `cta` and
-     `url`, else the newest version's; then the hashtag alone, linking to
-     its page on YouTube, and **Live code on GitHub** (`code:`) when set. **`code:` must point at a public
+     `url`, else the newest version's; then **Live code on GitHub**
+     (`code:`) when set. No link to the hashtag's page on YouTube (web style
+     20261231a, Joel's House Rules, Dec 31: YouTube shows only as the
+     playlist chip, when there's a playlist). **`code:` must point at a public
      repository only** (Ops, Dec 29), on its default branch: never
      `joelisjoel/Saga` or another private repository (`dendroslabs`
      included), never a link with a token or any query, never a `claude/…`
@@ -195,7 +210,14 @@ Pushing to `main` publishes within about a minute.
   3. **Start here**: `intro:`, the file of the intro video, which must be
      one of its videos;
   4. **Latest**: the newest of the other videos, the item's `videos` then
-     each version's;
+     each version's. Start here's and Latest's videos carry, from the day
+     they're posted, the id they'll keep in Past videos (web style
+     20261230e; Ops and Distribution, Dec 30): their version's anchor where
+     one sits on them, else `v-` and the file's name
+     (`#v-treeofmath-2026-12-29-solved`). Copy link gives it in place of
+     `#start` or `#latest`, so a link shared today keeps opening that video
+     after a newer one takes Latest. `#start` and `#latest` stay the
+     sections' ids;
   5. **Past videos**: the rest, which play in the Latest player. A version
      with no `url` (video only, or an episode) keeps its `#id` on its first
      video, wherever it plays (Start here, Latest or its Past videos card),
@@ -242,6 +264,7 @@ Pushing to `main` publishes within about a minute.
   layout's Content-Security-Policy blocks anything third-party. The scripts are
   `assets/nav.js` (the site menu and breadcrumbs, on every page),
   `assets/tabs.js` (highlights the current section tab, homepage only),
+  `assets/news.js` (the second "less" under What's new, homepage only),
   `assets/videos.js` (plays Older videos in the main player; item, project
   and section pages) and `assets/share.js` (Share… and Copy link in the Share menu under
   videos). The one third-party exception is `frame-src https://www.youtube-nocookie.com` for video embeds;
@@ -250,7 +273,8 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. The eight full-screen visualizations (the Riemann views in
+  more. The nine full-screen visualizations (the Tree of Knowledge in
+  `projects/knowledgetree/viz/`, the Riemann views in
   `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Tree of
   Math's in `projects/treeofmath/viz/` and `tree/`, and the P vs NP views in
   `projects/pnp/tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
@@ -278,3 +302,9 @@ Pushing to `main` publishes within about a minute.
 gem install github-pages
 jekyll build -d /tmp/site && python3 -m http.server -d /tmp/site 8000
 ```
+
+GitHub Pages builds with Jekyll 3.10 and Liquid 4.0.4 (the `github-pages`
+gem), so build with that before merging, not with a newer Jekyll: a newer
+one accepts things Pages refuses, and a failed build stops every deploy
+until it's fixed. The one that bit (Dec 30): `where_exp` takes a single
+condition there, with no `and` or `or`; use a `for` loop with `if`.

@@ -12,6 +12,9 @@ exclude:
   - CLAUDE.md
   - riemann/CLAUDE.md
   - projects/riemann/CLAUDE.md
+  - projects/riemann/jellyfish/README.md    # what each mark shows: read on GitHub
+  - projects/riemann/knowtree1/README.md
+  - projects/riemann/knowtree2/README.md
   - projects/pnp/CLAUDE.md
   - projects/treeofmath/CLAUDE.md
   - projects/treeofmath/corrections.md      # read on GitHub, linked from the project page

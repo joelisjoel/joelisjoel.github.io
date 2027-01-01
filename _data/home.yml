@@ -1039,7 +1039,7 @@ sections:
 
               More people: [39 landmark lemmas](/projects/riemann/knowtree2/#landmarks). The tree itself: [Knowledge tree 1](/projects/riemann/knowtree1/).
 
-              In the video, short files are drawn larger than their share (noted January 1, 2027).
+              A ball's size is its file's length, but short files are drawn too large (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: landau
@@ -1069,7 +1069,7 @@ sections:
               - **Zeros make waves.** Each zero adds a wave to the error in the prime
                 count. On the line it stays level; off the line it grows.
               - **The room under the limit is never negative.** Cut it into arrows and
-                lay them end to end. Then turn each arrow in time with a wave: the walk
+                lay them end to end. Turn each arrow in time with a wave: the walk
                 can only get shorter. In the video, 32 arrows from the real prime
                 count, under a limit we drew, get 7% as far when they're turned.
               - **So a growing wave needs a push.** Something steady would have to hold it
@@ -1081,7 +1081,7 @@ sections:
               nothing else can push down. That step follows
               [a paper by Masatoshi Suzuki](https://arxiv.org/abs/2411.07436) (2024).
 
-              In the video, short statements are drawn larger than their share (noted January 1, 2027).
+              A light's size is its statement's length, but short ones are drawn too large (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: steps
@@ -1122,7 +1122,7 @@ sections:
 
               The ten take 246 lines of Lean, without comments. See what each is there for in [Knowledge tree 2](/projects/riemann/knowtree2/).
 
-              In the video, short statements are drawn larger than their share (noted January 1, 2027).
+              A light's size is its statement's length, but short ones are drawn too large (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
@@ -1170,7 +1170,7 @@ sections:
               main idea in plain words, with details left out, and only some of the
               primes count.
 
-              In the video, short files are drawn larger than their share (noted January 1, 2027).
+              A ball's size is its file's length, but short files are drawn too large (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: whys

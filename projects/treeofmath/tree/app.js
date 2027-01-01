@@ -16,7 +16,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plural = (k, one, many) => `${fmt(k)} ${k === 1 ? one : many}`;
   // What changed after this tree's data (Dec 13, 2026). Which steps, and the files: ../riemann-steps.md
-  const RH_JAN = ' Two days before, OpenAI had released a claimed proof, with <a href="https://github.com/openai/math" target="_blank" rel="noopener">Lean files</a>, of the extended Riemann hypothesis, which includes RH; OpenAI’s paper isn’t refereed yet. By January 1, 2027, RH was a closed step in at least five problems on the site, through proofs adapted from those files.';
+  const RH_JAN = ' The day before, OpenAI had released a claimed proof of the extended Riemann hypothesis, which includes RH. The paper and its Lean files are in <a href="https://github.com/openai/math" target="_blank" rel="noopener">OpenAI’s repository</a>; the paper isn’t refereed yet. By January 1, 2027, RH was a closed step in at least five problems on the site, through proofs adapted from those files.';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -18,4 +18,4 @@ On Left to Solve a problem can be split into steps. A step is closed when it has
 
 **Why "at least five":** we checked the 30 problems we follow because they bear on the Riemann Hypothesis, not every problem on the site.
 
-**What this doesn't say:** OpenAI's paper, on the extended Riemann hypothesis, isn't refereed yet. A closed step means Lean accepted the files.
+**What this doesn't say:** OpenAI's paper, on the extended Riemann hypothesis, isn't refereed yet. It is dated December 11, 2026, and [OpenAI's history file](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/history.md) lists it under December 12. A closed step means Lean accepted the files.

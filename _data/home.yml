@@ -782,11 +782,11 @@ sections:
               The Riemann Hypothesis is a step in 19 problems' trees (its wordings
               were matched by hand). Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/)). On December 11, OpenAI
-              released a claimed proof, with Lean files, of the extended Riemann
-              hypothesis, which includes it
-              ([repository](https://github.com/openai/math)). OpenAI's paper isn't
-              refereed yet. By January 1, 2027, the Riemann Hypothesis was a closed
+              ([Riemann Proof Viz](/projects/riemann/)). On December 12, OpenAI
+              released a claimed proof of the extended Riemann hypothesis, which
+              includes it. The paper and its Lean files are in
+              [OpenAI's repository](https://github.com/openai/math); the paper
+              isn't refereed yet. By January 1, 2027, the Riemann Hypothesis was a closed
               step in at least five problems on Left to Solve, through proofs adapted
               from OpenAI's files
               ([which ones](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/riemann-steps.md)).

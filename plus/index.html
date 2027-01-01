@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Plus · Joel is Joel</title>
-<meta name="description" content="A quick adding game: fly a rocket to the Moon in ten sums. Scores stay on your device.">
+<meta name="description" content="A quick adding game at two levels: fly a rocket to the Moon in ten sums. Scores stay on your device.">
 <meta name="theme-color" content="#060b1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b1a'/%3E%3Cpath d='M27 12h10v15h15v10H37v15H27V37H12V27h15z' fill='%235FD3D6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="plus.css">
@@ -22,6 +22,10 @@
       <span id="meBest" class="me-best"></span>
     </div>
     <div id="shelf" class="shelf" aria-label="Badges"></div>
+    <div id="levels" class="levels" role="radiogroup" aria-label="Level">
+      <button class="level" type="button" role="radio" data-level="1" aria-checked="true" aria-label="Level 1: two one-digit numbers"><span class="lv-n">1</span><span class="lv-eg"><span class="ca">3</span>+<span class="cb">4</span></span></button>
+      <button class="level" type="button" role="radio" data-level="2" aria-checked="false" aria-label="Level 2: a one-digit and a two-digit number"><span class="lv-n">2</span><span class="lv-eg"><span class="ca">7</span>+<span class="cb">34</span></span></button>
+    </div>
     <button id="go" class="go" type="button" aria-label="Play"><span class="go-rocket">&#128640;</span></button>
     <div class="tools">
       <button id="toBoard" class="tool" type="button" aria-label="Scores" title="Scores">&#127942;</button>
@@ -60,9 +64,13 @@
 
   <section id="done" class="screen" hidden>
     <div id="doneWho" class="done-who"></div>
-    <div id="time" class="time"></div>
+    <div class="time-row"><div id="time" class="time"></div><div id="newBest" class="new-best" hidden aria-label="New best">&#127942;</div></div>
     <div id="stars" class="stars" aria-label="Stars"></div>
-    <div id="newBest" class="new-best" hidden>&#127942;</div>
+    <div class="mastery">
+      <div class="m-top"><span>Mastery</span><span id="mPct" class="m-pct">0%</span></div>
+      <div class="m-bar" aria-hidden="true"><div id="mFill" class="m-fill"></div><div id="mBest" class="m-best"><span>&#127942;</span></div></div>
+      <span id="mBestText" class="sr"></span>
+    </div>
     <div id="earned" class="earned" aria-label="New badges"></div>
     <div class="tools">
       <button id="again" class="go small" type="button" aria-label="Play again">&#8635;</button>
@@ -72,7 +80,7 @@
   </section>
 
   <section id="board" class="screen" hidden>
-    <h2 class="board-title" aria-label="Scores">&#127942;</h2>
+    <h2 id="boardTitle" class="board-title" aria-label="Scores">&#127942; <span id="boardLv" class="lv-chip"></span></h2>
     <ol id="boardList" class="board-list"></ol>
     <p id="boardEmpty" class="board-empty" hidden>&#128640;</p>
     <div class="tools">

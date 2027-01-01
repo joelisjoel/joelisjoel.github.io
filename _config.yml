@@ -21,3 +21,5 @@ exclude:
   - projects/knowledgetree/data-tools/      # the build script: in the repo, not served
   - projects/thought-balloons/CLAUDE.md
   - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served
+  - plus/CLAUDE.md
+  - plus/tools/                             # voice build and browser test: in the repo, not served

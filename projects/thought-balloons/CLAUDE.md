@@ -12,6 +12,8 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
 - When a daily goes up, its line in What's new links to its own card,
   `/projects/thought-balloons/#v-thought-balloons-YYYY-MM-DD` (the file's name
   after `#v-`). That address lasts, so older lines never change.
+- `moved.js`: sends a link to a replaced video's card to the new one's card.
+  Add a line there when a video is replaced under a new name.
 - Comparing busy and quiet days (weekends, holidays): Wikimedia's files leave
   out rows under 90 reads, and more rows clear that line on busy days. Count
   only rows that are there on nearly every day, or the change looks too big.

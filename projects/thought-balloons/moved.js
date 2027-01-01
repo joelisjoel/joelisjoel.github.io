@@ -4,7 +4,8 @@
   const moved = {
     '#v-thought-balloons-explainer-b': '#v-thought-balloons-explainer-d',
     '#v-thought-balloons-explainer-c': '#v-thought-balloons-explainer-d',
-    '#v-thought-balloons-2026-12-31': '#v-thought-balloons-2026-12-31b',
+    '#v-thought-balloons-2026-12-31': '#v-thought-balloons-2026-12-31c',
+    '#v-thought-balloons-2026-12-31b': '#v-thought-balloons-2026-12-31c',
   };
   const go = () => {
     const to = moved[location.hash];

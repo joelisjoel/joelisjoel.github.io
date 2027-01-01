@@ -1534,8 +1534,8 @@ sections:
             dates: Dec 26, 2026
             blurb: >-
               Start with the two-minute tug of war. Then seven short videos: what
-              each answer would have to prove, both cases, and the leading
-              lines of argument. Then a review of OpenGoat's approach.
+              each answer needs, both cases, and the leading lines of argument.
+              Then a review of OpenGoat's approach.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
@@ -1571,8 +1571,8 @@ sections:
               New here? The first video shows every claim for either side as
               one dot, and the researchers the claims cite. The others pair
               what experts have written with what
-              [OpenGoat](https://opengoat.com/pnp)'s fleet has built. Every
-              line has its source.
+              [OpenGoat](https://opengoat.com/pnp)'s fleet has built, with
+              sources.
 
               **Corrected, Dec 29 and Jan 1.** The first video and chapters
               2 to 6 showed too many claims open on December 12. New cuts are

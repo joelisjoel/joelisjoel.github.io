@@ -26,8 +26,8 @@ The field (Dec 12, and its replay):
 - Zone (field, end zone, stands): open, proved and in service to an open lemma, or out of play.
 - Distance to the middle, on the field: our score of how far up a lemma stands (0.12 for being open, up to 0.5 for the proved work under it, up to 0.38 for its reach: naming P vs NP, or how many open lemmas build on it).
 - Distance to the middle, in an end zone: service, the best strength of an open lemma it supports.
-- Size, brightness and halo of a field dot: strength, our score. The halo starts at 0.35 and the white center at 0.5.
-- Size and brightness of an end zone dot: service.
+- Size, brightness and halo of a field dot: strength, our score. Size isn't to scale: the radius is 1.4 + 3.6 × strength, in pixels with the whole field in view, so a strength of 0 still shows. The halo starts at 0.35 and the white center at 0.5.
+- Size and brightness of an end zone dot: service. Size isn't to scale here either: the radius is 0.9 + 2 × service, and every service of 0.6 or more looks the same.
 - Open ring near the goal line: a parked (blocked) lemma. Its distance is the same score, on a compressed scale.
 - Thin line: an open lemma rests on the lemma at the other end. Brighter means the open lemma is stronger.
 - Row in the stands: a slice of the record, as long as its count of lemmas out of play. Side color is proved, white is refuted, gray is withdrawn, always in that order.

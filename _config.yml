@@ -18,6 +18,7 @@ exclude:
   - projects/pnp/CLAUDE.md
   - projects/treeofmath/CLAUDE.md
   - projects/treeofmath/corrections.md      # read on GitHub, linked from the project page
+  - projects/treeofmath/riemann-steps.md     # the same
   - projects/knowledgetree/CLAUDE.md
   - projects/knowledgetree/README.md        # what each mark shows: read on GitHub
   - projects/knowledgetree/data-tools/      # the build script: in the repo, not served

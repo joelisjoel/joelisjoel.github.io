@@ -416,7 +416,11 @@ const skyMode = () => fadeMode() && S.mode === 'topics';
 const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), mat = new THREE.Matrix4(), col = new THREE.Color();
 const RMAX = 0.13;
 function radiusFor(views, ref) { return Math.max(0.0035, RMAX * Math.sqrt(views / ref)); }
-function heightFor(r, spread) { return 0.012 + r * 1.05 + 0.5 * Math.pow(clamp(spread), 0.75); }
+// Height is how far apart a balloon's readers are. The curve is flat at the start, so a topic
+// read in one country rests on the ground, then steep, so one read around the world stands
+// about twice as high as it used to (Jan 1, 2027; it was 0.5 * spread^0.75). It levels off
+// just under one Earth radius.
+function heightFor(r, spread) { return 0.012 + r * 1.05 + 0.95 * (1 - Math.exp(-Math.pow(clamp(spread) / 0.42, 1.6))); }
 // Noosphere: each halving lifts a balloon a step toward space.
 const FADE_STEP = 0.14, FADE_BASE = 0.03, FADE_MAX = 8;
 function fadeHeight(r, hv) { return FADE_BASE + r + FADE_STEP * Math.min(FADE_MAX, hv); }
@@ -721,7 +725,7 @@ function drawTag(text, sub, x, y, fs, hot, placed, force, star, nudge) {
   // V4: a pick's label that would cover another moves to the nearest free spot above
   // or below, with a thin line back to its balloon.
   const y0 = y; let bx = x - w / 2, by = y - h, box = [bx, by, bx + w, by + h];
-  if (nudge && hits(box)) {
+  if (nudge && (hits(box) || by < 2)) {
     for (const k of [-1, 1, -2, 2, -3, 3, -4]) {
       const ty = y0 - h + k * (h + 3), tb = [bx, ty, bx + w, ty + h];
       if (ty < 2 || ty + h > H - 2 || hits(tb)) continue;
@@ -857,7 +861,7 @@ let flight = null;
 function camDir() { return camera.position.clone().normalize(); }
 function fitHome() {
   const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-  homeDist = (camera.aspect < 0.8 ? 1.62 : 1.9) / Math.sin(Math.min(vf, hf) / 2);
+  homeDist = (camera.aspect < 0.8 ? 2.1 : 1.9) / Math.sin(Math.min(vf, hf) / 2);
 }
 function flyTo(lat, lon, dist, ms = 1300) {
   const to = unit(lat, lon);
@@ -1286,7 +1290,7 @@ function showWalk(i) {
   S.mode = 'topics'; S.lang = 'merged'; S.time = 'days'; S.height = 'spread'; S.kind = -1; setOverlay(null);
   S.t = nDays() - 1; setPlay(false); setupScrub();
   pop.hidden = true; S.follow = null;
-  if (s.b) { S.sel = s.b.id; const [la, lo] = latLon(s.b.dir); flyTo(la, lo, homeDist * (i === 3 ? 0.9 : 0.75)); }
+  if (s.b) { S.sel = s.b.id; const [la, lo] = latLon(s.b.dir); flyTo(la - (i === 3 ? 42 : i === 2 ? 20 : 0), lo, homeDist * (i === 3 ? 1 : 0.75)); }   // low and high, seen from the side
   else if (s.at) { S.sel = null; flyTo(s.at[0], s.at[1], homeDist * s.at[2]); }
   else { S.sel = null; flyHome(); }
   touch(); addr();
@@ -1430,15 +1434,15 @@ function buildTour() {
     select: [[0, local.id], [5.5, wide.id]],
     lines: [[0, `${D.table[local.key][1]} hangs low over ${localC}: ${localShare} of its readers are there.`],
       [5.5, `${D.table[wide.key][1]} floats high. It was read in ${wide.nc} countries, and its string drops to the average of where they are.`]] });
-  key(c.t0 + 2.2, lla - 4, llo - 6, 0.62); key(c.t0 + 5, lla, llo + 4, 0.58);
-  key(c.t0 + 8, wla - 10, wlo - 8, 0.95); key(c.t0 + 11, wla - 4, wlo + 6, 1.0);
+  key(c.t0 + 2.2, lla - 24, llo - 6, 0.7); key(c.t0 + 5, lla - 20, llo + 4, 0.66);   // from the side, where height shows
+  key(c.t0 + 8, wla - 46, wlo - 8, 1.0); key(c.t0 + 11, wla - 42, wlo + 6, 1.02);
 
   // 3. Colour shows its kind.
   c = ch({ title: 'Colour shows its kind', dur: 10, height: 'spread', time: [[0, L]], kindDim: 0.3,
     kindAt: [[0, 0], [1.2, 1], [2.4, 2], [3.6, 3], [4.8, 4], [6.0, 5], [7.2, -1]],
     lines: [[0, 'Pink is film and TV, violet music, orange news, cyan tech and science, green sport, blue places, history and ideas.'],
       [7.2, `On ${shortDay(D.meta.dates[L])}, film and TV took ${share(0)} of the balloons' views, news ${share(2)} and sport ${share(4)}. The chips below count them live.`]] });
-  key(c.t0 + 3, 30, -40, 0.88); key(c.t0 + 6.5, 36, -10, 0.84); key(c.t0 + 10, 40, 20, 0.9);
+  key(c.t0 + 3, 30, -40, 1.02); key(c.t0 + 6.5, 36, -10, 1.0); key(c.t0 + 10, 40, 20, 1.02);
 
   // 4. The year has seasons.
   const stops = [
@@ -1796,7 +1800,8 @@ function render(force) {
   const card = !$('walk').hidden || !$('tour').hidden || !pop.hidden || !$('welcome').hidden;
   document.body.classList.toggle('tb-card', card);
   document.body.classList.toggle('tb-popping', !pop.hidden);
-  const wantOff = W < 560 ? H / 2 - freeBand().mid : 0;
+  // Unless a balloon's own card is open, it sits lower still, to leave the tall, widely read balloons room.
+  const wantOff = W < 560 ? H / 2 - freeBand().mid - (pop.hidden ? 54 : 0) : 0;
   if (Math.abs(wantOff - offY) > 0.5) { offY += (wantOff - offY) * 0.18; needs = true; } else offY = wantOff;
   if (Math.abs(offY) > 0.5) camera.setViewOffset(W, H, 0, offY, W, H); else camera.clearViewOffset();
   updateBalloons();

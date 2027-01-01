@@ -9,7 +9,7 @@ Every mark is data unless it says "layout only". The data is in `data/tree.json`
 | Mark | Shows | Where it's drawn |
 |---|---|---|
 | A bar | one statement: a theorem, a definition, a type or an instance | `tree.js` |
-| A bar's width | the lines of Lean it carries: its own, plus everything under it | `tree.json` |
+| A bar's width | the lines of Lean it carries: its own, plus everything under it. A lit bar is drawn at least 3 pixels wide and any other at least half a pixel, so the thinnest can look wider than their share | `tree.json` |
 | What a bar hangs under | the last result that every chain of uses from the theorem passes through (the dominator tree). Everything under a bar is there only to prove it | `tree.json` |
 | Order from left to right | the widest first | layout only |
 | A color, "What people know" | the statement's file: what the file's own note says is known. **Gold:** the result. **Orange:** the new argument. **Green:** known results in new files. **Blue:** known theory. **Grey:** no note | `tree.json` |

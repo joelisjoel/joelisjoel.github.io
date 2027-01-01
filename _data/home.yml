@@ -104,7 +104,7 @@ whats_new:
       series: tb
       title: "What is Earth reading, and where?"
       subtitle: "How to read the globe, told through the Artemis II mission: what a balloon's size, place and height mean."
-      url: /projects/thought-balloons/#v-thought-balloons-explainer-c
+      url: /projects/thought-balloons/#v-thought-balloons-explainer-d
     - date: 2026-12-31
       series: pnp
       title: "What happens when an idea is wrong?"
@@ -114,7 +114,7 @@ whats_new:
       series: tb
       title: "What did all of Earth read in 2026?"
       subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
-      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31
+      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31b
     - date: 2026-12-30
       series: knowledge
       title: "The Tree of Knowledge"
@@ -437,7 +437,7 @@ sections:
       - id: thought-balloons
         title: Thought Balloons
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-31
+        updated: 2027-01-01
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
@@ -445,7 +445,7 @@ sections:
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
         # The video under Start here
-        intro: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+        intro: /projects/thought-balloons/videos/thought-balloons-explainer-d.mp4
         # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
@@ -476,15 +476,15 @@ sections:
             cta: Explore the globe
             # Shown until the version has a video (rendered from the page, panels hidden)
             image: /images/versions/thought-balloons-globe.jpg
-            # The explainer: Saga bundle thought-balloons-explainer-c (the 1920x1080
+            # The explainer: Saga bundle thought-balloons-explainer-d (the 1920x1080
             # master isn't hosted; this 1280x720 site copy is the file of record)
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
-              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31.mp4
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31b.mp4
                 date: 2026-12-31
                 note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
-              - file: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer-d.mp4
                 date: 2026-12-31
                 note: "What is Earth reading, and where? How to read the globe, told through Artemis II: a balloon's size is its reads, its place is the average of its readers, and its height is how far apart they are (1:40)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-30.mp4
@@ -643,7 +643,8 @@ sections:
             proof, flagged ones included. The tree and the newer videos tell
             them apart.
           - They filed about a thousand problems under "no field yet" by
-            mistake. The December 26 video says 3,288; it was 2,316. Logic went
+            mistake (corrected December 27). The December 26 video says 3,288; it
+            was 2,316. Logic went
             from 64% closed to 77%, not 73% to 86%. In the bars of new work,
             logic is 468, not 294, and no field yet is 15, not 524.
             [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
@@ -712,10 +713,10 @@ sections:
               but not vetted; in number theory, 22%.
 
               **A flag isn't the end.** Left to Solve has rewritten the Lean
-              statements of 814 problems. 388 of those had been flagged, and
-              349 of the 388 already have an accepted proof of the new
-              statement. Nobody has vetted those yet. Each keeps its place on
-              the tree, and its card says the statement was corrected.
+              statements of 814 problems. 388 of those would otherwise be red
+              here, and 349 of the 388 already have an accepted proof of the
+              new statement. None of those is vetted yet. Each keeps its place
+              on the tree, and its card says the statement was corrected.
 
               **To go around**, tap any branch, on a phone too. The tree turns
               to it and makes room for it, with what it grows from and what
@@ -745,18 +746,9 @@ sections:
             more: |
               These videos show an earlier look; two newer ones replace them. They
               say "closed" for every accepted proof, flagged ones included. The
-              tree above tells them apart.
-
-              **Corrected December 27:** we filed about a thousand problems under
-              "no field yet" by mistake. The Dec 26 video says 3,288; it was
-              2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
-              of new work: logic is 468, not 294; no field yet is 15, not 524.
-              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
-
-              Both Dec 26 videos first said one proof in four was reviewed. It's
-              one in three. In the wide ones, "yesterday" means the day before.
-              Run
-              [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
+              tree above tells them apart. Some of their numbers were wrong, and
+              [the corrections](/projects/treeofmath/#math) are further down this
+              page.
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026
@@ -795,10 +787,14 @@ sections:
               The Riemann Hypothesis is a step in 19 problems' trees (its wordings
               were matched by hand). Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/)). No proof on the site can use
-              it yet: the checker imports only
-              [Mathlib](https://github.com/leanprover-community/mathlib4), which
-              states RH without proving it.
+              ([Riemann Proof Viz](/projects/riemann/)). On December 12, OpenAI
+              released a claimed proof of the extended Riemann hypothesis, which
+              includes it. The paper and its Lean files are in
+              [OpenAI's repository](https://github.com/openai/math); the paper
+              isn't refereed yet. By January 1, 2027, the Riemann Hypothesis was a closed
+              step in at least five problems on Left to Solve, through proofs adapted
+              from OpenAI's files
+              ([which ones](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/riemann-steps.md)).
 
       - id: riemann
         title: Riemann Proof Viz
@@ -857,7 +853,7 @@ sections:
             source:
               - repo: lsernau/grh-lean
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
-                path: grh/src/Lib/Weil
+                path: grh/src/Lib
                 note: the files on lifts, in the readable edition, Nov 25
             more: |
               A lift takes one symmetric pattern, adds it up, and gets another.

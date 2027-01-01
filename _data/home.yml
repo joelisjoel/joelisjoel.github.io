@@ -65,6 +65,11 @@ whats_new:
     dawg: { name: Data Arts, url: /projects/data_arts/ }
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
+    - date: 2027-01-02
+      series: pnp
+      title: "Is anyone winning P vs NP?"
+      subtitle: "Four fair counts of the same record, and the bigger number changes sides every time."
+      url: /projects/pnp/tour/#where
     - date: 2027-01-01
       series: riemann
       title: "One side is enough"
@@ -1423,7 +1428,7 @@ sections:
       - id: pnp
         title: PequalsNP Lemma Visualizer
         meta: Visualization · 5 versions · 2026
-        updated: 2027-01-01
+        updated: 2027-01-02
         hashtag: PvsNP
         # The deck's tagline here repeats Skywyrm's; this one is a draft
         blurb: >-
@@ -1552,12 +1557,12 @@ sections:
                 note: "Is OpenGoat getting closer? A review. 3:31."
                 share: false
               - file: /projects/pnp/videos/pnp-tour-0.mp4
-                date: Dec 27, 2026
-                note: "Chapter 0 of the tour: where it stands. 3:29."
+                date: Jan 2, 2027
+                note: "Chapter 0 of the tour: is anyone winning? 1:52."
                 share: false
             stats:
               - n: "9"
-                label: "videos, 23 minutes in all: a start, seven chapters and a review"
+                label: "videos, 21 minutes in all: a start, seven chapters and a review"
               - n: "8"
                 label: "lines of argument compared: six for P ≠ NP, two for P = NP"
               - n: "0"
@@ -1579,8 +1584,8 @@ sections:
               up, and [the tour says what changed](/projects/pnp/tour/). The
               Dec 29 cut of the first video said 905 were open, with a pull of
               170 to 38. The claims' own pages give at least 922, and about
-              174 to 38. Chapter 0's December 13 pull scores are probably too
-              high.
+              174 to 38. Chapter 0's video before Jan 2 gave December 13 pull
+              scores that are probably too high.
 
               No number of lemmas proves either side. The counts show where
               the work is, not who is right.

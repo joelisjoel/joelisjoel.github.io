@@ -120,6 +120,17 @@ show grey.
 
 ## Knowledge tree 1: the knowledge stack (`knowtree1/`)
 
+**Since Jan 1, 2027 (at Joel's request, Dec 31), on all three views:** opening
+a popup never moves the picture. On a phone the card lies over the top panel,
+scrolls, and stays off what was tapped; on a wide screen it moves to the left
+side when the tapped file is under it. Don't tie the camera to the popup again.
+In the 3D tree only: lit balls (`viz.balls`, drawn by `../jellyfish/viz.js`; the
+Jellyfish doesn't set it) whose area is in proportion to the file's lines of
+Lean, nothing added (`BALL`; the key and About say so), a few file names near the
+tap (`placeNames()`), and **Fly** (`flight.js`): hold the pad and turn the phone
+to look, slide the thumb to move, let go to stop. Motion is asked for only from
+the tap on Fly, is never stored or sent, and everything works without it.
+
 Added Dec 4 after Joel pointed out that height on the map is import depth,
 not how hard a file is (it was `/riemann/stack/` until Dec 12). `knowtree1/`
 is a separate page (`stack.js`, the jellyfish's renderer
@@ -178,8 +189,8 @@ lemmas and people are computed. Add a lemma only when its own name, note or
 file note names the person, theorem or paper (the checks are in dendroslabs
 `video/riemann-hs/research/LANDMARKS.md`). Name things exactly in labels: a
 lemma, a file, an import, a Mathlib topic, never "a ball" or "a dot" alone. Rings hide during the walk. The
-trail above the tree follows the open statement, and on a phone the panel at
-the top shrinks while a popup is open, so the tree stays in view.
+trail above the tree follows the open statement. On a phone the card covers
+the panel and the trail, and stops above the bar you tapped (`placePop()`).
 "Copy link to this view" (in each popup, and "Link" in
 the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the

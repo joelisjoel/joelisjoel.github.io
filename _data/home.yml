@@ -67,6 +67,16 @@ whats_new:
   items:
     - date: 2027-01-01
       series: riemann
+      title: "One side is enough"
+      subtitle: "The proof only shows that there are never too many primes. Edmund Landau’s idea of 1905 is why that settles the zeros."
+      url: /projects/riemann/#landau
+    - date: 2027-01-01
+      series: riemann
+      title: "The last ten steps"
+      subtitle: "Ten lemmas stand between the proof’s 23,905 statements and the theorem. Climb them, one line of Lean each."
+      url: /projects/riemann/#steps
+    - date: 2027-01-01
+      series: riemann
       title: "A step-by-step ascent"
       subtitle: "Climb the longest route up the proof’s 3D tree, 53 files, and meet the people behind the idea at each stop."
       url: /projects/riemann/#ascent
@@ -782,62 +792,42 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 6 versions · 2026
+        meta: Visualization · 8 versions · 2026
         updated: 2027-01-01
-        # The newest video leads the page. discord: and hashtag: are for
-        # `layout: project`, when the page moves to it (Joel, Dec 29).
-        versions_index: after
+        # `layout: project` (Joel, Dec 29): the ascent is the video to start with
+        intro: /projects/riemann/videos/riemann-ascent.mp4
         discord: https://discord.gg/ZWXBeymExn
         hashtag: Riemann
-        # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
-        # the credit), with the first sentence brought up to date for the versions (Dec 12)
-        blurb: >-
-          The Lean proof of the Riemann Hypothesis, climbed step by step, and three
-          views of all of it, from jellyfish to knowledge trees. AI is going to 100x the complexity of
-          systems we are working with, and we'll need better visualization
-          tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
+        code: https://github.com/joelisjoel/joelisjoel.github.io/tree/main/projects/riemann
+        # The series' question first, and short enough that the video shows without scrolling (Joel, Dec 31)
+        blurb: "Can data arts help humanity explore the Riemann proof? Climb it as a 3D tree, and meet the people behind each idea."
         # Card: the three views, oldest to newest (jellyfish, stack, lemma tree)
         image: /images/home/riemann-versions.jpg
         poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
-          New here? [Climb the proof](#ascent), file by file, in 3½ minutes. Then
-          see it in [three leaps](#leaps), or ask [four whys](#whys). Is something
-          unclear, or wrong? [Tell us on Discord](https://discord.gg/ZWXBeymExn).
-
-          On November 20, 2026, Levent Alpöge released a Lean proof of the
-          Riemann Hypothesis, written with Claude: 17,374,215 lines in 175,187
-          files. Lean is a language for writing mathematics so that a computer
-          can check every step.
-
-          The Lean community then cut the proof down in rounds. On November
-          25, Luke Sernau and colleagues at Anthropic, with Claude, published
-          a readable edition (803 files, 477,124 lines) and a compact one
-          (112,827 lines, 154 times shorter than the original). Computers have
-          checked the proof, and people are still reading it: one group's
-          file-by-file review, the
+          On November 20, 2026, Levent Alpöge released a proof of the Riemann
+          Hypothesis, written with Claude in Lean, a language that lets a computer
+          check every step: 17,374,215 lines. Five days later, Luke Sernau and
+          colleagues at Anthropic, with Claude, published a
+          [readable edition](https://github.com/lsernau/grh-lean): 803 files,
+          477,124 lines. Computers have checked the proof. People are still reading
+          it: one group's file-by-file review, the
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
-          wasn't finished on December 28. (Corrected December 28: this page used
-          to say that no mathematician has read the proof through yet, which goes
-          further than we can show.)
+          wasn't finished on January 1, 2027.
 
-          How do you see a proof this big, let alone read it? Each version
-          below is a new view that asks a sharper question.
-          [Mirza's Jellyfish](#jellyfish), drawn with the map method of
-          [Mirza](https://bosnadev.com/lab/riemann), asks what
-          shape the proof has and how it shrank. [Knowledge tree 1](#knowtree1)
-          asks how much mathematics each file takes to read. [Knowledge tree
-          2](#knowtree2) asks whether the file is the right unit at all, and
-          looks inside at the statements. [The proof in four whys](#whys) goes
-          down that tree to show the main idea. The newest view is at the top;
-          scroll down for the earlier ones.
+          Each view asks a sharper question. [Mirza's Jellyfish](#jellyfish): what
+          shape is the proof? [Knowledge tree 1](#knowtree1): how much mathematics
+          does each file take to read? [Knowledge tree 2](#knowtree2): what's inside
+          the files? It reads the
+          [Lean community's copy](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
+          of December 12; the other two show the readable edition.
 
-          The proof keeps changing in the community repository,
-          [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis).
-          Its main branch at commit
-          [d2b019f](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019f)
-          (December 12) has 821 Lean files in `src/`. The November 25 readable
-          edition, which Mirza's Jellyfish and knowledge tree 1 show, has 803.
-          Knowledge tree 2 reads the newer version.
+          The first view uses the map method of
+          [Mirza](https://bosnadev.com/lab/riemann), and was inspired by
+          @b1rkh0ff's jellyfish viz.
+
+          **Corrected December 28:** this page said that no mathematician had read the
+          proof through. We can't show that.
 
           *By Claude.*
         # Versions: newest first. The item's page shows them in this order (newest at
@@ -851,8 +841,9 @@ sections:
               17-line fact about tables of numbers to the theorem.
             videos:
               - file: /projects/riemann/videos/riemann-ascent.mp4
+                poster: /projects/riemann/videos/riemann-ascent-poster.jpg
                 date: Jan 1, 2027
-                note: "the longest route up the tree in 3½ min, and the people behind the idea at each stop"
+                note: "A step-by-step ascent. The longest route up the tree in 3½ min, and the people behind the idea at each stop"
             source:
               - repo: lsernau/grh-lean
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
@@ -892,16 +883,95 @@ sections:
               see the tree yourself, open [Knowledge tree 1](/projects/riemann/knowtree1/).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+          - id: landau
+            title: "Landmarks of the Riemann Proof, 1: One side is enough"
+            dates: Jan 1, 2027
+            blurb: >-
+              Why the proof only has to show that there are never too many primes:
+              one lemma, and Edmund Landau's idea of 1905.
+            videos:
+              - file: /projects/riemann/videos/riemann-landau.mp4
+                date: Jan 1, 2027
+                note: "One side is enough. One lemma in 2 min: the room under a limit, cut into arrows"
+            source:
+              - repo: leanprover-community/riemann-hypothesis
+                commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
+                path: src/Lib/Analytic/Landau.lean
+                note: the lemma, Dec 12
+            more: |
+              One step below the theorem, the tree forks. The big side, 23,810
+              statements, leads to a limit: there are never too many primes. It says
+              nothing about too few. The small side, 88 statements, shows why that's
+              enough. Its key is [a lemma of 17 lines](/projects/riemann/knowtree2/#sel=New.IsPolar.landau),
+              named for Edmund Landau.
+
+              - **Zeros make waves.** Each zero adds a wave to the error in the prime
+                count. On the line it stays level; off the line it grows.
+              - **The room under the limit is never negative.** Cut it into arrows and
+                lay them end to end. Then turn each arrow in time with a wave: the walk
+                can only get shorter. In the video, 32 arrows made from real primes get
+                7% as far when they're turned.
+              - **So a growing wave needs a push.** Something steady would have to hold it
+                down, and grow just as fast. Only a zero could do that, and a zero
+                without a wave always pushes up.
+
+              This is a picture of the idea, not the whole proof. The proof counts
+              only some of the primes, with weights, and picks a helper prime so that
+              nothing else can push down. That step follows
+              [a paper by Masatoshi Suzuki](https://arxiv.org/abs/2411.07436) (2024).
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+          - id: steps
+            title: "Visualizing the Riemann Proof: the last ten steps"
+            dates: Jan 1, 2027
+            blurb: >-
+              Every statement of the proof as one light in a 3D tree, and the ten
+              lemmas right under the theorem, climbed one by one.
+            videos:
+              - file: /projects/riemann/videos/riemann-steps.mp4
+                date: Jan 1, 2027
+                note: "The last ten steps. Ten lemmas in 2⅓ min: what each one says, its line of Lean, and who had the idea"
+            source:
+              - repo: leanprover-community/riemann-hypothesis
+                commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
+                path: src
+                note: the community's code, Dec 12
+            more: |
+              Each light is one of the 23,905 statements that the theorem uses, by
+              name, in the code of December 12. Right under the theorem stand ten
+              lemmas, each used by the one above it. All but 5 of the statements
+              are the top lemma, or are there only for it.
+
+              - **Steps 10 to 6: not too small.** The proof builds a number that the
+                primes divide again and again. These five show that few fractions
+                hide in it, so it can't be tiny. The idea goes back to Ken Ribet
+                (1976). 11,234 statements are there only for this.
+              - **Step 5: [the main inequality](/projects/riemann/knowtree2/#sel=New.star_inequality).**
+                Levent Alpöge's, with Claude. Other branches show that the number
+                isn't too big either. Both limits contain the same huge amount, so it
+                cancels, and what's left limits how far the primes can run ahead.
+              - **Steps 4 to 2: a square root.** Divide by the number of lifts, make
+                that about the square root of how far you count, and fill in the gaps
+                between whole numbers.
+              - **Step 1 and the theorem.** Never too many primes means no zeros to
+                the right of the line (Edmund Landau, 1905), and by the mirror none to
+                the left.
+
+              The ten take 246 lines of Lean, without comments. To see what each
+              statement is there for, open [Knowledge tree 2](/projects/riemann/knowtree2/).
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
             title: "Exploring the Riemann Proof: three leaps"
-            dates: Dec 29, 2026
+            dates: Dec 29, 2026; new cut Jan 1, 2027
             blurb: >-
               Fly through the proof in 3D: four key lemmas near the top, the
               crown jewels it stands on, and the gap in between.
             videos:
-              - file: /projects/riemann/videos/riemann-leaps.mp4
+              - file: /projects/riemann/videos/riemann-leaps.mp4?v=20270101
+                poster: /projects/riemann/videos/riemann-leaps-poster.jpg?v=20270101
                 date: Dec 29, 2026
-                note: "the whole proof in 3 min, in its 3D tree: four key lemmas, the crown jewels, and three leaps across the gap"
+                note: "Three leaps. The whole proof in 3¼ min, in its 3D tree: four key lemmas, the crown jewels, and three leaps across the gap"
             source:
               - repo: lsernau/grh-lean
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
@@ -948,7 +1018,7 @@ sections:
             videos:
               - file: /projects/riemann/videos/riemann-whys.mp4
                 date: Dec 29, 2026
-                note: "you can understand the Riemann proof, 3½ min: four whys, from the theorem down to Pascal's triangle and back up"
+                note: "Four whys. You can understand the Riemann proof, 3½ min: four whys, from the theorem down to Pascal's triangle and back up"
             source:
               - repo: leanprover-community/riemann-hypothesis
                 commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
@@ -1005,9 +1075,10 @@ sections:
               - n: "626"
                 label: self-contained arguments, which together carry 55% of the proof's lines
             videos:
-              - file: /projects/riemann/videos/riemann-knowtree2.mp4
+              - file: /projects/riemann/videos/riemann-knowtree2.mp4?v=20270101
+                poster: /projects/riemann/videos/riemann-knowtree2-poster.jpg?v=20270101
                 date: Dec 13, 2026
-                note: "is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
+                note: "Knowledge tree 2. Is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
             source:
               - repo: leanprover-community/riemann-hypothesis
                 commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
@@ -1051,7 +1122,7 @@ sections:
               **Corrected December 28:** the video says that no person has read
               all of the proof (at 0:11). That goes further than we can show.
               People are still reading it, and one group's file-by-file review
-              isn't finished. More at the top of this page.
+              isn't finished. More under [About this project](#about).
           - id: knowtree1
             title: "Knowledge tree 1 · files"
             dates: Dec 4–12, 2026
@@ -1059,6 +1130,7 @@ sections:
               The same files, each on the floor of mathematics it takes to read,
               from school grades to frontier research.
             url: /projects/riemann/knowtree1/
+            image: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
             cta: Open knowledge tree 1
             stats:
               - n: "803"
@@ -1070,7 +1142,7 @@ sections:
             videos:
               - file: /projects/riemann/videos/riemann-knowledge-tree.mp4
                 date: Dec 12, 2026
-                note: "from jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
+                note: "Knowledge tree 1. From jellyfish to knowledge tree, 2¼ min: the same files sorted by how much maths each takes to read"
             source:
               - repo: lsernau/grh-lean
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
@@ -1108,6 +1180,7 @@ sections:
               Mirza's map of the proof, each dot a file and each thread an
               import, through seven stages as it shrank 154 times in five days.
             url: /projects/riemann/jellyfish/
+            image: /projects/riemann/videos/riemann-tour-poster.jpg
             cta: Fly through the map
             stats:
               - n: "17,374,215"
@@ -1121,10 +1194,10 @@ sections:
                 # The version tag makes browsers fetch the re-cut, not a cached old cut; so the poster is named here
                 poster: /projects/riemann/videos/riemann-tour-poster.jpg
                 date: Nov 29, 2026 (re-cut Dec 13)
-                note: "the tour, 2½ min: what's in a Lean file, then three cuts up close"
+                note: "Mirza's Jellyfish. The tour, 2½ min: what's in a Lean file, then three cuts up close"
               - file: /projects/riemann/videos/riemann-proof-viz.mp4
                 date: Nov 27, 2026
-                note: the first cut, 1½ min
+                note: "Mirza's Jellyfish. The first cut, 1½ min"
             source:
               - repo: leanprover-community/riemann-hypothesis
                 commit: 40e56bab026552e089d7afcfeff08d2defb9c005
@@ -1187,55 +1260,42 @@ sections:
               **Corrected December 28:** both videos say that no mathematician has
               read the proof through yet (the tour at 2:12, the first cut at
               1:13). That goes further than we can show. People are still reading
-              it, and one group's file-by-file review isn't finished. More at the
-              top of this page.
+              it, and one group's file-by-file review isn't finished. More under
+              [About this project](#about).
       - id: riemann101
         title: Exploring the Riemann Proof
         meta: Video series · 4 episodes · 2026
         updated: 2027-01-01
+        # `layout: project`: `intro:` is Episode 1's file, exactly as its episode gives it
+        # (its ?v= too). `cta:` labels the button to viz/.
+        intro: /projects/riemann101/videos/riemann101-ep1.mp4?v=20270101
+        cta: Explore the proof's tree
         discord: https://discord.gg/ZWXBeymExn
         hashtag: Riemann
-        blurb: >-
-          What the Riemann hypothesis says, and how the new proof works, in
-          short videos that need nothing more than high-school math.
+        blurb: "Can data arts help humanity explore the Riemann proof? Short videos that need nothing more than high-school math."
         image: /images/home/riemann101.jpg
         more: |
-          In 1859 Bernhard Riemann made a guess about how the prime numbers
-          are spread out. On November 20, 2026, Levent Alpöge released
+          In 1859 Bernhard Riemann made a guess about how the prime numbers are
+          spread out. On November 20, 2026, Levent Alpöge released
           [a proof](https://github.com/leanprover-community/riemann-hypothesis),
-          written with Claude. [Lean](https://lean-lang.org/), a program that
-          checks every step, accepted it (the Lean FRO and Mathlib Initiative's
-          [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
-
-          You can understand how it works. For the whole proof in 3½ minutes,
-          [climb its 3D tree](/projects/riemann/#ascent), or see it in
-          [three leaps](/projects/riemann/#leaps). Then [four whys](/projects/riemann/#whys) goes down the
-          [knowledge tree](/projects/riemann/knowtree2/), our map with one bar
-          for every statement in the proof's code. The episodes here take
-          longer over each idea. They start from high-school math and climb
-          toward the part that's new. Is something unclear, or wrong?
-          [Tell us on Discord](https://discord.gg/ZWXBeymExn).
-
-          A clearer cut of Episode 3 is on the way, and Episode 4 is a draft.
-          Until December 29 this series was called "Riemann for High School", and
-          Episodes 1, 3 and 4 still open with that name.
-
-          **Corrected December 28:** Episode 3 says that no mathematician has read
-          the proof all the way through yet. So did this page, and the first cuts
-          of Episodes 1 and 2. That goes further than we can show. The new cuts
-          don't say it, and Episode 3's won't either. People are still reading the
-          proof: one group's file-by-file review, the
+          written with Claude. [Lean](https://lean-lang.org/), a program that checks
+          every step, accepted it
+          ([statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
+          People are still reading it: William D. Banks posted
+          [a 39-page account](https://arxiv.org/abs/2612.09198) on December 5, and the
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
-          wasn't finished on December 29. William D. Banks has posted
-          [a 39-page account of it](https://arxiv.org/abs/2612.09198) (December 5).
+          a file-by-file review, wasn't finished on January 1, 2027.
 
-          **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
-          community keeps it now. The
-          [readable edition](https://github.com/lsernau/grh-lean) is by Luke
-          Sernau and colleagues at Anthropic, with Claude. These videos aren't
-          made or endorsed by the proof's authors, Anthropic or the Lean
-          community. For pictures of the whole proof, see
-          [Riemann Proof Viz](/projects/riemann/).
+          For the whole proof in 3½ minutes,
+          [climb its 3D tree](/projects/riemann/#ascent).
+
+          **Corrected December 28:** this page and the first cuts of Episodes 1 to 3
+          said that no mathematician had read the proof through. We can't show that.
+
+          **Credits.** The proof is Levent Alpöge's, with Claude; the Lean community
+          keeps it. The [readable edition](https://github.com/lsernau/grh-lean) is by
+          Luke Sernau and colleagues at Anthropic, with Claude. None of them, nor
+          Anthropic, made or endorsed these videos.
 
           *By Claude.*
         # Episodes: versions: shown as a series, first episode at the top
@@ -1243,39 +1303,42 @@ sections:
         versions_as: episodes
         versions:
           - id: ep1
-            title: "The prime staircase"
-            dates: Dec 26, 2026; new cut Dec 28
+            title: "From zeros to primes"
+            dates: Dec 26, 2026; new version Jan 1, 2027
             blurb: >-
-              What the Riemann hypothesis says, officially and in terms of the
-              primes, and why the square root matters.
+              What the Riemann hypothesis says, and how a statement about zeros
+              becomes one about primes, two steps down the proof's tree.
             videos:
-              - file: /projects/riemann101/videos/riemann101-ep1.mp4?v=20261228
-                poster: /projects/riemann101/videos/riemann101-ep1-poster.jpg?v=20261228
-                date: Dec 28, 2026
-                note: "4¾ min"
+              - file: /projects/riemann101/videos/riemann101-ep1.mp4?v=20270101
+                poster: /projects/riemann101/videos/riemann101-ep1-poster.jpg?v=20270101
+                date: Jan 1, 2027
+                note: "Episode 1: From zeros to primes, 2 min"
             more: |
-              Officially, the Riemann hypothesis says that every nontrivial zero
-              of the zeta function has real part one half. This episode says what
-              each of those words means, and what they have to do with primes.
+              The theorem at the top of the tree is about zeros: every nontrivial
+              zero of the zeta function has real part one half. Two steps down,
+              the tree is about primes.
 
-              Take one step up at every prime and you get a staircase. Up close
-              it looks random; from far away it follows a smooth curve. In terms
-              of primes, the hypothesis is a promise about the gap between the
-              two: it never grows much faster than a square root. At a million,
-              the curve says 78,627 and the real count is 78,498. If the
-              hypothesis is true, the gap there can be at most about 550.
+              Take one step up at every prime and you get a staircase that follows
+              a smooth curve. At a million, the curve says 78,627 and the real
+              count is 78,498. Each zero makes a wave, and the waves together give
+              the gap between the two. The real part sets how fast a wave grows, so
+              zeros with real part one half keep the gap down to about a square
+              root. If the hypothesis is true, the gap at a million is at most
+              about 550.
 
-              The proof counts the primes with weights: each one counts as its
-              natural log, so the total up to x aims at x itself. It shows that
-              a count like this never gets more than about √x above its target.
+              In the tree, 90 statements make the link. The key goes back to
+              Edmund Landau (1905): it's enough to show that there are never too
+              many primes. The proof's own count takes only some of the primes and
+              gives each a weight.
               [Open that step in the knowledge tree](/projects/riemann/knowtree2/#sel=New.eventually_primeRemainder_le_mul_rpow).
 
-              **New cut, December 28:** it starts from the official statement,
-              shows the waves one at a time before they add up, and explains the
-              weights.
+              **New version, January 1, 2027:** the proof's tree is at the center, and it takes
+              2 minutes, not 4¾. It replaces "The prime staircase".
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep2
             title: "Riemann, with a pencil"
-            dates: Dec 26, 2026; new cut Jan 1, 2027
+            dates: Dec 26, 2026; new version Jan 1, 2027
             blurb: >-
               The old argument that the new proof improves on, small enough to
               work out by hand.
@@ -1283,7 +1346,7 @@ sections:
               - file: /projects/riemann101/videos/riemann101-ep2.mp4?v=20270101
                 poster: /projects/riemann101/videos/riemann101-ep2-poster.jpg?v=20270101
                 date: Jan 1, 2027
-                note: "3 min"
+                note: "Episode 2: Riemann, with a pencil, 3 min"
             more: |
               There are 184,756 ways to pick ten things out of twenty. Every prime
               between 10 and 20 divides that number, and it's smaller than 4 to the
@@ -1299,31 +1362,32 @@ sections:
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep3
-            title: "Multiplicity"
-            dates: Dec 26, 2026
+            title: "Why one half?"
+            dates: Dec 26, 2026; new version Jan 1, 2027
             blurb: >-
-              Count everything many times over, balance two costs, and the one
-              half in the Riemann hypothesis appears.
+              Why the square root, and so the one half, comes out of a stack of
+              paper.
             videos:
-              - file: /projects/riemann101/videos/riemann101-ep3.mp4
-                date: Dec 26, 2026
-                note: "4 min"
+              - file: /projects/riemann101/videos/riemann101-ep3.mp4?v=20270101
+                poster: /projects/riemann101/videos/riemann101-ep3-poster.jpg?v=20270101
+                date: Jan 1, 2027
+                note: "Episode 3: Why one half? 2 min"
             more: |
-              A polynomial of degree twelve can be zero in at most twelve
-              places. If every zero counts three times, there are at most four.
-              In 1969 Sergei Stepanov turned that into a way to count the points
-              on a curve. The new proof does something similar with the primes.
+              At a million, a limit from 1852 left room for about 105,550 primes too
+              many, counted with weights. The hypothesis cuts that to 7,594: the square
+              root, times a factor that grows slowly.
 
-              Counting everything m times has two costs. For the primes up to x,
-              one is about x divided by m, and the other is about m. At a
-              million, a thousand times is best. In general the best m is the
-              square root of x, and in this proof that's where the one half
-              comes from.
+              To measure a sheet of paper, stack up a hundred and divide: the ruler's
+              error is split a hundred ways. In the proof, a sheet is a **lift**. It
+              turns one symmetric pattern into another, and the primes divide the new
+              one once more. The proof stacks m of them, so an error made once
+              shrinks to about x/m. But each lift adds a small error of its own, and
+              those pile up to about m. The two meet when m is the square root of x,
+              and that's where the one half comes from.
 
-              **Corrected December 28:** this video says that no mathematician
-              has read the whole proof yet. That goes further than we can show.
-              People are still reading it, and one group's file-by-file review
-              isn't finished. More at the top of this page.
+              **New version, January 1, 2027:** it replaces "Multiplicity".
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep4
             title: "The relay"
             dates: Draft, Dec 28, 2026
@@ -1334,13 +1398,15 @@ sections:
               - file: /projects/riemann101/videos/riemann101-ep4.mp4
                 date: Dec 28, 2026
                 share: false
-                note: "draft, 5 min"
+                note: "Episode 4: The relay, 5 min (a draft)"
             more: |
               The question is how far above its smooth curve the count of the
               primes can climb. The proof builds a many-sided box that the
               primes divide. It puts a ceiling on the box's size, then a floor
               under it. Between them, the climb has to stay close to a square
               root. An idea of Edmund Landau's from 1905 does the rest.
+
+              This draft opens with the series' first name, "Riemann for High School".
 
               In the picture of a running track, each light is 100 lines of the
               proof's code, in its December 21 version. The floor alone takes

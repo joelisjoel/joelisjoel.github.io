@@ -37,6 +37,8 @@
   {%- endif %}
   {%- assign vposter = vposter | default: v.image %}
   <section class="version{% if v.todo %} is-todo{% endif %}" id="{{ v.id }}" aria-labelledby="{{ v.id }}-h">
+    {%- comment -%} The id of the version's own video, "v-" and its file's name without .mp4, as its card in an older row has once a newer video comes: a link to it opens here while it's the newest {%- endcomment %}
+    {%- if vfile %}<span class="project-anchor" id="{{ vfile | split: '?' | first | split: '/' | last | remove: '.mp4' | slugify | prepend: 'v-' }}"></span>{% endif %}
     <p class="meta">{% if eps %}Episode {{ forloop.index }}{% else %}Version {{ num }}{% endif %} · {{ v.dates }}{% if forloop.first and eps == false %} <span class="badge">Latest</span>{% endif %}</p>
     <h2 class="version-title" id="{{ v.id }}-h">{{ v.title }}</h2>
     {%- if v.blurb %}

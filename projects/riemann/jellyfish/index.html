@@ -88,8 +88,10 @@ details.menu p { margin: 8px 0; }
 details.menu ul { margin: 6px 0 8px; padding-left: 18px; } details.menu li { margin: 3px 0; }
 details.menu button, details.menu a.exlink { display: block; box-sizing: border-box; text-decoration: none; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rule); background: rgba(185,168,255,0.08); color: var(--fg); font: 600 13px/1.3 var(--f-body); cursor: pointer; }
 details.menu button span, details.menu a.exlink span { display: block; font: 500 11px/1.3 var(--f-mono); color: var(--muted); margin-top: 2px; }
-.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 52vh; overflow: auto;
-  background: rgba(6, 8, 20, 0.92); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 52vh; overflow: auto; overscroll-behavior: contain;
+  background: rgba(6, 8, 20, 0.97); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+/* Beside the left panel when the tapped file is under the usual place */
+.pop.left { right: auto; left: calc(max(14px, env(safe-area-inset-left)) + 374px); }
 .pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
 .pop .kind { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 .pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; color: var(--fg); }
@@ -162,7 +164,8 @@ body:not(.atR) #legend { display: none; }
   .side { top: auto; bottom: calc(112px + env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); grid-auto-flow: column; align-items: end; max-width: none; left: auto; }
   #exmenu[open] ~ details.about { visibility: hidden; }
   details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 55vh; overflow: auto; }
-  .pop { left: 10px; right: 10px; width: auto; bottom: calc(112px + env(safe-area-inset-bottom)); max-height: 46vh; }
+  /* Over the panel, so the card never covers what you tapped and the picture never moves (at Joel's request, Dec 31) */
+  .pop, .pop.left { left: 10px; right: 10px; width: auto; top: max(10px, env(safe-area-inset-top)); bottom: auto; max-height: 46vh; z-index: 3; }
   .pop .facts { grid-template-columns: repeat(2, auto); }
 }
 </style>
@@ -258,6 +261,6 @@ body:not(.atR) #legend { display: none; }
   <p class="hint">Tap a dot (a file) or a thread (an import) to see what it is · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
-<script type="module" src="app.js?v=20261218a"></script>
+<script type="module" src="app.js?v=20270101a"></script>
 </body>
 </html>

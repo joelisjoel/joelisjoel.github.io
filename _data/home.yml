@@ -71,6 +71,21 @@ whats_new:
       subtitle: "Four fair counts of the same record, and the bigger number changes sides every time."
       url: /projects/pnp/tour/#where
     - date: 2027-01-01
+      series: lts
+      title: "One problem, two answers"
+      subtitle: "9² is 81, and 8 + 1 = 9. Is there a number like that for every power? Yes, until the statement was corrected."
+      url: /projects/treeofmath/#v-treeofmath-2027-01-01-one-problem
+    - date: 2027-01-01
+      series: riemann
+      title: "Heroes of the Riemann proof"
+      subtitle: "Who built the Riemann proof? 406 of its files light up in the year of the oldest paper they draw on, with the people behind the ideas."
+      url: /projects/riemann/#heroes
+    - date: 2027-01-01
+      series: riemann
+      title: "What is a lift?"
+      subtitle: "86 of the Riemann proof’s 803 files serve one idea: add up one symmetric pattern to get another. Here is a lift small enough to check by hand."
+      url: /projects/riemann/#lift
+    - date: 2027-01-01
       series: riemann
       title: "One side is enough"
       subtitle: "The proof only shows that the primes never run too far ahead of their expected count. Edmund Landau’s idea of 1905 is why that settles the zeros."
@@ -144,7 +159,7 @@ whats_new:
       series: lts
       title: "What does “solved” mean?"
       subtitle: "Five states on the tree, a 118-digit counterexample, and a proof that answered a different question."
-      url: /projects/treeofmath/#latest
+      url: /projects/treeofmath/#v-treeofmath-2026-12-29-solved
     - date: 2026-12-29
       series: tb
       title: "What does Earth mean by “football”?"
@@ -604,7 +619,7 @@ sections:
       - id: treeofmath
         title: The Tree of Math
         meta: Visualization · 3 versions · 2026
-        updated: 2026-12-29
+        updated: 2027-01-01
         blurb: >-
           Known math is the trunk. The crown is about 64,000 problems posted
           for AI agents to solve, colored by what has happened to each.
@@ -666,8 +681,11 @@ sections:
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
-            # Studio masters in the staging repo: video/tree-where-open/ and video/tree-what-solved/
+            # Studio masters in the staging repo: video/tree-where-open/, video/tree-what-solved/ and video/tree-one-problem/
             videos:
+              - file: /projects/treeofmath/videos/treeofmath-2027-01-01-one-problem.mp4
+                date: 2027-01-01
+                note: "One problem, two answers (1:51)."
               - file: /projects/treeofmath/videos/treeofmath-2026-12-29-solved.mp4
                 date: 2026-12-29
                 note: "What does “solved” mean? (2:08)."
@@ -705,8 +723,8 @@ sections:
               - **Open**, gold: 11,184. No accepted proof.
 
               Our "24% solved" is the first two. A solution can be a proof or a
-              disproof. The counts are from December 29. The two videos above
-              use December 27: 23% solved, 11,695 open.
+              disproof. The counts are from December 29. The two videos of
+              that day use December 27: 23% solved, 11,695 open.
 
               **The vetting matters.** Reviews of new solutions have confirmed
               3,930 and flagged 6,957. In algebra, 70% of the problems are solved
@@ -798,7 +816,7 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 8 versions · 2026
+        meta: Visualization · 10 versions · 2026
         updated: 2027-01-01
         # `layout: project` (Joel, Dec 29): the ascent is the video to start with
         intro: /projects/riemann/videos/riemann-ascent.mp4
@@ -839,6 +857,85 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: heroes
+            title: "Heroes of the Riemann proof"
+            dates: Jan 1, 2027
+            blurb: "Who built the Riemann proof? Its files light up in the year of their oldest paper, from the 1880s to 2026."
+            videos:
+              - file: /projects/riemann/videos/riemann-heroes.mp4
+                poster: /projects/riemann/videos/riemann-heroes-poster.jpg
+                date: Jan 1, 2027
+                note: "Heroes of the Riemann proof: its files light up in the year of their ideas, in 2 min"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: "the notes that name each file’s papers, in the readable edition, Nov 25"
+            more: |
+              Many files of the proof name the papers they draw on. This video lights each file in the year of its oldest one.
+
+              **Was it a steady climb, or a burst?** Both. Every decade since the 1930s added something, and one added the most: 113 files trace back to the 1960s, the decade of André Weil, David Mumford and Pierre Deligne. Then, in 2026, come 291 files, the new argument and the result, by Levent Alpöge, with Claude.
+
+              **Some of the people.** Hermann Minkowski, Edmund Landau, Emil Artin, Emmy Noether, Ken Ribet, Stephen Kudla, Stephen Rallis, Roger Howe, Barry Mazur and Andrew Wiles. [Knowledge tree 2](/projects/riemann/knowtree2/) names 89 people behind 40 of the proof's ideas. There are many more.
+
+              **How far to trust the dates.** They're a guide.
+
+              - 406 of the 512 files on known mathematics have a date, from their own note or from a file it points to. The other 106 have none.
+              - A note can name a later book, so many ideas are older than their light.
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+          - id: lift
+            title: "Exploring the Riemann Proof: what is a lift?"
+            dates: Jan 1, 2027
+            blurb: >-
+              86 of the proof's 803 files are there for one idea, the lift. Here
+              is one small enough to check by hand.
+            videos:
+              - file: /projects/riemann/videos/riemann-lift.mp4
+                poster: /projects/riemann/videos/riemann-lift-poster.jpg
+                date: Jan 1, 2027
+                note: "What is a lift? One small lift, worked by hand in 2 min, and where lifts sit in the proof"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src/Lib
+                note: the files on lifts, in the readable edition, Nov 25
+            more: |
+              A lift takes one symmetric pattern, adds it up, and gets another.
+
+              **Try one.** Give each grid point (a, b) the number
+              a⁴ − 6a²b² + b⁴. A quarter turn of the grid changes nothing. Now add
+              up the numbers equally far from the middle. They come in fours, so
+              count each four once.
+
+              The list starts 1, −4, 0, 16, −14. An entry's number is its distance
+              from the middle, squared.
+
+              - **A new symmetry.** Use the list as the strengths of waves, and add
+                the waves. The result is a pattern with a symmetry of its own.
+              - **The entries multiply.** Entry 2 times entry 5 is −4 × −14 = 56,
+                which is entry 10. It works whenever the two entry numbers share no
+                factor. Most symmetric patterns don't do this; this one was chosen
+                well.
+              - **A prime can divide an entry many times.** Entry 9 is 3⁴.
+
+              **Why the proof wants this.** It builds a number that primes divide
+              again and again, so the number can't be small. Other branches show
+              that it isn't too big. Together, those stop the primes from running too
+              far ahead of their expected count. The proof's patterns have far more
+              dimensions than this one, and it lifts the lift, again and again.
+
+              **The people.** Erich Hecke built lists like this one. In 1964, André
+              Weil found why adding up makes a new symmetry. Roger Howe worked out
+              which patterns go together.
+
+              This is the idea in plain words, with details left out. In the
+              proof, the number isn't quite a whole number, so showing that it
+              can't be small takes 228 files of its own.
+
+              To see the 86 files, open [Knowledge tree 1](/projects/riemann/knowtree1/#tree).
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ascent
             title: "Visualizing the Riemann Proof: a step-by-step ascent"
             dates: Jan 1, 2027

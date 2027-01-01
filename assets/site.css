@@ -1267,17 +1267,13 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261231a/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Copy of style/web/20261231b/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Project page (web style 20261230d, project/): Joel's project anatomy,
    Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
 .project-head { padding: 4px 0 24px; }
 .project-head .meta { margin: 0 0 4px; }
 .project-title { margin: 0 0 8px; font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.project-ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
-.project-ctas .entry-cta { margin-top: 0; }
-.project-follow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; }
-.project-follow svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .project-h { margin: 0; font-size: clamp(1.3rem, 4.2vw, 1.6rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
 .project-page .version { padding-top: 28px; }
 .project-page .older-title { font-family: inherit; font-weight: 800; font-size: clamp(1.15rem, 3.8vw, 1.35rem); line-height: 1.25; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
@@ -1297,7 +1293,8 @@ main > pre { overflow-x: auto; }
 
 /* 20261230a: the hashtag title, the project's name under it, the link chips,
    and the anchors of versions with no page of their own (the hashtag link is
-   gone since 20261231a) */
+   gone since 20261231a; since 20261231b the project page puts Discord and
+   YouTube in its row of buttons, and the chips stay for the DAWG pages) */
 .project-tagtitle { overflow-wrap: anywhere; }
 .project-name { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
 .project-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; padding: 0; list-style: none; }
@@ -1322,6 +1319,27 @@ main > pre { overflow-x: auto; }
 .project-viz, .project-notes, .project-about { scroll-margin-top: 56px; }
 /* The Past and Older videos row (older-videos.html, in project/ since 20261230a) on every page that uses it: its #older-<id> heading clears the bar too (Thought Balloons' note, Dec 29) */
 .older-title[id] { scroll-margin-top: 56px; }
+
+/* 20261231b: one row of peers under the blurb (Joel's pick, Dec 31). Equal
+   widths whatever the count: each button grows to 11rem and shares the line
+   on a phone, so one, two or three are the same size on every page. 48 px
+   pills, over the 44 px tap rule. The viz is filled in the accent, the one
+   main action; Discord and YouTube are outlined, with their logos in the ink
+   colour, so no brand colour competes with the accent */
+.project-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 11rem); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.project-actions li { display: flex; min-width: 0; }
+.project-action { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+.project-action svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.project-action:hover, .project-action:focus-visible { border-color: var(--accent); color: var(--accent); }
+.project-action-main { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.project-action-main:hover, .project-action-main:focus-visible { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--bg); }
+.project-code { margin: 6px 0 0; font-size: 0.9rem; }
+.project-code a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); text-decoration: none; }
+.project-code svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.project-code a:hover, .project-code a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Phones: a little tighter, so three fit at 360 px with room to spare; on the narrowest (320 px) the icons and the arrow drop, so the words keep their room */
+@media (max-width: 419.98px) { .project-action { gap: 6px; padding: 0 8px; font-size: 0.9rem; } .project-action svg { width: 16px; height: 16px; } }
+@media (max-width: 359.98px) { .project-action svg, .project-action-main span[aria-hidden] { display: none; } .project-action { padding: 0 6px; font-size: 0.9rem; } }
 
 /* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Edit on GitHub (web style 20261230a, footer/): a barely visible pencil at

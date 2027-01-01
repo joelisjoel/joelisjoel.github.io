@@ -1,20 +1,21 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261231a/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20261231b/project/project.html in joelisjoel/Saga, pinned to that version. Unchanged below this comment. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
   update, past videos, the interactive viz; then the article. Web style
-  20261231a, project/. The page's front matter sets `section:`, `item:` (ids
+  20261231b, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   The title is the project's hashtag (#ThoughtBalloons) when it has one, the
   marker used on every surface (Joel, Dec 29), with the project's name under
-  it. Then a chip for each of the project's links that is set, its Discord
-  channel and its YouTube playlist (Joel, Dec 29). YouTube shows only as the
-  playlist chip, when the project has a playlist (Joel, Dec 31: no link to a
-  hashtag's page, which can show anyone's videos; 20261231a).
+  it. Then the blurb, and one row of equal buttons, peers on one line (Joel's
+  pick, Dec 31; 20261231b): "Open viz", filled, then "Discord" and "YouTube",
+  outlined, each only when the project has it. YouTube is the project's
+  playlist, never a hashtag's page, which can show anyone's videos (Joel,
+  Dec 31; 20261231a). Live code on GitHub is a quiet link under the row.
 
   From the item in home.yml: title, blurb, cta and url (else the newest
   version's; a page at <project>/viz/ comes first, or at the older vis/),
@@ -71,7 +72,7 @@ layout: default
   {%- assign rest = "" | split: "" | push: latest | concat: others -%}
 {%- endif -%}
 {%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/viz/ (Joel's site standard; viz, not vis, Dec 29): a page or a stub there wins; the older <project>/vis/ still counts while a project moves {%- endcomment -%}
-{%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}
+{%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}{%- assign cta_viz = false -%}
 {%- unless cta_url -%}
   {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% break %}{% endif %}{% endfor -%}
 {%- endunless -%}
@@ -81,7 +82,7 @@ layout: default
   {%- capture visfile %}{{ vis }}index.html{% endcapture -%}
   {%- assign vishit = site.static_files | where: "path", visfile | first -%}
   {%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
-  {%- if vishit %}{% assign cta_url = vis %}{% break %}{% endif -%}
+  {%- if vishit %}{% assign cta_url = vis %}{% assign cta_viz = true %}{% break %}{% endif -%}
 {%- endfor -%}
 {%- comment -%} Discord: the project's own invite or channel on discord.com, else no chip (no section-wide fallback: each project has its own channel); none when the call to action is the invite {%- endcomment -%}
 {%- assign discord = it.discord | strip -%}
@@ -160,19 +161,16 @@ layout: default
     {%- else %}
     <h1 class="project-title">{{ it.title }}</h1>
     {%- endif %}
-    {%- if discord or playlist %}
-    <ul class="project-chips" aria-label="{{ it.title | escape }} elsewhere">
-      {%- if discord %}<li><a class="project-chip" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Discord channel</span></a></li>{% endif %}
-      {%- if playlist %}<li><a class="project-chip" href="{{ playlist }}" rel="noopener">{% include icon.html name="youtube" %}<span>YouTube playlist</span></a></li>{% endif %}
+    {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
+    {%- comment -%} One row of peers, equal in size (Joel's pick, Dec 31; 20261231b): the viz, filled, the one main action; then Discord and YouTube, outlined. Short labels, so three fit on a phone: "Open viz" in place of the item's longer cta when the call to action is its viz page; the item's own cta label when it's anything else. The visible words are the accessible names. Below 360 px the icons drop (project.css) {%- endcomment %}
+    {%- if cta_url or discord or playlist %}
+    <ul class="project-actions" aria-label="{{ it.title | escape }} links">
+      {%- if cta_url %}<li><a class="project-action project-action-main" href="{{ cta_url }}">{% if cta_viz %}Open viz{% else %}{{ cta_label }}{% endif %} <span aria-hidden="true">→</span></a></li>{% endif %}
+      {%- if discord %}<li><a class="project-action" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Discord</span></a></li>{% endif %}
+      {%- if playlist %}<li><a class="project-action" href="{{ playlist }}" rel="noopener">{% include icon.html name="youtube" %}<span>YouTube</span></a></li>{% endif %}
     </ul>
     {%- endif %}
-    {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
-    {%- if cta_url or code %}
-    <p class="project-ctas">
-      {%- if cta_url %}<a class="entry-cta entry-cta-primary" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">→</span></a>{% endif %}
-      {%- if code %}<a class="entry-cta project-follow" href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
-    </p>
-    {%- endif %}
+    {%- if code %}<p class="project-code"><a href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a></p>{% endif %}
   </header>
 
   {%- if intro %}

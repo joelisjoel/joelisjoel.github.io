@@ -1030,41 +1030,16 @@ sections:
                 path: grh/src
                 note: the readable edition, Nov 25
             more: |
-              Every ball is one file of the proof, and every thread means that one
-              file uses another. The longest way up is 53 files, each using the one
-              below it.
+              Every ball is one file of the proof, and a thread means that one file uses another. The longest way up is 53 files.
 
-              - **Files 1 to 27: what people knew.** Patterns made from grids
-                (André Weil, 1964). The mirror between zeros (Bernhard Riemann,
-                1859, with Carl Jacobi's formula). The numbers a prime reads off
-                a pattern (Erich Hecke, 1937, after Srinivasa Ramanujan and Louis
-                Mordell).
-              - **Files 28 to 43: the plan.** From here up every file is new: Levent
-                Alpöge's argument, with Claude. It builds a number that the primes
-                divide again and again, by linking lifts into a chain. How lifts
-                work: Roger Howe (1979), Stephen Kudla and Stephen Rallis (1984).
-              - **Files 44 to 49: the steep part.** What's left without the primes is
-                never much less than one. The key idea goes back to Ken Ribet
-                (1976). Barry Mazur and Andrew Wiles (1984), then Victor
-                Kolyvagin, Karl Rubin and others, found ways to count what he
-                had found.
-              - **Files 50 to 53: the top.** There's no room for too many primes, so
-                there are no zeros to the right of the line (Edmund Landau, 1905,
-                after a claim of Pafnuty Chebyshev's), and by the mirror none to
-                the left. Weighing size against divisibility isn't new: Aleksandr
-                Gelfond and Lev Schnirelman tried it on the primes in 1936, Sergei
-                Stepanov and Enrico Bombieri on curves, and Andrew Granville and
-                Harold Stark on zeros very close to 1. What's new is the number.
+              - **Files 1 to 27: what people knew.** Patterns made from grids (André Weil, 1964). The mirror between zeros (Bernhard Riemann, 1859, with Carl Jacobi's formula). The numbers a prime reads off a pattern (Erich Hecke, 1937, after Srinivasa Ramanujan and Louis Mordell).
+              - **Files 28 to 43: the plan.** From here up every file is new: Levent Alpöge's argument, with Claude. It links [lifts into a chain](#chain). How lifts work: Roger Howe (1979), Stephen Kudla and Stephen Rallis (1984).
+              - **Files 44 to 49: the steep part.** What's left without the primes is [never much less than one](#least). The key idea goes back to Ken Ribet (1976). Barry Mazur and Andrew Wiles (1984), then Victor Kolyvagin, Karl Rubin and others, found ways to count what Ribet had found.
+              - **Files 50 to 53: the top.** No room for too many primes means no zeros to the right of the line (Edmund Landau, 1905, after a claim of Pafnuty Chebyshev's), and by the mirror none to the left. Weighing size against divisibility is older: Aleksandr Gelfond and Lev Schnirelman (1936), Sergei Stepanov and Enrico Bombieri, and Andrew Granville and Harold Stark.
 
-              More people fit on the page than in the video: [39 landmark lemmas,
-              and the people behind each](/projects/riemann/knowtree2/#landmarks).
+              More people: [39 landmark lemmas](/projects/riemann/knowtree2/#landmarks). The tree itself: [Knowledge tree 1](/projects/riemann/knowtree1/).
 
-              Three other routes are just as long, and they differ in two files. To
-              see the tree yourself, open [Knowledge tree 1](/projects/riemann/knowtree1/).
-
-              In the video, a bigger ball is a longer file, but not exactly in
-              proportion: short files are drawn larger than their share (noted
-              January 1, 2027).
+              In the video, short files are drawn larger than their share (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: landau
@@ -1106,9 +1081,7 @@ sections:
               nothing else can push down. That step follows
               [a paper by Masatoshi Suzuki](https://arxiv.org/abs/2411.07436) (2024).
 
-              In the video, a bigger light is a longer statement, but not exactly in
-              proportion: short ones are drawn larger than their share (noted
-              January 1, 2027).
+              In the video, short statements are drawn larger than their share (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: steps
@@ -1147,12 +1120,9 @@ sections:
                 the right of the line (Edmund Landau, 1905), and by the mirror none to
                 the left.
 
-              The ten take 246 lines of Lean, without comments. To see what each
-              statement is there for, open [Knowledge tree 2](/projects/riemann/knowtree2/).
+              The ten take 246 lines of Lean, without comments. See what each is there for in [Knowledge tree 2](/projects/riemann/knowtree2/).
 
-              In the video, a bigger light is a longer statement, but not exactly in
-              proportion: short ones are drawn larger than their share (noted
-              January 1, 2027).
+              In the video, short statements are drawn larger than their share (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
@@ -1179,8 +1149,7 @@ sections:
               **Four key lemmas add up to the proof.** Never too many primes puts
               every zero on the line (Edmund Landau's idea, 1905). One number leaves
               no room for extra primes. That number isn't too big, and with the
-              primes taken out, what's left is never less than one (strictly, not
-              much less).
+              primes taken out, what's left is never much less than one.
 
               **The crown jewels it stands on:** Hermann Minkowski (1896),
               Emil Artin (1927), André Weil (1964), and Richard Taylor and Andrew
@@ -1188,12 +1157,11 @@ sections:
 
               **Three leaps cross the gap,** by Levent Alpöge, with Claude:
 
-              1. **A chain.** One lift, which turns one symmetric pattern into
-                 another, was understood. To count primes up to x, the proof links
+              1. **[A chain](#chain).** One [lift](#lift) was understood. To count primes up to x, the proof links
                  about √x of them.
-              2. **Still small.** The number stays under its limit while the chain
+              2. **[Still small](#small).** The number stays under its limit while the chain
                  grows.
-              3. **Never below one.** 228 of the 803 files are there only for this.
+              3. **[Never below one](#least).** 228 of the 803 files are there only for this.
 
               [Fly the same tree yourself](/projects/riemann/knowtree1/#tree): pick a
               file (each ball is one file) to see what it's for.
@@ -1202,9 +1170,7 @@ sections:
               main idea in plain words, with details left out, and only some of the
               primes count.
 
-              In the video, a bigger ball is a longer file, but not exactly in
-              proportion: short files are drawn larger than their share (noted
-              January 1, 2027).
+              In the video, short files are drawn larger than their share (noted January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: whys
@@ -1283,45 +1249,19 @@ sections:
                 path: src
                 note: the community's main branch, Dec 12
             more: |
-              Is the file the right unit at all? Lean checks a proof one
-              statement at a time: a theorem, a definition, a type. Unlike the
-              earlier views, this one reads the community's latest version of
-              the proof, and its page says what changed since November 25.
+              Is the file the right unit? Lean checks a proof one statement at a time: a theorem, a definition, a type. This view looks inside the files, in the community's version of December 12.
 
-              It looks inside the files and hangs each statement under the last
-              result that every chain of uses from the theorem passes through,
-              so everything under a bar exists only to prove it. Computer
-              scientists call this the dominator tree. A bar is as wide as the
-              lines of Lean it carries.
+              It hangs each statement under the last result that every chain of uses from the theorem passes through, so everything under a bar exists only to prove it. Computer scientists call this the dominator tree. A bar is as wide as the lines of Lean it carries.
 
-              Files turn out to be shelves rather than arguments: a file's
-              statements scatter into separate pieces that serve different
-              parts of the proof. A better unit to read is the self-contained
-              argument, a result plus everything that exists only to prove it.
-              The rest of the proof is the trunk and the shared tools, which
-              hang high because many results use them.
+              **Files turn out to be shelves, not arguments.** A file's statements scatter into separate pieces that serve different parts of the proof. A better unit is the self-contained argument: a result plus everything that exists only to prove it.
 
-              **Landmark lemmas, since December 30:** white rings mark the
-              theorem and [39 landmark
-              lemmas](/projects/riemann/knowtree2/#landmarks) under it, each with its idea in plain words. Ideas rarely have one
-              author, so each names everyone we found behind it, 89 people in
-              all, with a source for every credit.
+              **Landmark lemmas.** White rings mark the theorem and [39 landmark lemmas](/projects/riemann/knowtree2/#landmarks) under it, each with its idea in plain words. Each names everyone we found behind it, 89 people in all, with a source for every credit.
 
-              The uses are read from the source text, not from Lean's own
-              record, so the counts are close, not exact. The colours are each
-              file's note on the literature, as in Mirza's Jellyfish, or its floor
-              from knowledge tree 1.
+              The uses are read from the source text, not from Lean's own record, so the counts are close, not exact.
 
-              The video *Riemann Knowledge Tree 2* opens with what the
-              proof is and how Mirza's Jellyfish and knowledge tree 1 got here, then
-              goes from the files to their statements and through the tree.
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
-              **Corrected December 28:** an earlier cut of this video said that no
-              person had read all of the proof. We can't show that, and this cut
-              doesn't say it. People are still reading it, and one group's
-              file-by-file review isn't finished. More under [About this
-              project](#about).
+              **Corrected December 28:** an earlier cut of this video said that no person had read all of the proof. We can't show that. More under [About this project](#about).
           - id: knowtree1
             title: "Knowledge tree 1 · files"
             dates: Dec 4–12, 2026
@@ -1408,59 +1348,20 @@ sections:
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
                 note: the readable and compact editions, Nov 25
             more: |
-              [Mirza](https://bosnadev.com/lab/riemann) drew the submission as
-              a map: each dot is a file, each thread an import, and the theorem
-              sits at the top. A file's height is set by the longest chain of
-              imports above it, and the whole thing looks like a jellyfish.
-              This view uses the same method to show what happened next.
+              [Mirza](https://bosnadev.com/lab/riemann) drew the submission as a map: each dot is a file, each thread an import, and the theorem sits at the top. This view uses the same method to show what happened next.
 
-              The Lean community cut the proof in rounds. First went unused files,
-              then came a move to a newer Lean, then small files were merged
-              into the files above them. By November 25 it was 58,947 files and
-              13.7 million lines. The same day, the readable edition came out
-              with 477,124 lines and the compact edition with 112,827, which is
-              154 times shorter than the original.
+              The Lean community cut the proof in rounds: unused files went first, and later small files were merged into the files above them. On November 25 came the readable edition, with 477,124 lines, and the compact edition, 154 times shorter than the original.
 
-              Every number is counted from the Lean source at each stage. Files
-              are just packaging, so the fairest measure is lines of code,
-              leaving out comments, blank lines and imports. By that count the
-              compact edition is 196 times smaller.
+              **Fly through all seven stages,** and tap a dot or a thread to see what it is. The readable edition is coloured by [what people already know](/projects/riemann/jellyfish/#waterline), from each file's own note:
 
-              The map lets you fly through all seven stages and scrub between
-              them with a slider. Tap a dot (a file) or a
-              thread (an import) to see what it is, or
-              start with "How to read this map".
+              - **Gold:** the theorem and its reduction.
+              - **Blue:** known theory, proved again in Lean.
+              - **Green:** known results inside the new part.
+              - **Orange:** the new argument, 271 files with no literature behind them.
 
-              It also colours the readable edition by what people already know.
-              Almost every file opens with a note on its relation to the
-              literature, and the example [Where the water
-              line is](/projects/riemann/jellyfish/#waterline) walks through
-              them. Stages without notes show grey.
-
-              - Gold is the theorem and its reduction.
-              - Blue is known theory proved again in Lean.
-              - Green marks known results inside the new part.
-              - Orange is the new argument: 271 files and 111,500 code lines
-                with no literature behind them.
-
-              Tap a file to see its citations, each with a link.
-
-              The tour starts with what is inside a Lean file, for anyone new to
-              Lean:
-
-              - a theorem is a name, a statement and a proof that Lean checks;
-              - an import lets one file use another's results;
-              - a definition names an idea without claiming it.
-
-              Then it follows three of the cuts up close. The first cut shows the whole
-              slim-down in one sweep.
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
-              **Corrected December 28:** both videos say that no mathematician has
-              read the proof through yet (the tour at 2:12, the first cut at
-              1:13). That goes further than we can show. People are still reading
-              it, and one group's file-by-file review isn't finished. More under
-              [About this project](#about).
+              **Corrected December 28:** both videos say that no mathematician has read the proof through yet (the tour at 2:12, the first cut at 1:13). That goes further than we can show. More under [About this project](#about).
       - id: riemann101
         title: Exploring the Riemann Proof
         meta: Video series · 4 episodes · 2026

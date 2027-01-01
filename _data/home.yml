@@ -638,7 +638,8 @@ sections:
             proof, flagged ones included. The tree and the newer videos tell
             them apart.
           - They filed about a thousand problems under "no field yet" by
-            mistake. The December 26 video says 3,288; it was 2,316. Logic went
+            mistake (corrected December 27). The December 26 video says 3,288; it
+            was 2,316. Logic went
             from 64% closed to 77%, not 73% to 86%. In the bars of new work,
             logic is 468, not 294, and no field yet is 15, not 524.
             [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
@@ -707,10 +708,10 @@ sections:
               but not vetted; in number theory, 22%.
 
               **A flag isn't the end.** Left to Solve has rewritten the Lean
-              statements of 814 problems. 388 of those had been flagged, and
-              349 of the 388 already have an accepted proof of the new
-              statement. Nobody has vetted those yet. Each keeps its place on
-              the tree, and its card says the statement was corrected.
+              statements of 814 problems. 388 of those would otherwise be red
+              here, and 349 of the 388 already have an accepted proof of the
+              new statement. None of those is vetted yet. Each keeps its place
+              on the tree, and its card says the statement was corrected.
 
               **To go around**, tap any branch, on a phone too. The tree turns
               to it and makes room for it, with what it grows from and what
@@ -740,18 +741,9 @@ sections:
             more: |
               These videos show an earlier look; two newer ones replace them. They
               say "closed" for every accepted proof, flagged ones included. The
-              tree above tells them apart.
-
-              **Corrected December 27:** we filed about a thousand problems under
-              "no field yet" by mistake. The Dec 26 video says 3,288; it was
-              2,316. Logic went from 64% closed to 77%, not 73% to 86%. The bars
-              of new work: logic is 468, not 294; no field yet is 15, not 524.
-              [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
-
-              Both Dec 26 videos first said one proof in four was reviewed. It's
-              one in three. In the wide ones, "yesterday" means the day before.
-              Run
-              [the first video's triangle test](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/triangle-check.py).
+              tree above tells them apart. Some of their numbers were wrong, and
+              [the corrections](/projects/treeofmath/#math) are further down this
+              page.
           - id: tree
             title: "First version · the whole site as one tree"
             dates: Dec 12–23, 2026
@@ -790,10 +782,14 @@ sections:
               The Riemann Hypothesis is a step in 19 problems' trees (its wordings
               were matched by hand). Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/)). No proof on the site can use
-              it yet: the checker imports only
-              [Mathlib](https://github.com/leanprover-community/mathlib4), which
-              states RH without proving it.
+              ([Riemann Proof Viz](/projects/riemann/)). On December 12, OpenAI
+              released a claimed proof of the extended Riemann hypothesis, which
+              includes it. The paper and its Lean files are in
+              [OpenAI's repository](https://github.com/openai/math); the paper
+              isn't refereed yet. By January 1, 2027, the Riemann Hypothesis was a closed
+              step in at least five problems on Left to Solve, through proofs adapted
+              from OpenAI's files
+              ([which ones](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/riemann-steps.md)).
 
       - id: riemann
         title: Riemann Proof Viz

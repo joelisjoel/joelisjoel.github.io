@@ -47,6 +47,9 @@ didn't read the files that give about a thousand newer problems their field, and
 right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
 Don't post either of these old cuts; keep the corrections on the page as long as they are up.
 
+`riemann-steps.md` lists the problems where the Riemann Hypothesis is a closed step, with the files
+(Jan 1, 2027). The project page links to it and the first tree quotes it, so change them together.
+
 **Keep the page short** (Joel, Dec 27: 100 to 300 words per video; the explainers are the
 main product).
 

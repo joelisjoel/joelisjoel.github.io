@@ -638,7 +638,8 @@ sections:
             proof, flagged ones included. The tree and the newer videos tell
             them apart.
           - They filed about a thousand problems under "no field yet" by
-            mistake. The December 26 video says 3,288; it was 2,316. Logic went
+            mistake (corrected December 27). The December 26 video says 3,288; it
+            was 2,316. Logic went
             from 64% closed to 77%, not 73% to 86%. In the bars of new work,
             logic is 468, not 294, and no field yet is 15, not 524.
             [Every changed number](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/corrections.md).
@@ -781,11 +782,14 @@ sections:
               The Riemann Hypothesis is a step in 19 problems' trees (its wordings
               were matched by hand). Levent Alpöge
               released a Lean proof of it in November 2026, written with Claude
-              ([Riemann Proof Viz](/projects/riemann/)). In December, OpenAI
-              released a Lean proof of a more general statement
-              ([repository](https://github.com/openai/math)). By January 1, 2027,
-              some steps on Left to Solve that need Riemann had accepted proofs,
-              adapted from OpenAI's. Its paper isn't refereed yet.
+              ([Riemann Proof Viz](/projects/riemann/)). On December 11, OpenAI
+              released a claimed proof, with Lean files, of the extended Riemann
+              hypothesis, which includes it
+              ([repository](https://github.com/openai/math)). OpenAI's paper isn't
+              refereed yet. By January 1, 2027, the Riemann Hypothesis was a closed
+              step in at least five problems on Left to Solve, through proofs adapted
+              from OpenAI's files
+              ([which ones](https://github.com/joelisjoel/joelisjoel.github.io/blob/main/projects/treeofmath/riemann-steps.md)).
 
       - id: riemann
         title: Riemann Proof Viz

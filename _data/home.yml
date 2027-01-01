@@ -67,6 +67,11 @@ whats_new:
   items:
     - date: 2027-01-01
       series: riemann
+      title: "Heroes of the Riemann proof"
+      subtitle: "Who built the Riemann proof? 406 of its files light up in the year of the oldest paper they draw on, with the people behind the ideas."
+      url: /projects/riemann/#heroes
+    - date: 2027-01-01
+      series: riemann
       title: "What is a lift?"
       subtitle: "86 of the Riemann proof’s 803 files serve one idea: add up one symmetric pattern to get another. Here is a lift small enough to check by hand."
       url: /projects/riemann/#lift
@@ -798,7 +803,7 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 9 versions · 2026
+        meta: Visualization · 10 versions · 2026
         updated: 2027-01-01
         # `layout: project` (Joel, Dec 29): the ascent is the video to start with
         intro: /projects/riemann/videos/riemann-ascent.mp4
@@ -839,6 +844,33 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: heroes
+            title: "Heroes of the Riemann proof"
+            dates: Jan 1, 2027
+            blurb: "Who built the Riemann proof? Its files light up in the year of their oldest paper, from the 1880s to 2026."
+            videos:
+              - file: /projects/riemann/videos/riemann-heroes.mp4
+                poster: /projects/riemann/videos/riemann-heroes-poster.jpg
+                date: Jan 1, 2027
+                note: "Heroes of the Riemann proof: its files light up in the year of their ideas, in 2 min"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: "the notes that name each file’s papers, in the readable edition, Nov 25"
+            more: |
+              Many files of the proof name the papers they draw on. This video lights each file in the year of its oldest one.
+
+              **Was it a steady climb, or a burst?** Both. Every decade since the 1930s added something, and one added the most: 113 files trace back to the 1960s, the decade of André Weil, David Mumford and Pierre Deligne. Then, in 2026, come 291 files, the new argument and the result, by Levent Alpöge, with Claude.
+
+              **Some of the people.** Hermann Minkowski, Edmund Landau, Emil Artin, Emmy Noether, Ken Ribet, Stephen Kudla, Stephen Rallis, Roger Howe, Barry Mazur and Andrew Wiles. [Knowledge tree 2](/projects/riemann/knowtree2/) names 89 people behind 40 of the proof's ideas. There are many more.
+
+              **How far to trust the dates.** They're a guide.
+
+              - 406 of the 512 files on known mathematics have a date, from their own note or from a file it points to. The other 106 have none.
+              - A note can name a later book, so many ideas are older than their light.
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: lift
             title: "Exploring the Riemann Proof: what is a lift?"
             dates: Jan 1, 2027

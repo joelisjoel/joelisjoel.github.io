@@ -31,18 +31,20 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
-- **`#leaps`, "Exploring the Riemann Proof: three leaps"** (Dec 29; Joel: "I
-  would like to see the proof work down from the tree of knowledge using the
-  three dimensional version, not the flame chart version") is a video only, and
-  the one to start with: it stays above `#whys`. It draws Knowledge tree 1's 3D
-  tree (the Nov 25 readable edition). Script, scenes and `sources.md` are in
+- **`#ascent`, "Visualizing the Riemann Proof: a step-by-step ascent"** (at
+  Joel's request, Dec 29) is a video only, and the one to start with: it stays
+  on top. It climbs the longest route of imports in Knowledge tree 1's 3D tree
+  (the Nov 25 readable edition): 53 files. Script, scenes and `sources.md` are
+  in dendroslabs `video/riemann-ascent/`.
+- **`#leaps`, "Exploring the Riemann Proof: three leaps"** (at Joel's request,
+  Dec 29) is a video only, in the same 3D tree; it stays above `#whys`. Script, scenes and `sources.md` are in
   dendroslabs `video/riemann-gap/`.
 - **`#whys`, "Exploring the Riemann Proof: four whys"** (Dec 29; it carries the
   series name of `/projects/riemann101/`) is a video only, with no page
   of its own: its links open statements in Knowledge tree 2 (`#sel=<name>`).
   Script, scenes and `sources.md` are in dendroslabs `video/riemann-whys/`.
   When the page moves to `layout: project`, set
-  `intro: /projects/riemann/videos/riemann-leaps.mp4` on the item.
+  `intro: /projects/riemann/videos/riemann-ascent.mp4` on the item.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
@@ -121,7 +123,7 @@ file against `STACK-RUBRIC.md`, with a reason and a confidence). Say that the
 floors are Claude's estimate wherever they are shown. A future video should
 show the transformation from the dependency tree to the stack (Joel's idea).
 
-"Every import" (Dec 8, Joel: "give the banyan / DAG a try"; `#banyan` opens
+"Every import" (at Joel's request, Dec 8; `#banyan` opens
 with it on) adds the 931 imports that are not a file's longest-chain thread as
 pale gold `viz.pairs` (1,733 in all; 420 files are imported by more than one
 file). The banyan is the metaphor: aerial roots that drop from the branches
@@ -129,8 +131,7 @@ and grow into new trunks. Popups say how many files import a file.
 
 ## Knowledge tree 2: the lemma tree (`knowtree2/`)
 
-Added Dec 12 after Joel asked "is file the right atom? Look inside the files
-and build a new knowledge tree based on lemmas" (it was `/riemann/tree/`
+Added at Joel's request, Dec 12 (it was `/riemann/tree/`
 briefly). `knowtree2/` is a 2D canvas page
 (`tree.js`, no WebGL): an icicle of the dominator tree of the proof's
 declarations. Each declaration hangs under the last result that every chain of
@@ -151,7 +152,21 @@ a trunk result, 6,970, drawn as marks with the trunk kept bright); added Dec 13
 for Quality's walkthrough check (check 11, Saga #2), so the video's c4, c5 and
 e2 shots can be made on the page. The view is linkable: `#sel=<statement>`,
 `#lit=args|tools`, `#file=<path or file name>`, `#walk` (joined with `&`);
-the page keeps the hash in step with what is open. "Copy link to this view" (in each popup, and "Link" in
+the page keeps the hash in step with what is open. Landmark lemmas (at Joel's
+request, Dec 29 and 30): `landmarks.js` lists the theorem and 39 lemmas, each
+with `who` the main idea is credited to, `also` (everyone else behind it, each
+with a few words on what they did), the idea in plain words, and a source for
+every credit (a credit without a `src` cites the lemma's own file, whose note must
+name the person and the year). The page draws a white ring at each one's true
+place, joins rings that would touch into one with a count, sorts the list from
+the theorem down or by year, and opens it with `#landmarks`; the counts of
+lemmas and people are computed. Add a lemma only when its own name, note or
+file note names the person, theorem or paper (the checks are in dendroslabs
+`video/riemann-hs/research/LANDMARKS.md`). Name things exactly in labels: a
+lemma, a file, an import, a Mathlib topic, never "a ball" or "a dot" alone. Rings hide during the walk. The
+trail above the tree follows the open statement, and on a phone the panel at
+the top shrinks while a popup is open, so the tree stays in view.
+"Copy link to this view" (in each popup, and "Link" in
 the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the
 headline numbers in `stats`; the page computes every number it shows from

@@ -22,7 +22,8 @@ The five highest scores are the day's picks, at most one per topic (or word) in
 the by-language views. In the words views, a word with about the same views
 (within 20%) read about the same place (within 500 km) as a word already
 picked is one story ("hayden" and "panettiere") and is skipped. Left out: unusual traffic (unusual.py), adult topics
-and words (adult.py), the topics in UNCLEAR (unusual.py) and, in the words
+and words (adult.py), the topics in UNCLEAR (unusual.py), topics about a
+crime's victims (victims.py) and, in the words
 views, Wikipedia's own page names (WORD_SKIP below).
 """
 import math

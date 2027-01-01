@@ -21,7 +21,7 @@ numbers come from `data/`, built by `../data-tools/`.
 | A balloon's color | its kind: film and TV, music, news, tech and science, sport, places and ideas, or other. For words, paler means more widely read. In the hour-by-hour view, one color for each language | `KIND_HEX` |
 | Amber | the balloon you chose | |
 | Faint balloons | every balloon outside the day's top five, or outside the kind you lit up. They fade so the named ones can be read | |
-| A number and a name | the day's five biggest jumps above their own usual level, with the reads and how many times the usual that is | `picks` in the data |
+| A number and a name | the day's five biggest jumps above their own usual level, with the reads and how many times the usual that is. Topics about a crime's victims keep their balloons but are never among the five | `picks` in the data; `../data-tools/picks.py` and `victims.py` |
 | A thin line from a name | the name was moved to a free spot; the line leads back to its balloon | layout only |
 | Line and dots on the ground | the chosen balloon's place on each of the 45 days before. Bigger and brighter only means later: these dots carry no number of reads | |
 | "Its year": a line through bigger dots | the chosen balloon's place each month it was among the balloons on two days or more. A dot's area is in proportion to that month's reads | radius `6 * sqrt(reads / its biggest month)` pixels |

@@ -31,6 +31,13 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
+- **`#heroes`, "Heroes of the Riemann proof"** (at Joel's request, Dec 31) is a
+  video only. Each file of the Nov 25 readable edition lights up in the year of
+  the oldest paper its note names. Script, scenes, data and `sources.md` are in
+  dendroslabs `video/riemann-heroes/`.
+- **`#lift`, "Exploring the Riemann Proof: what is a lift?"** (at Joel's request,
+  Dec 31: videos on the pieces that the first ones only named) is a video only.
+  Script, scenes and `sources.md` are in dendroslabs `video/riemann-lift/`.
 - **`#ascent`, "Visualizing the Riemann Proof: a step-by-step ascent"** (at
   Joel's request, Dec 29) is a video only, and the one to start with: it stays
   on top. It climbs the longest route of imports in Knowledge tree 1's 3D tree

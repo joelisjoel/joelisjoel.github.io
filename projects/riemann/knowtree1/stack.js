@@ -90,12 +90,14 @@ function setBanyan(on) {
 }
 
 // ---------------------------------------------------------------- balls ----
-// The videos' balls (video/riemann-gap/src/tree3d.js in dendroslabs): a ball's area follows its file's lines of Lean. The
-// videos draw the rows half as far apart, so the same size next to a row is twice the radius here.
-const BALL = { min: 2.3, max: 46 };
+// Lit balls, one a file. A ball's area is in proportion to its file's lines of Lean (radius = k × √lines, nothing added).
+// A phone draws every ball 1.35 times larger, all by the same factor. On screen a ball never gets smaller than BALL.min, so
+// the shortest files can be seen and tapped, nor bigger than BALL.max, so one next to you doesn't hide the rest. The key
+// says so. Keep the minimum low: at 2.3 px it set the size of half the tree on a phone, and the key was wrong.
+const BALL = { k: Math.min(innerWidth, innerHeight) < 500 ? 0.0219 : 0.0162, min: 1.2, max: 46 };
 let RAD, picked = -1;
 function balls() {
-  RAD = Float32Array.from(S.flines, (l, i) => 2 * (0.045 + 0.0062 * Math.sqrt(l)) * (i === S.root ? 1.9 : 1));
+  RAD = Float32Array.from(S.flines, l => BALL.k * Math.sqrt(l));
   viz.balls = { stage: ST_I, rad: RAD, min: BALL.min, max: BALL.max, fog: 0.55 };
 }
 const radiusOf = (i, depth) => clamp(RAD[i] * (canvas.height / 2) / tanV() / depth / dpr, BALL.min, BALL.max);   // CSS px

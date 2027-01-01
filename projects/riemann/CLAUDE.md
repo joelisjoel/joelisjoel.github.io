@@ -124,8 +124,9 @@ show grey.
 a popup never moves the picture. On a phone the card lies over the top panel,
 scrolls, and stays off what was tapped; on a wide screen it moves to the left
 side when the tapped file is under it. Don't tie the camera to the popup again.
-In the 3D tree only: lit balls at the videos' size (`viz.balls`, drawn by
-`../jellyfish/viz.js`; the Jellyfish doesn't set it), a few file names near the
+In the 3D tree only: lit balls (`viz.balls`, drawn by `../jellyfish/viz.js`; the
+Jellyfish doesn't set it) whose area is in proportion to the file's lines of
+Lean, nothing added (`BALL`; the key and About say so), a few file names near the
 tap (`placeNames()`), and **Fly** (`flight.js`): hold the pad and turn the phone
 to look, slide the thumb to move, let go to stop. Motion is asked for only from
 the tap on Fly, is never stored or sent, and everything works without it.

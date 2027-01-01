@@ -66,6 +66,16 @@ whats_new:
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2027-01-01
+      series: riemann
+      title: "A step-by-step ascent"
+      subtitle: "Climb the longest route up the proof’s 3D tree, 53 files, and meet the people behind the idea at each stop."
+      url: /projects/riemann/#ascent
+    - date: 2027-01-01
+      series: riemann
+      title: "39 landmark lemmas, and the 89 people behind them"
+      subtitle: "Pick a lemma in the proof’s tree to see whose idea it is, who had it earlier, and who widened it."
+      url: /projects/riemann/knowtree2/#landmarks
+    - date: 2027-01-01
       series: pnp
       title: "What did 2026 add up to?"
       subtitle: "The year's biggest news, and the claims on our map that it touches."
@@ -169,6 +179,10 @@ whats_new:
       series: lts
       title: "Solved, vetted or flagged: every problem on the tree by its state"
       url: /projects/treeofmath/#states
+    - date: 2026-12-29
+      series: riemann
+      title: "Episode 2, re-made: the old argument, small enough for a pencil"
+      url: /projects/riemann101/#ep2
     - date: 2026-12-28
       series: riemann
       title: "Episode 1, re-cut: the official statement, and what it says about primes"
@@ -768,8 +782,8 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 5 versions · 2026
-        updated: 2026-12-29
+        meta: Visualization · 6 versions · 2026
+        updated: 2027-01-01
         # The newest video leads the page. discord: and hashtag: are for
         # `layout: project`, when the page moves to it (Joel, Dec 29).
         versions_index: after
@@ -778,7 +792,7 @@ sections:
         # Tagline from the deck's "Reimann Proof Viz" slide (its second sentence and
         # the credit), with the first sentence brought up to date for the versions (Dec 12)
         blurb: >-
-          The Lean proof of the Riemann Hypothesis in three leaps, and three
+          The Lean proof of the Riemann Hypothesis, climbed step by step, and three
           views of all of it, from jellyfish to knowledge trees. AI is going to 100x the complexity of
           systems we are working with, and we'll need better visualization
           tools to keep up. Inspired by @b1rkh0ff's jellyfish viz.
@@ -786,8 +800,8 @@ sections:
         image: /images/home/riemann-versions.jpg
         poster: /projects/riemann/videos/riemann-knowledge-tree-poster.jpg
         more: |
-          New here? Start with [the proof in three leaps](#leaps), a 3-minute
-          flight through its tree. Then ask [four whys](#whys). Is something
+          New here? [Climb the proof](#ascent), file by file, in 3½ minutes. Then
+          see it in [three leaps](#leaps), or ask [four whys](#whys). Is something
           unclear, or wrong? [Tell us on Discord](https://discord.gg/ZWXBeymExn).
 
           On November 20, 2026, Levent Alpöge released a Lean proof of the
@@ -829,6 +843,55 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: ascent
+            title: "Visualizing the Riemann Proof: a step-by-step ascent"
+            dates: Jan 1, 2027
+            blurb: >-
+              Climb the longest route up the proof's 3D tree: 53 files, from a
+              17-line fact about tables of numbers to the theorem.
+            videos:
+              - file: /projects/riemann/videos/riemann-ascent.mp4
+                date: Jan 1, 2027
+                note: "the longest route up the tree in 3½ min, and the people behind the idea at each stop"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src
+                note: the readable edition, Nov 25
+            more: |
+              Every ball is one file of the proof, and every thread means that one
+              file uses another. The longest way up is 53 files, each using the one
+              below it.
+
+              - **Files 1 to 27: what people knew.** Patterns made from grids
+                (André Weil, 1964). The mirror between zeros (Bernhard Riemann,
+                1859, with Carl Jacobi's formula). The numbers a prime reads off
+                a pattern (Erich Hecke, 1937, after Srinivasa Ramanujan and Louis
+                Mordell).
+              - **Files 28 to 43: the plan.** From here up every file is new: Levent
+                Alpöge's argument, with Claude. It builds a number that the primes
+                divide again and again, by linking lifts into a chain. How lifts
+                work: Roger Howe (1979), Stephen Kudla and Stephen Rallis (1984).
+              - **Files 44 to 49: the steep part.** What's left without the primes is
+                never much less than one. The key idea goes back to Ken Ribet
+                (1976). Barry Mazur and Andrew Wiles (1984), then Victor
+                Kolyvagin, Karl Rubin and others, found ways to count what he
+                had found.
+              - **Files 50 to 53: the top.** There's no room for too many primes, so
+                there are no zeros to the right of the line (Edmund Landau, 1905,
+                after a claim of Pafnuty Chebyshev's), and by the mirror none to
+                the left. Weighing size against divisibility isn't new: Aleksandr
+                Gelfond and Lev Schnirelman tried it on the primes in 1936, Sergei
+                Stepanov and Enrico Bombieri on curves, and Andrew Granville and
+                Harold Stark on zeros very close to 1. What's new is the number.
+
+              More people fit on the page than in the video: [39 landmark lemmas,
+              and the people behind each](/projects/riemann/knowtree2/#landmarks).
+
+              Three other routes are just as long, and they differ in two files. To
+              see the tree yourself, open [Knowledge tree 1](/projects/riemann/knowtree1/).
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
             title: "Exploring the Riemann Proof: three leaps"
             dates: Dec 29, 2026
@@ -869,13 +932,13 @@ sections:
               3. **Never below one.** 228 of the 803 files are there only for this.
 
               [Fly the same tree yourself](/projects/riemann/knowtree1/#tree): pick a
-              ball to see what it's for.
+              file (each ball is one file) to see what it's for.
 
               Colors come from each file's own notes, as we read them. This is the
               main idea in plain words, with details left out, and only some of the
               primes count.
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: whys
             title: "Exploring the Riemann Proof: four whys"
             dates: Dec 29, 2026
@@ -919,13 +982,14 @@ sections:
               proof's "number" is really the length of a modular form, and only
               some of the primes count.
 
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: knowtree2
             title: "Knowledge tree 2 · statements"
-            dates: Dec 12–13, 2026
+            dates: Dec 12–30, 2026
             blurb: >-
               Inside the files: every theorem and definition, hung under the
-              result it exists to prove.
+              result it exists to prove, with 39 landmark lemmas and the people
+              behind them.
             url: /projects/riemann/knowtree2/
             cta: Open knowledge tree 2
             # Shown until the version has a video (its poster then shows instead)
@@ -968,6 +1032,12 @@ sections:
               The rest of the proof is the trunk and the shared tools, which
               hang high because many results use them.
 
+              **Landmark lemmas, since December 30:** white rings mark the
+              theorem and [39 landmark
+              lemmas](/projects/riemann/knowtree2/#landmarks) under it, each with its idea in plain words. Ideas rarely have one
+              author, so each names everyone we found behind it, 89 people in
+              all, with a source for every credit.
+
               The uses are read from the source text, not from Lean's own
               record, so the counts are close, not exact. The colours are each
               file's note on the literature, as in Mirza's Jellyfish, or its floor
@@ -976,7 +1046,7 @@ sections:
               The video *Riemann Knowledge Tree 2* opens with what the
               proof is and how Mirza's Jellyfish and knowledge tree 1 got here, then
               goes from the files to their statements and through the tree.
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
               **Corrected December 28:** the video says that no person has read
               all of the proof (at 0:11). That goes further than we can show.
@@ -1029,7 +1099,7 @@ sections:
 
               The video *From jellyfish to knowledge tree* shows the files
               moving from the map onto those floors. Piano: Salamander Grand
-              Piano by Alexander Holm (CC BY 3.0).
+              Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
           - id: jellyfish
             title: "Mirza's Jellyfish"
@@ -1085,7 +1155,8 @@ sections:
               compact edition is 196 times smaller.
 
               The map lets you fly through all seven stages and scrub between
-              them with a slider. Tap any dot or thread to see what it is, or
+              them with a slider. Tap a dot (a file) or a
+              thread (an import) to see what it is, or
               start with "How to read this map".
 
               It also colours the readable edition by what people already know.
@@ -1111,7 +1182,7 @@ sections:
 
               Then it follows three of the cuts up close. The first cut shows the whole
               slim-down in one sweep.
-              Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
               **Corrected December 28:** both videos say that no mathematician has
               read the proof through yet (the tour at 2:12, the first cut at
@@ -1121,7 +1192,7 @@ sections:
       - id: riemann101
         title: Exploring the Riemann Proof
         meta: Video series · 4 episodes · 2026
-        updated: 2026-12-29
+        updated: 2027-01-01
         discord: https://discord.gg/ZWXBeymExn
         hashtag: Riemann
         blurb: >-
@@ -1136,29 +1207,27 @@ sections:
           checks every step, accepted it (the Lean FRO and Mathlib Initiative's
           [statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)).
 
-          You can understand how it works. For the whole proof in 3 minutes,
-          start with [three leaps](/projects/riemann/#leaps), a flight through
-          its 3D tree. Then [four whys](/projects/riemann/#whys) goes down the
+          You can understand how it works. For the whole proof in 3½ minutes,
+          [climb its 3D tree](/projects/riemann/#ascent), or see it in
+          [three leaps](/projects/riemann/#leaps). Then [four whys](/projects/riemann/#whys) goes down the
           [knowledge tree](/projects/riemann/knowtree2/), our map with one bar
           for every statement in the proof's code. The episodes here take
           longer over each idea. They start from high-school math and climb
           toward the part that's new. Is something unclear, or wrong?
           [Tell us on Discord](https://discord.gg/ZWXBeymExn).
 
-          Clearer cuts of Episodes 2 and 3 are on the way, and Episode 4 is a
-          draft. Until December 29 this series was called "Riemann for High
-          School", and the videos below still open with that name.
+          A clearer cut of Episode 3 is on the way, and Episode 4 is a draft.
+          Until December 29 this series was called "Riemann for High School", and
+          Episodes 1, 3 and 4 still open with that name.
 
-          **Corrected December 28:** Episodes 2 and 3 say that no mathematician
-          has read the proof all the way through yet. So did this page, and
-          Episode 1's first cut (December 26). That goes further than we
-          can show. The new Episode 1 doesn't say it, and the new cuts of
-          Episodes 2 and 3 won't either. People are still reading the
+          **Corrected December 28:** Episode 3 says that no mathematician has read
+          the proof all the way through yet. So did this page, and the first cuts
+          of Episodes 1 and 2. That goes further than we can show. The new cuts
+          don't say it, and Episode 3's won't either. People are still reading the
           proof: one group's file-by-file review, the
           [Riemann Proof Atlas](https://github.com/ahmadhassant/riemann-proof-atlas),
-          wasn't finished on December 28. William D. Banks has posted
-          [a 39-page account of it](https://arxiv.org/abs/2612.09198), which we
-          haven't been able to open yet.
+          wasn't finished on December 29. William D. Banks has posted
+          [a 39-page account of it](https://arxiv.org/abs/2612.09198) (December 5).
 
           **Credits.** The proof is Levent Alpöge's, with Claude, and the Lean
           community keeps it now. The
@@ -1205,32 +1274,30 @@ sections:
               shows the waves one at a time before they add up, and explains the
               weights.
           - id: ep2
-            title: "Size against divisibility"
-            dates: Dec 26, 2026
+            title: "Riemann, with a pencil"
+            dates: Dec 26, 2026; new cut Jan 1, 2027
             blurb: >-
-              How counting the factors of one number limits how many primes
-              there can be.
+              The old argument that the new proof improves on, small enough to
+              work out by hand.
             videos:
-              - file: /projects/riemann101/videos/riemann101-ep2.mp4
-                date: Dec 26, 2026
-                note: "4 min"
+              - file: /projects/riemann101/videos/riemann101-ep2.mp4?v=20270101
+                poster: /projects/riemann101/videos/riemann101-ep2-poster.jpg?v=20270101
+                date: Jan 1, 2027
+                note: "3 min"
             more: |
-              Every prime between 10 and 20 divides 184,756, the number of ways
-              to pick ten things out of twenty. That number is less than 4 to
-              the 10th, so those primes can't be too many or too big. The same
-              argument works for any n, and it goes back to an idea of
-              Chebyshev's from 1852.
+              There are 184,756 ways to pick ten things out of twenty. Every prime
+              between 10 and 20 divides that number, and it's smaller than 4 to the
+              power 10, so those primes can't be too many. That idea goes back to
+              Pafnuty Chebyshev (1852), and Paul Erdős gave it a short proof (1932).
 
-              It only traps the primes loosely. The new proof runs the same
-              kind of argument with what
-              [one write-up](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
-              calls "a far better 'integer'". Claude, Codex and Gemini wrote it
-              at the request of the mathematician Michael Rubinstein.
+              It leaves too much room, because smaller primes take up part of the
+              number, and their share is hard to predict. The new proof builds a
+              better number, and each prime's share of it follows one formula.
 
-              **Corrected December 28:** this video says that no mathematician
-              has read the whole proof yet. That goes further than we can show.
-              People are still reading it, and one group's file-by-file review
-              isn't finished. More at the top of this page.
+              **New cut, December 29:** one example runs from start to finish, inside
+              the proof's tree.
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep3
             title: "Multiplicity"
             dates: Dec 26, 2026

@@ -220,7 +220,7 @@ body:not(.atR) #legend { display: none; }
       <li>new <i>types</i>: kinds of objects;</li>
       <li><i>instances</i>: notes telling Lean which objects fit which patterns.</li>
     </ul>
-    <p>An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot or thread for its details, or start with “How to read this map”.</p>
+    <p>An <i>import</i> lets one file use another file’s definitions and theorems. Lean checks each file after the files it imports, so when the top file checks, the whole proof has. Tap any dot (a file) or thread (an import) for its details, or start with “How to read this map”.</p>
     <p>There are seven stages. The first is the submission by Levent Alpöge, with Claude (Nov 20). Then come four stages of cleanup by the Lean community (<a href="https://github.com/leanprover-community/riemann-hypothesis" rel="noopener">repo</a>). The last two are the readable and compact editions by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>).</p>
     <p>Every number is counted from the Lean source of each stage. At the Nov 23 merge, each removed file is traced by its declarations to the file that took them in; files whose declarations vanished were cut. Code lines (no comments, blanks or imports) are the like-for-like size measure.</p>
     <p><b>What people know.</b> In the readable edition almost every file opens with a note headed “Relation to the literature”. The colours show what those notes say:</p>
@@ -255,7 +255,7 @@ body:not(.atR) #legend { display: none; }
     </div>
     <button id="reset" type="button">Reset view</button>
   </div>
-  <p class="hint">Tap a dot or thread to identify it · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
+  <p class="hint">Tap a dot (a file) or a thread (an import) to see what it is · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
 </div>
 
 <script type="module" src="app.js?v=20261218a"></script>

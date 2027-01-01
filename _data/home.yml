@@ -880,9 +880,9 @@ sections:
 
               **A match leaves a trace.** In the proof, too, a fraction can hide only where two patterns match. In 1976, Ken Ribet showed that a match like this leaves a trace. The proof keeps the traces few by changing its pattern a little for each prime. Barry Mazur and Karl Rubin chose changes that way for curves, in 2010.
 
-              **The squeeze.** So the number can't be much less than one. Extra primes would push the other wall down until the two crossed. So there can't be too many of them.
+              **The squeeze.** So the number can't be much less than one. Too many extra primes would push the other wall down until the two crossed.
 
-              The video skips how the traces are counted. That takes 74 files of its own.
+              The video skips how 74 files count the traces.
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: small
@@ -907,7 +907,7 @@ sections:
               - **Extra primes make it shorter still.** There's more to divide out, once for every lift.
               - **The losses don't add up.** At some primes, every lift could lose a little. At nearly all of them, the whole chain loses only about what one lift would.
 
-              **The people.** The bound on a box carries Hadamard's name, but William Thomson guessed it in 1885, and Thomas Muir proved it soon after. To measure an edge, the proof adds up one sum from two sides, which Stephen Kudla named a seesaw in 1984. To limit the losses, it counts zeros the way Sergei Stepanov did in 1969. Enrico Bombieri found a shorter way in 1973.
+              **The people.** The bound on a box carries Hadamard's name, but Thomson guessed it in 1885, and Muir proved it soon after. To measure an edge, the proof adds up one sum from two sides, which Stephen Kudla named a seesaw in 1984. To limit the losses, it counts zeros the way Sergei Stepanov did in 1969. Enrico Bombieri found a shorter way in 1973.
 
               The numbers in the video are an example, not the proof's own. It skips how the proof finds enough edges. Next: [why the number can't be too small](#least).
 
@@ -937,7 +937,7 @@ sections:
 
               **The people.** Stephen Kudla and Stephen Rallis found rules for moving between lifts, in 1984. Hongyu He studied lifts of lifts in 2005. The long chain is by Levent Alpöge, with Claude.
 
-              This is the idea in plain words, with details left out. Next: [why the number isn't too big](#small).
+              Many details are left out here. Next: [why the number isn't too big](#small).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: heroes
@@ -998,25 +998,19 @@ sections:
                 the waves. The result is a pattern with a symmetry of its own.
               - **The entries multiply.** Entry 2 times entry 5 is −4 × −14 = 56,
                 which is entry 10. It works whenever the two entry numbers share no
-                factor. Most symmetric patterns don't do this; this one was chosen
-                well.
+                factor. Most symmetric patterns don't do this.
               - **A prime can divide an entry many times.** Entry 9 is 3⁴.
 
-              **Why the proof wants this.** It builds a number that primes divide
-              again and again, so the number can't be small. Other branches show
-              that it isn't too big. Together, those stop the primes from running too
-              far ahead of their expected count. The proof's patterns have far more
-              dimensions than this one, and it lifts the lift, again and again.
+              **Why the proof wants this.** It builds a number that primes divide again
+              and again. That number [can't be too big](#small) or
+              [too small](#least), so there can't be too many extra primes. It takes
+              [a long chain of lifts](#chain), not one.
 
               **The people.** Erich Hecke built lists like this one. In 1964, André
               Weil found why adding up makes a new symmetry. Roger Howe worked out
               which patterns go together.
 
-              This is the idea in plain words, with details left out. In the
-              proof, the number isn't quite a whole number, so showing that it
-              can't be small takes 228 files of its own.
-
-              To see the 86 files, open [Knowledge tree 1](/projects/riemann/knowtree1/#tree).
+              Many details are left out here. To see the 86 files, open [Knowledge tree 1](/projects/riemann/knowtree1/#tree).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ascent

@@ -1544,7 +1544,7 @@ sections:
             videos_title: More videos
             videos:
               - file: /projects/pnp/videos/pnp-2026-12-29-tug.mp4
-                date: Jan 1, 2027
+                date: "Dec 29, 2026 (new cut Jan 1, 2027)"
                 note: "The tug of war: P vs NP in two minutes. 2:19."
                 share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4

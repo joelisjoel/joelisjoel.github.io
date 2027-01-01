@@ -167,6 +167,7 @@ export class Viz {
     this.rings = null;      // optional horizontal rings: [{ y, r, color, alpha }]
     this.alt = null;        // optional second layout for one stage: { stage, pos (N*3), t } — files move to pos as t goes 0 → 1
     this.extra = null;      // optional extra dots: { pos (n*3), col (n*3), rad (n), a (n), key } drawn with the files
+    this.balls = null;      // optional lit balls in place of a stage's dots: { stage, rad (N, world units), min, max (CSS px), fog } — the videos' look
     this.threadA = 1;       // opacity of threads and haze (the knowledge stack fades the tree's threads)
     this.look = { glow: 0.16, halo: 0.18, exposure: 1.0 };
     const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false, alpha: false, preserveDrawingBuffer: !!opts.preserve, powerPreference: 'high-performance' });
@@ -210,6 +211,15 @@ export class Viz {
       precision highp float; in vec4 vc; in float vr; out vec4 o;
       void main(){ float d = length(gl_PointCoord-0.5)*(2.0*vr+2.0); float a = vc.a*clamp(vr + 0.5 - d, 0.0, 1.0);
         float core = clamp(1.0 - d/max(vr,1.0), 0.0, 1.0); o = vec4((vc.rgb + core*0.35)*a, a); }`);
+    // Lit balls (the videos' sprite): a highlight up and left, darker at the rim. Each one hides what is behind it.
+    this.pBall = prog(`#version 300 es
+      layout(location=0) in vec4 pr; layout(location=1) in vec4 col; uniform mat4 vp; uniform float focal; uniform vec2 rr; out vec4 vc; out float vr;
+      void main(){ gl_Position = vp*vec4(pr.xyz,1.0); float r = clamp(pr.w*focal/max(gl_Position.w,0.05), rr.x, rr.y); gl_PointSize = 2.0*r + 2.0; vr = r; vc = col; }`, `#version 300 es
+      precision highp float; in vec4 vc; in float vr; out vec4 o;
+      void main(){ vec2 q = (gl_PointCoord-0.5)*(2.0*vr+2.0)/vr; float d = length(q), a = clamp((1.0 - d)*vr + 0.5, 0.0, 1.0); if (a <= 0.0) discard;
+        float e = length(q - vec2(-0.28,-0.36)*(1.0 - d*0.5))/1.15; vec3 c = vc.rgb;
+        vec3 h = e < 0.28 ? mix(c + 0.5, c*1.05 + 0.1, e/0.28) : e < 0.7 ? mix(c*1.05 + 0.1, c*0.72, (e-0.28)/0.42) : mix(c*0.72, c*0.3, clamp((e-0.7)/0.3, 0.0, 1.0));
+        o = vec4(min(h, 1.0)*vc.a*a, a*0.96); }`);
     const quadVS = `#version 300 es
       out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); uv = p; gl_Position = vec4(p*2.0-1.0,0.,1.); }`;
     this.pDown = prog(quadVS, `#version 300 es
@@ -242,6 +252,7 @@ export class Viz {
     this.ln = vao([[0, 3, gl.FLOAT, false, 12, 0, 0], [1, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
     this.over = vao([[0, 3, gl.FLOAT, false, 36, 0, 0], [1, 3, gl.FLOAT, false, 36, 12, 0], [2, 3, gl.FLOAT, false, 36, 24, 0], [3, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
     this.overPt = vao([[0, 4, gl.FLOAT, false, 16, 0, 0], [1, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
+    this.ballV = vao([[0, 4, gl.FLOAT, false, 16, 0, 0], [1, 4, gl.UNSIGNED_BYTE, true, 4, 0, 1]]);
     this.quad = gl.createVertexArray();
     const maxN = this.opts.maxN || 2 * 175187 + 4000, maxQ = this.opts.maxQ || 140000;
     this.maxQuad = maxQ;
@@ -406,7 +417,7 @@ export class Viz {
         if (w0 < 1.5) line(px, i, p, cc[i * 3], cc[i * 3 + 1], cc[i * 3 + 2], a * w0);
         else quad(px, i, p, w0, wpx(Math.log2(1 + S.size[p])), cc[i * 3], cc[i * 3 + 1], cc[i * 3 + 2], a);
       }
-      for (let i = 0; i < S.N; i++) {
+      if (!(this.balls && this.balls.stage === S.index)) for (let i = 0; i < S.N; i++) {
         const a = al[i] * w; if (a < 0.003) continue;
         const isRoot = i === S.root;
         let rad, bb;
@@ -477,7 +488,7 @@ export class Viz {
   }
 
   camMatrix(c, w, h) {
-    const fov = 30 * Math.PI / 180, asp = w / h;
+    const fov = (c.fov || 30) * Math.PI / 180, asp = w / h;
     const ex = c.tx + c.dist * Math.cos(c.pitch) * Math.sin(c.yaw), ey = c.ty + c.dist * Math.sin(c.pitch), ez = c.tz + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw);
     let fx = c.tx - ex, fy = c.ty - ey, fz = c.tz - ez; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
     let sx = -fz, sy = 0, sz = fx; const sl = Math.hypot(sx, sy, sz) || 1; sx /= sl; sy /= sl; sz /= sl;
@@ -551,8 +562,27 @@ export class Viz {
     // crisp overlay on top (chain, selection), no bloom
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (this.overCounts.ns) { gl.useProgram(this.pSeg); gl.bindVertexArray(this.over.v); gl.drawArrays(gl.TRIANGLES, 0, this.overCounts.ns * 6); }
+    if (this.balls) this._balls(M, focal, cam);
     if (this.overCounts.np) { gl.useProgram(this.pPt); gl.bindVertexArray(this.overPt.v); gl.drawArrays(gl.POINTS, 0, this.overCounts.np); }
     gl.disable(gl.BLEND);
+  }
+
+  // The lit balls, farthest first, so a near one covers a far one; farther is fainter.
+  _balls(M, focal, cam) {
+    const gl = this.gl, B = this.balls, L = this.layers && this.layers.find(l => l.S.index === B.stage); if (!L || L.w <= 0.002) return;
+    const { S, st } = L, N = S.N, Z = this.ballZ && this.ballZ.length === N ? this.ballZ : (this.ballZ = new Float32Array(N)), px = st.px;
+    for (let i = 0; i < N; i++) Z[i] = M[3] * px[i * 3] + M[7] * px[i * 3 + 1] + M[11] * px[i * 3 + 2] + M[15];
+    const order = Array.from({ length: N }, (_, i) => i).filter(i => Z[i] > 0.05 && st.a[i] > 0.003).sort((a, b) => Z[b] - Z[a]);
+    const F = new Float32Array(order.length * 4), C = new Uint8Array(order.length * 4), near = Math.max(0, cam.dist - S.rmax), span = 2.2 * S.rmax;
+    order.forEach((i, k) => {
+      const v = st.a[i] * (1 - B.fog * clamp((Z[i] - near) / span)) * L.w;
+      F[k * 4] = px[i * 3]; F[k * 4 + 1] = px[i * 3 + 1]; F[k * 4 + 2] = px[i * 3 + 2]; F[k * 4 + 3] = B.rad[i];
+      for (let j = 0; j < 3; j++) C[k * 4 + j] = Math.min(255, 255 * st.c[i * 3 + j]); C[k * 4 + 3] = 255 * clamp(v);
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.ballV.bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, F, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.ballV.bufs[1]); gl.bufferData(gl.ARRAY_BUFFER, C, gl.DYNAMIC_DRAW);
+    const p = this.pBall; gl.useProgram(p); gl.uniformMatrix4fv(this.u(p, 'vp'), false, M); gl.uniform1f(this.u(p, 'focal'), focal); gl.uniform2f(this.u(p, 'rr'), B.min * this.dpr, B.max * this.dpr);
+    gl.bindVertexArray(this.ballV.v); gl.drawArrays(gl.POINTS, 0, order.length);
   }
 
   // Screen position (CSS px if scale = 1/dpr) of a world point under the last camera.

@@ -10,11 +10,12 @@
 // The renderer is the map's (../jellyfish/viz.js): viz.alt moves files from the import tree
 // to the stack, viz.extra draws the Mathlib topics, viz.rings the floors.
 
-import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../jellyfish/viz.js?v=20261212a';
+import { Viz, loadStage, addLayer, declsOf, clamp, ease, lerp, smooth, fmt } from '../jellyfish/viz.js?v=20270101a';
+import { flight } from './flight.js?v=20270101a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
-const view = { yaw: 0.55, pitch: 0.16, auto: true, cam: null, idle: 0, dirty: true, fly: null, t: 0, anim: null };
+const view = { fov: 30, yaw: 0.55, pitch: 0.16, auto: true, cam: null, idle: 0, dirty: true, fly: null, t: 0, anim: null };
 let D, viz, S, ST, WL, LIT, dpr = 1, ST_I;
 
 // --------------------------------------------------------------- floors ----
@@ -85,7 +86,67 @@ function banyanData() {
 }
 function setBanyan(on) {
   BAN.on = on; $('banyan').setAttribute('aria-pressed', String(on)); $('banyannote').hidden = !on;
-  document.body.classList.toggle('banyan', on); view.dirty = true;
+  document.body.classList.toggle('banyan', on); band = null; view.dirty = true;
+}
+
+// ---------------------------------------------------------------- balls ----
+// The videos' balls (video/riemann-gap/src/tree3d.js in dendroslabs): a ball's area follows its file's lines of Lean. The
+// videos draw the rows half as far apart, so the same size next to a row is twice the radius here.
+const BALL = { min: 2.3, max: 46 };
+let RAD, picked = -1;
+function balls() {
+  RAD = Float32Array.from(S.flines, (l, i) => 2 * (0.045 + 0.0062 * Math.sqrt(l)) * (i === S.root ? 1.9 : 1));
+  viz.balls = { stage: ST_I, rad: RAD, min: BALL.min, max: BALL.max, fog: 0.55 };
+}
+const radiusOf = (i, depth) => clamp(RAD[i] * (canvas.height / 2) / tanV() / depth / dpr, BALL.min, BALL.max);   // CSS px
+// The file under a finger: the nearest ball it touches, or else the closest one within reach (CSS px).
+function pickFile(x, y, reach) {
+  let best = -1, bd = reach, bz = Infinity;
+  for (let i = 0; i < S.N; i++) {
+    const q = screenOf(i); if (!q) continue;
+    const d = Math.max(0, Math.hypot(q[0] - x, q[1] - y) - radiusOf(i, q[2]));
+    if (d < bd - 0.01 || (d <= bd && q[2] < bz)) { bd = d; best = i; bz = q[2]; }
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------- names ----
+// A few files carry their names, and the names change as you move (at Joel's request, Dec 31): the tapped file first, then the
+// files it uses or that use it, then the nearest to you. A name stays while its file stays near, so they don't flicker.
+let named = [];
+let short = null;      // the file's own name, with its folder when another file has the same one or it says "Theorem"
+const nameOfFile = i => {
+  if (!short) { const n = Array.from({ length: S.N }, (_, k) => pathOf(k).split('/')), c = {}; for (const x of n) c[x.at(-1)] = (c[x.at(-1)] || 0) + 1;
+    short = n.map(x => x.length > 1 && (c[x.at(-1)] > 1 || /^(Theorem|Basic|Defs|Data|Main)$/.test(x.at(-1))) ? x.slice(-2).join('/') : x.at(-1)); }
+  return short[i];
+};
+function placeNames() {
+  const box = $('names'); if (view.anim) { box.innerHTML = ''; named = []; return; }
+  const W = innerWidth, H = innerHeight, phone = narrow(), [a, b] = region(), pop = $('pop').hidden ? null : $('pop').getBoundingClientRect(), hud = document.querySelector('.hud').getBoundingClientRect();
+  const fit = framing(canvas.width, canvas.height).dist, zoom = fit / camera(canvas.width, canvas.height).dist * T15 / tanV(), max = picked >= 0 ? (phone ? 6 : 9) : phone ? Math.round(clamp(2 + 2 * zoom, 4, 8)) : Math.round(clamp(4 + 2 * zoom, 6, 12));
+  const near = picked >= 0 ? new Set([...ST.imports[picked], ...BAN.users[picked]]) : null, mid = [W * (phone ? 0.5 : 0.6), (a + b) / 2 * H], at = picked >= 0 ? screenOf(picked) : null;
+  const c = [];
+  for (let i = 0; i < S.N; i++) {
+    const q = screenOf(i); if (!q || q[0] < 6 || q[0] > W - 40 || q[1] < 12 || q[1] > b * H) continue;
+    if (q[0] < hud.right + 4 && q[1] < hud.bottom + 10 && getComputedStyle(document.querySelector('.hud')).visibility !== 'hidden') continue;
+    if (pop && q[0] > pop.left - 8 && q[0] < pop.right + 8 && q[1] > pop.top - 10 && q[1] < pop.bottom + 10) continue;
+    const r = radiusOf(i, q[2]), far = Math.hypot(q[0] - (at || mid)[0], q[1] - (at || mid)[1]) / Math.max(W, H);
+    c.push([i, q, r, (i === picked ? 1e3 : near ? (near.has(i) ? 60 : 0) : i === S.root ? 40 : 0) + r - far * (at ? 30 : 14) + (named.includes(i) ? 5 : 0)]);
+  }
+  c.sort((x, y) => y[3] - x[3]);
+  const boxes = [...document.querySelectorAll('#labels .lbl')].map(e => e.getBoundingClientRect()), out = [], keep = [], maxR = pop && !phone && !$('pop').classList.contains('left') ? pop.left - 6 : W - 4;
+  if (pop) boxes.push(pop);
+  if (at) { const R = radiusOf(picked, at[2]) + 5; boxes.push({ left: at[0] - R, right: at[0] + R, top: at[1] - R, bottom: at[1] + R }); }
+  for (const [i, q, r] of c) {
+    if (keep.length >= max) break;
+    const s = nameOfFile(i), w = s.length * 6.7 + 12, h = 18, o = r + (i === picked ? 12 : 6), left = q[0] + o + w > maxR, x = left ? q[0] - o - w : q[0] + o, y = q[1] - h / 2;
+    if (x < 4 || boxes.some(B => x < B.right + 4 && x + w > B.left - 4 && y < B.bottom + 3 && y + h > B.top - 3)) continue;
+    boxes.push({ left: x, right: x + w, top: y, bottom: y + h }); keep.push(i);
+    out.push(`<span class="nmt${i === picked ? ' on' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${esc(s)}</span>`);
+  }
+  if (at) { const r = radiusOf(picked, at[2]) + 5; out.push(`<i class="ring" style="left:${(at[0] - r).toFixed(1)}px;top:${(at[1] - r).toFixed(1)}px;width:${(2 * r).toFixed(1)}px;height:${(2 * r).toFixed(1)}px"></i>`); }
+  named = keep; box.innerHTML = out.join('');
+  const A = $('aimring').style; A.left = `${W * (0.5 + shifts().shiftX / 2)}px`; A.top = `${(a + b) / 2 * H}px`;
 }
 
 // ------------------------------------------------------------- overlays ----
@@ -160,16 +221,21 @@ function size() {
   return [w, h];
 }
 const narrow = () => canvas.clientWidth < 760 || canvas.clientWidth < canvas.clientHeight;
-// The free band of the screen (CSS px, top and bottom): below the panel on a phone, above the controls or the popup.
+// The free band of the screen (fractions, top and bottom): below the panel on a phone, above the controls. It is measured
+// with no popup open and kept, so opening or closing one never moves the picture (at Joel's request, Dec 31).
+let band = null;
 function region() {
-  const H = innerHeight, pop = $('pop').hidden ? null : $('pop').getBoundingClientRect();
-  const top = narrow() ? document.querySelector('.hud').getBoundingClientRect().bottom + 6 : 10;
-  const bottom = narrow() && pop ? pop.top - 6 : document.querySelector('.controls').getBoundingClientRect().top + 14;
-  return [top / H, Math.max(top + 120, bottom) / H];
+  if (band && band.w === innerWidth && band.h === innerHeight) return band.r;
+  const B = document.body, open = B.classList.contains('popopen'); B.classList.remove('popopen');
+  const H = innerHeight, top = narrow() ? document.querySelector('.hud').getBoundingClientRect().bottom + 6 : 10;
+  const bottom = document.querySelector('.controls').getBoundingClientRect().top + 14;
+  B.classList.toggle('popopen', open);
+  band = { w: innerWidth, h: H, r: [top / H, Math.max(top + 120, bottom) / H] };
+  return band.r;
 }
 function shifts() {
   const [a, b] = region();
-  return { shiftX: narrow() ? 0 : $('pop').hidden ? 0.2 : -0.1, shiftY: 1 - (a + b) };
+  return { shiftX: narrow() ? 0 : 0.2, shiftY: 1 - (a + b) };
 }
 function framing(w, h) {
   const tanH = Math.tan(15 * Math.PI / 180), t = ease(view.t), height = lerp(S.depthMax, L.H, t), [a, b] = region();
@@ -178,11 +244,12 @@ function framing(w, h) {
 }
 function camera(w, h) {
   const f = framing(w, h);
-  return { ...(view.auto ? f : view.cam), yaw: view.yaw, pitch: view.pitch, ...shifts(), fit: f.dist };
+  return { ...(view.auto ? f : view.cam), yaw: view.yaw, pitch: view.pitch, fov: view.fov, ...shifts(), fit: f.dist };
 }
 function manual() { if (view.auto) { const c = camera(canvas.width, canvas.height); view.cam = { tx: c.tx, ty: c.ty, tz: c.tz, dist: c.dist }; view.auto = false; } }
 const basis = () => viz.camMatrix(camera(canvas.width, canvas.height), canvas.width, canvas.height);
-const wpp = () => 2 * camera(canvas.width, canvas.height).dist * Math.tan(15 * Math.PI / 180) / canvas.height;
+const T15 = Math.tan(15 * Math.PI / 180), tanV = () => Math.tan(view.fov * Math.PI / 360);      // half the view's height at distance 1: 30° on the ground, wider in flight
+const wpp = () => 2 * camera(canvas.width, canvas.height).dist * tanV() / canvas.height;
 function pan(dx, dy) {
   manual(); const { right, up } = basis(), s = wpp();
   for (let k = 0; k < 3; k++) view.cam[['tx', 'ty', 'tz'][k]] -= (right[k] * dx - up[k] * dy) * s;
@@ -195,7 +262,16 @@ function zoomAt(f, sx, sy) {
   for (let j = 0; j < 3; j++) view.cam[['tx', 'ty', 'tz'][j]] += (right[j] * ox - up[j] * oy) * k;
   view.cam.dist = clamp(view.cam.dist / f, 1.5, 3000); view.dirty = true;
 }
-function flyTo(p, dist, dur = 1.2) { manual(); view.fly = { from: { ...view.cam }, to: { tx: p[0], ty: p[1], tz: p[2], dist }, t: 0, dur }; }
+// Fly so that p lands in the middle of the band, or of what an open popup leaves of it.
+function flyTo(p, dist, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.01 : 1.2) {
+  manual(); const H = innerHeight, [a, b] = region(), pop = $('pop'), R = pop.hidden ? null : pop.getBoundingClientRect();
+  let lo = a * H, hi = b * H, x = innerWidth * (0.5 + shifts().shiftX / 2), x1 = x;
+  if (R && narrow()) { lo = 8; if (pop.classList.contains('top')) lo = R.bottom; else hi = R.top; }
+  else if (R && !pop.classList.contains('left')) x1 = (document.querySelector('.hud').getBoundingClientRect().right + R.left) / 2;
+  dist *= T15 / tanV();
+  const u = 2 * dist * tanV() / H, dn = ((lo + hi) / 2 - (a + b) / 2 * H) * u, rt = (x - x1) * u, { up, right } = basis(), at = k => p[k] + up[k] * dn + right[k] * rt;
+  view.fly = { from: { ...view.cam }, to: { tx: at(0), ty: at(1), tz: at(2), dist }, t: 0, dur };
+}
 
 // ------------------------------------------------- tree <-> stack toggle ----
 const WHO = {
@@ -239,7 +315,7 @@ let popToken = 0;
 function showFile(i) {
   const tok = ++popToken, d = ST.file[i], c = WL.cat[i], F = ST.floors.length;
   conceptOn.k = -1;
-  viz.sel = { stage: ST_I, node: i }; viz.hls = []; view.dirty = true;
+  picked = i; viz.hls = []; view.dirty = true;
   const imps = ST.imports[i], by = {};
   for (const j of imps) { const f = ST.file[j].f; (by[f] ||= []).push(j); }
   const below = Object.keys(by).map(Number).filter(f => f <= d.f).sort((a, b) => b - a);
@@ -268,7 +344,7 @@ function showFile(i) {
 }
 function showConcept(k) {
   ++popToken; const C = ST.concepts[k];
-  conceptOn.k = k; viz.sel = null;
+  conceptOn.k = k; picked = -1;
   viz.hls = [{ stage: ST_I, nodes: C.files, dim: 0.8, strength: 0.75 }];
   const byF = {}; for (const i of C.files) { const f = ST.file[i].f; byF[f] = (byF[f] || 0) + 1; }
   const where = Object.keys(byF).map(Number).sort((a, b) => b - a).map(f => `${byF[f]} on ${floorName(f)}`).join(', ');
@@ -281,9 +357,13 @@ function showConcept(k) {
 }
 function openPop(i) {
   const pop = $('pop'); pop.hidden = false; pop.scrollTop = 0; pop.dataset.node = i; document.body.classList.add('popopen');
-  pop.querySelector('.popacts').hidden = i < 0; view.dirty = true;
+  pop.querySelector('.popacts').hidden = i < 0; pop.classList.remove('top', 'left'); document.body.classList.remove('poptop');
+  const q = i < 0 ? null : screenOf(i);
+  if (q) { const R = pop.getBoundingClientRect(); if (narrow()) pop.classList.toggle('top', q[1] > R.top - 30), document.body.classList.toggle('poptop', q[1] > R.top - 30); else pop.classList.toggle('left', q[0] > R.left - 30 && q[1] > R.top - 30); }
+  view.dirty = true;
 }
-function hidePop() { popToken++; $('pop').hidden = true; document.body.classList.remove('popopen'); viz.sel = null; viz.hls = []; conceptOn.k = -1; view.dirty = true; }
+const screenOf = i => { const p = viz.lastCam && viz.posOf(ST_I, i), q = p && viz.project(...p); return q && [q[0] / dpr, q[1] / dpr, q[2]]; };
+function hidePop() { popToken++; $('pop').hidden = true; document.body.classList.remove('popopen', 'poptop'); picked = -1; viz.hls = []; conceptOn.k = -1; view.dirty = true; }
 
 function pickConcept(sx, sy, radius) {
   if (view.t < 0.5) return -1;
@@ -295,22 +375,38 @@ function pickConcept(sx, sy, radius) {
   return best;
 }
 
+// ---------------------------------------------------------------- flight ----
+// Distances in the tree's own units, from the eye e: to the nearest ball's surface, and to the first ball along the aim f.
+const dists = fn => { const B = viz.layers && viz.layers.find(l => l.S.index === ST_I); if (B) for (let i = 0, p = B.st.px; i < S.N; i++) fn(i, p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); };
+function nearest(e) { let m = Infinity; dists((i, x, y, z) => { const d = Math.hypot(x - e[0], y - e[1], z - e[2]) - RAD[i]; if (d < m) m = d; }); return m; }
+function ahead(e, f) {
+  let best = 18, score = Infinity;
+  dists((i, x, y, z) => { const dx = x - e[0], dy = y - e[1], dz = z - e[2], along = dx * f[0] + dy * f[1] + dz * f[2]; if (along < 1) return;
+    const off = Math.hypot(dx - along * f[0], dy - along * f[1], dz - along * f[2]), s = along + 12 * Math.max(0, off - RAD[i]); if (s < score) { score = s; best = along; } });
+  return best;
+}
+// Is any file inside the picture? (If not, a flyer is lost.)
+function seen() { const W = canvas.width, H = canvas.height; for (let i = 0; i < S.N; i++) { const p = viz.posOf(ST_I, i), q = p && viz.project(...p); if (q && q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H) return true; } return false; }
+const viz_h = () => lerp(S.depthMax, L.H, ease(view.t));
+let FLY = null;
+
 // ----------------------------------------------------------------- loop ----
 function frame(now) {
   const dt = Math.min(0.1, (now - (frame.last || now)) / 1000); frame.last = now;
   if (view.anim) { const A = view.anim; A.t += dt; view.t = lerp(A.from, A.to, ease(clamp(A.t / A.dur))); if (A.t >= A.dur) view.anim = null; view.dirty = true; }
   if (view.fly) { const F = view.fly; F.t += dt; const e = ease(clamp(F.t / F.dur));
     view.cam = { tx: lerp(F.from.tx, F.to.tx, e), ty: lerp(F.from.ty, F.to.ty, e), tz: lerp(F.from.tz, F.to.tz, e), dist: Math.exp(lerp(Math.log(F.from.dist), Math.log(F.to.dist), e)) };
+    if (F.to.fov) view.fov = lerp(F.from.fov, F.to.fov, e);
     if (F.t >= F.dur) view.fly = null; view.dirty = true; }
-  view.idle += dt;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && view.idle > 3 && !drag.pts.size && $('pop').hidden) { view.yaw += dt * 0.08; view.dirty = true; }
+  view.idle += dt; FLY.step(dt);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && view.idle > 3 && !FLY.on && !drag.pts.size && $('pop').hidden) { view.yaw += dt * 0.08; view.dirty = true; }
   const [w, h] = size();
   if (view.dirty) {
     viz.alt.t = view.t; viz.threadA = lerp(1, BAN.on ? 0.75 : 0.4, smooth(0.3, 1, view.t));
     overlays();
     const c = camera(w, h);
     viz.render(c, w, h, c.fit);
-    placeLabels();
+    placeLabels(); placeNames();
     view.dirty = false;
   }
   requestAnimationFrame(frame);
@@ -320,7 +416,8 @@ function frame(now) {
 const drag = { pts: new Map(), moved: 0, lastDist: 0, lastMid: null, t0: 0, lastTap: 0 };
 function bind() {
   for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode === 'stack'));
-  $('reset').addEventListener('click', () => { Object.assign(view, { yaw: 0.55, pitch: 0.16, auto: true, fly: null, dirty: true }); hidePop(); });
+  FLY = flight({ view, manual, nearest, ahead, basis, seen, home: () => [0, -viz_h() / 2, 0], room: () => ({ r: S.rmax + 30, top: 22, bottom: -viz_h() - 22 }) });
+  $('reset').addEventListener('click', () => { Object.assign(view, { yaw: 0.55, pitch: 0.16, fov: 30, auto: true, fly: null, dirty: true }); hidePop(); });
   $('popclose').addEventListener('click', hidePop);
   $('banyan').addEventListener('click', () => setBanyan(!BAN.on));
   $('aboutbtn').addEventListener('click', () => { $('about').open = !$('about').open; if ($('about').open) hidePop(); });
@@ -329,15 +426,16 @@ function bind() {
     const a = e.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'fly') { const p = viz.posOf(ST_I, +$('pop').dataset.node); if (p) flyTo(p, 14); }
   });
-  window.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); if (e.key === 't') setMode(view.t < 0.5); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('pop').hidden) hidePop(); else FLY.exit(); } if (e.key === 't') setMode(view.t < 0.5); });
   const P = e => [(e.clientX - canvas.getBoundingClientRect().left) * dpr, (e.clientY - canvas.getBoundingClientRect().top) * dpr];
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); drag.pts.set(e.pointerId, P(e)); drag.moved = 0; drag.t0 = performance.now(); drag.button = e.button; drag.shift = e.shiftKey; drag.lastDist = 0; drag.lastMid = null; view.idle = 0; view.fly = null; });
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); drag.pts.set(e.pointerId, P(e)); drag.moved = 0; drag.t0 = performance.now(); drag.button = e.button; drag.shift = e.shiftKey; drag.lastDist = 0; drag.lastMid = null; view.idle = 0; if (!view.fly || !view.fly.to.fov) view.fly = null; });
   canvas.addEventListener('pointermove', e => {
     if (!drag.pts.has(e.pointerId)) return;
     const [px, py] = drag.pts.get(e.pointerId), [x, y] = P(e), dx = x - px, dy = y - py;
     drag.pts.set(e.pointerId, [x, y]); drag.moved += Math.abs(dx) + Math.abs(dy);
     if (drag.pts.size === 1) {
       if (drag.button === 2 || drag.shift) pan(dx, dy);
+      else if (FLY.on) { const u = 0.0032; FLY.look(-dx / dpr * u, dy / dpr * u); }
       else { view.yaw -= dx / dpr * 0.006; view.pitch = clamp(view.pitch + dy / dpr * 0.005, -1.35, 1.35); view.dirty = true; }
     } else if (drag.pts.size === 2) {
       const [a, b] = [...drag.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -351,7 +449,7 @@ function bind() {
     const pt = drag.pts.get(e.pointerId); drag.pts.delete(e.pointerId); drag.lastDist = 0; drag.lastMid = null;
     if (pt && drag.moved < 8 * dpr && performance.now() - drag.t0 < 500 && !drag.pts.size) {
       const now = performance.now(), dbl = now - drag.lastTap < 320; drag.lastTap = now;
-      const hit = viz.pick(pt[0], pt[1], 16 * dpr), ck = pickConcept(pt[0], pt[1], 16 * dpr);
+      const near = pickFile(pt[0] / dpr, pt[1] / dpr, 20), hit = near >= 0 ? { node: near } : viz.pick(pt[0], pt[1], 12 * dpr), ck = pickConcept(pt[0], pt[1], 16 * dpr);
       let useC = ck >= 0;
       if (useC && hit) { // the nearer of the two
         const q = viz.project(L.cpos[ck * 3], L.cpos[ck * 3 + 1], L.cpos[ck * 3 + 2]), p = viz.posOf(ST_I, hit.node), qf = p && viz.project(...p);
@@ -359,7 +457,7 @@ function bind() {
       }
       if (useC) showConcept(ck);
       else if (hit) { showFile(hit.node); if (dbl) { const p = viz.posOf(ST_I, hit.node); if (p) flyTo(p, 14); } }
-      else if (dbl) $('reset').click();
+      else if (dbl && !FLY.on) $('reset').click();
       else hidePop();
     }
   };
@@ -384,13 +482,13 @@ async function main() {
     catch (e) { $('loading').textContent = 'This page needs WebGL2, which this browser does not offer.'; throw e; }
   } catch (e) { console.error(e); if (!viz) $('loading').textContent = 'Could not load the data. Try reloading the page.'; return; }
   viz.v = ST_I; viz.colorBy = true; viz.neutral = WL.palette[4]; viz.look = { glow: 0.12, halo: 0.12, exposure: 1.0 };
-  layout(); chart(); banyanData(); bind();
+  layout(); chart(); banyanData(); balls(); bind();
   if (/^#(banyan|dag)$/.test(location.hash)) setBanyan(true);
   $('loading').hidden = true;
   // Open on the import tree, then lift every file onto its floor (#tree stays on the tree).
   setMode(false, 0.01);
   if (!/^#tree$/.test(location.hash)) setTimeout(() => { if (view.t === 0 && !view.anim) setMode(true, 2.8); }, 900);
   requestAnimationFrame(frame);
-  window.STACK = { viz, D, ST, view, setMode, showFile, showConcept, hidePop, flyTo };
+  window.STACK = { viz, D, ST, view, setMode, showFile, showConcept, hidePop, flyTo, FLY };
 }
 main();

@@ -1267,7 +1267,7 @@ main > pre { overflow-x: auto; }
   white-space: nowrap;
 }
 
-/* Copy of style/web/20261231b/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
+/* Copy of style/web/20270101a/project/project.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Project page (web style 20261230d, project/): Joel's project anatomy,
    Dec 28, with the hashtag as the title and the link chips of Dec 29. The page and its call to action, the intro video, the latest update
    with past videos under it, the interactive viz, then the article. */
@@ -1329,6 +1329,9 @@ main > pre { overflow-x: auto; }
 .project-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 11rem); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .project-actions li { display: flex; min-width: 0; }
 .project-action { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+/* 20270101a: an item's own long cta (over 14 characters, project.html) takes two buttons' width and wraps inside it, balanced, rather than clip; "Open viz", Discord and YouTube stay on one line */
+.project-actions-wide { grid-column: span 2; }
+.project-action-main { white-space: normal; text-wrap: balance; padding-top: 6px; padding-bottom: 6px; }
 .project-action svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .project-action:hover, .project-action:focus-visible { border-color: var(--accent); color: var(--accent); }
 .project-action-main { border-color: var(--accent); background: var(--accent); color: var(--bg); }
@@ -1340,6 +1343,30 @@ main > pre { overflow-x: auto; }
 /* Phones: a little tighter, so three fit at 360 px with room to spare; on the narrowest (320 px) the icons and the arrow drop, so the words keep their room */
 @media (max-width: 419.98px) { .project-action { gap: 6px; padding: 0 8px; font-size: 0.9rem; } .project-action svg { width: 16px; height: 16px; } }
 @media (max-width: 359.98px) { .project-action svg, .project-action-main span[aria-hidden] { display: none; } .project-action { padding: 0 6px; font-size: 0.9rem; } }
+
+/* 20270101a: the intro and the first video fit on one screen (at Joel's
+   request, Dec 31). Measured on five project pages with the row of buttons
+   and taglines of 16 to 24 words: on a 390x664 phone the first video now ends
+   at 627-652 px (682-758 before); on a 1280x800 laptop at 527 (1,075-1,125). On a phone the header
+   is tighter and Live code on GitHub sits under the first video
+   (project.html). From 1024 px the first video stands beside the header, at
+   7/12 of the width, so both fit in a laptop's window at a good size. */
+.project-page { padding-top: 16px; }
+.project-page .crumb { margin-bottom: 8px; }
+.project-head { padding-bottom: 14px; }
+.project-head .project-actions { margin-top: 14px; }
+.project-head + .version { padding-top: 14px; }
+.project-page .version-media { margin-top: 8px; }
+.project-page .version > .project-code { margin-top: 2px; }
+@media (max-width: 479.98px) { .project-head .entry-tagline { font-size: 1rem; } }
+@media (min-width: 1024px) {
+  .project-page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; align-items: start; }
+  .project-page > * { grid-column: 1 / -1; }
+  .project-page > .project-head { grid-column: 1; grid-row: 2; padding-bottom: 0; }
+  .project-page > .project-head + .version { grid-column: 2; grid-row: 2; border-top: 0; padding-top: 0; }
+  .project-page > .project-head + .version + * { margin-top: 28px; }
+  .project-head .project-title { font-size: clamp(1.9rem, 2.6vw, 2.4rem); }
+}
 
 /* Copy of style/web/20261230a/footer/footer.css in joelisjoel/Saga, pinned to that version. Unchanged below this comment. */
 /* Edit on GitHub (web style 20261230a, footer/): a barely visible pencil at

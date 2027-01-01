@@ -887,6 +887,10 @@ sections:
               Three other routes are just as long, and they differ in two files. To
               see the tree yourself, open [Knowledge tree 1](/projects/riemann/knowtree1/).
 
+              In the video, a bigger ball is a longer file, but not exactly in
+              proportion: short files are drawn larger than their share (noted
+              January 1, 2027).
+
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: landau
             title: "Landmarks of the Riemann Proof, 1: One side is enough"
@@ -927,6 +931,10 @@ sections:
               nothing else can push down. That step follows
               [a paper by Masatoshi Suzuki](https://arxiv.org/abs/2411.07436) (2024).
 
+              In the video, a bigger light is a longer statement, but not exactly in
+              proportion: short ones are drawn larger than their share (noted
+              January 1, 2027).
+
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: steps
             title: "Visualizing the Riemann Proof: the last ten steps"
@@ -966,6 +974,10 @@ sections:
 
               The ten take 246 lines of Lean, without comments. To see what each
               statement is there for, open [Knowledge tree 2](/projects/riemann/knowtree2/).
+
+              In the video, a bigger light is a longer statement, but not exactly in
+              proportion: short ones are drawn larger than their share (noted
+              January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: leaps
@@ -1014,6 +1026,10 @@ sections:
               Colors come from each file's own notes, as we read them. This is the
               main idea in plain words, with details left out, and only some of the
               primes count.
+
+              In the video, a bigger ball is a longer file, but not exactly in
+              proportion: short files are drawn larger than their share (noted
+              January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: whys
@@ -1343,6 +1359,10 @@ sections:
               **New version, January 1, 2027:** the proof's tree is at the center, and it takes
               2 minutes, not 4¾. It replaces "The prime staircase".
 
+              In the video, a bigger light is a longer statement, but not exactly in
+              proportion: short ones are drawn larger than their share (noted
+              January 1, 2027).
+
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep2
             title: "Riemann, with a pencil"
@@ -1367,6 +1387,10 @@ sections:
 
               **New cut, December 29:** one example runs from start to finish, inside
               the proof's tree.
+
+              In the video, a bigger ball is a longer file, but not exactly in
+              proportion: short files are drawn larger than their share (noted
+              January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep3
@@ -1394,6 +1418,10 @@ sections:
               and that's where the one half comes from.
 
               **New version, January 1, 2027:** it replaces "Multiplicity".
+
+              In the video, a bigger ball is a longer file, but not exactly in
+              proportion: short files are drawn larger than their share (noted
+              January 1, 2027).
 
               Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ep4

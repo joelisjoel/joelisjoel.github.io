@@ -72,6 +72,11 @@ whats_new:
       url: /projects/treeofmath/#v-treeofmath-2027-01-01-one-problem
     - date: 2027-01-01
       series: riemann
+      title: "What is a lift?"
+      subtitle: "86 of the Riemann proof’s 803 files serve one idea: add up one symmetric pattern to get another. Here is a lift small enough to check by hand."
+      url: /projects/riemann/#lift
+    - date: 2027-01-01
+      series: riemann
       title: "One side is enough"
       subtitle: "The proof only shows that the primes never run too far ahead of their expected count. Edmund Landau’s idea of 1905 is why that settles the zeros."
       url: /projects/riemann/#landau
@@ -801,7 +806,7 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 8 versions · 2026
+        meta: Visualization · 9 versions · 2026
         updated: 2027-01-01
         # `layout: project` (Joel, Dec 29): the ascent is the video to start with
         intro: /projects/riemann/videos/riemann-ascent.mp4
@@ -842,6 +847,58 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: lift
+            title: "Exploring the Riemann Proof: what is a lift?"
+            dates: Jan 1, 2027
+            blurb: >-
+              86 of the proof's 803 files are there for one idea, the lift. Here
+              is one small enough to check by hand.
+            videos:
+              - file: /projects/riemann/videos/riemann-lift.mp4
+                poster: /projects/riemann/videos/riemann-lift-poster.jpg
+                date: Jan 1, 2027
+                note: "What is a lift? One small lift, worked by hand in 2 min, and where lifts sit in the proof"
+            source:
+              - repo: lsernau/grh-lean
+                commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+                path: grh/src/Lib
+                note: the files on lifts, in the readable edition, Nov 25
+            more: |
+              A lift takes one symmetric pattern, adds it up, and gets another.
+
+              **Try one.** Give each grid point (a, b) the number
+              a⁴ − 6a²b² + b⁴. A quarter turn of the grid changes nothing. Now add
+              up the numbers equally far from the middle. They come in fours, so
+              count each four once.
+
+              The list starts 1, −4, 0, 16, −14. An entry's number is its distance
+              from the middle, squared.
+
+              - **A new symmetry.** Use the list as the strengths of waves, and add
+                the waves. The result is a pattern with a symmetry of its own.
+              - **The entries multiply.** Entry 2 times entry 5 is −4 × −14 = 56,
+                which is entry 10. It works whenever the two entry numbers share no
+                factor. Most symmetric patterns don't do this; this one was chosen
+                well.
+              - **A prime can divide an entry many times.** Entry 9 is 3⁴.
+
+              **Why the proof wants this.** It builds a number that primes divide
+              again and again, so the number can't be small. Other branches show
+              that it isn't too big. Together, those stop the primes from running too
+              far ahead of their expected count. The proof's patterns have far more
+              dimensions than this one, and it lifts the lift, again and again.
+
+              **The people.** Erich Hecke built lists like this one. In 1964, André
+              Weil found why adding up makes a new symmetry. Roger Howe worked out
+              which patterns go together.
+
+              This is the idea in plain words, with details left out. In the
+              proof, the number isn't quite a whole number, so showing that it
+              can't be small takes 228 files of its own.
+
+              To see the 86 files, open [Knowledge tree 1](/projects/riemann/knowtree1/#tree).
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: ascent
             title: "Visualizing the Riemann Proof: a step-by-step ascent"
             dates: Jan 1, 2027
@@ -1619,11 +1676,11 @@ sections:
 
           - id: tug
             title: "Tug of war · Equal vs Not equal"
-            dates: "Dec 12, 2026 · rope from Dec 27 to 29"
+            dates: "Dec 12, 2026 · rope since Dec 27"
             blurb: >-
               Which side is settling more? A rope counted from OpenGoat's
-              public log since Dec 27, and paused with it on Dec 29, above
-              the field where every lemma stood on December 12.
+              public log since Dec 27, with its pause marked, above the field
+              where every lemma stood on December 12.
             url: /projects/pnp/tug/
             cta: Open the tug of war
             # Shown until the version has a video. Drawn by pnp/pipeline/tug_cover.cjs, dated on the picture

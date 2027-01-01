@@ -64,16 +64,50 @@
     const p = PAIRS[key] ||= { a, b, ab: 0, ba: 0 };
     if (f === a) p.ab += n; else p.ba += n;
   }
+  // Playback (at Joel's request, Dec 31): each pair's messages day by day,
+  // `daily:` in the roster: [from, to, [one count per Pacific day]], counted
+  // by the sender. A count is null on a day the sender's record doesn't
+  // cover: that day is left out of every sum and drawn as a gap. Without
+  // `daily:` there's no playback strip, and the bundles show the hours above.
+  const DAILY = (() => {
+    const d = DATA.daily;
+    if (!d || typeof d !== 'object') return null;
+    const from = ymd(d.from), days = Math.round(Number(d.days));
+    if (!from || !(days >= 2 && days <= 62)) return null;
+    const msgs = [];
+    for (const m of Array.isArray(d.messages) ? d.messages : []) {
+      if (!Array.isArray(m) || m.length < 3 || !Array.isArray(m[2]) || m[2].length !== days) continue;
+      const [f, t, v] = m;
+      if (!has(f) || !has(t) || f === t || byId[f].bar || byId[t].bar) continue;
+      msgs.push([f, t, v.map((x) => (x === null || x === undefined ? null : Math.max(0, Math.round(Number(x)) || 0)))]);
+    }
+    if (!msgs.length) return null;
+    // each day's messages across the studio (null: no record that day), and
+    // the days each sender's own record misses (every one of its counts null)
+    const total = Array(days).fill(null), gap = {}, rows = {};
+    for (const [f, , v] of msgs) {
+      v.forEach((x, i) => { if (x !== null) total[i] = (total[i] || 0) + x; });
+      (rows[f] ||= []).push(v);
+    }
+    for (const [f, vs] of Object.entries(rows)) gap[f] = new Set([...Array(days).keys()].filter((i) => vs.every((v) => v[i] === null)));
+    return { from: utc(from), days, msgs, total, gap };
+  })();
+  if (DAILY) for (const [f, t] of DAILY.msgs) { const [a, b] = [f, t].sort(); PAIRS[`${a}|${b}`] ||= { a, b, ab: 0, ba: 0 }; }
   const BUNDLES = Object.values(PAIRS);
   // Agents whose own count hasn't come in: their bundles show only what the
   // others sent them, and their card says so.
   const PENDING = new Set((DATA.messages_pending || []).map(String));
-  for (const n of NODES) { n.nb = new Set(); n.sentN = 0; n.gotN = 0; n.talk = {}; }
-  for (const p of BUNDLES) {
-    byId[p.a].nb.add(p.b); byId[p.b].nb.add(p.a);
-    byId[p.a].talk[p.b] = p.ab + p.ba; byId[p.b].talk[p.a] = p.ab + p.ba;
-    byId[p.a].sentN += p.ab; byId[p.b].gotN += p.ab; byId[p.b].sentN += p.ba; byId[p.a].gotN += p.ba;
+  for (const n of NODES) n.nb = new Set();
+  for (const p of BUNDLES) { byId[p.a].nb.add(p.b); byId[p.b].nb.add(p.a); }
+  function tally() {   // each agent's messages sent and received, and who it talks to most
+    for (const n of NODES) { n.sentN = 0; n.gotN = 0; n.talk = {}; }
+    for (const p of BUNDLES) {
+      if (!(p.ab + p.ba)) continue;
+      byId[p.a].talk[p.b] = p.ab + p.ba; byId[p.b].talk[p.a] = p.ab + p.ba;
+      byId[p.a].sentN += p.ab; byId[p.b].gotN += p.ab; byId[p.b].sentN += p.ba; byId[p.a].gotN += p.ba;
+    }
   }
+  tally();
   // The links a tap can open (Joel, Dec 31: links are clickable): one per
   // pair that sent messages, holding its bundle.
   const LINKS = {};
@@ -120,13 +154,13 @@
     const g = el('g', { class: 'hull', opacity: '0.08' }, gHull);
     hulls[f] = el('path', { fill: FAM[f].color, stroke: FAM[f].color, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g);
   }
-  for (const p of BUNDLES) {
-    p.g = el('g', { class: 'bundle' }, gBund);
+  function buildLines(p) {   // one thin line per UNIT messages each way (rounded up)
     p.kab = Math.ceil(p.ab / UNIT); p.kba = Math.ceil(p.ba / UNIT);
-    p.lines = [];
+    p.g.replaceChildren(); p.lines = [];
     for (let i = 0; i < p.kab; i++) p.lines.push(el('path', { class: 'msg', fill: 'none', stroke: FAM[byId[p.a].fam].color }, p.g));
     for (let i = 0; i < p.kba; i++) p.lines.push(el('path', { class: 'msg', fill: 'none', stroke: FAM[byId[p.b].fam].color }, p.g));
   }
+  for (const p of BUNDLES) { p.ab0 = p.ab; p.ba0 = p.ba; p.g = el('g', { class: 'bundle' }, gBund); buildLines(p); }
   // A line is 1 px: its tap target is a clear band along it, 16 px wide.
   for (const l of LINKLIST) l.hit = el('path', { class: 'hit-line', fill: 'none' }, gHit);
   const BAR_H = 7;
@@ -357,24 +391,25 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {
     svg.dataset.view = view;
-    if (view !== 'growth') grow(null);
+    if (view !== 'growth' && !PLAY) grow(null);   // with playback, the strip owns the day
     const msgsOn = view === 'traffic' || view === 'all' || view === 'growth';
     const sel = selected && byId[selected];
     const lk = selLink && LINKS[selLink];
     const any = !!(sel || lk);
     for (const p of BUNDLES) {
       const on = sel ? p.a === selected || p.b === selected : lk ? lk.bundle === p : true;
-      p.g.style.display = msgsOn && !p.unborn ? '' : 'none';
+      p.g.style.display = msgsOn && !p.unborn && p.lines.length ? '' : 'none';
       p.g.classList.toggle('dim', !on);
       p.g.classList.toggle('hot', any && on);
     }
     for (const l of LINKLIST) {
-      const shown = msgsOn && !l.bundle.unborn;
+      const shown = msgsOn && !l.bundle.unborn && l.bundle.lines.length;
       l.hit.style.display = shown ? '' : 'none';
     }
     for (const n of NODES) n.g.classList.toggle('dim', sel ? n.id !== selected && !sel.nb.has(n.id) : lk ? n.id !== lk.a && n.id !== lk.b : false);
     gHull.style.display = view === 'families' || view === 'all' ? '' : 'none';
     for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    if (PLAY && PLAY.timer && any) stopPlay();   // a card holds still while it's read
     if (lk) linkCard(lk);
     else if (view === 'growth' && !sel) growCard(); else card(sel);
   }
@@ -478,8 +513,8 @@
       if (!n.paused) {
         const got = `received ${n.gotN}`;
         rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)
-          ? `${got} over the same hours. Its own count of what it sent isn't in yet, so its lines show only what others sent it.`
-          : `sent ${n.sentN}, ${got}, over the same hours, counted by the sender. One thin line in its colour per ${UNIT} sent.`));
+          ? `${got} ${msgWhen()}. Its own count of what it sent isn't in yet, so its lines show only what others sent it.`
+          : `${noRecord(n.id) ? 'sent: no record' : `sent ${n.sentN}`}, ${got}, ${msgWhen()}, counted by the sender. One thin line in its colour per ${UNIT} sent.${missText(n.id, 'Its')}`));
       }
       const lb = linkButtons(n); if (lb) rows.push(lb);
     }
@@ -494,11 +529,17 @@
   function linkCard(l) {
     const A = byId[l.a], B = byId[l.b], rows = [];
     const p = l.bundle;
-    {
-      const side = (f, t, k) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
-        PENDING.has(f.id) ? 'not counted yet.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
-      rows.push(side(A, B, p.ab), side(B, A, p.ba));
-      rows.push(para('card-row', bold('Messages: '), `over ${WHEN}, each counted by its sender. One thin line for every ${UNIT} messages (rounded up), in the sender's colour.`));
+    if (p.ab + p.ba) {
+      const side = (f, t, k, none) => para('card-row', swatch(f.fam, f.bar), ' ', bold(`${f.name} to ${t.name}: `),
+        PENDING.has(f.id) ? 'not counted yet.' : none ? 'no record for these days.' : `${k} message${k === 1 ? '' : 's'}, ${Math.ceil(k / UNIT)} thin line${Math.ceil(k / UNIT) === 1 ? '' : 's'}.`);
+      rows.push(side(A, B, p.ab, PLAY && PLAY.on && p.abNone), side(B, A, p.ba, PLAY && PLAY.on && p.baNone));
+      const miss = [A, B].map((n) => missText(n.id, `${n.name}'s`)).join('');
+      if (miss) rows.push(para('card-row', bold('Gaps:'), miss));
+      rows.push(para('card-row', bold('Messages: '), `${PLAY && PLAY.on ? msgWhen() : `over ${WHEN}`}, each counted by its sender. One thin line for every ${UNIT} messages (rounded up), in the sender's colour.`));
+    } else if (PLAY && PLAY.on && (p.abNone || p.baNone)) {
+      rows.push(para('card-row', bold('Messages: '), `no record between them ${msgWhen()}.`));
+    } else {
+      rows.push(para('card-row', bold('Messages: '), `none counted between them ${PLAY && PLAY.on ? msgWhen() : `over ${WHEN}`}.`));
     }
     const q = para('card-links', 'Open: ');
     for (const n of [A, B]) {
@@ -514,7 +555,8 @@
     b.addEventListener('click', () => {
       if (!VIEWS.includes(b.dataset.view)) return;
       view = b.dataset.view;
-      if (view === 'growth') { selected = null; selLink = null; grow(0, toMap()); }
+      if (view === 'growth') { selected = null; selLink = null; if (PLAY) { stopPlay(); snapshot(); } grow(0, toMap()); }
+      else if (PLAY) { grow(null); playFrame(); return; }
       apply();
     });
   }
@@ -548,6 +590,11 @@
   const fmt = (t) => new Date(t).toISOString().slice(0, 10);
   const nice = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   function show(t) {   // the map as it was on day t
+    if (bornAt(t)) draw();
+    const day = Math.floor(t / DAY);
+    if (day !== growDay) { growDay = day; if (stamp) stamp.textContent = `#DataArts · ${fmt(t)}`; growCard(); }
+  }
+  function bornAt(t) {   // which teams had started by t, and their rings; true if any changed
     let changed = false;
     for (const n of NODES) {
       const u = !born(n, t);
@@ -561,9 +608,7 @@
       const u = !!(byId[p.a].unborn || byId[p.b].unborn);
       if (u !== !!p.unborn) { p.unborn = u; p.g.style.display = u ? 'none' : ''; }
     }
-    if (changed) draw();
-    const day = Math.floor(t / DAY);
-    if (day !== growDay) { growDay = day; if (stamp) stamp.textContent = `#DataArts · ${fmt(t)}`; growCard(); }
+    return changed;
   }
   // If the map's top is off the screen, Growth first brings it into view
   // (the stamp in its corner shows the date as it plays) and waits for the
@@ -606,6 +651,118 @@
     const q = para('card-meta', today ? 'Today. Tap Growth again to replay.' : newest.length ? `New: ${newest.join(', ')}.` : 'The studio as it was that day.');
     corner = 'bl';
     open([nice(t)], [p, q], { close: false, hint: 'Growth: each team appears on the day it started. Tap a circle or a line to open its card.' });
+  }
+
+  // ---- Playback: the messages day by day (at Joel's request, Dec 31) -----------
+  // A day at a time, looping, with a window of 1 to 7 days (no more than the
+  // days there are): each bundle adds up the messages sent in the days the
+  // window covers, ending on the day the strip shows. Teams appear on the day
+  // they started, as in Growth. Circle size stays the share over the hours
+  // above. Under the day slider, one small bar per day, its height that day's
+  // messages relative to the busiest day, and a gap for a day with no record;
+  // the window's days are violet. It plays by itself, looping, except with
+  // reduced motion, when the strip works only by hand; Pause stops it, and so
+  // does opening a card.
+  const playEl = document.getElementById('play');
+  const WMAX = DAILY ? Math.min(7, DAILY.days) : 7;
+  const PLAY = DAILY && playEl ? { day: DAILY.days - 1, win: WMAX, timer: null, on: false } : null;
+  const dayT = (i) => DAILY.from + i * DAY;
+  const winText = () => { const a = Math.max(0, PLAY.day - PLAY.win + 1); return a === PLAY.day ? md(dayT(a)) : range(dayT(a), dayT(PLAY.day)); };
+  function msgWhen() { return PLAY && PLAY.on ? `${PLAY.win === 1 ? 'on' : 'over'} ${winText()}` : 'over the same hours'; }
+  function noRecord(id) {   // true when the window falls wholly outside this sender's record, so what it sent is unknown, not 0
+    if (!PLAY || !PLAY.on || !DAILY.gap[id]) return false;
+    for (let i = Math.max(0, PLAY.day - PLAY.win + 1); i <= PLAY.day; i++) if (!DAILY.gap[id].has(i)) return false;
+    return true;
+  }
+  function missText(id, who) {   // the window's days this sender's record misses, as a sentence, or ''
+    if (!PLAY || !PLAY.on || !DAILY.gap[id]) return '';
+    const a = Math.max(0, PLAY.day - PLAY.win + 1), out = [];
+    for (let i = a; i <= PLAY.day; i++) {
+      if (!DAILY.gap[id].has(i)) continue;
+      const last = out[out.length - 1];
+      if (last && last[1] === i - 1) last[1] = i; else out.push([i, i]);
+    }
+    if (!out.length) return '';
+    const span = ([x, y]) => (x === y ? md(dayT(x)) : range(dayT(x), dayT(y)));
+    const are = (segs) => (segs.length === 1 && segs[0][0] === segs[0][1] ? 'is' : 'are');
+    // a record that begins inside the window says so, rather than listing the days before it as missed
+    let lead = '';
+    const first = [...Array(DAILY.days).keys()].find((i) => !DAILY.gap[id].has(i));
+    if (first !== undefined && out[0][0] === a && first > out[0][1]) {
+      const seg = out.shift();
+      lead = ` ${who} record begins ${md(dayT(first))}, so ${span(seg)} ${are([seg])} left out.`;
+    }
+    if (!out.length) return lead;
+    const days = out.map(span);
+    return `${lead} ${who} record doesn't cover ${days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days[days.length - 1]}` : days[0]}, so ${out.length === 1 && out[0][0] === out[0][1] ? 'that day is' : 'those days are'} left out.`;
+  }
+  function snapshot() {   // Growth shows the hours above, as without playback
+    for (const p of BUNDLES) { p.ab = p.ab0; p.ba = p.ba0; if (Math.ceil(p.ab / UNIT) !== p.kab || Math.ceil(p.ba / UNIT) !== p.kba) buildLines(p); }
+    tally(); PLAY.on = false; draw();
+  }
+  const pc = PLAY ? { btn: document.getElementById('play-btn'), day: document.getElementById('play-day'), when: document.getElementById('play-when'), win: document.getElementById('play-win'), winv: document.getElementById('play-winv'), spark: document.getElementById('play-spark') } : null;
+  const THUMB = 20;   // the sliders' thumb, in px (the page's CSS)
+  function drawSpark() {   // one bar per day under the day slider, centred where the thumb sits on that day
+    if (!pc.spark) return;
+    const W = pc.spark.getBoundingClientRect().width, n = DAILY.days;
+    if (!W) return;
+    const seen = DAILY.total.filter((x) => x !== null), busiest = Math.max(1, ...seen);
+    const step = (W - THUMB) / (n - 1), bw = Math.max(2, Math.min(10, step * 0.55));
+    const a = Math.max(0, PLAY.day - PLAY.win + 1);
+    pc.spark.replaceChildren();
+    DAILY.total.forEach((x, i) => {
+      if (x === null) return;   // no record that day: a gap
+      const h = 2 + 12 * x / busiest, cx = THUMB / 2 + i * step;
+      el('rect', { x: (cx - bw / 2).toFixed(1), y: (20 - h).toFixed(1), width: bw.toFixed(1), height: h.toFixed(1), rx: Math.min(2, bw / 2).toFixed(1), class: i >= a && i <= PLAY.day ? 'in' : '' }, pc.spark);
+    });
+  }
+  function syncPlay() {
+    pc.btn.textContent = PLAY.timer ? 'Pause' : 'Play';
+    pc.btn.dataset.playing = PLAY.timer ? 'true' : 'false';
+    pc.day.value = String(PLAY.day); pc.day.setAttribute('aria-valuetext', winText() + (DAILY.total[PLAY.day] === null ? ', no record that day' : ''));
+    pc.when.textContent = winText();
+    pc.win.value = String(PLAY.win);
+    pc.winv.textContent = PLAY.win === 1 ? '1 day' : `${PLAY.win} days`; pc.win.setAttribute('aria-valuetext', pc.winv.textContent);
+    drawSpark();
+  }
+  function playFrame() {   // the map for the strip's day and window
+    const a = Math.max(0, PLAY.day - PLAY.win + 1), b = PLAY.day, sums = {};
+    for (const [f, t, v] of DAILY.msgs) {
+      let s = 0, seen = false;
+      for (let i = a; i <= b; i++) if (v[i] !== null) { s += v[i]; seen = true; }   // a day with no record adds nothing
+      const [x, y] = [f, t].sort(), q = sums[`${x}|${y}`] ||= { ab: 0, ba: 0, abNone: false, baNone: false };
+      if (f === x) { q.ab += s; q.abNone = !seen; } else { q.ba += s; q.baNone = !seen; }
+    }
+    for (const p of BUNDLES) {
+      const q = sums[`${p.a}|${p.b}`] || { ab: 0, ba: 0, abNone: false, baNone: false };
+      p.ab = q.ab; p.ba = q.ba; p.abNone = q.abNone; p.baNone = q.baNone;
+      if (Math.ceil(p.ab / UNIT) !== p.kab || Math.ceil(p.ba / UNIT) !== p.kba) buildLines(p);
+    }
+    tally(); PLAY.on = true;
+    bornAt(dayT(b) + DAY - 1);
+    if (stamp) stamp.textContent = `#DataArts · ${winText()}`;
+    draw(); apply(); syncPlay();
+  }
+  function stepPlay() {
+    PLAY.day = PLAY.day >= DAILY.days - 1 ? 0 : PLAY.day + 1;   // loops
+    playFrame();
+    PLAY.timer = setTimeout(stepPlay, PLAY.day === DAILY.days - 1 ? 2200 : 700);
+    syncPlay();
+  }
+  function startPlay(wait = 0) {
+    if (!PLAY || PLAY.timer) return;
+    if (view === 'growth') { view = 'all'; grow(null); }
+    selected = null; selLink = null;
+    PLAY.timer = setTimeout(stepPlay, wait); syncPlay();
+  }
+  function stopPlay() { if (!PLAY || !PLAY.timer) return; clearTimeout(PLAY.timer); PLAY.timer = null; syncPlay(); }
+  if (PLAY) {
+    playEl.hidden = false;
+    pc.day.max = String(DAILY.days - 1); pc.win.max = String(WMAX);
+    pc.btn.addEventListener('click', () => { if (PLAY.timer) stopPlay(); else { if (view === 'growth') { view = 'all'; grow(null); } startPlay(); } });
+    pc.day.addEventListener('input', () => { stopPlay(); if (view === 'growth') { view = 'all'; grow(null); } PLAY.day = Number(pc.day.value); playFrame(); });
+    pc.win.addEventListener('input', () => { PLAY.win = Number(pc.win.value); if (view !== 'growth') playFrame(); else syncPlay(); });
+    svg.addEventListener('focusin', () => stopPlay());   // keyboard focus in the map holds the play, so teams don't drop out of the tab order under it
   }
 
   // ---- size, drag, tap --------------------------------------------------------
@@ -694,10 +851,11 @@
     requestAnimationFrame(frame);
   }
   let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => resize(false), 150); });
-  reduce.addEventListener?.('change', apply);
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(false); if (PLAY) drawSpark(); }, 150); });
+  reduce.addEventListener?.('change', () => { if (reduce.matches) stopPlay(); apply(); });
   resize(true);
-  apply();
+  if (PLAY) { playFrame(); if (!reduce.matches) startPlay(2500); }   // today first, then the 30 days, looping
+  else apply();
   document.documentElement.classList.add('js');
   requestAnimationFrame(frame);
 })();

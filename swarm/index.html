@@ -72,6 +72,25 @@ h2 { font: 800 22px/1.2 var(--display); margin: 36px 0 12px; }
 .node.bar .body { rx: 1.5px; }
 .node.bar .label { fill: #1f5a4c; }
 .node.paused .label { fill: var(--small); }   /* readable (5.1:1); the dashed circle still says paused */
+/* Playback (at Joel's request, Dec 31): play, the day, the window */
+.play { display: grid; grid-template-columns: auto minmax(0, 1fr) 6em; align-items: center; gap: 0 10px; max-width: 640px; margin: 0 auto; padding: 4px 16px 0; }
+.play[hidden] { display: none; }
+.play input[type="range"] { position: relative; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.play input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--rule); }
+.play input[type="range"]::-moz-range-track { height: 2px; border-radius: 1px; background: var(--rule); }
+.play input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; border: 2px solid #fff; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+.play input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+.play input[type="range"]:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 4px; }
+.play-track { position: relative; min-width: 0; }
+.play-spark { position: absolute; left: 0; top: 0; width: 100%; height: 22px; pointer-events: none; }
+.play-spark rect { fill: #b4bfbf; }
+.play-spark rect.in { fill: var(--violet); }
+.play-btn { height: 44px; min-width: 76px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--violet); background: rgba(138,79,158,.12); color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.play-btn[data-playing="false"] { background: #fff; }
+.play-when { font: 12px/1.3 var(--mono); color: var(--mute); text-align: right; white-space: nowrap; }
+.play-win { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) 6em; align-items: center; gap: 0 10px; font: 600 13px/1 var(--sans); color: var(--mute); }
+.play-win span { min-width: 76px; text-align: center; }
+.play-win output { font: 12px/1.3 var(--mono); text-align: right; }
 .views { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 6px 12px 10px; }
 .views button { height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--rule);
   background: #fff; color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -142,6 +161,14 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <p class="stamp" aria-hidden="true">#DataArts · {{ sw.as_of }}</p>
 <div class="card" id="card" role="region" aria-label="Card" aria-live="polite" hidden></div>
 </div>
+{%- if sw.daily %}{% assign wmax = sw.daily.days | at_most: 7 %}
+<div class="play" id="play" role="group" aria-label="Play the {{ sw.daily.days }} days" hidden>
+<button type="button" id="play-btn" class="play-btn" data-playing="false">Play</button>
+<div class="play-track"><svg class="play-spark" id="play-spark" aria-hidden="true" focusable="false"></svg><input type="range" id="play-day" min="0" max="{{ sw.daily.days | minus: 1 }}" step="1" value="{{ sw.daily.days | minus: 1 }}" aria-label="Day"></div>
+<output id="play-when" class="play-when" for="play-day"></output>
+<label class="play-win"><span>Window</span><input type="range" id="play-win" min="1" max="{{ wmax }}" step="1" value="{{ wmax }}"><output id="play-winv" for="play-win">{{ wmax }} days</output></label>
+</div>
+{%- endif %}
 <div class="views" role="toolbar" aria-label="Views">
 <button type="button" data-view="families" aria-pressed="false">Families</button>
 <button type="button" data-view="traffic" aria-pressed="false">Traffic</button>
@@ -179,7 +206,8 @@ footer { padding-top: 28px; padding-bottom: 40px; }
 <tr><td>Families</td><td>The teams grouped: the hub, the craft teams, the project teams.</td></tr>
 <tr><td>Traffic</td><td>The messages the agents sent each other: the bundles of thin lines, alone.</td></tr>
 <tr><td>Growth</td><td>The studio growing, from its first team on {{ first_s | date: "%b %-d" }} to today: each team appears on the day it started, and its links light up; a stretch with no new team passes quickly. Tap it again to replay.</td></tr>
-<tr><td>All</td><td>Everything on one map: the bundles over the families' soft shapes.</td></tr>
+<tr><td>All</td><td>Everything on one map: the bundles over the families' soft shapes.</td></tr>{% if sw.daily %}
+<tr><td>Play</td><td>The strip under the map plays the messages over {{ sw.daily.days }} days, a day at a time, and loops. The bundles add up the days in the window (1 to {{ sw.daily.days | at_most: 7 }}) ending on the day it shows; circle size stays as above. The small bars along the day slider are each day's messages, the busiest day tallest; a gap is a day with no record, and a card says when a team's record misses a day. Drag the day to look by hand; a tap on a circle or a line pauses it.</td></tr>{% endif %}
 </tbody>
 </table>
 <p class="small">Tap a circle or a line: a card opens in a corner of the map with its family, what its size, colour and lines mean, and the hours they count. Drag a circle to move it, and its lines follow. {% assign late = "" | split: "" %}{% for n in sw.nodes %}{% if n.since %}{% if n.since >= sw.messages_from %}{% assign late = late | push: n.name %}{% endif %}{% endif %}{% endfor %}Circle area and message counts both come from each agent's own record, each counted by the agent itself, Quality included. Both cover the same {{ sw.messages_hours }} hours on {{ sw.messages_from | date: "%b %-d" }}–{{ sw.messages_to | date: "%-d" }}, a stretch every older agent's record covers{% if late.size > 0 %} ({% for x in late %}{% if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{{ x }}{% endfor %} started partway through it){% endif %}, so circles and bundles compare fairly. A team that was paused, quiet or new then shows a smaller circle and fewer lines. Messages are counted by the agent that sent them.{% assign pend = sw.nodes | where_exp: "n", "sw.messages_pending contains n.id" %}{% if pend.size > 0 %} {% for n in pend %}{% if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{{ n.name }}{% endfor %} {% if pend.size > 1 %}haven't{% else %}hasn't{% endif %} sent {% if pend.size > 1 %}their counts{% else %}its count{% endif %} yet, so {% if pend.size > 1 %}their lines show only what others sent them{% else %}its lines show only what others sent it{% endif %}.{% endif %}{% assign notok = "" | split: "" %}{% for n in sw.nodes %}{% unless n.kind or n.paused or n.tokens %}{% assign notok = notok | push: n.name %}{% endunless %}{% endfor %}{% if notok.size > 0 %} {% for x in notok %}{% if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{{ x }}{% endfor %} {% if notok.size > 1 %}haven't sent their token counts yet, so their circles are{% else %}hasn't sent its token count yet, so its circle is{% endif %} hollow.{% endif %} Neither shows totals or costs.</p>

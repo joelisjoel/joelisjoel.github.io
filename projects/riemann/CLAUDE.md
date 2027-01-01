@@ -31,6 +31,12 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
+- **`#least`, `#small` and `#chain`, "Exploring the Riemann Proof: not too
+  small", "not too big" and "a chain of lifts"** (at Joel's request, Dec 31,
+  like `#lift`) are videos only. They tell one story, in the order lift, chain,
+  small, least, and each article links to the next. Scripts, scenes and
+  `sources.md` are in dendroslabs `video/riemann-least/`, `riemann-small/` and
+  `riemann-chain/`.
 - **`#heroes`, "Heroes of the Riemann proof"** (at Joel's request, Dec 31) is a
   video only. Each file of the Nov 25 readable edition lights up in the year of
   the oldest paper its note names. Script, scenes, data and `sources.md` are in

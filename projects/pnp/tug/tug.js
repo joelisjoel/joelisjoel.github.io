@@ -431,18 +431,25 @@ const pt = (s, o) => new Date(s * 1000).toLocaleString('en-US', { timeZone: 'Ame
 const hm = (s) => pt(s, { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '').toLowerCase();
 const longDay = (s) => pt(s, { month: 'long', day: 'numeric' });
 const dayName = (s) => pt(s, { weekday: 'short', month: 'short', day: 'numeric' });
+const BACK = 1798790400;   // midnight on Jan 1, Pacific: nothing settled from Dec 29, 2:51am until after this
 fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
   L = d; const E = d.settled.eq, N = d.settled.ne, one = (a, b) => longDay(a) === longDay(b);
   $('#find').innerHTML = `Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. Since ${esc(longDay(d.first))}, <b class="eq">Equal</b> has settled ${n(E)} tasks and <b class="neq">Not equal</b> ${n(N)}. ${Math.abs(N - E) / (N + E || 1) < 0.02 ? 'That is almost level, so the knot sits close to the middle.' : 'The rope leans toward the side that has settled more.'}`;
   $('#asof').textContent = `, ${dayName(d.first)}, ${hm(d.first)} to ${one(d.first, d.last) ? '' : `${dayName(d.last)}, `}${hm(d.last)} PT`;
-  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}`;
-  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.`;
+  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
+  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks most proofs “author” and some “recheck.” We read that as the author's own run of the checker, and a repeat run." : ''}`;
   $('#tru').textContent = `Truth, the program that re-checks known results for both sides, settled ${n(d.settled.truth)} and pulls for neither.`;
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
   if (document.fonts) document.fonts.ready.then(rope);
 }).catch((e) => { $('#lcap').textContent = `Could not load the rope (${e.message}).`; });
 
+// a run of a day or more in which neither side settled anything: the picture leaves it out, and says so
+function quiet(d) {
+  let run = null; for (const b of d.bars) { if (b.eq + b.ne) { if (run && run.to - run.from >= 86400) break; run = null; } else run = { from: run ? run.from : b.from, to: b.to }; }
+  if (!run || run.to - run.from < 86400) return null;
+  return { ...run, words: `${pt(run.from, { month: 'short', day: 'numeric' })}, ${hm(run.from).replace(':00', '')} to the end of ${pt(run.to - 1, { month: 'short', day: 'numeric' })}` };
+}
 function rope() {
   if (!L) return;
   const W = liveBox.clientWidth, H = liveBox.clientHeight, dpr = Math.min(3, devicePixelRatio || 1), c = lx, narrow = W < 600;
@@ -453,8 +460,8 @@ function rope() {
   const big = '"Big Shoulders", "Arial Narrow", system-ui, sans-serif', mono = 'ui-monospace, Menlo, Consolas, monospace', sans = 'system-ui, sans-serif';
   // who pulls, and how many
   const pc = (v) => `${(100 * v / (N + E || 1)).toFixed(1)}%`;
-  text(`Equal, ${pc(E)}`, pad, narrow ? 34 : 40, `600 ${narrow ? 15 : 17}px ${sans}`, '#4da3ff'); text(n(E), pad, narrow ? 80 : 92, `800 ${narrow ? 46 : 56}px ${big}`, '#4da3ff');
-  text(`Not equal, ${pc(N)}`, W - pad, narrow ? 34 : 40, `600 ${narrow ? 15 : 17}px ${sans}`, '#ff5f64', 'right'); text(n(N), W - pad, narrow ? 80 : 92, `800 ${narrow ? 46 : 56}px ${big}`, '#ff5f64', 'right');
+  text(`Equal, ${pc(E)}`, pad, narrow ? 34 : 40, `600 ${narrow ? 15 : 17}px ${sans}`, '#4da3ff'); text(n(E), pad, narrow ? 80 : 92, `800 ${W < 330 ? 40 : narrow ? 46 : 56}px ${big}`, '#4da3ff');
+  text(`Not equal, ${pc(N)}`, W - pad, narrow ? 34 : 40, `600 ${narrow ? 15 : 17}px ${sans}`, '#ff5f64', 'right'); text(n(N), W - pad, narrow ? 80 : 92, `800 ${W < 330 ? 40 : narrow ? 46 : 56}px ${big}`, '#ff5f64', 'right');
   text(narrow ? 'settled since' : 'settled', mid, narrow ? 54 : 40, `${narrow ? 13 : 14}px ${sans}`, '#98a59e', 'center'); text(narrow ? dayName(L.first).split(', ')[1] : `since ${dayName(L.first)}`, mid, narrow ? 71 : 60, `${narrow ? 13 : 14}px ${sans}`, '#98a59e', 'center');
   // the rope is a scale: its left end is every settled task Equal's, its right end every one Not equal's, a tick at each tenth
   const x0 = pad, x1 = W - pad, kx = x0 + N / (N + E || 1) * (x1 - x0);
@@ -466,8 +473,9 @@ function rope() {
   c.fillStyle = '#ffb547'; c.fillRect(kx - 1.5, yR - 36, 3, 36 - kh / 2); c.fillRect(kx - 1.5, yR + kh / 2, 3, 36 - kh / 2);   // the knot's exact place
   text('P ?= NP', kx, yR + (narrow ? 7 : 8), `800 ${narrow ? 21 : 25}px ${big}`, '#eef1ef', 'center');
   // the dots: one per settled task, packed side by side. A block is as tall as the hours it covers and exactly as wide as its pace, so every dot has the same area
-  const many = L.days.length > 1, y0 = yR + 50, y1 = H - 26, gap = narrow ? (many ? 82 : 41) : (many ? 104 : 52), half = W / 2 - gap - (narrow ? 8 : pad), span = L.last - L.first, Y = (t) => y0 + (L.last - t) / span * (y1 - y0);
-  const pace = Math.max(...L.bars.flatMap((b) => [b.eq, b.ne].map((v) => v / (b.to - b.from)))), room = half / pace * (y1 - y0) / span, sp = Math.sqrt(room), r = Math.min(2.6, sp * 0.34);
+  const many = L.days.length > 1, y0 = yR + 50, y1 = H - 26, gap = narrow ? (many ? 82 : 41) : (many ? 104 : 52), half = W / 2 - gap - (narrow ? 8 : pad), off = quiet(L), cut = off ? 50 : 0, span = L.last - L.first - (off ? off.to - off.from : 0), tall = y1 - y0 - cut,
+    Y = (t) => y0 + (off && t <= off.from ? cut + (L.last - t - (off.to - off.from)) / span * tall : off && t < off.to ? (off.to - t) / (off.to - off.from) * cut + (L.last - off.to) / span * tall : (L.last - t) / span * tall);
+  const pace = Math.max(...L.bars.flatMap((b) => [b.eq, b.ne].map((v) => v / (b.to - b.from)))), room = half / pace * tall / span, sp = Math.sqrt(room), r = Math.min(2.6, sp * 0.34);
   const key = `${W} ${H} ${dpr}`; if (dots.key !== key) { dots.key = key; dots.width = lv.width; dots.height = lv.height; const g = dots.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); pile(g); }   // drawn once per size: there can be tens of thousands
   c.drawImage(dots, 0, 0, W, H);
   function pile(c) { L.bars.forEach((b, i) => { const top = Y(b.to), h = Y(b.from) - top;
@@ -478,8 +486,11 @@ function rope() {
       c.fill(); } }); }
   // the time line between the two sides: days, and the hours where they fit
   const used = []; const free = (y, h) => used.every(([a, b]) => y + h < a || y > b) && used.push([y, y + h]);
-  L.days.forEach((d, i) => { const from = i ? L.days[i - 1].to : L.first, a = Y(d.to), z = Y(from);
-    if (i) { c.strokeStyle = 'rgba(238,241,239,.2)'; c.lineWidth = 1; c.beginPath(); c.moveTo(narrow ? 8 : pad, z); c.lineTo(W - (narrow ? 8 : pad), z); c.stroke(); }
+  if (off) { const a = Y(off.to), z = Y(off.from), y = (a + z) / 2; free(a + 2, cut - 4); c.strokeStyle = 'rgba(238,241,239,.45)'; c.lineWidth = 1; c.setLineDash([3, 5]);
+    for (const v of [a, z]) { c.beginPath(); c.moveTo(narrow ? 8 : pad, v); c.lineTo(W - (narrow ? 8 : pad), v); c.stroke(); } c.setLineDash([]);
+    text(narrow ? `Paused · nothing settled` : `OpenGoat paused · nothing settled, ${off.words}`, mid, narrow ? y - 3 : y + 5, `14px ${sans}`, '#cbd5cf', 'center'); if (narrow) text(off.words, mid, y + 15, `13px ${sans}`, '#98a59e', 'center'); }
+  L.days.forEach((d, i) => { const from = i ? L.days[i - 1].to : L.first; if (off && from >= off.from && d.to <= off.to) return; const a = Y(off && from < off.from && d.to > off.from ? off.from : d.to), z = Y(from);
+    if (i && !(off && from === off.to)) { c.strokeStyle = 'rgba(238,241,239,.2)'; c.lineWidth = 1; c.beginPath(); c.moveTo(narrow ? 8 : pad, z); c.lineTo(W - (narrow ? 8 : pad), z); c.stroke(); }
     const room2 = z - a > 34, y = room2 ? a + 15 : (a + z) / 2 + 5; if (!free(y - 13, 17)) return;
     text(dayName(d.from).split(', ')[1], mid, y, `600 14px ${sans}`, '#eef1ef', 'center');
     if (many) for (const [v, s, col] of [[d.eq, -1, '#4da3ff'], [d.ne, 1, '#ff5f64']]) text(n(v), mid + s * (narrow ? 30 : 36), y, `600 ${narrow ? 13 : 14}px ${mono}`, col, s < 0 ? 'right' : 'left'); });

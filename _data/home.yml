@@ -1461,7 +1461,7 @@ sections:
                 date: Dec 29, 2026
                 note: "Where did the new work go? 1:38."
                 share: false
-            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, with **26** claims directly under its question, assumes no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we've found no word that experts have finished checking them.\n\nTwo papers made with AI in late December claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We've found none of the milestones experts name among them."
+            more: "P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. Two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/) in October, still far from fast enough to settle the question. One of Not equal's roads, with **26** claims directly under its question, assumes no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we've found no word that experts have.\n\nTwo late-December papers made with AI claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-5469fbf2eeba) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **303,861** claims. We've found none of the milestones experts name among them."
             source:
               - repo: joelisjoel/joelisjoel
                 commit: ca00e15b27bfb62f489fff0a3236b16c83601164
@@ -1502,6 +1502,10 @@ sections:
               In the tug of war, it was hard to see what the dots were doing to
               the knot. Here each line of attack has a string on the prize.
 
+              Distance also works the other way around. There, a claim nearer
+              the middle had more finished work under it. Here, a claim nearer
+              the prize has more left to prove under it.
+
               - **Finished claims are the base.** They stand at the outer edge,
                 behind the line they belong to.
               - **Open claims stand by what they rest on.** The more unproved
@@ -1526,8 +1530,8 @@ sections:
             dates: Dec 26, 2026
             blurb: >-
               Start with the two-minute tug of war. Then seven short videos: what
-              each answer would have to prove, both cases, and the leading
-              lines of argument. Then a review of OpenGoat's approach.
+              each answer needs, both cases, and the leading lines of argument.
+              Then a review of OpenGoat's approach.
             url: /projects/pnp/tour/
             cta: Take the tour
             image: /images/versions/pnp-tour.jpg
@@ -1536,7 +1540,7 @@ sections:
             videos_title: More videos
             videos:
               - file: /projects/pnp/videos/pnp-2026-12-29-tug.mp4
-                date: Dec 29, 2026
+                date: "Dec 29, 2026 (new cut Jan 1, 2027)"
                 note: "The tug of war: P vs NP in two minutes. 2:19."
                 share: false
               - file: /projects/pnp/videos/pnp-2026-12-27.mp4
@@ -1555,24 +1559,24 @@ sections:
               - n: "0"
                 label: accepted proofs of either answer
             more: |
-              Most experts expect P ≠ NP, and nobody has proved either answer.
-              The tour sets the two cases side by side. P = NP needs one fast
-              method that works on every input. P ≠ NP needs an argument about
-              every method there could ever be, and three known barriers rule
-              out the usual ways of making one.
+              Most experts expect P ≠ NP, but nobody has proved either answer.
+              P = NP needs one fast method that works on every input. P ≠ NP
+              needs an argument about every possible method, and three known
+              barriers rule out the usual arguments.
 
-              New here? The first video shows the argument itself: every
-              claim for either side as one dot, and the researchers whose
-              work the claims cite. The others pair what experts have written
-              with what [OpenGoat](https://opengoat.com/pnp)'s fleet has
-              built toward it. Every line has its source.
+              New here? The first video shows every claim for either side as
+              one dot, and the researchers the claims cite. The others pair
+              what experts have written with what
+              [OpenGoat](https://opengoat.com/pnp)'s fleet has built, with
+              sources.
 
-              **Corrected, Dec 29.** The first video and chapters 2 to 6
-              used the field of December 12 with too many claims open. New
-              cuts are up, and
-              [the tour says beside each one](/projects/pnp/tour/) what
-              changed. Chapter 0 still gives its December 13 pull scores,
-              which are probably too high; its own note says so.
+              **Corrected, Dec 29 and Jan 1.** The first video and chapters
+              2 to 6 showed too many claims open on December 12. New cuts are
+              up, and [the tour says what changed](/projects/pnp/tour/). The
+              Dec 29 cut of the first video said 905 were open, with a pull of
+              170 to 38. The claims' own pages give at least 922, and about
+              174 to 38. Chapter 0's December 13 pull scores are probably too
+              high.
 
               No number of lemmas proves either side. The counts show where
               the work is, not who is right.
@@ -1614,7 +1618,7 @@ sections:
 
               Below it is the field of December 12. An open lemma stands nearer
               the middle the more proved work is under it and the more open
-              work builds on it, and it is brighter the stronger we judge it.
+              work builds on it. The stronger we judge it, the brighter it is.
               Proved lemmas close under a strong open one hold the end zones.
               The rest stand in rows behind: other proved ones in the side's
               color, refuted in white, withdrawn in gray. Truth's record fills
@@ -1674,15 +1678,15 @@ sections:
                 date: Nov 28, 2026
                 note: the record doubles; three searches come up empty
             more: |
-              The first view sorts the record by the answer each result
-              supports. Proved lemmas sit at each end, each in front of what it
-              rests on. Open conjectures wait between, placed by how
+              This view sorts the record by the answer each result
+              supports. Proved lemmas sit at each end, in front of what they
+              rest on. Open conjectures wait between, placed by how
               likely we guess each is. Attempts at P = NP start on that
-              side, and flip across when refuted, leaving a faint ×.
+              side and flip when refuted, leaving a faint ×.
 
-              Tens of thousands of small circuit facts sit in a band of their
-              own: they would count toward P ≠ NP only if a bridge lemma's
-              condition is met.
+              Tens of thousands of small circuit facts sit in their own band:
+              they count toward P ≠ NP only if a bridge lemma's condition
+              holds.
 
               By December 6, 144,691 lemmas were checked. Nothing proved
               supports P = NP, and no lemma even states P ≠ NP. The picture

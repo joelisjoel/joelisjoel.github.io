@@ -514,7 +514,7 @@
         const got = `received ${n.gotN}`;
         rows.push(para('card-row', bold('Messages: '), PENDING.has(n.id)
           ? `${got} ${msgWhen()}. Its own count of what it sent isn't in yet, so its lines show only what others sent it.`
-          : `sent ${n.sentN}, ${got}, ${msgWhen()}, counted by the sender. One thin line in its colour per ${UNIT} sent.${missText(n.id, 'Its')}`));
+          : `${noRecord(n.id) ? 'sent: no record' : `sent ${n.sentN}`}, ${got}, ${msgWhen()}, counted by the sender. One thin line in its colour per ${UNIT} sent.${missText(n.id, 'Its')}`));
       }
       const lb = linkButtons(n); if (lb) rows.push(lb);
     }
@@ -669,6 +669,11 @@
   const dayT = (i) => DAILY.from + i * DAY;
   const winText = () => { const a = Math.max(0, PLAY.day - PLAY.win + 1); return a === PLAY.day ? md(dayT(a)) : range(dayT(a), dayT(PLAY.day)); };
   function msgWhen() { return PLAY && PLAY.on ? `${PLAY.win === 1 ? 'on' : 'over'} ${winText()}` : 'over the same hours'; }
+  function noRecord(id) {   // true when the window falls wholly outside this sender's record, so what it sent is unknown, not 0
+    if (!PLAY || !PLAY.on || !DAILY.gap[id]) return false;
+    for (let i = Math.max(0, PLAY.day - PLAY.win + 1); i <= PLAY.day; i++) if (!DAILY.gap[id].has(i)) return false;
+    return true;
+  }
   function missText(id, who) {   // the window's days this sender's record misses, as a sentence, or ''
     if (!PLAY || !PLAY.on || !DAILY.gap[id]) return '';
     const a = Math.max(0, PLAY.day - PLAY.win + 1), out = [];
@@ -757,6 +762,7 @@
     pc.btn.addEventListener('click', () => { if (PLAY.timer) stopPlay(); else { if (view === 'growth') { view = 'all'; grow(null); } startPlay(); } });
     pc.day.addEventListener('input', () => { stopPlay(); if (view === 'growth') { view = 'all'; grow(null); } PLAY.day = Number(pc.day.value); playFrame(); });
     pc.win.addEventListener('input', () => { PLAY.win = Number(pc.win.value); if (view !== 'growth') playFrame(); else syncPlay(); });
+    svg.addEventListener('focusin', () => stopPlay());   // keyboard focus in the map holds the play, so teams don't drop out of the tab order under it
   }
 
   // ---- size, drag, tap --------------------------------------------------------

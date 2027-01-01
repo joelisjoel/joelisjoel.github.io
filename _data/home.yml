@@ -67,6 +67,11 @@ whats_new:
   items:
     - date: 2027-01-01
       series: riemann
+      title: "Files or lemmas?"
+      subtitle: "The Riemann proof drawn at two scales: 811 files, and the 23,905 statements inside them. The line between known mathematics and the new argument gets sharper."
+      url: /projects/riemann/#grain
+    - date: 2027-01-01
+      series: riemann
       title: "The Riemann proof’s main step"
       subtitle: "In three short videos: a long chain of lifts builds a number that can’t be too big or too small, and that leaves no room for too many extra primes."
       url: /projects/riemann/#chain
@@ -816,7 +821,7 @@ sections:
 
       - id: riemann
         title: Riemann Proof Viz
-        meta: Visualization · 13 versions · 2026
+        meta: Visualization · 14 versions · 2026
         updated: 2027-01-01
         # `layout: project` (Joel, Dec 29): the ascent is the video to start with
         intro: /projects/riemann/videos/riemann-ascent.mp4
@@ -857,6 +862,35 @@ sections:
         # Versions: newest first. The item's page shows them in this order (newest at
         # the top) after the article above; see "Versions" in CLAUDE.md for the fields.
         versions:
+          - id: grain
+            title: "Exploring the Riemann Proof: files or lemmas?"
+            dates: Jan 1, 2027
+            blurb: "Is a file the right piece of the Riemann proof to look at? Split into lemmas and definitions, 811 files become 23,905 statements."
+            videos:
+              - file: /projects/riemann/videos/riemann-grain.mp4
+                poster: /projects/riemann/videos/riemann-grain-poster.jpg
+                date: Jan 1, 2027
+                note: "Files or lemmas? The proof at two scales, in 2 min"
+            source:
+              - repo: leanprover-community/riemann-hypothesis
+                commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e
+                path: GUIDE.md
+                note: "how its files are sorted into known and new, Dec 12"
+            more: |
+              Our [3D tree](/projects/riemann/knowtree1/) draws the proof as files. But people choose where a file ends. What if we draw every lemma and definition instead?
+
+              - **What's in a file?** In the one with the main step, 77 lines are notes, 72 are proof, and only 15 say what it claims.
+              - **The pieces are small.** Half the statements are seven lines or less.
+              - **The complexity is in the connections.** The longest chain is 42 files, or 104 statements.
+              - **A file is only partly one argument.** Half the statements are used only in their own file, but three of every four links cross into another.
+
+              **Where known meets new.** As files, it's a blur: 98% of the new ones use something known, and 60% of the known ones are used. As statements, it's sharper: only 23% of the known ones are used directly. Four in five of those links go to definitions, not theorems. The new argument is by Levent Alpöge, with Claude.
+
+              **So use both:** files to find your way, and lemmas to follow the reasoning. [Knowledge tree 2](/projects/riemann/knowtree2/) draws every statement.
+
+              **How far to trust the numbers.** Read from the source text, they're close, not exact. Known and new follow the proof's own sorting of its files, which its guide calls a working classification. Knowledge tree 2 counts 24,514 statements, because it follows more kinds of use.
+
+              Piano: Salamander Grand Piano by Alexander Holm ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
           - id: least
             title: "Exploring the Riemann Proof: not too small"
             dates: Jan 1, 2027
@@ -977,7 +1011,7 @@ sections:
               - file: /projects/riemann/videos/riemann-lift.mp4
                 poster: /projects/riemann/videos/riemann-lift-poster.jpg
                 date: Jan 1, 2027
-                note: "What is a lift? One small lift, worked by hand in 2 min, and where lifts sit in the proof"
+                note: "What is a lift? One small lift, worked by hand, in 2 min"
             source:
               - repo: lsernau/grh-lean
                 commit: 72fead102f663d5c7a407964a13dc0cf9d977207
@@ -1242,7 +1276,7 @@ sections:
               - file: /projects/riemann/videos/riemann-knowtree2.mp4?v=20270101
                 poster: /projects/riemann/videos/riemann-knowtree2-poster.jpg?v=20270101
                 date: Dec 13, 2026 (new cut Jan 1, 2027)
-                note: "Knowledge tree 2. Is the file the right atom? 2⅓ min: what the proof is and how the earlier views got here, then its statements, each hung under the result it exists to prove"
+                note: "Knowledge tree 2. Is the file the right atom? 2⅓ min: every statement, hung under the result it exists to prove"
             source:
               - repo: leanprover-community/riemann-hypothesis
                 commit: d2b019fd1a88c07003e3c33d0c2e890bf5d7190e

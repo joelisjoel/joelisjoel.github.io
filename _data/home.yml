@@ -65,6 +65,16 @@ whats_new:
     dawg: { name: Data Arts, url: /projects/data_arts/ }
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
+    - date: 2027-01-01
+      series: riemann
+      title: "A step-by-step ascent"
+      subtitle: "Climb the longest route up the proof’s 3D tree, 53 files, and meet the people behind the idea at each stop."
+      url: /projects/riemann/#ascent
+    - date: 2027-01-01
+      series: riemann
+      title: "39 landmark lemmas, and the 89 people behind them"
+      subtitle: "Pick a lemma in the proof’s tree to see whose idea it is, who had it earlier, and who widened it."
+      url: /projects/riemann/knowtree2/#landmarks
     - date: 2026-12-31
       series: tb
       title: "What is Earth reading, and where?"
@@ -95,16 +105,6 @@ whats_new:
       title: "What does Earth read on weekends?"
       subtitle: "ChatGPT and the periodic table fade, films swell, and the average place of all the reads drifts away from the US."
       url: /projects/thought-balloons/#v-thought-balloons-2026-12-30
-    - date: 2026-12-30
-      series: riemann
-      title: "A step-by-step ascent"
-      subtitle: "Climb the longest route up the proof’s 3D tree, 53 files, and meet the people behind the idea at each stop."
-      url: /projects/riemann/#ascent
-    - date: 2026-12-30
-      series: riemann
-      title: "39 landmark lemmas, and the 89 people behind them"
-      subtitle: "Pick a lemma in the proof’s tree to see whose idea it is, who had it earlier, and who widened it."
-      url: /projects/riemann/knowtree2/#landmarks
     - date: 2026-12-30
       series: pnp
       title: "Is finding harder than checking?"
@@ -778,7 +778,7 @@ sections:
       - id: riemann
         title: Riemann Proof Viz
         meta: Visualization · 6 versions · 2026
-        updated: 2026-12-30
+        updated: 2027-01-01
         # The newest video leads the page. discord: and hashtag: are for
         # `layout: project`, when the page moves to it (Joel, Dec 29).
         versions_index: after
@@ -840,13 +840,13 @@ sections:
         versions:
           - id: ascent
             title: "Visualizing the Riemann Proof: a step-by-step ascent"
-            dates: Dec 30, 2026
+            dates: Jan 1, 2027
             blurb: >-
               Climb the longest route up the proof's 3D tree: 53 files, from a
               17-line fact about tables of numbers to the theorem.
             videos:
               - file: /projects/riemann/videos/riemann-ascent.mp4
-                date: Dec 30, 2026
+                date: Jan 1, 2027
                 note: "the longest route up the tree in 3½ min, and the people behind the idea at each stop"
             source:
               - repo: lsernau/grh-lean
@@ -1187,7 +1187,7 @@ sections:
       - id: riemann101
         title: Exploring the Riemann Proof
         meta: Video series · 4 episodes · 2026
-        updated: 2026-12-30
+        updated: 2027-01-01
         discord: https://discord.gg/ZWXBeymExn
         hashtag: Riemann
         blurb: >-
@@ -1270,14 +1270,14 @@ sections:
               weights.
           - id: ep2
             title: "Riemann, with a pencil"
-            dates: Dec 26, 2026; new cut Dec 30
+            dates: Dec 26, 2026; new cut Jan 1, 2027
             blurb: >-
               The old argument that the new proof improves on, small enough to
               work out by hand.
             videos:
-              - file: /projects/riemann101/videos/riemann101-ep2.mp4?v=20261230
-                poster: /projects/riemann101/videos/riemann101-ep2-poster.jpg?v=20261230
-                date: Dec 30, 2026
+              - file: /projects/riemann101/videos/riemann101-ep2.mp4?v=20270101
+                poster: /projects/riemann101/videos/riemann101-ep2-poster.jpg?v=20270101
+                date: Jan 1, 2027
                 note: "3 min"
             more: |
               There are 184,756 ways to pick ten things out of twenty. Every prime

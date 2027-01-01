@@ -21,6 +21,8 @@ and the rest are Past videos. Version `math` has no `url`, so its text shows und
 **The videos on the tree itself:** `treeofmath-2026-12-29-open.mp4` ("Where is the open math?", staging repo `video/tree-where-open/`) and
 `treeofmath-2026-12-29-solved.mp4` ("What does solved mean?", `video/tree-what-solved/`), CRF 25 copies of the masters with metadata stripped. They film `viz/` with the
 Dec 27 data and replace the two wide videos below. Their numbers and sources are in each folder's `SOURCES.md`.
+`treeofmath-2027-01-01-one-problem.mp4` ("One problem, two answers", `video/tree-one-problem/`) follows the problem `mse-3193902` on the Dec 29 data: a CRF 27 copy, 1080p, encoded
+from the same frames, with the master's sound. If a later rebuild changes that problem's state, the video still says "not vetted yet"; say so on the page.
 
 **The posted videos stay in `projects/lefttosolve/videos/`**, because a video file can't redirect. New ones go in
 `projects/treeofmath/videos/`, with a `<name>-poster.jpg` beside each. Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a

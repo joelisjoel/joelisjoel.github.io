@@ -22,6 +22,8 @@
     {%- elsif vfile %}
     {%- comment -%} Hosted on this site (allowed by the page's default-src 'self'); poster defaults to the thumbnail {%- endcomment %}
     {%- assign poster = it.poster | default: it.image %}
+    {%- comment -%} On the item's own page, the video's id ("v-" and its file's name without .mp4, as its card in the older row has later), so a link to the newest video opens here {%- endcomment %}
+    {%- if include.single %}<span class="project-anchor" id="{{ vfile | split: '?' | first | split: '/' | last | remove: '.mp4' | slugify | prepend: 'v-' }}"></span>{% endif %}
     <video class="player player-file{% if it.video_square %} player-square{% endif %}" src="{{ vfile }}"{% if poster %} poster="{{ poster }}"{% endif %} controls preload="none" playsinline title="{{ it.title }} (video)"></video>
     {%- elsif it.url %}<a href="{{ it.url }}"{% if it.url contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">{% include thumb.html item=it %}</a>
     {%- else %}{% include thumb.html item=it %}{% endif %}

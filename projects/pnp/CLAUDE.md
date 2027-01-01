@@ -7,6 +7,12 @@ full-screen view of its own:
   `videos/pnp-<yyyy-mm-dd>.mp4`, made in `pnp/tourvid/d<mmdd>/` in `joelisjoel/joelisjoel` and put here by
   `pipeline/site_daily.py <this repo> d<mmdd>`: it copies the video, writes this entry, adds the What's new line and sets
   `updated:`. The list of versions follows it (`versions_index: after`).
+- `viz/`: version 4, the prize in the middle (since Jan 1, 2027; `index.html`, `viz.js`, `viz.json`, `ids.json`, `viewlink.js`, the
+  title face and its license). Written by `pipeline/site_viz.py <folder with viz.json> <this folder>` from `pages/viz.html` and
+  `pages/viz.js` in `joelisjoel/joelisjoel` (folder `pnp/`), which fills the page's numbers from the data that
+  `pipeline/build_viz.py` makes; edit the source there. How marks are placed is at the top of `viz.js`; the test of the rule
+  is F9.16 in `pnp/tour/RESEARCH.md`. Tour stops are `#view=<key>`, a claim is `#view=whole&sel=<id>` (`#og-<id>` works too):
+  never rename a key. The cover is `images/versions/pnp-viz.jpg`.
 - `tour/`: version 3, the guided tour (`index.html`, `tour.js`, `tour.json`, `fonts/`), written by
   `pipeline/site_tour.py <this repo>` from `pages/tour.html`, `pages/tour.js` and `tour/data/tour.json` in
   `joelisjoel/joelisjoel` (folder `pnp/`); edit the source there and rebuild. It's a draft that is rebuilt most days, so its

@@ -1,4 +1,4 @@
-/* Plus: an adding game, in space. Standalone page, no outside requests; the stars are CSS. */
+/* Plus: an adding game at two levels, in space. Standalone page, no outside requests; the stars are CSS. */
 :root {
   --bg: #060b1a;
   --bg2: #0d1633;
@@ -84,7 +84,7 @@ body::after {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 3vh, 28px);
+  gap: clamp(10px, 2.4vh, 28px);      /* short screens (a small phone, a tablet sideways) get tighter rows */
   max-width: 760px;
   margin: 0 auto;
   width: 100%;
@@ -93,7 +93,7 @@ body::after {
 /* ---------- home ---------- */
 .logo {
   margin: 0;
-  font-size: clamp(64px, 18vmin, 150px);
+  font-size: clamp(56px, min(18vmin, 13vh), 150px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -133,9 +133,38 @@ body::after {
 .badge.locked { filter: grayscale(1); opacity: 0.18; }
 .badge .count { font-size: 0.42em; vertical-align: super; color: var(--muted); margin-left: 1px; }
 
+/* the level picker: each level shows a sum like the ones it asks */
+.levels { display: flex; gap: 12px; justify-content: center; }
+.level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  background: var(--key);
+  font-size: clamp(22px, 5.5vmin, 30px);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.55;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+.level[aria-checked="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--a), 0 0 18px rgba(95, 211, 214, 0.35); }
+.lv-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--key-hi);
+  color: var(--muted);
+  font-size: 0.7em;
+}
+.level[aria-checked="true"] .lv-n { background: var(--a); color: var(--bg); }
+.lv-eg { letter-spacing: 0.04em; }
+
 .go {
-  width: clamp(120px, 30vmin, 180px);
-  height: clamp(120px, 30vmin, 180px);
+  width: clamp(110px, min(30vmin, 21vh), 180px);
+  height: clamp(110px, min(30vmin, 21vh), 180px);
   border-radius: 50%;
   background: var(--good);
   color: #062312;
@@ -146,7 +175,7 @@ body::after {
 }
 .go:active { transform: translateY(6px); box-shadow: 0 4px 0 #3fae5c; }
 .go-rocket { display: inline-block; font-size: 0.82em; animation: hover 2.4s ease-in-out infinite alternate; }
-.go.small { width: clamp(96px, 22vmin, 130px); height: clamp(96px, 22vmin, 130px); font-size: clamp(48px, 11vmin, 66px); padding-left: 0; }
+.go.small { width: clamp(90px, min(22vmin, 15vh), 130px); height: clamp(90px, min(22vmin, 15vh), 130px); font-size: clamp(48px, 11vmin, 66px); padding-left: 0; }
 
 .tools { display: flex; gap: 14px; justify-content: center; align-items: center; }
 .tool {
@@ -223,6 +252,9 @@ body::after {
 .ans.empty { color: var(--muted); }
 .ans.right { color: var(--good); background: rgba(124, 242, 154, 0.14); animation: pop 0.35s ease-out; }
 .ans.oops { color: var(--soft); animation: wobble 0.4s ease-in-out; }
+/* level 2 writes up to 99 + 9 = 108: a smaller sum, so it fits on the narrowest phone */
+#play.lv2 .sum { font-size: clamp(44px, 12.5vmin, 140px); }
+#play.lv2 .ans { min-width: 1.9em; }
 
 /* the counting help after a wrong try: each number as dots, five to a row */
 .hint { display: flex; align-items: center; gap: 14px; animation: fade 0.3s ease-out; }
@@ -230,8 +262,15 @@ body::after {
 .frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
 .frame i { width: clamp(14px, 3.4vmin, 22px); aspect-ratio: 1; border-radius: 50%; display: block; }
 .frame i.off { background: rgba(255, 255, 255, 0.08); }
-.fa i.on { background: var(--a); }
-.fb i.on { background: var(--b); }
+.fa { --c: var(--a); }
+.fb { --c: var(--b); }
+.frame i.on { background: var(--c); }
+/* a two-digit number: a rod of ten for each ten, then a short stack of ones, drawn to the same unit */
+.frame.tens { display: flex; align-items: flex-end; gap: 5px; --u: clamp(7px, 1.7vmin, 10px); }
+.frame.tens i { width: calc(var(--u) + 3px); aspect-ratio: auto; border-radius: 2px; }
+.frame.tens .rod { height: calc(var(--u) * 10 - 2px); background: repeating-linear-gradient(to top, var(--c) 0 calc(var(--u) - 2px), transparent 0 var(--u)); }
+.frame.tens .ones { display: flex; flex-direction: column-reverse; gap: 2px; margin-left: 3px; }
+.frame.tens .ones i { height: calc(var(--u) - 2px); }
 
 .pad {
   width: 100%;
@@ -267,21 +306,35 @@ body::after {
   #play .pad { grid-column: 2; align-self: center; }
   .key { height: clamp(52px, 15vh, 96px); }
   .sum { font-size: clamp(56px, 14vmin, 150px); }
+  #play.lv2 .sum { font-size: clamp(44px, 11vmin, 130px); }
 }
 
 /* ---------- done ---------- */
 .done-who { font-size: clamp(44px, 11vmin, 70px); line-height: 1; }
-.time { font-size: clamp(72px, 20vmin, 160px); font-weight: 800; line-height: 1; }
+.time-row { display: flex; align-items: center; gap: 14px; }
+.time { font-size: clamp(64px, min(20vmin, 15vh), 160px); font-weight: 800; line-height: 1; }
 .time small { font-size: 0.4em; color: var(--muted); font-weight: 600; margin-left: 0.15em; }
-.stars { font-size: clamp(48px, 13vmin, 96px); letter-spacing: 0.08em; min-height: 1.1em; }
+.stars { font-size: clamp(44px, min(13vmin, 10vh), 96px); letter-spacing: 0.08em; min-height: 1.1em; }
 .stars span { display: inline-block; animation: pop 0.45s ease-out both; }
 .stars span.dim { filter: grayscale(1); opacity: 0.18; animation: none; }
-.new-best { font-size: clamp(56px, 15vmin, 110px); animation: pop 0.6s ease-out both, glow 1.6s ease-in-out 0.6s infinite alternate; }
+/* mastery: 15 seconds for the round is 100%; the trophy marks this player's best at this level */
+.mastery { width: min(420px, 100%); display: flex; flex-direction: column; gap: 8px; }
+.m-top { display: flex; justify-content: space-between; align-items: baseline; font-size: clamp(20px, 4.8vmin, 28px); font-weight: 700; }
+.m-top span:first-child { color: var(--muted); }
+.m-pct { font-weight: 800; }
+.m-bar { position: relative; height: 18px; border-radius: 9px; background: var(--key); margin-bottom: 22px; }
+.m-fill { height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, var(--a), var(--good)); transition: width 0.9s ease-out; }
+.m-best { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--b); box-shadow: 0 0 8px rgba(255, 209, 102, 0.8); }
+.m-best span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 16px; line-height: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.new-best { font-size: clamp(44px, min(12vmin, 10vh), 90px); line-height: 1; animation: pop 0.6s ease-out both, glow 1.6s ease-in-out 0.6s infinite alternate; }
 .earned { display: flex; gap: 14px; font-size: clamp(40px, 10vmin, 70px); min-height: 1em; }
 .earned span { animation: pop 0.5s ease-out both; }
 
 /* ---------- board ---------- */
-.board-title { margin: 0; font-size: clamp(56px, 14vmin, 96px); }
+.board-title { margin: 0; font-size: clamp(56px, 14vmin, 96px); display: flex; align-items: center; gap: 14px; }
+.lv-chip { font-size: 0.36em; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: var(--key); color: var(--muted); letter-spacing: 0.04em; }
 .board-list { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 8px; }
 .board-list li {
   display: grid;

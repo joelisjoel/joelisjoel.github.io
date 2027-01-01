@@ -1668,11 +1668,11 @@ sections:
 
           - id: tug
             title: "Tug of war · Equal vs Not equal"
-            dates: "Dec 12, 2026 · rope from Dec 27 to 29"
+            dates: "Dec 12, 2026 · rope since Dec 27"
             blurb: >-
               Which side is settling more? A rope counted from OpenGoat's
-              public log since Dec 27, and paused with it on Dec 29, above
-              the field where every lemma stood on December 12.
+              public log since Dec 27, with its pause marked, above the field
+              where every lemma stood on December 12.
             url: /projects/pnp/tug/
             cta: Open the tug of war
             # Shown until the version has a video. Drawn by pnp/pipeline/tug_cover.cjs, dated on the picture

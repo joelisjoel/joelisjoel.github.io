@@ -68,13 +68,18 @@ whats_new:
     - date: 2027-01-01
       series: riemann
       title: "One side is enough"
-      subtitle: "The proof only shows that there are never too many primes. Edmund Landau’s idea of 1905 is why that settles the zeros."
+      subtitle: "The proof only shows that the primes never run too far ahead of their expected count. Edmund Landau’s idea of 1905 is why that settles the zeros."
       url: /projects/riemann/#landau
     - date: 2027-01-01
       series: riemann
       title: "The last ten steps"
       subtitle: "Ten lemmas stand between the proof’s 23,905 statements and the theorem. Climb them, one line of Lean each."
       url: /projects/riemann/#steps
+    - date: 2027-01-01
+      series: pnp
+      title: "What is pulling on P vs NP?"
+      subtitle: "A new picture to explore: the question as a golden prize, with 140 lines of attack pulling on it."
+      url: /projects/pnp/viz/
     - date: 2027-01-01
       series: riemann
       title: "A step-by-step ascent"
@@ -85,11 +90,6 @@ whats_new:
       title: "39 landmark lemmas, and the 89 people behind them"
       subtitle: "Pick a lemma in the proof’s tree to see whose idea it is, who had it earlier, and who widened it."
       url: /projects/riemann/knowtree2/#landmarks
-    - date: 2027-01-01
-      series: pnp
-      title: "What is pulling on P vs NP?"
-      subtitle: "A new picture to explore: the question as a golden prize, with 140 lines of attack pulling on it."
-      url: /projects/pnp/viz/
     - date: 2027-01-01
       series: pnp
       title: "What did 2026 add up to?"
@@ -892,8 +892,9 @@ sections:
             title: "Landmarks of the Riemann Proof, 1: One side is enough"
             dates: Jan 1, 2027
             blurb: >-
-              Why the proof only has to show that there are never too many primes:
-              one lemma, and Edmund Landau's idea of 1905.
+              Why the proof only has to show that the primes never run too far
+              ahead of their expected count: one lemma, and Edmund Landau's idea
+              of 1905.
             videos:
               - file: /projects/riemann/videos/riemann-landau.mp4
                 date: Jan 1, 2027
@@ -905,8 +906,9 @@ sections:
                 note: the lemma, Dec 12
             more: |
               One step below the theorem, the tree forks. The big side, 23,810
-              statements, leads to a limit: there are never too many primes. It says
-              nothing about too few. The small side, 88 statements, shows why that's
+              statements, leads to a limit: there are never too many primes, meaning
+              never far more than their expected count. It says nothing about too
+              few. The small side, 88 statements, shows why that's
               enough. Its key is [a lemma of 17 lines](/projects/riemann/knowtree2/#sel=New.IsPolar.landau),
               named for Edmund Landau.
 

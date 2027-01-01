@@ -99,7 +99,7 @@ whats_new:
       series: tb
       title: "What is Earth reading, and where?"
       subtitle: "How to read the globe, told through the Artemis II mission: what a balloon's size, place and height mean."
-      url: /projects/thought-balloons/#v-thought-balloons-explainer-c
+      url: /projects/thought-balloons/#v-thought-balloons-explainer-d
     - date: 2026-12-31
       series: pnp
       title: "What happens when an idea is wrong?"
@@ -109,7 +109,7 @@ whats_new:
       series: tb
       title: "What did all of Earth read in 2026?"
       subtitle: "A year of bursts, 2,896 of them, as stars over the globe. One in 23 was read in a hundred countries or more."
-      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31
+      url: /projects/thought-balloons/#v-thought-balloons-2026-12-31b
     - date: 2026-12-30
       series: knowledge
       title: "The Tree of Knowledge"
@@ -432,7 +432,7 @@ sections:
       - id: thought-balloons
         title: Thought Balloons
         meta: Visualization · 2 versions · 2026
-        updated: 2026-12-31
+        updated: 2027-01-01
         blurb: >-
           What the world reads about on Wikipedia, day by day, as balloons
           floating over a globe.
@@ -440,7 +440,7 @@ sections:
         image: /images/home/thought-balloons.jpg
         poster: /projects/thought-balloons/videos/thought-balloons-explainer-poster.jpg
         # The video under Start here
-        intro: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+        intro: /projects/thought-balloons/videos/thought-balloons-explainer-d.mp4
         # The project page's title and its YouTube chip; the playlist link is view-only
         hashtag: ThoughtBalloons
         playlist: https://www.youtube.com/playlist?list=PLEBPdwV3Yysg
@@ -471,15 +471,15 @@ sections:
             cta: Explore the globe
             # Shown until the version has a video (rendered from the page, panels hidden)
             image: /images/versions/thought-balloons-globe.jpg
-            # The explainer: Saga bundle thought-balloons-explainer-c (the 1920x1080
+            # The explainer: Saga bundle thought-balloons-explainer-d (the 1920x1080
             # master isn't hosted; this 1280x720 site copy is the file of record)
             videos:
               # Daily videos, newest first (Saga bundles thought-balloons-YYYY-MM-DD,
               # Pacific date); a rolling 30 days are kept here, older ones only in Saga.
-              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31.mp4
+              - file: /projects/thought-balloons/videos/thought-balloons-2026-12-31b.mp4
                 date: 2026-12-31
                 note: "Daily · What did all of Earth read in 2026? Every burst of reading is a star over the globe, 2,896 in all. A quarterback's win and Grand Theft Auto VI look the same on a graph and nothing alike on the globe, and one burst in 23 was read in a hundred countries or more (1:38)."
-              - file: /projects/thought-balloons/videos/thought-balloons-explainer-c.mp4
+              - file: /projects/thought-balloons/videos/thought-balloons-explainer-d.mp4
                 date: 2026-12-31
                 note: "What is Earth reading, and where? How to read the globe, told through Artemis II: a balloon's size is its reads, its place is the average of its readers, and its height is how far apart they are (1:40)."
               - file: /projects/thought-balloons/videos/thought-balloons-2026-12-30.mp4

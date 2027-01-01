@@ -30,6 +30,14 @@ ground rules: `series/thought-balloons/SERIES.md` in `joelisjoel/Saga`.
   `joelisjoel/Saga`, bundle `series/thought-balloons/episodes/thought-balloons-explainer/`
   (sources, captions, the 1920x1080 master as a Release asset). A re-cut is a
   new bundle and a new file name here; don't replace this one in place.
+- Height (Jan 1, 2027): `heightFor` in `globe/app.js`,
+  `0.012 + 1.05*r + 0.95*(1 - exp(-(spread/0.42)^1.6))`. One country rests near
+  the ground; worldwide floats about twice as high as before. Videos draw the
+  same rule, so change both together. `globe1/` keeps its first rule.
+- Re-cuts: `moved.js` sends a link to an old video's card to the new one's.
+- The two card pictures (`images/home/thought-balloons.jpg` and
+  `images/versions/thought-balloons-globe.jpg`) are the globe on July 19, 2026,
+  `at=36,-28,1.0`, 1280x720, panels hidden.
 - Versions (Dec 25, 2026): the item in `_data/home.yml` lists the new globe
   and the first version, newest first. To rebuild `globe/data`, follow "The
   globe since Dec 25, 2026" in `data-tools/README.md`: `build_next.py` applies

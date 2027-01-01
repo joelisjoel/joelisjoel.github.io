@@ -5,7 +5,7 @@
 // it, a guided walk for readers new to Lean, three verified examples, and "what
 // people know": the readable edition coloured by each file's own note on the
 // literature, with its citations.
-import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20261218a';
+import { Viz, loadData, addLayer, nameOf, declsOf, fate, STAGES, MODES, clamp, ease, lerp, smooth, fmt } from './viz.js?v=20270101a';
 
 const $ = id => document.getElementById(id);
 const canvas = $('map');
@@ -22,7 +22,8 @@ function size() {
   return [w, h];
 }
 const narrow = () => canvas.clientWidth < 760 || canvas.clientWidth < canvas.clientHeight;
-const shifts = () => narrow() ? { shiftX: 0, shiftY: $('pop').hidden ? -0.12 : 0.34 } : { shiftX: $('pop').hidden ? 0.18 : -0.12, shiftY: 0 };
+// The same with a popup open or not, so opening one never moves the picture (at Joel's request, Dec 31).
+const shifts = () => narrow() ? { shiftX: 0, shiftY: -0.12 } : { shiftX: 0.18, shiftY: 0 };
 function camera(w, h) {
   const f = viz.framing(view.v, w, h, narrow());
   if (view.auto) return { ...f, yaw: view.yaw, pitch: view.pitch, ...shifts(), fit: f.dist };
@@ -48,7 +49,9 @@ function zoomAt(f, sx, sy) { // f > 1 zooms in, toward screen point (device px)
 }
 function flyTo(target, dist, dur = 1.3) {
   manual(canvas.width, canvas.height);
-  view.fly = { from: { ...view.cam }, to: { tx: target[0], ty: target[1], tz: target[2], dist }, t: 0, dur };
+  // Land it in the middle of what the popup leaves free: below it on a phone, beside it on a wide screen.
+  const u = 2 * dist * Math.tan(15 * Math.PI / 180), dn = narrow() ? 0.1 * u : 0, rt = narrow() ? 0 : 0.15 * u * canvas.width / canvas.height, { up, right } = basis(), at = k => target[k] + up[k] * dn + right[k] * rt;
+  view.fly = { from: { ...view.cam }, to: { tx: at(0), ty: at(1), tz: at(2), dist }, t: 0, dur };
 }
 function fitNodes(stage, nodes) {
   const S = D.st[stage]; let mx = [Infinity, Infinity, Infinity], Mx = [-Infinity, -Infinity, -Infinity];
@@ -286,7 +289,10 @@ async function showPop(hit, extra = '', lead = '') {
       ${glossHTML(['import', 'file'])}`;
   }
   $('popbody').innerHTML = lead + html;
-  pop.hidden = false; pop.dataset.stage = hit.stage; pop.dataset.node = i; pop.querySelector('.popacts').hidden = false;
+  pop.hidden = false; pop.classList.remove('left');
+  const at = !narrow() && viz.posOf(hit.stage, i), q = at && viz.project(...at), R = pop.getBoundingClientRect();
+  if (q && q[0] / dpr > R.left - 30 && q[1] / dpr > R.top - 30) pop.classList.add('left');       // never over the file you tapped
+  pop.dataset.stage = hit.stage; pop.dataset.node = i; pop.querySelector('.popacts').hidden = false;
   for (const el of pop.querySelectorAll('[data-g]')) nameOf(D, +el.dataset.g).then(n => { el.innerHTML = nameHTML(n); });
   if (hit.type === 'file' && hit.stage === RST && K.L) lit().then(F => { if (tok === popToken && $('lit')) $('lit').innerHTML = litHTML(F[i]); });
   if (hit.type === 'file') declsOf(D, hit.stage, i).then(L => {

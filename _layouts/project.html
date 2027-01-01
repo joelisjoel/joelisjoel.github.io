@@ -1,20 +1,30 @@
 ---
 layout: default
 ---
-{%- comment -%} Copy of style/web/20261231a/project/project.html in joelisjoel/Saga, pinned to that version. Changed below this comment in one place: the title's hashtag can break before a capital. {%- endcomment -%}
+{%- comment -%} Copy of style/web/20270101a/project/project.html in joelisjoel/Saga, pinned to that version. Changed below this comment in one place: the title's hashtag can break before a capital. {%- endcomment -%}
 {%- comment -%}
   A project's own page, in Joel's order (his project anatomy, Dec 28, and his
   site standard): the page, its call to action, the intro video, the latest
   update, past videos, the interactive viz; then the article. Web style
-  20261231a, project/. The page's front matter sets `section:`, `item:` (ids
+  20270101a, project/. The page's front matter sets `section:`, `item:` (ids
   from _data/home.yml) and `title:`, as for layout: item.
 
   The title is the project's hashtag (#ThoughtBalloons) when it has one, the
   marker used on every surface (Joel, Dec 29), with the project's name under
-  it. Then a chip for each of the project's links that is set, its Discord
-  channel and its YouTube playlist (Joel, Dec 29). YouTube shows only as the
-  playlist chip, when the project has a playlist (Joel, Dec 31: no link to a
-  hashtag's page, which can show anyone's videos; 20261231a).
+  it. Then the blurb, and one row of equal buttons, peers on one line (Joel's
+  pick, Dec 31; 20261231b): "Open viz", filled, then "Discord" and "YouTube",
+  outlined, each only when the project has it. YouTube is the project's
+  playlist, never a hashtag's page, which can show anyone's videos (Joel,
+  Dec 31; 20261231a).
+
+  The intro and the first video fit on one screen (at Joel's request, Dec 31;
+  20270101a): on a phone the header is tight and Live code on GitHub, a quiet
+  link, sits under the first video; on a wide screen (1024 px and up) the
+  first video stands beside the header (project.css). The main button reads
+  "Open viz" whenever it opens a viz, the project's viz/ page or, without
+  one, its newest version's page; an item's own cta keeps its words: over 14
+  characters, its button takes two buttons' width, and the words wrap inside
+  it rather than clip.
 
   From the item in home.yml: title, blurb, cta and url (else the newest
   version's; a page at <project>/viz/ comes first, or at the older vis/),
@@ -71,9 +81,10 @@ layout: default
   {%- assign rest = "" | split: "" | push: latest | concat: others -%}
 {%- endif -%}
 {%- comment -%} The call to action: the item's own, else the newest version's. The viz lives at <project>/viz/ (Joel's site standard; viz, not vis, Dec 29): a page or a stub there wins; the older <project>/vis/ still counts while a project moves {%- endcomment -%}
-{%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}
+{%- assign cta_url = it.url -%}{%- assign cta_label = it.cta | default: 'Open' -%}{%- assign cta_viz = false -%}
 {%- unless cta_url -%}
-  {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% break %}{% endif %}{% endfor -%}
+  {%- comment -%} A version's page is a viz, so its button reads "Open viz" too (20270101a) {%- endcomment -%}
+  {%- for v in it.versions %}{% if v.url %}{% assign cta_url = v.url %}{% assign cta_label = v.cta | default: 'Open' %}{% assign cta_viz = true %}{% break %}{% endif %}{% endfor -%}
 {%- endunless -%}
 {%- assign subs = "viz,vis" | split: "," -%}
 {%- for sub in subs -%}
@@ -81,7 +92,7 @@ layout: default
   {%- capture visfile %}{{ vis }}index.html{% endcapture -%}
   {%- assign vishit = site.static_files | where: "path", visfile | first -%}
   {%- unless vishit %}{% assign vishit = site.pages | where: "url", vis | first %}{% endunless -%}
-  {%- if vishit %}{% assign cta_url = vis %}{% break %}{% endif -%}
+  {%- if vishit %}{% assign cta_url = vis %}{% assign cta_viz = true %}{% break %}{% endif -%}
 {%- endfor -%}
 {%- comment -%} Discord: the project's own invite or channel on discord.com, else no chip (no section-wide fallback: each project has its own channel); none when the call to action is the invite {%- endcomment -%}
 {%- assign discord = it.discord | strip -%}
@@ -166,20 +177,20 @@ layout: default
     {%- else %}
     <h1 class="project-title">{{ it.title }}</h1>
     {%- endif %}
-    {%- if discord or playlist %}
-    <ul class="project-chips" aria-label="{{ it.title | escape }} elsewhere">
-      {%- if discord %}<li><a class="project-chip" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Discord channel</span></a></li>{% endif %}
-      {%- if playlist %}<li><a class="project-chip" href="{{ playlist }}" rel="noopener">{% include icon.html name="youtube" %}<span>YouTube playlist</span></a></li>{% endif %}
+    {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
+    {%- comment -%} One row of peers, equal in size (Joel's pick, Dec 31; 20261231b): the viz, filled, the one main action; then Discord and YouTube, outlined. Short labels, so three fit on a phone: "Open viz" in place of the item's longer cta when the call to action is a viz (its viz/ page, or a version's page since 20270101a); the item's own cta label when it's anything else; a label over 14 characters takes two buttons' width and wraps inside it. The visible words are the accessible names. Below 360 px the icons drop (project.css) {%- endcomment %}
+    {%- if cta_url or discord or playlist %}
+    <ul class="project-actions" aria-label="{{ it.title | escape }} links">
+      {%- assign cta_long = false %}{% unless cta_viz %}{% assign cta_chars = cta_label | size %}{% if cta_chars > 14 %}{% assign cta_long = true %}{% endif %}{% endunless %}
+      {%- if cta_url %}<li{% if cta_long %} class="project-actions-wide"{% endif %}><a class="project-action project-action-main" href="{{ cta_url }}">{% if cta_viz %}Open viz{% else %}{{ cta_label }}{% endif %} <span aria-hidden="true">→</span></a></li>{% endif %}
+      {%- if discord %}<li><a class="project-action" href="{{ discord }}" rel="noopener">{% include icon.html name="discord" %}<span>Discord</span></a></li>{% endif %}
+      {%- if playlist %}<li><a class="project-action" href="{{ playlist }}" rel="noopener">{% include icon.html name="youtube" %}<span>YouTube</span></a></li>{% endif %}
     </ul>
     {%- endif %}
-    {%- if it.blurb %}<p class="entry-tagline">{{ it.blurb }}</p>{% endif %}
-    {%- if cta_url or code %}
-    <p class="project-ctas">
-      {%- if cta_url %}<a class="entry-cta entry-cta-primary" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">→</span></a>{% endif %}
-      {%- if code %}<a class="entry-cta project-follow" href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a>{% endif %}
-    </p>
-    {%- endif %}
   </header>
+  {%- comment -%} Live code on GitHub, a quiet link under the first video, so the header and that video fit on one screen (20270101a); under the header when the page has no video {%- endcomment -%}
+  {%- capture code_line %}{% if code %}<p class="project-code"><a href="{{ code }}" rel="noopener">{% include icon.html name="github" %}<span>Live code on GitHub</span></a></p>{% endif %}{% endcapture -%}
+  {%- unless intro or latest %}{{ code_line }}{% endunless %}
 
   {%- if intro %}
   {%- assign sid = intro.file | split: '?' | first | split: '/' | last | split: '.mp4' | first %}
@@ -195,6 +206,7 @@ layout: default
       {% include share.html url=page.url anchor=intro_link id=sid title=stitle text=intro.note post=it.share_post file=intro.file links=slinks %}
       {% include video-note.html show_date=false note=intro.note base=stitle blurb=it.blurb %}
     </div>
+    {{- code_line }}
   </section>
   {%- endif %}
 
@@ -213,6 +225,7 @@ layout: default
       {% include share.html url=page.url anchor=latest_link id=sid title=stitle text=latest.note post=it.share_post file=latest.file links=slinks %}
       {% include video-note.html date=vdate show_date=true note=latest.note base=it.title blurb=it.blurb %}
     </div>
+    {%- unless intro %}{{ code_line }}{% endunless %}
     {%- if rest.size > 1 %}
     {% include older-videos.html videos=rest id='past' level='h2' title='Past videos' anchors=anchors skip=past_skip %}
     {%- endif %}

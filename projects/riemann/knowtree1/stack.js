@@ -153,6 +153,7 @@ function placeNames() {
 
 // ------------------------------------------------------------- overlays ----
 const conceptOn = { k: -1 };
+const TOPIC = { k: 5.4, min: 1.5 };   // CSS px: a topic every file uses, and the smallest dot (the 4 least-used topics of 35)
 function overlays() {
   const t = view.t, F = ST.floors.length;
   const rings = [];
@@ -166,7 +167,7 @@ function overlays() {
   for (let k = 0; k < n; k++) {
     const on = conceptOn.k === k;
     col.set(on ? [1, 0.78, 0.3] : MATHLIB, k * 3);
-    rad[k] = -(2.2 + 2.6 * Math.sqrt(C[k].files.length / S.N) + (on ? 2 : 0)) * dpr;
+    rad[k] = -Math.max(TOPIC.min, TOPIC.k * Math.sqrt(C[k].files.length / S.N)) * dpr;     // area in proportion to the files that use it
     a[k] = smooth(0.35, 0.9, t) * (on ? 1 : 0.85);
   }
   viz.extra = { pos: L.cpos, col, rad, a, key: `${t.toFixed(3)}:${conceptOn.k}:${dpr}` };

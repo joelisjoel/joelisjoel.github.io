@@ -678,8 +678,18 @@
       if (last && last[1] === i - 1) last[1] = i; else out.push([i, i]);
     }
     if (!out.length) return '';
-    const days = out.map(([x, y]) => (x === y ? md(dayT(x)) : range(dayT(x), dayT(y))));
-    return ` ${who} record doesn't cover ${days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days[days.length - 1]}` : days[0]}, so ${out.length === 1 && out[0][0] === out[0][1] ? 'that day is' : 'those days are'} left out.`;
+    const span = ([x, y]) => (x === y ? md(dayT(x)) : range(dayT(x), dayT(y)));
+    const are = (segs) => (segs.length === 1 && segs[0][0] === segs[0][1] ? 'is' : 'are');
+    // a record that begins inside the window says so, rather than listing the days before it as missed
+    let lead = '';
+    const first = [...Array(DAILY.days).keys()].find((i) => !DAILY.gap[id].has(i));
+    if (first !== undefined && out[0][0] === a && first > out[0][1]) {
+      const seg = out.shift();
+      lead = ` ${who} record begins ${md(dayT(first))}, so ${span(seg)} ${are([seg])} left out.`;
+    }
+    if (!out.length) return lead;
+    const days = out.map(span);
+    return `${lead} ${who} record doesn't cover ${days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days[days.length - 1]}` : days[0]}, so ${out.length === 1 && out[0][0] === out[0][1] ? 'that day is' : 'those days are'} left out.`;
   }
   function snapshot() {   // Growth shows the hours above, as without playback
     for (const p of BUNDLES) { p.ab = p.ab0; p.ba = p.ba0; if (Math.ceil(p.ab / UNIT) !== p.kab || Math.ceil(p.ba / UNIT) !== p.kba) buildLines(p); }

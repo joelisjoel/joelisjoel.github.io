@@ -75,6 +75,10 @@ python3 -I findings.py   --data ../globe/data   # prints the numbers the page an
 - `picks.py` scores each balloon by its views times how many times it doubled
   over its own usual level (the median of the four weeks before), leaving out
   pages that are big every day, adult and unusual ones.
+- `victims.py` keeps topics about a crime's victims out of the five picks. Their
+  balloons stay on the globe at their true size. A rule on the page's name finds
+  most of them; the rest are listed by Wikidata id. After new days are added,
+  read the new picks and extend the list.
 - `seasons.py` writes `season.json`: the daily mix of kinds, the peaks, the
   bursts that become stars, the weekly swing of the centre of reading and the
   readers on the move.

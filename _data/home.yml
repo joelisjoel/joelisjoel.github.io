@@ -77,6 +77,11 @@ whats_new:
       url: /projects/riemann/knowtree2/#landmarks
     - date: 2027-01-01
       series: pnp
+      title: "What is pulling on P vs NP?"
+      subtitle: "A new picture to explore: the question as a golden prize, with 140 lines of attack pulling on it."
+      url: /projects/pnp/viz/
+    - date: 2027-01-01
+      series: pnp
       title: "What did 2026 add up to?"
       subtitle: "The year's biggest news, and the claims on our map that it touches."
       url: /projects/pnp/#daily
@@ -1348,7 +1353,7 @@ sections:
               lines out of 295,700.
       - id: pnp
         title: PequalsNP Lemma Visualizer
-        meta: Visualization · 4 versions · 2026
+        meta: Visualization · 5 versions · 2026
         updated: 2027-01-01
         hashtag: PvsNP
         # The deck's tagline here repeats Skywyrm's; this one is a draft
@@ -1409,6 +1414,48 @@ sections:
                 commit: 460c99a0e72ec25a89978ff76adf0af377a28996
                 path: pnp/tourvid/d1229b/sources.md
                 note: "every line of Dec 29"
+          # The prize in the middle (Joel, Jan 1). Written by pnp/pipeline/site_viz.py in
+          # joelisjoel/joelisjoel; its numbers come from viz.json.
+          - id: viz
+            title: "What is pulling on P vs NP?"
+            dates: Jan 1, 2027
+            blurb: >-
+              The question as a golden prize, with every line of attack pulling
+              on it. Tap any mark to light its chain, from finished work to the
+              prize.
+            url: /projects/pnp/viz/
+            cta: Open the picture
+            image: /images/versions/pnp-viz.jpg
+            stats:
+              - n: "21"
+                label: lines of attack for P = NP
+              - n: "119"
+                label: lines of attack for P ≠ NP
+              - n: "922"
+                label: open claims on Dec 12
+            more: |
+              In the tug of war, it was hard to see what the dots were doing to
+              the knot. Here each line of attack has a string on the prize.
+
+              - **Finished claims are the base.** They stand at the outer edge,
+                behind the line they belong to.
+              - **Open claims stand by what they rest on.** The more unproved
+                work is under a claim, the nearer the prize it stands.
+              - **Nearer means less sure.** With nothing unproved under them,
+                **74%** of open claims had a result by December 29. With five
+                or more layers, **20%** did.
+
+              The prize leans toward P ≠ NP because more lines pull that way.
+              That shows where the work is, not who is right.
+            source:
+              - repo: joelisjoel/joelisjoel
+                commit: 53cbf687755524254288604a5dadb143282c64cf
+                path: pnp/pipeline/build_viz.py
+                note: how each place and pull is computed
+              - repo: joelisjoel/joelisjoel
+                commit: 53cbf687755524254288604a5dadb143282c64cf
+                path: pnp/tour/viz_outcomes_1212.json
+                note: the 922 open claims, and what became of each
           - id: tour
             title: "Guided tour · the case for each side"
             dates: Dec 26, 2026

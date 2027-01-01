@@ -376,7 +376,16 @@ function openPop(html) {
   $('popbody').innerHTML = html;
   $('pop').hidden = false; $('pop').scrollTop = 0;
   document.body.classList.add('popopen');
+  placePop();
   dirty = true;
+}
+// On a phone the card lies over the top panel and stops above the bar you tapped; its text scrolls. So the card never covers
+// that bar, and the picture never moves (at Joel's request, Dec 31).
+function placePop() {
+  const pop = $('pop'), phone = matchMedia('(max-width: 760px), (orientation: portrait)').matches; pop.style.maxHeight = '';
+  if (!phone) return;
+  const v = anim ? anim.to : view, y = sel >= 0 ? box.t + (depth[sel] - v.d0) * v.rh : walkAt >= 0 ? box.t : Infinity;
+  pop.style.maxHeight = `${Math.round(clamp(y - 22, 190, H * 0.52))}px`;
 }
 function closePop() {
   $('pop').hidden = true;

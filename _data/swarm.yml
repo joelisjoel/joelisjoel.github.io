@@ -73,6 +73,7 @@ nodes:
   - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-09-07" }
   - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
   - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
+  - { id: wda, name: "Why Data Arts", label: ["Why", "Data Arts"], fam: project, since: "2026-12-25" }
   - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true }
 
 # Messages each agent sent to another, by its own count over the same
@@ -237,3 +238,4 @@ daily:
   - [hoc, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2, 6, 1]]
   - [hoc, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 1, 3]]
   - [hoc, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 3, 0]]
+  - [wda, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, 4, 0, 0, 0, 0, 0, 0]]

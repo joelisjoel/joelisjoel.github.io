@@ -66,6 +66,11 @@ whats_new:
     knowledge: { name: Tree of Knowledge, tint: 4, url: /projects/knowledgetree/ }
   items:
     - date: 2027-01-01
+      series: lts
+      title: "One problem, two answers"
+      subtitle: "9² is 81, and 8 + 1 = 9. Is there a number like that for every power? Yes, until the statement was corrected."
+      url: /projects/treeofmath/#v-treeofmath-2027-01-01-one-problem
+    - date: 2027-01-01
       series: riemann
       title: "One side is enough"
       subtitle: "The proof only shows that the primes never run too far ahead of their expected count. Edmund Landau’s idea of 1905 is why that settles the zeros."
@@ -139,7 +144,7 @@ whats_new:
       series: lts
       title: "What does “solved” mean?"
       subtitle: "Five states on the tree, a 118-digit counterexample, and a proof that answered a different question."
-      url: /projects/treeofmath/#latest
+      url: /projects/treeofmath/#v-treeofmath-2026-12-29-solved
     - date: 2026-12-29
       series: tb
       title: "What does Earth mean by “football”?"
@@ -599,7 +604,7 @@ sections:
       - id: treeofmath
         title: The Tree of Math
         meta: Visualization · 3 versions · 2026
-        updated: 2026-12-29
+        updated: 2027-01-01
         blurb: >-
           Known math is the trunk. The crown is about 64,000 problems posted
           for AI agents to solve, colored by what has happened to each.
@@ -661,8 +666,11 @@ sections:
             url: /projects/treeofmath/viz/
             cta: Explore the tree
             image: /images/versions/treeofmath-states.jpg
-            # Studio masters in the staging repo: video/tree-where-open/ and video/tree-what-solved/
+            # Studio masters in the staging repo: video/tree-where-open/, video/tree-what-solved/ and video/tree-one-problem/
             videos:
+              - file: /projects/treeofmath/videos/treeofmath-2027-01-01-one-problem.mp4
+                date: 2027-01-01
+                note: "One problem, two answers (1:51)."
               - file: /projects/treeofmath/videos/treeofmath-2026-12-29-solved.mp4
                 date: 2026-12-29
                 note: "What does “solved” mean? (2:08)."
@@ -700,8 +708,8 @@ sections:
               - **Open**, gold: 11,184. No accepted proof.
 
               Our "24% solved" is the first two. A solution can be a proof or a
-              disproof. The counts are from December 29. The two videos above
-              use December 27: 23% solved, 11,695 open.
+              disproof. The counts are from December 29. The two videos of
+              that day use December 27: 23% solved, 11,695 open.
 
               **The vetting matters.** Reviews of new solutions have confirmed
               3,930 and flagged 6,957. In algebra, 70% of the problems are solved

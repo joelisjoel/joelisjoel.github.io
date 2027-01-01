@@ -152,12 +152,18 @@
       show(a, { start: true, motion: true });
     });
 
-    // A link to one of this row's cards (#v-<file>, or a version's #id) loads its video. The
+    // A link to one of this row's cards (#v-<file>, or a version's #id) loads its video. A link
+    // to the player's own video (its #v-<file> anchor above the player, while it's the newest)
+    // puts that video back if a card's is showing; the page scrolls to it by itself. The
     // address only picks an element by id; nothing from it is written into the page.
     const fromHash = (motion) => {
       let id = '';
       try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
       const card = id ? document.getElementById(id) : null;
+      if (card && card.classList.contains('project-anchor') && entry.contains(card) && !box.contains(card)) {
+        if (player.getAttribute('src') !== latest.src) backToLatest();
+        return;
+      }
       if (!card || !card.classList.contains('older-card') || !box.contains(card)) return;
       const a = card.querySelector('a.older-play');
       if (a) show(a, { start: false, motion });

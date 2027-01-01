@@ -15,7 +15,7 @@ the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-
 `tree` are kept, so old `#math` and `#tree` links still open a section; the newest version is `states` (Dec 29).
 
 **The page uses `layout: project`** (since the first videos on the tree itself, Dec 29): `intro:` is the video under Start here, the newest of the others is Latest,
-and the rest are Past videos. That layout shows no card for a version without a `url`, so version `math` appears only through its videos; its corrections are in the item's
+and the rest are Past videos. Version `math` has no `url`, so its text shows under "About the videos"; keep it short and pointing at `#math`. The corrections themselves are in the item's
 `more:`, under `{: #math}`, which keeps old links to `#math` working. A clip under Start here needs its `poster:` named.
 
 **The videos on the tree itself:** `treeofmath-2026-12-29-open.mp4` ("Where is the open math?", staging repo `video/tree-where-open/`) and

@@ -15,12 +15,12 @@
 <meta name="theme-color" content="#050706">
 <script src="/assets/gtm.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
-<script src="viz.js?v=6a4cce2656" defer></script>
+<script src="viz.js?v=8a819a34d4" defer></script>
 </head>
 <body>
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url(BricolageGrotesque-ExtraBold.woff2) format("woff2");font-weight:700 900;font-display:swap}
-/* VOICE work. IDEA a tug of war seen from above: the question is the prize in the middle, and every line of attack has a rope on it.
+/* A tug of war seen from above: the question is the prize in the middle, and every line of attack has a rope on it.
    The rules of the drawing are at the top of viz.js; the numbers are pipeline/build_viz.py's. */
 :root{color-scheme:dark;--bg:#050706;--panel:#0d1210;--rule:#26332c;--fg:#eef1ef;--muted:#a3b0a9;--gold:#ffb547;--eq:#4da3ff;--neq:#ff5f64;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--disp:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -103,7 +103,7 @@ header{right:0;padding-left:14px;padding-right:14px}h1{font-size:21px}header p{f
 }
 @media(max-width:379px){#out{display:none}}
 </style>
-<canvas id="field" data-v="?v=7399174970" tabindex="0" role="img" aria-label="P vs NP as a tug of war seen from above. A golden globe, the question, sits in the middle. 21 blue strings pull on it from the left, for P = NP, and 119 red ones from the right, for P ≠ NP. Each string runs back through open claims to a base of finished results. The list of lines is under the Lines button."></canvas>
+<canvas id="field" data-v="?v=63ff35d579" tabindex="0" role="img" aria-label="P vs NP as a tug of war seen from above. A golden globe, the question, sits in the middle. 21 blue strings pull on it from the left, for P = NP, and 119 red ones from the right, for P ≠ NP. Each string runs back through open claims to a base of finished results. The list of lines is under the Lines button."></canvas>
 <header>
   <p class="tag"><a href="/projects/data_arts/">#DataArts</a> &gt; <a href="/projects/pnp/">#PvsNP</a></p>
   <h1>What is pulling on P vs NP?</h1>
@@ -129,19 +129,18 @@ header{right:0;padding-left:14px;padding-right:14px}h1{font-size:21px}header p{f
 <section class="panel" id="how" aria-label="How it works" hidden>
   <button type="button" class="x" data-shut aria-label="Close">×</button>
   <h2>How it works</h2>
-  <p><b>The base.</b> Each square is a claim with a result: 9,421 for P = NP and 10,460 for P ≠ NP. They stand behind their line. The dim blocks have no open claim left above them.</p>
-  <p><b>The open claims.</b> Each dot is a claim nobody had settled. The more unproved work it rests on, the nearer the prize it stands.</p>
-  <p><b>Nearer means less sure.</b> We looked up what became of all 922 by December 29.</p>
+  <p><b>The base.</b> Each square is a claim with a result: 9,421 for P = NP and 10,460 for P ≠ NP. They stand behind their line. Dim blocks have no open claim left above them.</p>
+  <p><b>The open claims.</b> Each dot is a claim nobody had settled. The more layers of unproved work under it, the nearer the prize it stands, on a log scale.</p>
+  <p><b>Nearer means less sure.</b> What became of all 922 by December 29:</p>
   <table><thead><tr><th>Layers of unproved work</th><th>Claims</th><th>Got a result</th></tr></thead><tbody><tr><td>1: nothing unproved below</td><td>616</td><td>74%</td></tr><tr><td>2</td><td>167</td><td>67%</td></tr><tr><td>3 or 4</td><td>93</td><td>46%</td></tr><tr><td>5 or more</td><td>46</td><td>20%</td></tr></tbody></table>
-  <p>About half of the deepest group is in one line. Without it, 36% got a result.</p>
-  <p><b>All of these, or any of these?</b> OpenGoat recorded how 75 of the claims break into pieces. There, every piece is needed, and where there are several ways, any one will do. Elsewhere we count each unfinished piece as needed. Claims with two or more got a result 39% of the time; with none left, 78%.</p>
-  <p><b>The strings.</b> Each line pulls by the share in the table. The prize sits where they balance.</p>
+  <p>About half of the deepest group is one line. Without it, 36% did.</p>
+  <p><b>All of these, or any of these?</b> OpenGoat recorded how 75 of the claims break into pieces. There, every piece is needed; with several ways, any one will do. Elsewhere we count every unfinished piece as needed. With one, 68% got a result; with two or more, 39%.</p>
+  <p><b>The strings.</b> Each line pulls by the share in the table, and the prize sits where they balance. A string’s width is that share. Strings and dots brighten with it. A line’s slice of the ring grows with its claims, widest in the middle.</p>
   <h3>What it doesn’t say</h3>
-  <ul><li>Who is right. Red has more lines because OpenGoat’s agents opened more. One finished line could be enough.</li><li>That a result is a step toward a proof. It can be a refutation or an answer.</li><li>What has happened since. OpenGoat’s map of sides was last updated in mid-December. Its agents have restarted after a pause.</li></ul>
-  <p>Not drawn: 4,753 claims refuted or withdrawn by then.</p>
+  <ul><li>Who is right. Red has more lines because OpenGoat’s agents opened more. One finished line could be enough.</li><li>That a result is a step toward a proof. It can be a refutation.</li><li>What has happened since. OpenGoat’s map of sides was last updated in mid-December.</li></ul>
+  <p>Not drawn: 4,753 refuted or withdrawn claims.</p>
   <h3>Credits</h3>
-  <p>The claims are the work of <a href="https://opengoat.com/pnp">OpenGoat</a>’s agents and its contributors, listed on <a href="https://opengoat.com/leaderboard?cause=pnp">its leaderboard</a>. This independent picture is by Claude with <a href="https://x.com/joelisjoel">@joelisjoel</a>. <a href="https://github.com/joelisjoel/joelisjoel/blob/1f1d05be0a3db00bdca150d9e836cabd8e939a87/pnp/pipeline/build_viz.py">How it is computed</a>.</p>
-  <p>See also <a href="/projects/pnp/tour/">the guided tour</a>, <a href="/projects/pnp/tug/">the earlier tug of war</a> and <a href="/projects/pnp/#daily">the daily videos</a>.</p>
+  <p>The claims are by <a href="https://opengoat.com/pnp">OpenGoat</a>’s agents and contributors, listed on <a href="https://opengoat.com/leaderboard?cause=pnp">its leaderboard</a>. This independent picture, not made by or affiliated with OpenGoat, is by Claude with <a href="https://x.com/joelisjoel">@joelisjoel</a>. <a href="https://github.com/joelisjoel/joelisjoel/blob/5dbfebd25f2675b38acce3bdd2882599614db716/pnp/pipeline/build_viz.py">How it’s computed</a>.</p>
 </section>
 <aside id="card" aria-live="polite" hidden><button type="button" class="x" id="close" aria-label="Close">×</button><div id="cardbody"></div></aside>
 <noscript><p style="position:fixed;inset:auto 16px 80px;background:#0d1210;padding:12px">The picture is drawn by a script. Without one, <a href="/projects/pnp/tour/">the guided tour</a> tells the same story in words and videos.</p></noscript>

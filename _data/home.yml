@@ -1449,11 +1449,11 @@ sections:
               That shows where the work is, not who is right.
             source:
               - repo: joelisjoel/joelisjoel
-                commit: 53cbf687755524254288604a5dadb143282c64cf
+                commit: 5dbfebd25f2675b38acce3bdd2882599614db716
                 path: pnp/pipeline/build_viz.py
                 note: how each place and pull is computed
               - repo: joelisjoel/joelisjoel
-                commit: 53cbf687755524254288604a5dadb143282c64cf
+                commit: 5dbfebd25f2675b38acce3bdd2882599614db716
                 path: pnp/tour/viz_outcomes_1212.json
                 note: the 922 open claims, and what became of each
           - id: tour

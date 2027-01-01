@@ -3,7 +3,7 @@
 //   place      an open claim stands nearer the prize the more layers of unproved work it rests on (log scale, 1 at the base ring)
 //   around     each line of attack has its own sector, wider the more open claims and results it has; the widest in the middle
 //   blocks     one square per result, stacked behind the line it is under; the dim blocks at the ends are results no open claim rests on
-//   strings    one per line, from its head to the prize; wider and brighter the more often claims that deep got a result
+//   strings    one per line, from its head to the prize; its width is the share of claims that deep that got a result, and it brightens with that share, as the dots do
 //   the prize  sits where the strings balance
 (async () => {
   const $ = id => document.getElementById(id), cv = $('field'), g = cv.getContext('2d');
@@ -70,7 +70,7 @@
       if (t) { g.globalAlpha = 0.95; g.lineWidth = 1.6 * px; g.beginPath(); for (const i of t.on) if (i !== t.i) link(i); g.stroke(); g.strokeStyle = GOLD; g.lineWidth = 2.2 * px; g.beginPath(); for (const i of t.up) if (S.open[i][1] >= 0) link(i); g.stroke(); }
       // the strings
       for (const l of q.sec) { const i = l.head, h = S.open[i][2], sh = share(h), th = ang[i], on = t && t.up.has(i), c = Math.cos(th), n = Math.sin(th), e = 2.3, m = pos(s, rad(h) * 0.62, th);
-        g.globalAlpha = on ? 1 : (0.2 + 0.6 * sh) * off * ms; g.strokeStyle = on ? GOLD : col; g.lineWidth = (0.35 + 2.1 * sh * sh) * (W < 700 ? 0.75 : 1.1) * (on ? 2 : 1) * Math.pow(Math.max(1, z), -0.6); g.beginPath(); g.moveTo(GX + s * c * GR, cy + n * GR); g.bezierCurveTo(GX + s * c * GR * e, cy + n * GR * e, m[0], m[1], X[i], Y[i]); g.stroke(); }
+        g.globalAlpha = on ? 1 : (0.2 + 0.6 * sh) * off * ms; g.strokeStyle = on ? GOLD : col; g.lineWidth = 2.2 * sh * (W < 700 ? 0.75 : 1) * (on ? 2 : 1) * Math.pow(Math.max(1, z), -0.6); g.beginPath(); g.moveTo(GX + s * c * GR, cy + n * GR); g.bezierCurveTo(GX + s * c * GR * e, cy + n * GR * e, m[0], m[1], X[i], Y[i]); g.stroke(); }
       // the open claims
       const dot = W < 700 ? 1.5 : 2.3, grow = Math.pow(z, -0.45); for (let i = 0; i < q.n; i++) { const o = S.open[i], on = t && (t.on.has(i) || t.up.has(i)), head = o[1] < 0, r = dot * grow * (head ? 1.55 : 1) * (on ? 1.25 : 1); g.globalAlpha = on ? 1 : (0.3 + 0.7 * share(o[2])) * off * mo; g.fillStyle = on && t.i === i ? '#fff' : col; g.beginPath(); g.arc(X[i], Y[i], r, 0, 7); g.fill(); if (head && !(on && t.i === i)) { g.fillStyle = '#fff'; g.globalAlpha *= 0.95; g.beginPath(); g.arc(X[i], Y[i], r * 0.42, 0, 7); g.fill(); } }
       if (t) { g.globalAlpha = 1; g.strokeStyle = GOLD; g.lineWidth = 2.5 * px; g.beginPath(); g.arc(X[t.i], Y[t.i], 9 * px + dot, 0, 7); g.stroke(); }

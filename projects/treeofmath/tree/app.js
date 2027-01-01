@@ -15,6 +15,8 @@
   const fmt = x => Number(x).toLocaleString('en-US');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plural = (k, one, many) => `${fmt(k)} ${k === 1 ? one : many}`;
+  // What changed after this tree's data (Dec 13, 2026). Which steps, and the files: ../riemann-steps.md
+  const RH_JAN = ' The day before, OpenAI had released a claimed proof of the extended Riemann hypothesis, which includes RH. The paper and its Lean files are in <a href="https://github.com/openai/math" target="_blank" rel="noopener">OpenAI’s repository</a>; the paper isn’t refereed yet. By January 1, 2027, RH was a closed step in at least five problems on the site, through proofs adapted from those files.';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -758,7 +760,7 @@
         <p class="what">The same claim turns up as a step in ${plural(h.tr, 'problem’s tree', 'different problems’ trees')}. It is drawn once, here, and wired to every copy.</p>
         ${facts([['Problems', fmt(h.tr)], ['Copies', fmt(h.c)], ...(h.w > 1 ? [['Wordings', fmt(h.w)]] : []), ['Closed', h.pr ? 'yes' : 'no']])}
         ${h.k === 'GRH' ? `<p class="note">GRH is written in ${h.w} different ways across these trees; the wordings were matched by hand.</p>` : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}
-        ${isRH ? `<p class="note rh">No proof on the site can use it: the site checks each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib ${h.k === 'RH' ? 'states RH but does not prove it' : 'has no proof of GRH'}.</p>` : ''}
+        ${isRH ? `<p class="note rh">On December 13, no proof on the site could use it: the site checked each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib ${h.k === 'RH' ? 'states RH but does not prove it' : 'has no proof of GRH'}.${h.k === 'RH' ? RH_JAN : ''}</p>` : ''}
         <p class="vz-inside"><span class="lk">Used by:</span></p><ul class="used">${titles.slice(0, 6).map(t => `<li>${esc(t)}</li>`).join('')}${more > 0 ? `<li>and ${fmt(more)} more</li>` : ''}</ul>
         <p class="acts">${flyBtn}</p>
         ${glossHTML(['claim', 'shared', 'step', 'closed', ...(isRH ? ['rh', 'grh'] : [])])}`;
@@ -816,7 +818,7 @@
       <p class="what">${stepWhere(j)}: one of the claims that reduction needs. ${NS[j] === 2 ? 'It is closed.' : 'It is still open.'} ${NCH[j] ? `It is split further by ${plural(NCH[j], 'reduction', 'reductions')}, with ${fmt(below)} reductions and steps below it.` : 'It is not split further.'}</p>
       ${h ? `<p class="note">The same claim is a step in ${plural(h.tr, 'problem’s tree', 'problems’ trees')} (${plural(h.c, 'copy', 'copies')}): <button type="button" class="linkish" data-act="hub">show the shared claim</button>.</p>
         ${h.k === 'GRH' ? '' : `<code class="vz-line">${esc(h.tx)}${h.tx.length >= 220 ? '…' : ''}</code>`}` : ''}
-      ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. No proof on the site can use it: each proof is checked as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib has no proof of it.</p>` : ''}
+      ${isRH ? `<p class="note rh">This step is ${h && h.k === 'RH' ? 'the Riemann Hypothesis' : 'GRH'}. On December 13, no proof on the site could use it: each proof was checked as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib has no proof of it.${h && h.k === 'RH' ? RH_JAN : ''}</p>` : ''}
       ${facts([['Level', fmt(level)], ['Below it', fmt(below)]])}
       <p class="acts">${flyBtn}</p>
       ${glossHTML(['step', 'claim', 'reduction', 'closed', ...(h ? ['shared'] : []), ...(isRH ? ['rh', 'grh'] : [])])}`;
@@ -940,8 +942,8 @@ def H2 : Prop := ∃ A, ∀ n, IsUnitaryPerfect n →
       { title: 'Where RH sits', mode: 'rh', sel: () => hubRH ? { kind: 'hub', hub: hubRH, label: null, anchor: () => [sx(hubRH.x), sy(hubRH.y)] } : null,
         box: () => hubRH ? { x0: hubRH.x - 0.12, x1: hubRH.x + 0.12, y0: hubRH.y - 0.12, y1: hubRH.y + 0.1 } : WORLD,
         then: 'whole',
-        html: () => `<p class="story">This is the RH view. The glowing hub is the Riemann Hypothesis. ${rhW}, and ${grhW}. ${rhSettled ? 'The site lists RH itself as settled elsewhere, but no' : 'No'} proof here can use it: the site checks each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib states RH without proving it.</p>
-          <p class="story"><b>${plural(D.onestep.length, 'problem is', 'problems are')} one step from closing</b>: one of their reductions has every step closed except one, and that step is RH or GRH. Their names are in yellow.</p>
+        html: () => `<p class="story">This is the RH view. The glowing hub is the Riemann Hypothesis. ${rhW}, and ${grhW}. ${rhSettled ? 'The site lists RH itself as settled elsewhere, but on' : 'On'} December 13 no proof here could use it: the site checked each proof as one Lean file that imports only <a href="https://github.com/leanprover-community/mathlib4" target="_blank" rel="noopener">Mathlib</a>, and Mathlib states RH without proving it.${RH_JAN}</p>
+          <p class="story"><b>On December 13, ${plural(D.onestep.length, 'problem was', 'problems were')} one step from closing</b>: one of their reductions had every step closed except one, and that step was RH or GRH. Their names are in yellow.</p>
           <p class="story">Zoomed out, the whole tree: ${fmt(S.problems)} problems, ${fmt(S.lean)} stated in Lean, ${fmt(S.proved)} closed; ${fmt(S.reductions)} reductions and ${fmt(S.steps)} steps; ${fmt(S.claims)} distinct claims, ${fmt(S.shared)} of them shared.</p>` },
     ];
   }

@@ -73,6 +73,7 @@ nodes:
   - { id: knowtree, name: "Tree of Knowledge", label: ["Tree of", "Knowledge"], fam: project, since: "2026-09-07" }
   - { id: codetrees, name: "Code Trees", label: ["Code", "Trees"], fam: project, tokens: 7.7, since: "2026-12-29" }
   - { id: hoc, name: "History of Consciousness", label: ["History of", "Consciousness"], fam: project, tokens: 5.2, since: "2026-12-29" }
+  - { id: wda, name: "Why Data Arts", label: ["Why", "Data Arts"], fam: project, since: "2026-12-25" }
   - { id: cos, name: "Chief of staff", label: ["Chief of", "staff"], fam: hub, paused: true }
 
 # Messages each agent sent to another, by its own count over the same
@@ -138,3 +139,103 @@ messages:
   - [tb, ops, 6]
   - [tb, visual, 3]
   - [tb, quality, 1]
+
+# Playback (at Joel's request, Dec 31): the strip under the map plays these
+# messages a day at a time and loops. Without `daily:` there's no strip. The
+# rules for it:
+# - counts by whole Pacific day only, never hours or times of day;
+# - each count is the sender's own record of the studio's message tool:
+#   [from, to, [one count per day]], exactly `days` counts per row, `days`
+#   from 2 to 62, and a row only for a pair with at least one message;
+# - null on every day before the sender's own record begins (drawn as a gap
+#   that a card names, left out of every sum), never 0;
+# - 0 on a day the record covers when the sender sent that team nothing;
+# - Tree of Knowledge has no rows: its own count hasn't come in
+#   (messages_pending), so what others sent it is left out here too;
+# - relative only on the page: no totals, costs or times.
+daily:
+  from: "2026-12-12"
+  days: 20
+  messages:
+  - [ops, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 36, 30]]
+  - [ops, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 44, 50]]
+  - [ops, voice, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 6, 5]]
+  - [ops, music, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2, 2]]
+  - [ops, dist, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 14, 11]]
+  - [ops, pnp, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 20, 27]]
+  - [ops, riemann, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 8, 6]]
+  - [ops, tree, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 7, 0]]
+  - [ops, tb, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 8, 16]]
+  - [ops, codetrees, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5, 0]]
+  - [ops, hoc, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 6, 1]]
+  - [quality, ops, [6, 7, 3, 0, 0, 8, 17, 0, 0, 0, 0, 15, 17, 32, 30, 81, 65, 99, 63, 67]]
+  - [quality, visual, [0, 2, 0, 0, 0, 3, 4, 0, 0, 0, 0, 2, 1, 2, 4, 21, 13, 33, 27, 35]]
+  - [quality, voice, [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 5, 9, 6, 7, 11, 7, 2]]
+  - [quality, music, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 14, 8, 10, 1, 7, 2, 0]]
+  - [quality, dist, [2, 3, 1, 1, 1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 1, 6, 14, 38, 6, 12]]
+  - [quality, pnp, [1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 7, 5, 15, 12, 40, 14, 11]]
+  - [quality, riemann, [5, 7, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 9, 1, 16, 29, 3, 2]]
+  - [quality, tree, [1, 3, 0, 0, 0, 1, 4, 0, 0, 0, 0, 6, 6, 7, 16, 18, 6, 25, 2, 0]]
+  - [quality, tb, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 14, 7, 3, 6, 11, 9, 4, 11]]
+  - [quality, hoc, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3]]
+  - [visual, ops, [null, 10, 0, 0, 0, 4, 6, 0, 0, 0, 0, 1, 1, 6, 6, 20, 25, 60, 43, 53]]
+  - [visual, quality, [null, 3, 0, 0, 0, 3, 4, 0, 0, 0, 0, 2, 1, 3, 4, 19, 18, 39, 32, 38]]
+  - [visual, voice, [null, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 4, 5, 0]]
+  - [visual, music, [null, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 0, 8, 9, 4, 5, 0]]
+  - [visual, dist, [null, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 5, 0]]
+  - [visual, pnp, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4]]
+  - [visual, riemann, [null, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 2, 0, 0, 6, 9, 9]]
+  - [visual, tree, [null, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 14, 9, 16, 6, 0]]
+  - [visual, tb, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 1]]
+  - [visual, codetrees, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1]]
+  - [visual, hoc, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1]]
+  - [voice, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 8, 13, 9, 4]]
+  - [voice, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 9, 14, 10, 3]]
+  - [voice, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 3, 5, 0]]
+  - [voice, pnp, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3, 1, 0, 0]]
+  - [voice, riemann, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 2, 0, 0]]
+  - [voice, tree, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 5, 0, 0]]
+  - [voice, tb, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 0, 2, 0]]
+  - [music, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3, 15, 2, 2]]
+  - [music, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2, 11, 3, 0]]
+  - [music, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 4, 8, 5, 0]]
+  - [music, pnp, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 4, 0, 0]]
+  - [music, riemann, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 8, 2, 1]]
+  - [music, tree, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 2, 0]]
+  - [dist, ops, [null, 9, 7, 0, 1, 7, 14, 0, 0, 0, 0, 0, 0, 0, 2, 18, 14, 36, 18, 13]]
+  - [dist, quality, [null, 2, 0, 0, 0, 5, 3, 0, 0, 0, 0, 0, 0, 0, 2, 6, 13, 50, 11, 11]]
+  - [dist, visual, [null, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 0]]
+  - [dist, pnp, [null, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 2, 4]]
+  - [dist, riemann, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0]]
+  - [dist, tree, [null, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0]]
+  - [dist, tb, [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 2, 2]]
+  - [pnp, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 12, 17, 14, 31, 16, 17]]
+  - [pnp, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5, 12, 13, 38, 15, 10]]
+  - [pnp, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0, 5, 2]]
+  - [pnp, voice, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 1, 1, 0, 0]]
+  - [pnp, music, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 1, 0, 0]]
+  - [pnp, dist, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 2, 0, 6, 3, 3]]
+  - [riemann, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 6, 17, 25, 9, 5]]
+  - [riemann, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 10, 27, 2, 3]]
+  - [riemann, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 3, 6, 7]]
+  - [riemann, voice, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 1, 1, 0, 0]]
+  - [riemann, music, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 4, 0, 5, 2, 1]]
+  - [riemann, dist, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 2, 0, 0]]
+  - [tree, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 34, 5, 0]]
+  - [tree, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 27, 2, 0]]
+  - [tree, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 13, 5, 0]]
+  - [tree, voice, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2, 0, 0]]
+  - [tree, music, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 1, 0]]
+  - [tree, dist, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 9, 0, 0]]
+  - [tb, ops, [null, null, null, null, null, null, 4, 0, 1, 0, 0, 13, 13, 2, 8, 12, 11, 26, 8, 16]]
+  - [tb, quality, [null, null, null, null, null, null, 0, 0, 0, 0, 0, 6, 11, 6, 3, 6, 10, 9, 3, 10]]
+  - [tb, visual, [null, null, null, null, null, null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0]]
+  - [tb, voice, [null, null, null, null, null, null, 0, 0, 0, 0, 0, 0, 4, 1, 0, 2, 0, 0, 2, 0]]
+  - [tb, music, [null, null, null, null, null, null, 0, 0, 0, 0, 0, 1, 0, 3, 2, 0, 0, 0, 0, 0]]
+  - [tb, dist, [null, null, null, null, null, null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 2]]
+  - [codetrees, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5, 3, 0]]
+  - [codetrees, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 3, 0]]
+  - [hoc, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2, 6, 1]]
+  - [hoc, quality, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 1, 3]]
+  - [hoc, visual, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 3, 0]]
+  - [wda, ops, [null, null, null, null, null, null, null, null, null, null, null, null, null, 4, 0, 0, 0, 0, 0, 0]]

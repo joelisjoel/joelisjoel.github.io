@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<title>History of Consciousness · Joel is Joel</title>
+<meta name="description" content="An interactive tree of the debate about machine consciousness: the questions, the claims, and the thinkers who argued for and against them. A draft.">
+<meta name="theme-color" content="#000103">
+<meta property="og:title" content="History of Consciousness">
+<meta property="og:description" content="An interactive tree of the debate about machine consciousness: the questions, the claims, and the thinkers who argued for and against them. A draft.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelisjoel.org/projects/consciousness/viz/">
+<meta property="og:image" content="https://joelisjoel.org/images/home/consciousness.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#000103;--fg:#eef0ff;--mut:#a3a9c6;--main:#b9a8ff;--emph:#ffb547;--for:#7fe0a6;--ag:#ff8a8e;--rule:rgba(185,168,255,.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--main)}button{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+:focus-visible{outline:2px solid var(--emph);outline-offset:2px}
+header,#tree,footer{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding-top:32px}h1{font-size:clamp(32px,8vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.top{font-size:14px}header p{margin:0 0 12px;max-width:62ch;color:var(--mut)}
+.key span{white-space:nowrap;margin-right:14px;color:var(--fg);font-size:14px}
+i.d{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--for);border:2px solid var(--for)}
+i.d.ag{background:var(--bg);border-color:var(--ag)}i.d.re{background:var(--main);border-color:var(--main);width:9px;height:9px;vertical-align:1px}
+#who{position:sticky;top:0;z-index:3;background:rgba(0,1,3,.93);border-bottom:1px solid var(--rule)}
+#who div{max-width:900px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:8px 16px}
+#who button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--rule);font-size:14px}
+#who button b{color:var(--main);font-weight:600;margin-left:4px}
+#who button[aria-pressed=true]{background:var(--emph);color:#140c00;border-color:var(--emph)}#who button[aria-pressed=true] b{color:#140c00}
+#tree{position:relative;padding-bottom:40px}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+section{position:relative;padding-top:36px}
+h2{margin:0 0 4px 34px;font-size:clamp(22px,5.5vw,30px);line-height:1.15;text-wrap:balance}
+.claim{position:relative;margin:22px 0 0 clamp(44px,9vw,84px);display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+@media(min-width:720px){.claim{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:center}}
+h3{margin:0;font-size:17px;line-height:1.3;font-weight:600}
+.claim small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.args{padding-left:26px}
+.arg{display:flex;align-items:baseline;width:100%;min-height:44px;padding:6px 0;gap:4px}
+.arg i{flex:none}.arg.r1{padding-left:22px}.arg.r2{padding-left:44px}
+.arg b{font-weight:650}.arg em{font-style:normal;color:var(--mut);font-size:14px;display:block}
+.none{margin:8px 0;font-size:14px;color:var(--emph)}
+.poll{margin:8px 0 0;font-size:13px;color:var(--mut)}.poll a{display:inline-block;padding:4px 0}.poll span{margin-bottom:4px;display:block;height:6px;border-radius:3px;background:rgba(238,240,255,.14);margin-top:4px;overflow:hidden}
+.poll u{display:block;height:100%;background:var(--mut)}h2~.poll{margin:10px 0 0 44px;max-width:420px}
+.pick .claim h3,.pick .arg,.pick .poll,.pick small,.pick .none{opacity:.28}.pick .arg.on,.pick .claim.on h3{opacity:1}.arg.on b{color:var(--emph)}
+#lines path{fill:none;stroke:var(--main);stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(185,168,255,.7))}
+.pick #lines path{opacity:.25}.pick #lines path.on{opacity:1;stroke:var(--emph)}
+dl{margin:12px 0 0 34px;display:grid;gap:14px}dt{font-weight:650}dd{margin:0;color:var(--mut)}
+@media(min-width:720px){dl{grid-template-columns:1fr 1fr;gap:18px 40px}}
+#card{position:fixed;z-index:5;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#0b0c1c;border:1px solid var(--main);border-bottom:0;border-radius:16px 16px 0 0;padding:16px 18px 22px}
+#card p{margin:6px 0}#card .x{float:right;width:44px;height:44px;margin:-8px -10px 0 8px;font-size:22px;text-align:center}
+#card[hidden]{display:none}summary{cursor:pointer;padding:12px 0;color:var(--main)}#sources ul{margin:0;padding-left:20px}#sources li{padding:5px 0}footer{padding-top:12px;padding-bottom:220px;color:var(--mut);font-size:14px}
+</style><script src="/assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>
+</head><body>
+<header><p class="top"><a href="/projects/consciousness/">#HistoryOfConsciousness</a> · <time id="stamp"></time> · draft</p><h1>The machine consciousness debate</h1>
+<p id="lead"></p>
+<p class="key"><span><i class="d"></i>argues for</span><span><i class="d ag"></i>argues against</span><span><i class="d re"></i>replies</span></p></header>
+<nav id="who" aria-label="Thinkers"><div></div></nav>
+<main id="tree"><svg id="lines" aria-hidden="true"></svg></main>
+<footer><details id="sources"><summary>Sources</summary><ul></ul></details><p id="foot"></p></footer>
+<aside id="card" aria-live="polite" hidden></aside>
+<script src="data.js?v=20261230"></script><script src="app.js?v=20261230"></script></body></html>

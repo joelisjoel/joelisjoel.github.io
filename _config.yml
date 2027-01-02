@@ -16,6 +16,7 @@ exclude:
   - projects/riemann/knowtree1/README.md
   - projects/riemann/knowtree2/README.md
   - projects/pnp/CLAUDE.md
+  - projects/consciousness/CLAUDE.md
   - projects/pnp/tug/README.md              # what each mark shows: read on GitHub
   - projects/treeofmath/CLAUDE.md
   - projects/treeofmath/corrections.md      # read on GitHub, linked from the project page

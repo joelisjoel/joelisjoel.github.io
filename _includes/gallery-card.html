@@ -17,7 +17,13 @@
     {%- endif %}
     {%- assign tag = it.hashtag | remove: '#' | remove: ' ' | strip %}
     {%- if tag != '' %}
-    <h2 class="gcard-title gcard-tagtitle"><a href="{{ href }}" aria-label="{{ it.title | escape }} (#{{ tag | escape }})"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>#{{ tag | escape }}</a></h2>
+    {%- comment -%} The hashtag breaks between words on a narrow phone, as in _layouts/project.html: escaped first, then a <wbr> before each capital but the first {%- endcomment -%}
+    {%- assign tagtitle = tag | escape -%}
+    {%- assign capitals = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," -%}
+    {%- for cap in capitals %}{% assign brk = "<wbr>" | append: cap %}{% assign tagtitle = tagtitle | replace: cap, brk %}{% endfor -%}
+    {%- assign lead = tagtitle | slice: 0, 5 -%}
+    {%- if lead == "<wbr>" %}{% assign tagtitle = tagtitle | remove_first: "<wbr>" %}{% endif %}
+    <h2 class="gcard-title gcard-tagtitle"><a href="{{ href }}" aria-label="{{ it.title | escape }} (#{{ tag | escape }})"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>#{{ tagtitle }}</a></h2>
     <p class="gcard-name">{{ it.title }}</p>
     {%- else %}
     <h2 class="gcard-title"><a href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ it.title }}</a></h2>

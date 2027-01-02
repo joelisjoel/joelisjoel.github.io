@@ -29,6 +29,7 @@ Pushing to `main` publishes within about a minute.
 | `projects/pnp/` | P vs NP (item `pnp`): the item page plus one full-screen view per version, `viz/` (the prize in the middle), `tour/` (the guided tour), `tug/` (the tug of war) and `tug1/` (the first view, frozen at the record of Dec 6); generated from `joelisjoel/joelisjoel` `pnp/` (notes: `projects/pnp/CLAUDE.md`); `/pnp/`, `/pnp/tug/` and `/projects/pequalsnp/` are redirect stubs |
 | `projects/treeofmath/` | The Tree of Math (item `treeofmath`; until Dec 29 the Left to Solve tree at `projects/lefttosolve/`; Left to Solve, lefttosolve.com, is now one of its sources): the item page, `viz/` (the interactive tree), exported from the staging repo, and `tree/` (the first tree) (notes: `projects/treeofmath/CLAUDE.md`). `/treeofmath/` is its short link, and `/mathtree/` a second one. Redirect stubs: `/projects/treeofmath/vis/` (and its `levels/`), `/projects/treeofmath/viz/levels/`, `/lts/`, `/projects/lefttosolve/` (and its `math/`, `tree/`), `/projects/left-to-solve/`, `/projects/learntosolve/` (and its `tree/`). **`projects/lefttosolve/videos/` still serves the posted videos: don't move it** |
 | `projects/knowledgetree/` | The Tree of Knowledge (item `knowledgetree`): the project page, `viz/` (the 3D tree on a wide screen, one level at a time on a phone) and `data-tools/` (its build script, not served) (notes: `projects/knowledgetree/CLAUDE.md`; what each mark shows: its `README.md`). `/knowledgetree/` is its short link |
+| `projects/consciousness/` | History of Consciousness (item `consciousness`), a draft: the project page and `viz/`, the machine consciousness debate as a tree, exported from `joelisjoel/joelisjoel` `consciousness/` (notes: `projects/consciousness/CLAUDE.md`). `/consciousness/` is its short link |
 | `riemann/` | `data/` for the jellyfish and knowtree1 (loaded by absolute path), and redirect stubs for the old addresses (`/riemann/`, `/riemann/stack/`, ...) |
 | `assets/redirect.js` | Redirect stubs for moved pages: keeps `?query` and `#hash`, which a meta refresh drops |
 | `llms.txt` | Plain-text summary for AI assistants, generated from `home.yml` |
@@ -273,11 +274,12 @@ Pushing to `main` publishes within about a minute.
   at Joel's request) loads on every page that uses the default layout, via
   `assets/gtm.js` plus Google's `gtm.js`. The CSP allows
   www.googletagmanager.com and Google Analytics hosts for that and nothing
-  more. The ten full-screen visualizations (the Tree of Knowledge in
+  more. The eleven full-screen visualizations (the Tree of Knowledge in
   `projects/knowledgetree/viz/`, the Riemann views in
   `projects/riemann/jellyfish/`, `knowtree1/` and `knowtree2/`, the Tree of
   Math's in `projects/treeofmath/viz/` and `tree/`, and the P vs NP views in
-  `projects/pnp/viz/`, `tour/`, `tug/` and `tug1/`) load it too (added Dec 13 for launch
+  `projects/pnp/viz/`, `tour/`, `tug/` and `tug1/`, and
+  `projects/consciousness/viz/`) load it too (added Dec 13 for launch
   measurement, Saga #20 and #37): the same two script tags before `</head>`,
   and the same Google hosts added to their own CSP's `img-src`, `script-src`
   and `connect-src`. Give every new full-screen view both. `linkme/` and the

@@ -24,6 +24,8 @@ exclude:
   - projects/knowledgetree/README.md        # what each mark shows: read on GitHub
   - projects/knowledgetree/data-tools/      # the build script: in the repo, not served
   - projects/thought-balloons/CLAUDE.md
+  - projects/thought-balloons/globe/README.md  # what each mark shows: read on GitHub
+  - projects/thought-balloons/globe1/README.md
   - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served
   - plus/CLAUDE.md
   - plus/tools/                             # voice build and browser test: in the repo, not served

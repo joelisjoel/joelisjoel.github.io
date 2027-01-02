@@ -68,11 +68,17 @@ python3 -I findings.py   --data ../globe/data   # prints the numbers the page an
   when one country gives most of its views in a language that country hardly
   reads, or takes several times that country's usual day, and a few related
   rules. The first case was "HTTP cookie": on Jan 28, 2026, 511,285 of its
-  708,777 views came from Belize, on French Wikipedia. Flagged pages are hidden
-  behind a switch and never picked.
+  708,777 views came from Belize, on French Wikipedia. Its `TOGETHER` list holds
+  seven pages marked by hand on January 1, 2027: unrelated pages on Chinese
+  Wikipedia that rise and stop together, each day with nearly the same mix of
+  countries, under 1% of it from Taiwan (usually 87% of that edition's reads). Flagged pages are hidden behind a switch and never picked.
 - `picks.py` scores each balloon by its views times how many times it doubled
   over its own usual level (the median of the four weeks before), leaving out
   pages that are big every day, adult and unusual ones.
+- `victims.py` keeps topics about a crime's victims out of the five picks. Their
+  balloons stay on the globe at their true size. A rule on the page's name finds
+  most of them; the rest are listed by Wikidata id. After new days are added,
+  read the new picks and extend the list.
 - `seasons.py` writes `season.json`: the daily mix of kinds, the peaks, the
   bursts that become stars, the weekly swing of the centre of reading and the
   readers on the move.

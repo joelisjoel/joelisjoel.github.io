@@ -31,6 +31,19 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
+- **`#grain`, "Exploring the Riemann Proof: files or lemmas?"** (at Joel's
+  request, Dec 31) is a video only. It draws the proof at Knowledge tree 2's
+  commit (Dec 12) twice, at one scale: 811 files, and the 23,905 statements
+  inside them, and asks where known theory meets the new argument in each.
+  The page of Knowledge tree 2 counts 24,514, because it also follows the names
+  that Lean fills in. Script, scenes, `data/grain.json` and `sources.md` are in
+  dendroslabs `video/riemann-grain/`.
+- **`#least`, `#small` and `#chain`, "Exploring the Riemann Proof: not too
+  small", "not too big" and "a chain of lifts"** (at Joel's request, Dec 31,
+  like `#lift`) are videos only. They tell one story, in the order lift, chain,
+  small, least, and each article links to the next. Scripts, scenes and
+  `sources.md` are in dendroslabs `video/riemann-least/`, `riemann-small/` and
+  `riemann-chain/`.
 - **`#heroes`, "Heroes of the Riemann proof"** (at Joel's request, Dec 31) is a
   video only. Each file of the Nov 25 readable edition lights up in the year of
   the oldest paper its note names. Script, scenes, data and `sources.md` are in

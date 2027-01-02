@@ -15,12 +15,14 @@ the final address, not at each other: `/projects/lefttosolve/`, `/projects/left-
 `tree` are kept, so old `#math` and `#tree` links still open a section; the newest version is `states` (Dec 29).
 
 **The page uses `layout: project`** (since the first videos on the tree itself, Dec 29): `intro:` is the video under Start here, the newest of the others is Latest,
-and the rest are Past videos. That layout shows no card for a version without a `url`, so version `math` appears only through its videos; its corrections are in the item's
+and the rest are Past videos. Version `math` has no `url`, so its text shows under "About the videos"; keep it short and pointing at `#math`. The corrections themselves are in the item's
 `more:`, under `{: #math}`, which keeps old links to `#math` working. A clip under Start here needs its `poster:` named.
 
 **The videos on the tree itself:** `treeofmath-2026-12-29-open.mp4` ("Where is the open math?", staging repo `video/tree-where-open/`) and
 `treeofmath-2026-12-29-solved.mp4` ("What does solved mean?", `video/tree-what-solved/`), CRF 25 copies of the masters with metadata stripped. They film `viz/` with the
 Dec 27 data and replace the two wide videos below. Their numbers and sources are in each folder's `SOURCES.md`.
+`treeofmath-2027-01-01-one-problem.mp4` ("One problem, two answers", `video/tree-one-problem/`) follows the problem `mse-3193902` on the Dec 29 data: a CRF 27 copy, 1080p, encoded
+from the same frames, with the master's sound. If a later rebuild changes that problem's state, the video still says "not vetted yet"; say so on the page.
 
 **The posted videos stay in `projects/lefttosolve/videos/`**, because a video file can't redirect. New ones go in
 `projects/treeofmath/videos/`, with a `<name>-poster.jpg` beside each. Videos so far: `lefttosolve-2026-12-25.mp4`, day two of three daily explainers (Dec 24, 25, 26), a
@@ -46,6 +48,9 @@ Dec 27 counts, from before any correction, and the project page says so.
 didn't read the files that give about a thousand newer problems their field, and drew them under "No field yet". Site totals were
 right. `corrections.md` lists every changed number; the staging repo's `research/topical-tree/recount_fields.py` counts them both ways.
 Don't post either of these old cuts; keep the corrections on the page as long as they are up.
+
+`riemann-steps.md` lists the problems where the Riemann Hypothesis is a closed step, with the files
+(Jan 1, 2027). The project page links to it and the first tree quotes it, so change them together.
 
 **Keep the page short** (Joel, Dec 27: 100 to 300 words per video; the explainers are the
 main product).

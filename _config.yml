@@ -12,14 +12,21 @@ exclude:
   - CLAUDE.md
   - riemann/CLAUDE.md
   - projects/riemann/CLAUDE.md
+  - projects/riemann/jellyfish/README.md    # what each mark shows: read on GitHub
+  - projects/riemann/knowtree1/README.md
+  - projects/riemann/knowtree2/README.md
   - projects/pnp/CLAUDE.md
   - projects/consciousness/CLAUDE.md
+  - projects/pnp/tug/README.md              # what each mark shows: read on GitHub
   - projects/treeofmath/CLAUDE.md
   - projects/treeofmath/corrections.md      # read on GitHub, linked from the project page
+  - projects/treeofmath/riemann-steps.md     # the same
   - projects/knowledgetree/CLAUDE.md
   - projects/knowledgetree/README.md        # what each mark shows: read on GitHub
   - projects/knowledgetree/data-tools/      # the build script: in the repo, not served
   - projects/thought-balloons/CLAUDE.md
+  - projects/thought-balloons/globe/README.md  # what each mark shows: read on GitHub
+  - projects/thought-balloons/globe1/README.md
   - projects/thought-balloons/data-tools/   # build scripts: in the repo, not served
   - plus/CLAUDE.md
   - plus/tools/                             # voice build and browser test: in the repo, not served

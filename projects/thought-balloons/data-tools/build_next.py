@@ -32,6 +32,7 @@ from offensive import VANDAL_TITLES  # noqa: E402
 from kinds import kind_of, GROUPS, GROUP_NAMES  # noqa: E402
 from unusual import flag as unusual_flag, merged as unusual_merged, UNCLEAR  # noqa: E402
 from picks import pick, WORD_SKIP  # noqa: E402
+from victims import is_victim_topic, WORD_SHARE  # noqa: E402
 
 
 def vandal_words(cache):
@@ -228,6 +229,10 @@ def main():
         topics.append([q, name, native, li.get(best, -1), lab.get("desc", ""), GROUPS.index(GROUPS_OF(kind_of(q, lab.get("desc", ""), tl, cls.get(q)))),
                        1 if topic_is_adult(q, tl, lab.get("desc", "")) else 0])
 
+    # Topics about a crime's victims keep their balloons but are never picked for the top 5 (victims.py).
+    victims = {t[0] for t in topics if is_victim_topic(t[0], t[1], t[2], nice(ttitle[t[0]].get("en", "")))}
+    print(f"{len(victims)} topics about a crime's victims, never in the top 5", file=sys.stderr)
+
     meta = {
         "source": "Wikimedia Foundation, differentially private daily pageviews by country, project and page "
                   "(analytics.wikimedia.org/published/datasets/country_project_page/, CC0)",
@@ -298,11 +303,23 @@ def main():
             unclear_words = {w for q in UNCLEAR for t in ttitle.get(q, {}).values() for w in words_of(t)}
             skipset = {i for i, w in enumerate(keys) if w in WORD_SKIP or w in unclear_words}
 
+            # ... and, day by day, the words read mostly in titles about a crime's victims
+            vreads = [collections.Counter() for _ in days]
+            for dd, d in enumerate(days):
+                for k, tot, cs, nc in d["topics_by_lang"]:
+                    q, l = k.rsplit("|", 1)
+                    if q in victims:
+                        for w in set(words_of((d["titles"].get(q) or ttitle[q]).get(l, ""))):
+                            vreads[dd][w if view == "words" else (w, li.get(l, -1))] += tot
+
             def skip(dd, r, key, _u=out_unusual):
-                return key in adultw or key in skipset or r in _u[dd]
+                i = r * stride
+                lang, v = out_days[dd][i + 1], out_days[dd][i + 2]
+                share = vreads[dd][keys[key] if view == "words" else (keys[key], lang)] / max(1, v)
+                return key in adultw or key in skipset or r in _u[dd] or share >= WORD_SHARE
         else:
             def skip(dd, r, key, _u=out_unusual):
-                return topics[key][6] == 1 or topics[key][0] in UNCLEAR or r in _u[dd]
+                return topics[key][6] == 1 or topics[key][0] in UNCLEAR or topics[key][0] in victims or r in _u[dd]
         unus_set = [set(u) for u in out_unusual]
         out_unusual_sets = unus_set
         body["picks"] = pick(out_days, stride, lambda dd, r, key: skip(dd, r, key, out_unusual_sets),

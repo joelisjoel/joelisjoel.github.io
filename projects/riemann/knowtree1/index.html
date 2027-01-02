@@ -76,13 +76,16 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
 .hint { max-width: 980px; margin: 6px auto 0; font-size: 11.5px; color: var(--dim); text-align: center; }
 
 #loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
-#labels { position: fixed; inset: 0; pointer-events: none; }
+#labels, #names { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.nmt { position: absolute; height: 18px; padding: 0 5px; border-radius: 5px; background: rgba(0, 1, 3, 0.62); font: 500 11px/18px var(--f-mono); color: #dfe4ff; white-space: nowrap; }
+.nmt.on { color: #fff; background: rgba(0, 1, 3, 0.85); font-weight: 700; }
+.ring { position: absolute; border: 2.5px solid #fff; border-radius: 50%; }
 .lbl { position: fixed; transform: translate(10px, -50%); padding: 3px 7px; border-radius: 6px; background: rgba(0, 1, 3, 0.66); font: 600 11px/1.2 var(--f-mono); color: var(--fg); white-space: nowrap; }
 .lbl.school { color: #bfeaff; }
 .lbl span { display: block; font: 500 10.5px/1.25 var(--f-body); color: var(--muted); }
 
-.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 56vh; overflow: auto;
-  background: rgba(6, 8, 20, 0.93); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.pop { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 28px)); max-height: 56vh; overflow: auto; overscroll-behavior: contain;
+  background: rgba(6, 8, 20, 0.97); border: 1px solid rgba(255, 200, 90, 0.45); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
 .pop .x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
 .pop .kind { margin: 0; font: 600 11px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 .pop .nm { margin: 6px 0 0; font: 500 13px/1.35 var(--f-mono); word-break: break-all; }
@@ -100,6 +103,28 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
 .pop .gh { display: inline-block; margin: 10px 0 0; font-size: 12.5px; }
 .pop .act { margin: 10px 8px 0 0; padding: 7px 12px; border-radius: 16px; border: 1px solid rgba(255,200,90,0.5); background: rgba(255,181,71,0.12); color: var(--fg); font: 600 12.5px var(--f-body); cursor: pointer; }
 
+/* Flight: one pad for a thumb. It is the Fly button first, then the thing you hold. */
+#pad { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(88px + env(safe-area-inset-bottom)); width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid rgba(39, 242, 255, 0.6); background: rgba(4, 16, 24, 0.8); color: var(--fg); font: 700 15px/1 var(--f-body); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: grid; place-items: center; padding: 0; z-index: 3; }
+#pad .hold { display: none; } .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.popopen:not(.flying) #pad { visibility: hidden; }
+.flybar, #flyhint, #aimring { display: none; }
+.flying .hud, .flying .controls, .flying .side { visibility: hidden; }
+.flying #pad { width: 96px; height: 96px; bottom: calc(36px + env(safe-area-inset-bottom)); }
+.flying #pad .idle { display: none; } .flying #pad .hold { display: grid; place-items: center; width: 100%; height: 100%; }
+.flying #pad .hold i { width: 40px; height: 40px; border-radius: 50%; background: rgba(39, 242, 255, 0.35); border: 1.5px solid var(--cyan); transform: translate(var(--x, 0), var(--y, 0)); }
+.flying #pad .hold::before, .flying #pad .hold::after { content: ""; position: absolute; left: 50%; border: 6px solid transparent; margin-left: -6px; } .flying #pad .hold::before { top: 4px; border-bottom-color: var(--cyan); } .flying #pad .hold::after { bottom: 4px; border-top-color: var(--cyan); }
+#pad.held { background: rgba(39, 242, 255, 0.22); box-shadow: 0 0 24px rgba(39, 242, 255, 0.45); }
+.flying .flybar { display: flex; gap: 8px; position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); pointer-events: none; }
+.flybar button { pointer-events: auto; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--rule); background: rgba(4, 6, 16, 0.8); color: var(--fg); font: 600 13px/1 var(--f-body); cursor: pointer; }
+.flybar #land { margin-right: auto; color: var(--cyan); } .flybar #motion[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(39, 242, 255, 0.5); background: rgba(39, 242, 255, 0.16); }
+.flying #flyhint { display: block; position: fixed; z-index: 2; left: 20px; right: 136px; bottom: calc(44px + env(safe-area-inset-bottom)); margin: 0; max-width: 340px; font-size: 13px; color: var(--fg); text-shadow: 0 1px 4px #000; pointer-events: none; padding: 6px 10px; border-radius: 10px; background: rgba(0, 1, 3, 0.66); transition: opacity 0.6s; }
+#flyhint.known { opacity: 0; }
+.flying #aimring { display: block; position: fixed; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(238, 240, 255, 0.5); border-radius: 50%; pointer-events: none; }
+#lost { position: fixed; z-index: 2; transform: translate(-50%, -50%); height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--amber); background: rgba(20, 12, 2, 0.85); color: var(--amber); font: 700 14px/1 var(--f-body); cursor: pointer; } #lost i { display: inline-block; font-style: normal; margin-right: 4px; }
+.lefty.flying #pad { right: auto; left: max(20px, env(safe-area-inset-left)); } .lefty.flying #flyhint { left: 136px; right: 20px; text-align: right; }
+.flying .pop, .flying .pop.left { bottom: calc(150px + env(safe-area-inset-bottom)); max-height: 34vh; } .flying .pop.top { top: calc(68px + env(safe-area-inset-top)); bottom: auto; }
+/* Over the left panel's side when the tapped file is under the popup's usual place */
+.pop.left { right: auto; left: calc(max(14px, env(safe-area-inset-left)) + 374px); }
 @media (max-width: 760px), (orientation: portrait) {
   .hud { padding: 10px 12px 9px; }
   h1 { font-size: 17px; margin-top: 4px; }
@@ -115,7 +140,9 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
   .side .back, details.menu:not([open]) { display: none; }
   details.menu { padding: 4px 10px; } details.menu[open] { position: fixed; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 58vh; }
   a.back { padding: 4px 10px; }
-  .pop { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 46vh; }
+  .pop, .pop.left { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 40vh; }
+  body.poptop .hud { visibility: hidden; }
+  .pop.top { bottom: auto; top: max(10px, env(safe-area-inset-top)); z-index: 2; }
   .seg button { padding: 0 16px; font-size: 13.5px; }
   .full { display: none; } .short { display: inline; }
   .row { gap: 8px; } #banyan, #reset { padding: 0 11px; height: 44px; font-size: 12px; }
@@ -148,6 +175,7 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
     <li><span class="sw" style="background:var(--k-blue)"></span>Known theory</li>
     <li><span class="sw" style="background:var(--k-grey)"></span>No note</li>
     <li><span class="sw ml"></span>Mathlib topic</li>
+    <li class="sz"><span class="sw" style="width:5px;height:5px;background:var(--muted)"></span><span class="sw" style="background:var(--muted)"></span>Bigger ball = longer file (lines of Lean)</li>
   </ul>
   <div id="banyannote" hidden>
     <p class="khead">Every import: the banyan</p>
@@ -168,21 +196,31 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
       <li><b>Research</b>: specialist research in one area</li>
       <li><b>Frontier</b>: hard even for experts, or several research areas at once</li>
     </ol>
+    <p><b>Size.</b> A ball’s area is in proportion to its file’s lines of Lean, so a ball with four times the area is a file four times as long. The shortest files (about 1 in 20 on a phone) are drawn larger than that, so you can see and tap them, and a ball right next to you stops growing.</p>
     <p>Inside a floor, a file sits above the files of that floor it imports, so harder results stack on what they depend on. Two files that hold only settings and notation sit on the ground.</p>
     <p><b>Every import.</b> Like the map, this view draws one thread per file, to the file above it on its longest chain, so it looks like a tree. The proof is really a web (a directed acyclic graph): about half the files are used by more than one other file. “Every import” adds the missing threads in pale gold, like the aerial roots of a banyan, which drop from its branches and grow into new trunks.</p>
     <p><b>How the floors were chosen.</b> Claude rated each of the 803 files against a written rubric, from the file’s own summary and overview and its note on the literature, taking what it imports as given. A rating says what it takes to read the file, not whether it is new: the colours (gold, orange, green, blue, grey) come from the files’ own notes, as on the map. These are estimates by one reader, not a survey of mathematicians; each popup gives the reason and how sure Claude was.</p>
-    <p><b>Mathlib topics.</b> The school and college mathematics the proof uses mostly lives in Mathlib, the library people wrote and reviewed, so it has no file of its own here. The pale dots are topics such as fractions, polynomials and integrals, placed at the grade where people usually first meet them. A file uses a topic if its code contains Lean names for it (ℚ, Polynomial, ∫…). That is a text match, not Lean’s own check. Tap a pale dot to light up the files that use that topic.</p>
+    <p><b>Mathlib topics.</b> The school and college mathematics the proof uses mostly lives in Mathlib, the library people wrote and reviewed, so it has no file of its own here. The pale dots are topics such as fractions, polynomials and integrals, placed at the grade where people usually first meet them. A bigger dot is a topic more files use: its area is in proportion to the number of files, except that the four least-used topics are drawn larger than that, so you can see them. A file uses a topic if its code contains Lean names for it (ℚ, Polynomial, ∫…). That is a text match, not Lean’s own check. Tap a pale dot to light up the files that use that topic.</p>
     <p>The proof is Levent Alpöge’s, with Claude. Source: the readable edition of it by Luke Sernau and colleagues at Anthropic, with Claude (<a href="https://github.com/lsernau/grh-lean" rel="noopener">repo</a>). Machine-checked; still being read by people. <a href="/projects/riemann/#knowtree1">Watch the video</a>.</p>
   </details>
 </div>
 
 <div id="labels" aria-hidden="true"></div>
+<div id="names" aria-hidden="true"></div>
 
 <div class="pop" id="pop" hidden>
   <button type="button" class="x" id="popclose" aria-label="Close">×</button>
   <div id="popbody"></div>
   <div class="popacts"><button type="button" class="act" data-act="fly">Fly here</button></div>
 </div>
+
+<div class="flybar">
+  <button type="button" id="land">Done</button><button type="button" id="swap">Swap sides</button><button type="button" id="motion" aria-pressed="false">Motion off</button>
+</div>
+<i id="aimring" aria-hidden="true"></i>
+<button type="button" id="lost" hidden><i aria-hidden="true">➤</i> Tree</button>
+<p id="flyhint" role="status"></p>
+<button type="button" id="pad" aria-describedby="flyhint"><span class="idle">Fly</span><span class="hold" aria-hidden="true"><i></i></span><span class="vh">Fly through the tree. In flight, hold and slide, or use the arrow keys.</span></button>
 
 <div class="controls">
   <div class="row">
@@ -193,9 +231,9 @@ a.back { display: inline-block; padding: 6px 12px; background: var(--panel); bor
     <button id="banyan" type="button" aria-pressed="false"><span class="full">Every import</span><span class="short">All imports</span></button>
     <button id="reset" type="button"><span class="full">Reset view</span><span class="short">Reset</span></button>
   </div>
-  <p class="hint">Tap a dot (a file) or a pale dot (a Mathlib topic) · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in</p>
+  <p class="hint">Tap a dot (a file) or a pale dot (a Mathlib topic) · drag to orbit · scroll or pinch to zoom · shift-drag or two fingers to pan · double-tap to fly in · Fly: steer through the tree</p>
 </div>
 
-<script type="module" src="stack.js?v=20261212a"></script>
+<script type="module" src="stack.js?v=20270101a"></script>
 </body>
 </html>

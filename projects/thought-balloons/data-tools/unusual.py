@@ -3,7 +3,7 @@
 The dataset counts views it believes come from people, but some automated
 traffic gets through. "HTTP cookie" is the clearest case: on Jan 28, 2026, 511,285
 of its 708,777 views came from Belize, on French Wikipedia (almost every view
-recorded from Belize that day, 511,502), and it was a balloon on 302 of the 362
+recorded from Belize that day, 511,502), and it was a balloon on 302 of the 363
 days the globe shows. The globe calls these "an unusual pattern of
 views, probably automated", hides them by default behind a switch, and never
 uses them for stars, travellers, the tour or the day's top five.
@@ -119,6 +119,27 @@ NOT_UNUSUAL = {
 # read in waves of 400,000 a day from India, Argentina and Mexico, then from the
 # US alone; Roblox's 4.1M on Aug 10.
 UNCLEAR = {"Q104841321", "Q692989"}
+
+
+# Checked by hand and flagged (Jan 1, 2027): seven unrelated pages on Chinese
+# Wikipedia that rise and stop together, on Dec 6-9 and Dec 30-31, 2026. On each
+# day from Dec 7 to 9 their countries match each other almost exactly (cosine of
+# the reads by country, every country counted: 0.986 to 1.000). The nearest any
+# other big burst of the year comes to one of them is 0.94, so the mix alone
+# doesn't settle it. Taiwan does: it usually gives 87% of Chinese Wikipedia's
+# reads and gave these under 1%, with the United States, India and South Korea
+# in front. Probably automated. Tests M, O, N and F miss it: no one country gives
+# half of the reads, and none of the seven is big enough on its own in F's listed
+# countries.
+TOGETHER = {
+    "Q60991958|zh": "N221/222, a train",
+    "Q24840795|zh": "the criticism of CCTV by Ren Zhiqiang",
+    "Q1410238|zh": "PlentyOfFish, a dating site",
+    "Q738360|zh": "Ewoks: The Battle for Endor, a television film",
+    "Q20062596|zh": "a Golden Horse award",
+    "Q2393824|zh": "Cac\u00e1, a footballer",
+    "Q4014560|zh": "Roger Williams, a politician in Texas",
+}
 
 
 def load_days(cache, dates=None):
@@ -271,6 +292,13 @@ def flag(days, countries_path):
         for D in flagged_days:
             pages[D].add(k)
         why[k] = {"rules": rules, "days": sorted(flagged_days), "views": info[k]["views"], "cc": info[k]["cc"]}
+
+    # TOGETHER: flagged on every day they're balloons.
+    for k in TOGETHER:
+        if seen.get(k):
+            for D in seen[k]:
+                pages[D].add(k)
+            why[k] = {"rules": {"T"}, "days": sorted(seen[k]), "views": info[k]["views"], "cc": info[k]["cc"]}
 
     # Words: from flagged pages' titles, then the word's own tests.
     words = collections.defaultdict(set)

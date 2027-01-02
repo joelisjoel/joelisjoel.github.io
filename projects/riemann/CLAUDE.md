@@ -2,8 +2,8 @@
 
 The project is a series of views of one proof, each a version of the item:
 the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
-`_layouts/item.html` from its `versions:` list, newest at the top; see
-"Versions" in the root `CLAUDE.md`) and one full-screen page per version:
+`_layouts/project.html` from its `versions:` list, newest first; see
+"Versions" and "Project page" in the root `CLAUDE.md`) and one full-screen page per version:
 
 | Version (`id`) | Page | Files | Dates |
 |---|---|---|---|
@@ -31,11 +31,41 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   Dec 13): the two GTM script tags before `</head>` and the Google hosts in
   their CSP (see Analytics in the root `CLAUDE.md`). A new version's page
   needs both, or its visits aren't counted.
+- **`#grain`, "Exploring the Riemann Proof: files or lemmas?"** (at Joel's
+  request, Dec 31) is a video only. It draws the proof at Knowledge tree 2's
+  commit (Dec 12) twice, at one scale: 811 files, and the 23,905 statements
+  inside them, and asks where known theory meets the new argument in each.
+  The page of Knowledge tree 2 counts 24,514, because it also follows the names
+  that Lean fills in. Script, scenes, `data/grain.json` and `sources.md` are in
+  dendroslabs `video/riemann-grain/`.
+- **`#least`, `#small` and `#chain`, "Exploring the Riemann Proof: not too
+  small", "not too big" and "a chain of lifts"** (at Joel's request, Dec 31,
+  like `#lift`) are videos only. They tell one story, in the order lift, chain,
+  small, least, and each article links to the next. Scripts, scenes and
+  `sources.md` are in dendroslabs `video/riemann-least/`, `riemann-small/` and
+  `riemann-chain/`.
+- **`#heroes`, "Heroes of the Riemann proof"** (at Joel's request, Dec 31) is a
+  video only. Each file of the Nov 25 readable edition lights up in the year of
+  the oldest paper its note names. Script, scenes, data and `sources.md` are in
+  dendroslabs `video/riemann-heroes/`.
+- **`#lift`, "Exploring the Riemann Proof: what is a lift?"** (at Joel's request,
+  Dec 31: videos on the pieces that the first ones only named) is a video only.
+  Script, scenes and `sources.md` are in dendroslabs `video/riemann-lift/`.
 - **`#ascent`, "Visualizing the Riemann Proof: a step-by-step ascent"** (at
   Joel's request, Dec 29) is a video only, and the one to start with: it stays
   on top. It climbs the longest route of imports in Knowledge tree 1's 3D tree
   (the Nov 25 readable edition): 53 files. Script, scenes and `sources.md` are
   in dendroslabs `video/riemann-ascent/`.
+- **`#landau`, "Landmarks of the Riemann Proof, 1: One side is enough"** (at
+  Joel's request, Dec 29: after the main argument, one landmark lemma an
+  episode, with the mathematician behind it) is a video only. Script, scenes
+  and `sources.md` are in dendroslabs `video/riemann-landau/`. The next
+  landmark goes above it, under `#ascent`.
+- **`#steps`, "Visualizing the Riemann Proof: the last ten steps"** (at Joel's
+  request, Dec 29) is a video only. Its 3D tree is a new one: one light for
+  each of the 23,905 statements that the theorem uses, at the commit that
+  Knowledge tree 2 shows. Script, scenes and `sources.md` are in dendroslabs
+  `video/riemann-steps/`.
 - **`#leaps`, "Exploring the Riemann Proof: three leaps"** (at Joel's request,
   Dec 29) is a video only, in the same 3D tree; it stays above `#whys`. Script, scenes and `sources.md` are in
   dendroslabs `video/riemann-gap/`.
@@ -43,16 +73,20 @@ the page `/projects/riemann/` (item `riemann` in `_data/home.yml`, drawn by
   series name of `/projects/riemann101/`) is a video only, with no page
   of its own: its links open statements in Knowledge tree 2 (`#sel=<name>`).
   Script, scenes and `sources.md` are in dendroslabs `video/riemann-whys/`.
-  When the page moves to `layout: project`, set
-  `intro: /projects/riemann/videos/riemann-ascent.mp4` on the item.
+- **Both pages use `layout: project`** (at Joel's request, Dec 29). `intro:` on
+  the item is the video to start with, and must match that video's `file:`
+  exactly, `?v=` too: change both together. Here it's the ascent; on
+  `/projects/riemann101/` it's Episode 1.
+- **`viz/` opens the newest view** (at Joel's request, Dec 30): a stub to
+  `knowtree2/`, and `/projects/riemann101/viz/` is one too. Existing views keep
+  their addresses; a new one goes at `viz/<name>/`, and both stubs then point
+  to it.
 - **Videos** live in `projects/riemann/videos/` (Joel's layout: each
   project keeps every version's videos in its own `videos/`, each with its
   `<name>-poster.jpg`, 1280x720, beside it): `riemann-proof-viz` and
   `riemann-tour` (jellyfish), `riemann-knowledge-tree` (knowtree1),
-  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (not
-listed on the page; Saga #56): the old cut came off on Dec 31, and the
-re-cut Quality passed on Dec 29 goes back at this address with the next
-Riemann update. They moved there from `/videos/` on Dec 12;
+  `riemann-knowtree2` (knowtree2), and `riemann-knowtree2-x.mp4`, its X copy (2:19,
+no end hold; not listed on the page; the re-cut of Dec 29). They moved there from `/videos/` on Dec 12;
   mp4s can't be redirected, so old direct links to `/videos/riemann-*.mp4`
   no longer work. Riemann music from now on: Lantern Grand (Joel's pick,
   Dec 12); the knowtree2 video uses it, the older videos keep Lantern.
@@ -105,6 +139,17 @@ it. The compact edition and the earlier stages have no such notes, so they
 show grey.
 
 ## Knowledge tree 1: the knowledge stack (`knowtree1/`)
+
+**Since Jan 1, 2027 (at Joel's request, Dec 31), on all three views:** opening
+a popup never moves the picture. On a phone the card lies over the top panel,
+scrolls, and stays off what was tapped; on a wide screen it moves to the left
+side when the tapped file is under it. Don't tie the camera to the popup again.
+In the 3D tree only: lit balls (`viz.balls`, drawn by `../jellyfish/viz.js`; the
+Jellyfish doesn't set it) whose area is in proportion to the file's lines of
+Lean, nothing added (`BALL`; the key and About say so), a few file names near the
+tap (`placeNames()`), and **Fly** (`flight.js`): hold the pad and turn the phone
+to look, slide the thumb to move, let go to stop. Motion is asked for only from
+the tap on Fly, is never stored or sent, and everything works without it.
 
 Added Dec 4 after Joel pointed out that height on the map is import depth,
 not how hard a file is (it was `/riemann/stack/` until Dec 12). `knowtree1/`
@@ -164,8 +209,8 @@ lemmas and people are computed. Add a lemma only when its own name, note or
 file note names the person, theorem or paper (the checks are in dendroslabs
 `video/riemann-hs/research/LANDMARKS.md`). Name things exactly in labels: a
 lemma, a file, an import, a Mathlib topic, never "a ball" or "a dot" alone. Rings hide during the walk. The
-trail above the tree follows the open statement, and on a phone the panel at
-the top shrinks while a popup is open, so the tree stays in view.
+trail above the tree follows the open statement. On a phone the card covers
+the panel and the trail, and stops above the bar you tapped (`placePop()`).
 "Copy link to this view" (in each popup, and "Link" in
 the light-up chip) copies it (Saga #59).
 Data (since Dec 12 for `d2b019f`, in `knowtree2/data/`): `tree.json` (preorder, children largest first, with the

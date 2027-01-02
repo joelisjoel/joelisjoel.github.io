@@ -329,6 +329,7 @@ const footPos = feetC.pos, footCol = feetC.colr, footSize = feetC.size, footGeo 
 // three days, and stays. More views, a bigger, brighter star. Its colour is
 // the topic's kind, paled. Shown in the noosphere ("Noosphere" in the options).
 const SKY_R = 2.45, SKY_LOW = 1.3;
+const STAR_MAX = 36;   // pixels across for the biggest burst; the rest by area, with nothing added
 const SKY = { on: 0, rows: [], order: [], mesh: null, u: null };
 function buildSky() {
   const rows = D.season.sky || []; SKY.rows = rows;
@@ -340,7 +341,7 @@ function buildSky() {
     // around it and given its own height in the sky shell (fixed per star, from its key and day).
     starDir(r, v).multiplyScalar(starShell(r)).toArray(pos, i * 3);
     c.copy(KIND_GLOW[r[5]] || KIND_GLOW[6]).lerp(C.ice, 0.3).toArray(colr, i * 3);
-    size[i] = 3 + 21 * Math.sqrt(r[2] / vmax); born[i] = r[1]; kind[i] = r[5];
+    size[i] = STAR_MAX * Math.sqrt(r[2] / vmax); born[i] = r[1]; kind[i] = r[5];
   });
   SKY.order = rows.map((r, i) => i).sort((a, b) => rows[b][2] - rows[a][2]);
   const g = new THREE.BufferGeometry();
@@ -360,8 +361,8 @@ function buildSky() {
         vec4 mv = modelViewMatrix * vec4(position * mix(${SKY_LOW.toFixed(2)}, ${SKY_R.toFixed(2)}, rise), 1.0);
         float k = (uKind > -0.5 && abs(kind - uKind) > 0.5) ? 0.1 : 1.0;
         vA = uOn * k * smoothstep(0.0, 0.8, age) * (0.62 + 0.38 * exp(-max(age, 0.0) / 45.0));
-        vC = color; vBig = clamp((size - 9.0) / 12.0, 0.0, 1.0);
-        vA *= 0.4 + 0.6 * clamp((size - 3.0) / 7.0, 0.0, 1.0);   // small stars quieter, so crowds don't pile up white
+        vC = color; float q = size / ${STAR_MAX.toFixed(1)}; vBig = clamp((q - 0.29) / 0.57, 0.0, 1.0);
+        vA *= 0.4 + 0.6 * clamp(q * 3.0, 0.0, 1.0);   // small stars quieter, so crowds don't pile up white
         gl_PointSize = age < 0.0 ? 0.0 : size * uDpr * mix(0.55, 1.0, rise);
         gl_Position = projectionMatrix * mv; }`,
     // Additive blending multiplies by alpha once; the biggest stars get a four-point glint.
@@ -415,8 +416,13 @@ const skyMode = () => fadeMode() && S.mode === 'topics';
 
 const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), mat = new THREE.Matrix4(), col = new THREE.Color();
 const RMAX = 0.13;
-function radiusFor(views, ref) { return Math.max(0.0035, RMAX * Math.sqrt(views / ref)); }
-function heightFor(r, spread) { return 0.012 + r * 1.05 + 0.5 * Math.pow(clamp(spread), 0.75); }
+// Area in proportion to reads, with nothing added and no smallest size: a tiny balloon is found by its string.
+function radiusFor(views, ref) { return RMAX * Math.sqrt(views / ref); }
+// Height is how far apart a balloon's readers are. The curve is flat at the start, so a topic
+// read in one country rests on the ground, then steep, so one read around the world stands
+// about twice as high as it used to (Jan 1, 2027; it was 0.5 * spread^0.75). It levels off
+// just under one Earth radius.
+function heightFor(r, spread) { return 0.012 + r * 1.05 + 0.95 * (1 - Math.exp(-Math.pow(clamp(spread) / 0.42, 1.6))); }
 // Noosphere: each halving lifts a balloon a step toward space.
 const FADE_STEP = 0.14, FADE_BASE = 0.03, FADE_MAX = 8;
 function fadeHeight(r, hv) { return FADE_BASE + r + FADE_STEP * Math.min(FADE_MAX, hv); }
@@ -480,7 +486,7 @@ function updateBalloons() {
   for (let i = 0; i < n; i++) {
     const b = list[i];
     scatter(b);
-    b.r = b.loop ? Math.max(0.006, RMAX * 1.25 * Math.sqrt(b.views / b.ref)) : radiusFor(fm ? Math.max(b.pk * (b.leaving ? b.fade : 1), b.views) : b.views, b.ref);
+    b.r = b.loop ? RMAX * 1.25 * Math.sqrt(b.views / b.ref) : radiusFor(fm ? Math.max(b.pk * (b.leaving ? b.fade : 1), b.views) : b.views, b.ref);
     b.h = fm ? fadeHeight(b.r, b.hv) : heightFor(b.r, b.spread);
     b.pos = b.dir.clone().multiplyScalar(1 + b.h);
     const hot = b.id === S.sel || b.id === S.follow;
@@ -516,7 +522,7 @@ function updateBalloons() {
     const sa2 = sa * tie;
     footPos.set([g.x, g.y, g.z], i * 3);
     footCol.set([col.r * sa2, col.g * sa2, col.b * sa2], i * 3);
-    footSize[i] = 3 + 40 * b.r;
+    footSize[i] = 4.5;   // one size for all: the foot marks a place, not a number
   }
   balloonMesh.count = n; balloonMesh.instanceMatrix.needsUpdate = true; bColor.needsUpdate = true; bAlpha.needsUpdate = true;
   strGeo.setDrawRange(0, n * 2); strGeo.attributes.position.needsUpdate = true; strGeo.attributes.color.needsUpdate = true;
@@ -650,7 +656,9 @@ function updateOverlay() {
       for (let m = 0; m < M.length; m++) {
         const p = M[m].dir;
         if (m <= upto + 1e-6) {
-          OV.dots.push({ pos: p.clone().multiplyScalar(1.02), color: C.amber, r: m === head ? 5 : 2.4 + 2.4 * Math.sqrt(M[m].views / P.maxViews), alpha: 1 });
+          // A month's dot: its area is the month's reads. The ring only marks the latest month drawn.
+          OV.dots.push({ pos: p.clone().multiplyScalar(1.02), color: C.amber, r: 6 * Math.sqrt(M[m].views / P.maxViews), alpha: 1 });
+          if (m === head) OV.dots.push({ pos: p.clone().multiplyScalar(1.02), color: C.amber, r: 9, alpha: 1, ring: true });
           OV.labels.push({ pos: p.clone().multiplyScalar(1.02), text: MONTHS[M[m].mo] + (M[m].ym < D.meta.dates[nDays() - 1].slice(0, 4) ? ' ' + M[m].ym.slice(0, 4) : ''), sub: M[m].top, hot: m === head, small: m !== head });
         }
         if (m + 1 < M.length) {
@@ -721,11 +729,16 @@ function drawTag(text, sub, x, y, fs, hot, placed, force, star, nudge) {
   // V4: a pick's label that would cover another moves to the nearest free spot above
   // or below, with a thin line back to its balloon.
   const y0 = y; let bx = x - w / 2, by = y - h, box = [bx, by, bx + w, by + h];
-  if (nudge && hits(box)) {
+  if (nudge && (hits(box) || by < 2)) {
     for (const k of [-1, 1, -2, 2, -3, 3, -4]) {
       const ty = y0 - h + k * (h + 3), tb = [bx, ty, bx + w, ty + h];
       if (ty < 2 || ty + h > H - 2 || hits(tb)) continue;
       by = ty; box = tb; y = ty + h; break;
+    }
+    // Still over the top edge: take the first free spot down the screen, however narrow.
+    for (let ty = 2; by < 2 && ty < H / 2; ty += 4) {
+      const tb = [bx, ty, bx + w, ty + h];
+      if (!hits(tb)) { by = ty; box = tb; y = ty + h; }
     }
   }
   if (!force && hits(box)) return false;
@@ -857,7 +870,7 @@ let flight = null;
 function camDir() { return camera.position.clone().normalize(); }
 function fitHome() {
   const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-  homeDist = (camera.aspect < 0.8 ? 1.62 : 1.9) / Math.sin(Math.min(vf, hf) / 2);
+  homeDist = (camera.aspect < 0.8 ? 2.1 : 1.9) / Math.sin(Math.min(vf, hf) / 2);
 }
 function flyTo(lat, lon, dist, ms = 1300) {
   const to = unit(lat, lon);
@@ -1286,7 +1299,7 @@ function showWalk(i) {
   S.mode = 'topics'; S.lang = 'merged'; S.time = 'days'; S.height = 'spread'; S.kind = -1; setOverlay(null);
   S.t = nDays() - 1; setPlay(false); setupScrub();
   pop.hidden = true; S.follow = null;
-  if (s.b) { S.sel = s.b.id; const [la, lo] = latLon(s.b.dir); flyTo(la, lo, homeDist * (i === 3 ? 0.9 : 0.75)); }
+  if (s.b) { S.sel = s.b.id; const [la, lo] = latLon(s.b.dir); flyTo(la - (i === 3 ? 42 : i === 2 ? 20 : 0), lo, homeDist * (i === 3 ? 1 : 0.75)); }   // low and high, seen from the side
   else if (s.at) { S.sel = null; flyTo(s.at[0], s.at[1], homeDist * s.at[2]); }
   else { S.sel = null; flyHome(); }
   touch(); addr();
@@ -1430,15 +1443,15 @@ function buildTour() {
     select: [[0, local.id], [5.5, wide.id]],
     lines: [[0, `${D.table[local.key][1]} hangs low over ${localC}: ${localShare} of its readers are there.`],
       [5.5, `${D.table[wide.key][1]} floats high. It was read in ${wide.nc} countries, and its string drops to the average of where they are.`]] });
-  key(c.t0 + 2.2, lla - 4, llo - 6, 0.62); key(c.t0 + 5, lla, llo + 4, 0.58);
-  key(c.t0 + 8, wla - 10, wlo - 8, 0.95); key(c.t0 + 11, wla - 4, wlo + 6, 1.0);
+  key(c.t0 + 2.2, lla - 24, llo - 6, 0.7); key(c.t0 + 5, lla - 20, llo + 4, 0.66);   // from the side, where height shows
+  key(c.t0 + 8, wla - 46, wlo - 8, 1.0); key(c.t0 + 11, wla - 42, wlo + 6, 1.02);
 
   // 3. Colour shows its kind.
   c = ch({ title: 'Colour shows its kind', dur: 10, height: 'spread', time: [[0, L]], kindDim: 0.3,
     kindAt: [[0, 0], [1.2, 1], [2.4, 2], [3.6, 3], [4.8, 4], [6.0, 5], [7.2, -1]],
     lines: [[0, 'Pink is film and TV, violet music, orange news, cyan tech and science, green sport, blue places, history and ideas.'],
       [7.2, `On ${shortDay(D.meta.dates[L])}, film and TV took ${share(0)} of the balloons' views, news ${share(2)} and sport ${share(4)}. The chips below count them live.`]] });
-  key(c.t0 + 3, 30, -40, 0.88); key(c.t0 + 6.5, 36, -10, 0.84); key(c.t0 + 10, 40, 20, 0.9);
+  key(c.t0 + 3, 30, -40, 1.02); key(c.t0 + 6.5, 36, -10, 1.0); key(c.t0 + 10, 40, 20, 1.02);
 
   // 4. The year has seasons.
   const stops = [
@@ -1796,7 +1809,8 @@ function render(force) {
   const card = !$('walk').hidden || !$('tour').hidden || !pop.hidden || !$('welcome').hidden;
   document.body.classList.toggle('tb-card', card);
   document.body.classList.toggle('tb-popping', !pop.hidden);
-  const wantOff = W < 560 ? H / 2 - freeBand().mid : 0;
+  // Unless a balloon's own card is open, it sits lower still, to leave the tall, widely read balloons room.
+  const wantOff = W < 560 ? H / 2 - freeBand().mid - (pop.hidden ? 54 : 0) : 0;
   if (Math.abs(wantOff - offY) > 0.5) { offY += (wantOff - offY) * 0.18; needs = true; } else offY = wantOff;
   if (Math.abs(offY) > 0.5) camera.setViewOffset(W, H, 0, offY, W, H); else camera.clearViewOffset();
   updateBalloons();

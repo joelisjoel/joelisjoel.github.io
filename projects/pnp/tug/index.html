@@ -127,7 +127,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .vz-scratch{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0}
 .foot{color:var(--muted);font-size:13px}
 .foot a{color:var(--muted)}
-@media(max-width:720px){.say,.grid,.tops{grid-template-columns:minmax(0,1fr)}.fig{height:auto;aspect-ratio:4/5;max-height:none}}
+@media(max-width:720px){.say,.grid,.tops{grid-template-columns:minmax(0,1fr)}.fig{height:max(420px,calc(125vw - max(2.5vw,20px)));max-height:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}td.n,th.n{font-size:13px}}
 </style>
 
@@ -190,7 +190,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <ul>
       <li><b>Nearer the middle:</b> on the field, a lemma with more proved work under it and more reach (below). In an end zone, a result that does more for the open ones.</li>
       <li><b>Up and down:</b> its place in OpenGoat's record, first at the top.</li>
-      <li><b>Bigger and brighter:</b> stronger, by the score below.</li>
+      <li><b>Bigger and brighter:</b> stronger, by the score below. The sizes aren't to scale: twice the area isn't twice the strength.</li>
       <li><b>Thin lines:</b> from an open lemma to the ones it rests on, brighter for a stronger lemma.</li>
       <li><b>On the tour:</b> the claims a stop is about keep their light, the smallest drawn larger, and the rest dim.</li>
       <li><b>Up close:</b> tap a dot and the claims it rests on spread out below it, row by row from the left, in the order they were filed. The one it serves sits above. There, place means nothing else. White is open, a white square is refuted, and gray closed without a result.</li>

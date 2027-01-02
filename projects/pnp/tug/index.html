@@ -44,6 +44,32 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .cap p{margin:0;max-width:78ch}
 .say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 .say h2{font-size:24px;margin-bottom:6px}
+.two{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--fg)}
+.band .two{margin:14px 0 0;font-size:14px;line-height:1.5}
+.two[hidden]{display:none}
+.two span{display:inline-flex;align-items:center;gap:5px}
+.two span i:last-of-type{margin-right:3px}
+.two i{width:10px;height:10px;border-radius:50%}
+.two .eq,.ways .eq{background:var(--eq)}
+.two .neq,.ways .neq{background:var(--neq)}
+.two .eqa,.ways .eqa{background:#2a66a8}
+.two .neqa,.ways .neqa{background:#a63c41}
+.ways{margin:12px 0 0;max-width:560px}
+.ways dt{font-size:14px;color:var(--muted)}
+.ways dd{margin:3px 0 12px}
+.ways .bar{position:relative;display:flex;gap:2px;height:12px}
+.ways .bar::after{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+.ways .bar.one::after{content:none}
+.ways .hollow{background:transparent;border:2px solid}
+.ways .eq.hollow{border-color:var(--eq)}
+.ways .neq.hollow{border-color:var(--neq)}
+.say .wide{grid-column:span 2;max-width:78ch}
+.ways .nums{display:flex;justify-content:space-between;font:600 14px/1.5 var(--mono)}
+.ways .nums b:first-child{color:var(--eq)}
+.ways .nums b:last-child{color:var(--neq)}
+.ways .plain b:first-child,.ways .plain b:last-child{color:var(--fg)}
+.ways .plain b{font-weight:500}
+@media(max-width:1020px){.say{grid-template-columns:repeat(2,minmax(0,1fr))}.say .wide{grid-column:auto}}
 .say p{margin:0;max-width:62ch}
 .say a,.then a{color:var(--amber);text-underline-offset:3px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
@@ -78,6 +104,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .tops h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
 .replay{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;padding-bottom:0}
 .replay button{min-height:44px;padding:0 16px;border:1px solid var(--amber);border-radius:22px;background:transparent;color:var(--fg);font:600 15px system-ui,sans-serif;cursor:pointer}
+.replay button:disabled{opacity:.6;cursor:progress}
 .replay button:hover{background:rgba(255,181,71,.12)}
 .replay button:focus-visible,.replay input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .replay input[type=range]{flex:1 1 240px;height:44px;accent-color:var(--amber);background:transparent}
@@ -137,7 +164,8 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="find"><a class="go" href="#view=cook-1971">Take the tour: 55 years of P vs NP in eight stops ›</a></p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
-  <p class="fix"><b>Moving again.</b> OpenGoat paused on Dec 29 and its agents have been settling tasks again since early on Jan 1, far fewer than before so far. The break in the time line marks the pause.</p>
+  <p class="fix"><b id="state">Moving again.</b> OpenGoat's agents paused on Dec 29 and went back to work early on Jan 1. <span id="old"></span></p>
+  <p class="two" id="two" hidden><span>Each dot is a settled task:</span><span><i class="eq"></i><i class="neq"></i>passed the Lean checker</span><span><i class="eqa"></i><i class="neqa"></i>an answer OpenGoat accepted</span></p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
 <div class="band cap"><p id="lcap"><noscript>The rope and the field are drawn by a script, so they need JavaScript.</noscript></p></div>
@@ -146,13 +174,24 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <h2>What "settled" means</h2>
     <p>OpenGoat calls a task settled once it "has its result": a proof, a refutation or an answer. <span id="smp"></span></p>
   </div>
+  <div id="ways" hidden>
+    <h2>Two ways to count</h2>
+    <p id="wsay"></p>
+    <dl class="ways" id="two-ways"></dl>
+  </div>
+  <div id="made" hidden>
+    <h2>New work, or signed off?</h2>
+    <p id="msay"></p>
+    <dl class="ways" id="new-old"></dl>
+    <p>It was partly so before the pause too. Of 400 answers accepted Dec 27 to 29, picked at random, about seven in ten were written before Dec 27. Results that passed the checker were logged within hours.</p>
+  </div>
   <div>
     <h2>What it doesn't mean</h2>
     <p>A settled task isn't a step toward a proof, and the side that settles more isn't likelier to be right. Nothing on either side has reached the question. For what each side would have to prove, watch <a href="/projects/pnp/tour/">the guided tour</a>.</p>
   </div>
-  <div>
+  <div class="wide">
     <h2>How we count</h2>
-    <p>We read OpenGoat's <a href="https://data.pequalnp.com/c/pnp/events.json">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some proofs reach the log hours late, so the newest hours may still fill in. <span id="tru"></span></p>
+    <p>We read OpenGoat's <a href="https://data.pequalnp.com/c/pnp/events.json">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some results reach the log late, so the newest hours may still fill in. <span id="tru"></span></p>
   </div>
 </section>
 <section class="band then" id="field">
@@ -190,7 +229,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <ul>
       <li><b>Nearer the middle:</b> on the field, a lemma with more proved work under it and more reach (below). In an end zone, a result that does more for the open ones.</li>
       <li><b>Up and down:</b> its place in OpenGoat's record, first at the top.</li>
-      <li><b>Bigger and brighter:</b> stronger, by the score below. The sizes aren't to scale: twice the area isn't twice the strength.</li>
+      <li><b>Bigger and brighter:</b> stronger, by the score below. Twice the area is twice the strength. In an end zone, size is how much a result does for the open ones, on a smaller scale.</li>
       <li><b>Thin lines:</b> from an open lemma to the ones it rests on, brighter for a stronger lemma.</li>
       <li><b>On the tour:</b> the claims a stop is about keep their light, the smallest drawn larger, and the rest dim.</li>
       <li><b>Up close:</b> tap a dot and the claims it rests on spread out below it, row by row from the left, in the order they were filed. The one it serves sits above. There, place means nothing else. White is open, a white square is refuted, and gray closed without a result.</li>
@@ -213,6 +252,6 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 <section class="band tops" id="tops"></section>
 <footer class="band foot"><p>Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is <a href="/projects/pnp/tug1/">the evidence so far</a> (the record to Dec 6). Data: <a href="https://opengoat.com/pnp">OpenGoat</a>'s public log (the rope) and its public record of December 12 (the field). Independent visualization; not made by or affiliated with OpenGoat. Equal and Not equal are OpenGoat's two attack programs; Truth re-checks in house the results the record rests on (known theorems re-proved in <a href="https://lean-lang.org/">Lean</a>, old receipts re-run, doubts settled), and it supports neither side.</p></footer>
 
-<script src="tug.js?v=e321ad9bbf" defer></script>
+<script src="tug.js?v=5eaab301f4" defer></script>
 </body>
 </html>

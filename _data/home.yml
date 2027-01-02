@@ -1763,11 +1763,14 @@ sections:
               aims at P = NP and Not equal at P ≠ NP. Truth re-proves known
               theorems in [Lean](https://lean-lang.org/) and supports neither.
 
-              The rope counts what the two sides have done since December 27.
-              Each dot is one task that OpenGoat's log records as settled, which
-              means it has its result: a proof, a refutation or an answer. The knot
-              sits at each side's share. A settled task isn't a step toward a
-              proof, and the side that settles more isn't likelier to be right.
+              The rope counts the tasks the two sides have settled since
+              December 27. Each dot is one task that OpenGoat's log records as
+              settled, which means it has its result: a proof, a refutation or an
+              answer.
+              The log's date is when a task was signed off. Some of the work is
+              older, and the page shows how much. The knot sits at each side's
+              share. A settled task isn't a step toward a proof, and the side
+              that settles more isn't likelier to be right.
 
               Below it is the field of December 12. An open lemma stands nearer
               the middle the more proved work is under it and the more open
@@ -1784,6 +1787,11 @@ sections:
               170 to 38. For 198 of the claims
               we count as open, the page gives no closing date. If all of them
               had closed by then, it would be 115 to 32.
+
+              **Corrected, Jan 2.** This page said the rope counts what the two
+              sides have done since December 27. It counts what was signed off
+              since then. Of 400 answers accepted Dec 27 to 29, picked at random,
+              about seven in ten were written before December 27.
 
               The field stays at that date because it needs OpenGoat's map of
               which lemma is on which side, and that file last changed on

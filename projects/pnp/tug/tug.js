@@ -127,7 +127,7 @@ function stepDay() {
   if (head >= H_END) stop('Play again'); else timer = setTimeout(stepDay, 1200);
 }
 playBtn.addEventListener('click', async () => {
-  if (!D) return;
+  if (!D) { playBtn.disabled = true; playBtn.textContent = 'Loading the field…'; const ok = await start(); playBtn.disabled = false; if (!ok) { playBtn.textContent = 'Replay unavailable'; return; } }   // a tap that came before the field did
   if (playing) { stop('Play'); return; }
   go({ view: 'whole' });
   try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; clock.textContent = e.message; return; }
@@ -136,7 +136,7 @@ playBtn.addEventListener('click', async () => {
   if (still.matches) { showAt(head, 0); timer = setTimeout(stepDay, 1200); } else timer = requestAnimationFrame(tick);
 });
 scrub.addEventListener('input', async () => {
-  if (!D) return;
+  if (!D && !(await start())) return;
   if (playing) stop('Play');
   if (VIEW.name !== 'whole') go({ view: 'whole' });
   if (!HI) { const want = +scrub.value / +scrub.max; try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; return; } scrub.value = Math.round(want * H_END / 60) * 60; playBtn.textContent = 'Play'; }
@@ -232,6 +232,8 @@ function draw() {
 function hits() {
   grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
 }
+// A dot's area is in step with its strength on the field, and with its service in an end zone. 0.5 px is the floor, for a strength of 0 in the replay.
+const size = (u) => Math.max(0.5, (u.cat === 'field' ? 4.7 : 2.8) * Math.sqrt(u.v));
 // al: the light the view leaves it; g: how much its radius has grown with the zoom; k: the zoom, which the stands' rows follow exactly
 function dot(u, al, g, k) {
   const c = COL[u.s];
@@ -240,16 +242,16 @@ function dot(u, al, g, k) {
   else if (u.cat === 'withdrawn') sq('#98a59e', 0.4);
   else if (u.cat === 'stands') sq(c, 0.75);
   else if (u.cat === 'refuted') sq('#ffffff', 0.95);
-  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = (0.25 + 0.6 * q) * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (0.9 + 1.2 * q) * g, 0, 7); ctx.fill(); }
+  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = (0.25 + 0.6 * q) * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, size(u) * g, 0, 7); ctx.fill(); }
   else if (u.cat === 'parked') { ctx.globalAlpha = 0.45 * al; ctx.strokeStyle = c; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(u.x, u.y, 2 * g, 0, 7); ctx.stroke(); }
   else { const h = u.v; if (h > 0.35) { ctx.globalAlpha = (0.12 + 0.25 * h) * al * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (4 + 9 * h) * g, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = (0.55 + 0.45 * h) * al; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, (1.4 + 3.6 * h) * g, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = (0.55 + 0.45 * h) * al; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, size(u) * g, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
 }
 // a claim a tour stop is about: its own mark once more, never smaller than `least` px in radius, so one alone can be seen
 function spot(u, t, g, k, least) {
   ctx.globalAlpha = t; ctx.fillStyle = u.cat === 'refuted' || u.cat === 'field' && u.v > 0.5 ? '#ffffff' : u.cat === 'withdrawn' ? '#98a59e' : COL[u.s];
-  if (LIVE.has(u.cat)) { const rad = u.cat === 'field' ? 1.4 + 3.6 * u.v : 0.9 + 1.2 * Math.min(1, u.v / 0.6); ctx.beginPath(); ctx.arc(u.x, u.y, Math.max(least, rad * g), 0, 7); ctx.fill(); }
+  if (LIVE.has(u.cat)) { ctx.beginPath(); ctx.arc(u.x, u.y, Math.max(least, size(u) * g), 0, 7); ctx.fill(); }
   else { const z = Math.max(least * 1.5, u.q * k * 0.72); ctx.fillRect(u.x - z / 2, u.y - z / 2, z, z); }
   ctx.globalAlpha = 1;
 }
@@ -431,13 +433,30 @@ const pt = (s, o) => new Date(s * 1000).toLocaleString('en-US', { timeZone: 'Ame
 const hm = (s) => pt(s, { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '').toLowerCase();
 const longDay = (s) => pt(s, { month: 'long', day: 'numeric' });
 const dayName = (s) => pt(s, { weekday: 'short', month: 'short', day: 'numeric' });
+const ANS = { eq: '#2a66a8', ne: '#a63c41' };   // an accepted answer: the side's color, darker
 const BACK = 1798790400;   // midnight on Jan 1, Pacific: nothing settled from Dec 29, 2:51am until after this
-fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
+fetch('live.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
   L = d; const E = d.settled.eq, N = d.settled.ne, one = (a, b) => longDay(a) === longDay(b);
   $('#find').innerHTML = `Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. Since ${esc(longDay(d.first))}, <b class="eq">Equal</b> has settled ${n(E)} tasks and <b class="neq">Not equal</b> ${n(N)}. ${Math.abs(N - E) / (N + E || 1) < 0.02 ? 'That is almost level, so the knot sits close to the middle.' : 'The rope leans toward the side that has settled more.'}`;
   $('#asof').textContent = `, ${dayName(d.first)}, ${hm(d.first)} to ${one(d.first, d.last) ? '' : `${dayName(d.last)}, `}${hm(d.last)} PT`;
-  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
-  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks most proofs “author” and some “recheck.” We read that as the author's own run of the checker, and a repeat run." : ''}`;
+  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. In each block the results that passed the checker sit nearest the middle and the accepted answers outside them. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
+  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks each proof “author,” “recheck” or “house.” We read those as the author's own run of the checker, a repeat run, and OpenGoat's own run." : ''}`;
+  // the same tasks counted two ways: what the checker passed, and what OpenGoat accepted
+  const ea = d.settled.eqa || 0, na = d.settled.nea || 0, ways = [['Passed the Lean checker', E - ea, N - na, 'eq', 'neq'], ['Answers OpenGoat accepted', ea, na, 'eqa', 'neqa']], share = (x, y) => Math.round(100 * Math.max(x, y) / (x + y || 1)), who = (x, y) => share(x, y) < 51 ? 'the sides are level' : `${x > y ? 'Equal' : 'Not equal'} has ${share(x, y)}%`, flip = (E - ea > N - na) !== (ea > na);
+  $('#wsay').textContent = `${flip ? 'Which side has more depends on what you count. ' : ''}Of the results that passed the checker, ${who(ways[0][1], ways[0][2])}. Of the accepted answers, ${who(ea, na)}.`;
+  $('#two-ways').innerHTML = ways.map(([t, x, y, a, b]) => `<dt>${t}</dt><dd><div class="bar" aria-hidden="true"><span class="${a}" style="flex:${x} 0 0"></span><span class="${b}" style="flex:${y} 0 0"></span></div><div class="nums"><b>Equal ${n(x)}</b><b>Not equal ${n(y)}</b></div></dd>`).join('');
+  $('#ways').hidden = $('#two').hidden = d.settled.eqa === undefined;   // an older live.json doesn't tell them apart
+  // since the pause: work done since, and work finished before it that OpenGoat only signed off now
+  const none = { eq: 0, ne: 0 }, { new: fresh, old, undated } = d.since || { new: none, old: none, undated: none }, gone = undated.eq + undated.ne, all = fresh.eq + fresh.ne + old.eq + old.ne + gone, most = Math.max(fresh.eq + old.eq, fresh.ne + old.ne, 1);
+  if (all) {
+    // no entry of any kind for three hours or more when we last looked: say so, and don't call it a pause
+    const quiet = d.looked - d.last >= 10800;
+    if (quiet) $('#state').textContent = 'Quiet again.';
+    $('#old').textContent = (quiet ? `When we last looked, ${dayName(d.looked)}, ${hm(d.looked)} PT, its log had been silent since ${one(d.last, d.looked) ? '' : `${dayName(d.last)}, `}${hm(d.last)}. ` : '') + `Of the ${n(all)} tasks the two sides have settled since the pause, ${n(old.eq + old.ne)} were finished before it and only signed off now.`;
+    $('#msay').textContent = `OpenGoat's log counts a task when it signs the result off, which can be weeks after the work. Since the pause, ${n(fresh.eq + fresh.ne)} of the two sides' ${n(all)} are new work.${gone ? ` ${n(gone)} more ${gone === 1 ? 'carries' : 'carry'} no date, so ${gone === 1 ? "it isn't" : "they aren't"} in the bars.` : ''}`;
+    $('#new-old').innerHTML = [['Equal', fresh.eq, old.eq, 'eq'], ['Not equal', fresh.ne, old.ne, 'neq']].map(([t, x, y, k]) => `<dt>${t}</dt><dd><div class="bar one" aria-hidden="true" style="width:${100 * (x + y) / most}%"><span class="${k}" style="flex:${x} 0 0"></span><span class="${k} hollow" style="flex:${y} 0 0"></span></div><div class="nums plain"><b>new ${n(x)}</b><b>from before the pause ${n(y)}</b></div></dd>`).join('');
+    $('#made').hidden = false;
+  }
   $('#tru').textContent = `Truth, the program that re-checks known results for both sides, settled ${n(d.settled.truth)} and pulls for neither.`;
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
@@ -479,9 +498,10 @@ function rope() {
   const key = `${W} ${H} ${dpr}`; if (dots.key !== key) { dots.key = key; dots.width = lv.width; dots.height = lv.height; const g = dots.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); pile(g); }   // drawn once per size: there can be tens of thousands
   c.drawImage(dots, 0, 0, W, H);
   function pile(c) { L.bars.forEach((b, i) => { const top = Y(b.to), h = Y(b.from) - top;
-    for (const [v, s, col] of [[b.eq, -1, '#4da3ff'], [b.ne, 1, '#ff5f64']]) { if (!v) continue;
+    for (const [v, a, s, col, dim] of [[b.eq, b.eqa, -1, '#4da3ff', ANS.eq], [b.ne, b.nea, 1, '#ff5f64', ANS.ne]]) { if (!v) continue;
       const rows = Math.max(1, Math.round(h / sp)), dy = h / rows, dx = room / dy; c.fillStyle = col; c.beginPath();
-      for (let k = 0; k < v; k++) { const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
+      for (let k = 0; k < v; k++) { if (a && k === v - a) { c.fill(); c.fillStyle = dim; c.beginPath(); }   // nearest the time line: results that passed the checker; outside them: accepted answers
+        const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
         if (sp < 3) c.rect(x - dx * 0.36, y - dy * 0.36, dx * 0.72, dy * 0.72); else { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } }
       c.fill(); } }); }
   // the time line between the two sides: days, and the hours where they fit
